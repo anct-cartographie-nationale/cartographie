@@ -1,6 +1,6 @@
 services:
   matomo:
-    image: matomo:5
+    image: matomo:6
     container_name: matomo
     restart: unless-stopped
     ports:
