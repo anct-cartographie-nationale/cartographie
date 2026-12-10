@@ -25,7 +25,7 @@ import {
 } from '@/libraries/map';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { usePathname, useSearchParams } from '@/libraries/nextjs/shim';
-import { Subscribe, useTap } from '@/libraries/reactivity/Subscribe';
+import { Subscribe, useTap } from '@/libraries/reactivity';
 import { DropdownControls } from '@/libraries/ui/map/dropdown-controls';
 import { InternalButtonLink } from '@/libraries/ui/primitives/internal-link';
 import { cn } from '@/libraries/utils';

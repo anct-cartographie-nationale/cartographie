@@ -1,0 +1,27 @@
+{
+  "dev-dependencies-admises": {},
+  "hors-de-src-admis": {
+    "^src/configuration/app/version[.]ts$": ["^package[.]json$"]
+  },
+  "racine-du-depot-admise": {
+    "^vite[.]config[.]wc[.]ts$": ["^vite-plugin-file-replacement[.]ts$"]
+  },
+  "racine-d-une-feature-admise": {
+    "features/lieux-inclusion-numerique/injection/lieux-cache.key.ts": [
+      "features/lieux-inclusion-numerique/abilities/map-view/query/lieu.ts"
+    ],
+    "features/lieux-inclusion-numerique/injection/lieux-for-chunk.key.ts": [
+      "features/lieux-inclusion-numerique/abilities/map-view/query/lieu.ts"
+    ]
+  },
+  "serveur-admis-dans-un-client": {
+    "shared/injection/providers/config.provider.tsx": [
+      "configuration/telemetry/error-reporter/server.ts",
+      "configuration/telemetry/logger/server.ts",
+      "env.server.ts",
+      "libraries/email",
+      "nodemailer",
+      "react-email"
+    ]
+  }
+}

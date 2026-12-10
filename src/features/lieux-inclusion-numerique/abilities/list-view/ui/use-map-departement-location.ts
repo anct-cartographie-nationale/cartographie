@@ -3,7 +3,7 @@
 import type { Departement } from '@/libraries/collectivites';
 import { inject } from '@/libraries/injection';
 import { forgetUserMapCentre, map$, setZoom } from '@/libraries/map';
-import { useTap } from '@/libraries/reactivity/Subscribe';
+import { useTap } from '@/libraries/reactivity';
 import { MAP_CONFIG, TERRITOIRE_FILTER } from '@/shared/injection';
 import { highlightDepartement } from '@/shared/ui/highlight-decoupage-administratif';
 

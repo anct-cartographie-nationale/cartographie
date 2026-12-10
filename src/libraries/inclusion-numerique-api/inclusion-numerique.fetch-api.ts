@@ -1,5 +1,5 @@
 import { serverEnv } from '@/env.server';
-import { toQueryParams } from '@/libraries/api/options';
+import { toQueryParams } from '@/libraries/api';
 import { fetchApi } from '@/libraries/utils/fetch-api';
 import { LIEUX_ROUTE, type LieuxRouteOptions, type LieuxRouteResponse } from './routes/lieux';
 import { MEDIATEURS_ROUTE, type MediateursRouteOptions, type MediateursRouteResponse } from './routes/mediateurs';

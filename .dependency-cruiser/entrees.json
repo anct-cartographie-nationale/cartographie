@@ -1,0 +1,42 @@
+{
+  "configuration/app": ["version.ts"],
+  "configuration/telemetry": ["event-tracker/register.ts"],
+  "libraries/inclusion-numerique-api": [
+    "filters/autour.ts",
+    "transfer/geographic-distance.ts",
+    "transfer/to-lieu-details.ts",
+    "transfer/to-lieu-list-item.ts",
+    "transfer/to-schema-lieu-mediation-numerique.ts"
+  ],
+  "libraries/map": ["maplibre-worker.ts", "streams/hovered-lieu.stream.ts"],
+  "libraries/nextjs": ["route/middlewares/with-static-bearer-auth.ts", "shared-across-bundles.ts"],
+  "libraries/ui": [
+    "backgrounds/ovoid.background.tsx",
+    "blocks/breadcrumbs.tsx",
+    "blocks/clipboard-button.tsx",
+    "blocks/export-button.tsx",
+    "blocks/footer/index.ts",
+    "blocks/loading/index.ts",
+    "blocks/pagination-links.tsx",
+    "blocks/skip-links/skip-links-portal.tsx",
+    "blocks/skip-links/skip-links.tsx",
+    "logos/lieu.logo.tsx",
+    "map/dropdown-controls.tsx",
+    "map/markers/index.ts",
+    "pictograms/digital/InternetIcon.tsx",
+    "pictograms/map/location-france.illustration.tsx",
+    "pictograms/system/technical-error.illustration.tsx",
+    "pictograms/user/SittingAtATableIcon.tsx",
+    "pictograms/user/TeacherIcon.tsx",
+    "pictograms/work/PairIcon.tsx",
+    "primitives/back-button-link.tsx",
+    "primitives/combobox.tsx",
+    "primitives/debounced-suggestions.ts",
+    "primitives/internal-link.tsx",
+    "primitives/link.tsx",
+    "primitives/options.tsx",
+    "primitives/skeleton.tsx",
+    "primitives/tooltip.tsx"
+  ],
+  "libraries/utils": ["client-only.tsx", "fetch-api.ts", "use-transition-with-callback.ts"]
+}

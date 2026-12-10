@@ -1,4 +1,4 @@
-import { buildAndFilter, filterUnion } from '@/libraries/api/options';
+import { buildAndFilter, filterUnion } from '@/libraries/api';
 import {
   autresFormationsLabelsContainsFilter,
   dispositifProgrammesNationauxContainsFilter,

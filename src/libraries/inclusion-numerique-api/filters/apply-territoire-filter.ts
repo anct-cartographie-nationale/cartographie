@@ -1,4 +1,4 @@
-import { filterUnion } from '@/libraries/api/options';
+import { filterUnion } from '@/libraries/api';
 import type { Region } from '@/libraries/collectivites';
 import { regions } from '@/libraries/collectivites';
 import { codeInseeStartWithFilterTemplate } from '../filter-templates';

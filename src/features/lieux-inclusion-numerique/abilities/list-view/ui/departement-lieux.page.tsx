@@ -4,7 +4,7 @@ import { Pagination } from '@arckit/daisyui/blocks';
 import type { Paginated } from '@arckit/resultset';
 import type { ReactNode } from 'react';
 import type { Departement, Region } from '@/libraries/collectivites';
-import type { LieuListItem } from '@/libraries/inclusion-numerique-api';
+import type { LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { useSearchParams } from '@/libraries/nextjs/shim';
 import { Breadcrumbs } from '@/libraries/ui/blocks/breadcrumbs';

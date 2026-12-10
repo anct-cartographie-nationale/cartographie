@@ -11,5 +11,3 @@ export {
   type LieuxRouteResponse,
   MEDIATEURS_ROUTE
 } from './routes';
-
-export type { LieuDetails, LieuListItem } from './types';

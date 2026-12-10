@@ -1,5 +1,5 @@
 import type { Departement, Region } from '@/libraries/collectivites';
-import type { LieuDetails, LieuListItem } from '@/libraries/inclusion-numerique-api';
+import type { LieuDetails, LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { inject } from '@/libraries/injection';
 import { API_BASE_URL } from '@/shared/injection/keys/api-base-url.key';
 

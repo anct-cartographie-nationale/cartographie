@@ -3,7 +3,7 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { ReactNode } from 'react';
 import { RiArrowGoBackLine, RiLink } from 'react-icons/ri';
-import type { LieuDetails } from '@/libraries/inclusion-numerique-api';
+import type { LieuDetails } from '@/libraries/inclusion-numerique-api/types';
 import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { Breadcrumbs } from '@/libraries/ui/blocks/breadcrumbs';

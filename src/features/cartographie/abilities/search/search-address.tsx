@@ -10,7 +10,7 @@ import { AUTOUR_PATH, autourHref, autourKey, withoutAutourParams } from '@/libra
 import { map$ } from '@/libraries/map';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { usePathname, useRouter, useSearchParams } from '@/libraries/nextjs/shim';
-import { useSubscribe } from '@/libraries/reactivity/Subscribe';
+import { useSubscribe } from '@/libraries/reactivity';
 import { ComboBox } from '@/libraries/ui/primitives/combobox';
 import { Options } from '@/libraries/ui/primitives/options';
 import { cn } from '@/libraries/utils';

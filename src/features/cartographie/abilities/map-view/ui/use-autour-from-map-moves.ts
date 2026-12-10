@@ -3,7 +3,7 @@
 import { autourHref, autourNavigation } from '@/libraries/inclusion-numerique-api/filters/autour';
 import { userMapCentre$ } from '@/libraries/map';
 import { usePathname, useRouter, useSearchParams } from '@/libraries/nextjs/shim';
-import { useTap } from '@/libraries/reactivity/Subscribe';
+import { useTap } from '@/libraries/reactivity';
 
 export const useAutourFromMapMoves = () => {
   const router = useRouter();
