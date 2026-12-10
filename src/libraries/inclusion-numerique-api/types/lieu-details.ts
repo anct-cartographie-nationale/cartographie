@@ -32,6 +32,5 @@ export type LieuDetails = {
     nom: string;
     labels?: string[];
     email?: string;
-    telephone?: string;
   }[];
 };

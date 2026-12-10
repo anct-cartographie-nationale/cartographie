@@ -83,7 +83,6 @@ export const toLieuDetails = ({
     mediateurs?.map((mediateur) => ({
       nom: `${mediateur.prenom} ${mediateur.nom}`,
       labels: mediateur?.label ?? [],
-      ...(mediateur.email ? { email: mediateur.email } : {}),
-      ...(mediateur.telephone ? { telephone: formatPhoneNumber(mediateur.telephone) } : {})
+      ...(mediateur.email ? { email: mediateur.email } : {})
     })) ?? []
 });
