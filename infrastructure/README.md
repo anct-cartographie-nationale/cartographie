@@ -5,6 +5,7 @@ Ce guide liste les actions manuelles à effectuer pour initialiser l’infrastru
 ## Configuration locale
 
 Copier le fichier d’exemple d’environnement :
+
 ```bash
 cp .env.example .env
 ```
