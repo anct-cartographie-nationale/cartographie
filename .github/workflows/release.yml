@@ -6,14 +6,18 @@ on:
     branches:
       - 'main'
 
+permissions:
+  contents: read
+
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: release
+  cancel-in-progress: false
 
 jobs:
   build-web-component:
     name: Build Web Component
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -42,14 +46,26 @@ jobs:
   release-and-publish:
     name: Release and Publish
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: [build-web-component]
+    environment: release
     permissions:
-      contents: write
-      issues: write
-      pull-requests: write
+      contents: read
       id-token: write
+    outputs:
+      version: ${{ steps.version.outputs.version }}
 
     steps:
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
@@ -76,5 +92,87 @@ jobs:
 
       - name: Release and publish
         env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: pnpm exec semantic-release
+
+      - name: Read released version
+        id: version
+        run: echo "version=$(git tag --points-at HEAD --list 'v*' | head -1)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Build and Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: [release-and-publish]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release-and-publish.outputs.version || github.sha }}
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Install infrastructure dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+        working-directory: infrastructure
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: 'Create env file'
+        run: |
+          touch .env
+          echo HOSTNAME="${{ vars.HOSTNAME }}" >> .env
+          echo NEXT_PUBLIC_APP_NAME="${{ vars.NEXT_PUBLIC_APP_NAME }}" >> .env
+          echo NEXT_ASSET_PREFIX="${{ vars.NEXT_ASSET_PREFIX }}" >> .env
+          echo NEXT_PUBLIC_BASE_PATH="${{ vars.NEXT_PUBLIC_BASE_PATH }}" >> .env
+          echo INCLUSION_NUMERIQUE_API_TOKEN="${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}" >> .env
+          echo CACHE_RESET_TOKEN="${{ secrets.CACHE_RESET_TOKEN }}" >> .env
+          echo NEXT_PUBLIC_MATOMO_URL="${{ vars.NEXT_PUBLIC_MATOMO_URL }}" >> .env
+          echo NEXT_PUBLIC_MATOMO_SITE_ID="${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}" >> .env
+          echo NEXT_PUBLIC_SENTRY_DSN="${{ vars.NEXT_PUBLIC_SENTRY_DSN }}" >> .env
+          echo NEXT_PUBLIC_SENTRY_ENVIRONMENT="${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}" >> .env
+
+      - name: Build
+        run: pnpm build
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+          SENTRY_URL: ${{ vars.SENTRY_URL }}
+
+      - name: Deploy infrastructure
+        uses: pulumi/actions@v7
+        with:
+          command: up
+          stack-name: marc-gavanier/cartographie/prod
+          work-dir: infrastructure
+        env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release
+          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+          SCW_ACCESS_KEY: ${{ secrets.SCW_ACCESS_KEY }}
+          SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
+          SCW_DEFAULT_PROJECT_ID: ${{ secrets.SCW_DEFAULT_PROJECT_ID }}
+          TAGS: ${{ vars.TAGS }}
+
+      - name: Remove previous static files
+        run: aws --endpoint-url https://s3.fr-par.scw.cloud s3 rm s3://cartographie-prod-app-static-assets --recursive
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
+          AWS_DEFAULT_REGION: fr-par
+
+      - name: Upload static files
+        run: aws --endpoint-url https://s3.fr-par.scw.cloud s3 sync .next/static s3://cartographie-prod-app-static-assets/_next/static --acl public-read --cache-control "public, max-age=31536000, immutable"
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
+          AWS_DEFAULT_REGION: fr-par

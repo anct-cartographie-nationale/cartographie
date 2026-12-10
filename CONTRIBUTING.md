@@ -118,17 +118,16 @@ Vérifie la syntaxe des commits réalisés depuis le dernier commit commun avec 
 - Secrets (dans Settings > Secrets and variables > Actions) :
   - `INCLUSION_NUMERIQUE_API_TOKEN`: Token d’authentification pour l’API ANCT DataSpace
   - `CACHE_RESET_TOKEN`: Token Bearer pour l’endpoint `POST /api/cache/reset`, permet de déclencher le rechargement du cache des lieux en mémoire après une mise à jour des données
-- Variables pour l’environnement `github-pages` :
-  - `NEXT_PUBLIC_BASE_PATH`: `/cartographie`, utilisé dans `NextConfig` au moment du build pour configurer le chemin de base de l’application `basePath`
-  - `NEXT_PUBLIC_ASSET_PREFIX`: `/cartographie`, utilisé dans `NextConfig` au moment du build pour configurer le chemin de base de l’application `assetPrefix`
 - Workflows:
   - [Validation des branches](./.github/workflows/validate-feature-branch.yml): Exécuté à chaque création de branche avec préfixe conventionnel. Vérifie la qualité avant fusion dans la branche `main`
-  - [Publication sur GitHub Pages](./.github/workflows/publish-on-github-pages.yml): Exécuté lors des fusions dans la branche `main`. Construit et publie le site statique sur GitHub Pages.
-    - Utilise l’environnement `github-pages`, créé automatiquement via l’interface de `GitHub Action` dans la section `Build and deployment` de `Settings/Pages`
+  - [Publication et déploiement](./.github/workflows/release.yml): Exécuté à chaque fusion dans la branche `main`, une seule exécution à la fois
+    1. `semantic-release` déduit la version des commits, met à jour `package.json`, le changelog et la documentation, publie le web component sur npm, puis pousse le commit et le tag de la version
+    2. L’application est construite depuis ce tag, ou depuis le commit fusionné s’il n’y a pas de nouvelle version, puis déployée sur Scaleway
+- L’étape de publication utilise une GitHub App, seule autorisée à pousser sur `main`. Son identifiant (variable `RELEASE_APP_CLIENT_ID`) et sa clé (secret `RELEASE_APP_PRIVATE_KEY`) sont dans l’environnement GitHub `release`, réservé à la branche `main`
 
 ### Déploiement continu
 
-- [GitHub Pages](https://pages.github.com/) : service d’hébergement statique gratuit proposé par GitHub
+- [Scaleway](https://www.scaleway.com/) : hébergement de l’application dans un conteneur serverless, voir [l’infrastructure](./infrastructure/README.md)
 
 <h2 id="versioning">🏷️ Versionnage</h2>
 

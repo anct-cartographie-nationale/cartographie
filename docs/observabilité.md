@@ -68,7 +68,7 @@ Sentry → projet `cartographie` → **Settings → Client Keys (DSN)** (chemin 
 | `SENTRY_URL`                     | Variable   | URL de l'instance auto-hébergée (ex. `https://sentry.incubateur.anct.gouv.fr`) |
 | `SENTRY_AUTH_TOKEN`              | **Secret** | token Sentry, scopes `project:releases` + lecture org → source maps + releases |
 
-Ces valeurs sont injectées au build par `.github/workflows/deploy.yml` (étape `Create env file` pour les `NEXT_PUBLIC_*`, env de l'étape `Build` pour les creds Sentry). Les `NEXT_PUBLIC_*` sont **inlinés au build** : ils doivent donc être présents au moment du `pnpm build`, pas seulement au runtime.
+Ces valeurs sont injectées au build par `.github/workflows/release.yml` (étape `Create env file` pour les `NEXT_PUBLIC_*`, env de l'étape `Build` pour les creds Sentry). Les `NEXT_PUBLIC_*` sont **inlinés au build** : ils doivent donc être présents au moment du `pnpm build`, pas seulement au runtime.
 
 > **Instance auto-hébergée.** Le projet utilise un Sentry auto-hébergé, pas `sentry.io`. Le **DSN** encode déjà l'hôte → les events runtime partent au bon endroit automatiquement. En revanche l'**upload des source maps au build** (`withSentryConfig` / sentry-cli) vise `sentry.io` par défaut : `SENTRY_URL` est donc **obligatoire** pour qu'il pointe vers l'instance interne, sinon l'étape d'upload échoue.
 
