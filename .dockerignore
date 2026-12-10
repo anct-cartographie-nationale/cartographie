@@ -6,6 +6,6 @@ dist-wc
 e2e
 docs
 *.md
-.env*
+**/.env*
 .husky
 .vscode

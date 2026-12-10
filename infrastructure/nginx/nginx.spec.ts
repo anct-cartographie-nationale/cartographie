@@ -1,6 +1,13 @@
 import { GenericContainer, type StartedTestContainer, Wait } from 'testcontainers';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+const environment = {
+  HOSTNAME: '0.0.0.0',
+  INCLUSION_NUMERIQUE_API_TOKEN: process.env.INCLUSION_NUMERIQUE_API_TOKEN ?? '',
+  CACHE_RESET_TOKEN: process.env.CACHE_RESET_TOKEN ?? '',
+  NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME ?? ''
+};
+
 describe('Nginx reverse proxy', () => {
   let container: StartedTestContainer;
   let baseUrl: string;
@@ -14,7 +21,7 @@ describe('Nginx reverse proxy', () => {
 
     container = await image
       .withExposedPorts(80)
-      .withEnvironment({ HOSTNAME: '0.0.0.0' })
+      .withEnvironment(environment)
       .withWaitStrategy(Wait.forHttp('/api/health', 80))
       .start();
 
