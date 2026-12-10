@@ -149,6 +149,13 @@ jobs:
           SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
           SENTRY_URL: ${{ vars.SENTRY_URL }}
 
+      - name: Upload static files
+        run: aws --endpoint-url https://s3.fr-par.scw.cloud s3 sync .next/static s3://cartographie-prod-app-static-assets/_next/static --acl public-read --cache-control "public, max-age=31536000, immutable"
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
+          AWS_DEFAULT_REGION: fr-par
+
       - name: Deploy infrastructure
         uses: pulumi/actions@v7
         with:
@@ -162,17 +169,11 @@ jobs:
           SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
           SCW_DEFAULT_PROJECT_ID: ${{ secrets.SCW_DEFAULT_PROJECT_ID }}
           TAGS: ${{ vars.TAGS }}
-
-      - name: Remove previous static files
-        run: aws --endpoint-url https://s3.fr-par.scw.cloud s3 rm s3://cartographie-prod-app-static-assets --recursive
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
-          AWS_DEFAULT_REGION: fr-par
-
-      - name: Upload static files
-        run: aws --endpoint-url https://s3.fr-par.scw.cloud s3 sync .next/static s3://cartographie-prod-app-static-assets/_next/static --acl public-read --cache-control "public, max-age=31536000, immutable"
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
-          AWS_DEFAULT_REGION: fr-par
+          INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
+          CACHE_RESET_TOKEN: ${{ secrets.CACHE_RESET_TOKEN }}
+          NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
+          NEXT_ASSET_PREFIX: ${{ vars.NEXT_ASSET_PREFIX }}
+          NEXT_PUBLIC_MATOMO_URL: ${{ vars.NEXT_PUBLIC_MATOMO_URL }}
+          NEXT_PUBLIC_MATOMO_SITE_ID: ${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}
+          NEXT_PUBLIC_SENTRY_DSN: ${{ vars.NEXT_PUBLIC_SENTRY_DSN }}
+          NEXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}

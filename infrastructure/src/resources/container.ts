@@ -1,5 +1,6 @@
 import { containers, secrets } from '@pulumiverse/scaleway';
 import { config } from '../config';
+import { env } from '../env';
 import { name } from '../utils/name';
 import { APP_IMAGE_NAME } from './image';
 import { scalewayProvider } from './scaleway.provider';
@@ -40,6 +41,12 @@ const container = new containers.Container(
     protocol: 'http1',
     environmentVariables: {
       HOSTNAME: '0.0.0.0',
+      NEXT_PUBLIC_APP_NAME: env.NEXT_PUBLIC_APP_NAME,
+      NEXT_ASSET_PREFIX: env.NEXT_ASSET_PREFIX,
+      NEXT_PUBLIC_MATOMO_URL: env.NEXT_PUBLIC_MATOMO_URL,
+      NEXT_PUBLIC_MATOMO_SITE_ID: env.NEXT_PUBLIC_MATOMO_SITE_ID,
+      NEXT_PUBLIC_SENTRY_DSN: env.NEXT_PUBLIC_SENTRY_DSN,
+      NEXT_PUBLIC_SENTRY_ENVIRONMENT: env.NEXT_PUBLIC_SENTRY_ENVIRONMENT,
       SMTP_HOST: config.email.smtp.host,
       SMTP_PORT: config.email.smtp.port,
       SMTP_USER: config.email.smtp.user,
@@ -47,7 +54,9 @@ const container = new containers.Container(
       CONTACT_EMAIL_FROM: config.email.from
     },
     secretEnvironmentVariables: {
-      SMTP_PASS: smtpPassword
+      SMTP_PASS: smtpPassword,
+      INCLUSION_NUMERIQUE_API_TOKEN: env.INCLUSION_NUMERIQUE_API_TOKEN,
+      CACHE_RESET_TOKEN: env.CACHE_RESET_TOKEN
     },
     healthChecks: [
       {
