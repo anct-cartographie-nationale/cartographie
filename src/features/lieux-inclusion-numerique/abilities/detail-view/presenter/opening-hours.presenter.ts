@@ -111,11 +111,14 @@ type CloseState = {
   isOpen: false;
   day: number;
   time: Date | undefined;
+  comment?: string;
 };
 
-export type OpeningState = OpenState | CloseState;
+type CommentState = {
+  comment: string;
+};
 
-const openingHoursState = (openingHours: OpeningHours, date: Date): boolean => openingHours.getIterator(date).getState();
+export type OpeningState = OpenState | CloseState | CommentState;
 
 const nextOpeningDay = (openingHours: OpeningHours, date: Date) =>
   ((nextChange?: Date): number =>
@@ -123,10 +126,16 @@ const nextOpeningDay = (openingHours: OpeningHours, date: Date) =>
       ? date.getDay()
       : ((nextChange?.getDay() as WeekDay | undefined) ?? WeekDay.Sunday))(openingHours.getNextChange(date));
 
+const commentState = (openingHours: OpeningHours, date?: Date): CommentState | undefined => {
+  const comment = date && openingHours.getUnknown(date) ? openingHours.getComment(date) : undefined;
+  return comment ? { comment } : undefined;
+};
+
 const closeState = (openingHours: OpeningHours, date: Date): CloseState => ({
   isOpen: false,
   day: nextOpeningDay(openingHours, date),
-  time: openingHours.getNextChange(date)
+  time: openingHours.getNextChange(date),
+  ...commentState(openingHours, openingHours.getNextChange(date))
 });
 
 const openState = (openingHours: OpeningHours, date: Date): OpenState => ({
@@ -141,7 +150,8 @@ export const openingState =
 
     try {
       const openingHours = new OpeningHours(horairesOSM);
-      return openingHoursState(openingHours, date) ? openState(openingHours, date) : closeState(openingHours, date);
+      if (openingHours.getUnknown(date)) return commentState(openingHours, date);
+      return openingHours.getState(date) ? openState(openingHours, date) : closeState(openingHours, date);
     } catch {
       return;
     }

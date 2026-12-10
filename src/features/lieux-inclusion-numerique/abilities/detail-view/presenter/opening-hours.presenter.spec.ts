@@ -173,6 +173,38 @@ describe('horaires presenter', (): void => {
     });
   });
 
+  it('should get the comment when opening hours depend on it', (): void => {
+    const openingHours: string = 'Mo-Sa 09:00-12:00,12:15-19:00 "Sur rendez-vous uniquement"';
+    const date: Date = new Date('2026-11-25T10:37:00.000Z');
+
+    const status: OpeningState | undefined = openingState(date)(openingHours);
+
+    expect(status).toStrictEqual({ comment: 'Sur rendez-vous uniquement' });
+  });
+
+  it('should get closed state with the comment of the next opening', (): void => {
+    const openingHours: string = 'Mo-Sa 09:00-12:00,12:15-19:00 "Sur rendez-vous uniquement"';
+    const date: Date = new Date('2026-11-25T12:05:00.000Z');
+
+    const status: OpeningState | undefined = openingState(date)(openingHours);
+
+    expect(status).toStrictEqual({
+      day: 3,
+      isOpen: false,
+      time: new Date('2026-11-25T12:15:00.000Z'),
+      comment: 'Sur rendez-vous uniquement'
+    });
+  });
+
+  it('should get undefined state when opening hours are unknown without comment', (): void => {
+    const openingHours: string = 'Mo-Sa 09:00-12:00 unknown';
+    const date: Date = new Date('2026-11-25T10:37:00.000Z');
+
+    const status: OpeningState | undefined = openingState(date)(openingHours);
+
+    expect(status).toBeUndefined();
+  });
+
   it('should get undefined state one opening hours parse error', (): void => {
     const openingHours: string = 'Mo-AM 09:00-12:00,14:00-18:30; Sa 08:30-12:00';
     const date: Date = new Date('2022-07-22T11:30:00.000Z');
