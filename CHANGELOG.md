@@ -1,3 +1,10 @@
+## [6.35.5](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.35.4...v6.35.5) (2026-12-10)
+
+
+### Bug Fixes
+
+* **lieux:** ne plus exposer le telephone des mediateurs ([c796fc7](https://github.com/anct-cartographie-nationale/cartographie/commit/c796fc7ffa74bdd7e11bda217c3c26df57a84fab)), closes [anct-cnum/suite-gestionnaire-numerique#2431](https://github.com/anct-cnum/suite-gestionnaire-numerique/issues/2431)
+
 ## [6.35.4](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.35.3...v6.35.4) (2026-12-10)
 
 
