@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 const optionalNumber = z
   .string()
-  .transform((val) => parseFloat(val))
+  .transform((val) => Number.parseFloat(val))
   .pipe(z.number().finite())
   .optional()
   .catch(undefined);

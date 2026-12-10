@@ -1,30 +1,31 @@
+import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
-import path from "node:path";
 
 export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-    },
+      '@': path.resolve(__dirname, './src')
+    }
   },
   server: {
     fs: {
-      strict: false,
-    },
+      strict: false
+    }
   },
   optimizeDeps: {
-    preserveSymlinks: true,
+    preserveSymlinks: true
   },
   test: {
     environment: 'jsdom',
+    env: { TZ: 'UTC' },
     exclude: ['node_modules', '.next', 'e2e', 'infrastructure'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
       include: ['src/libraries/**/*.ts', 'src/features/**/*.ts'],
-      exclude: ['**/*.spec.ts', '**/*.d.ts', '**/index.ts'],
-    },
-  },
+      exclude: ['**/*.spec.ts', '**/*.d.ts', '**/index.ts']
+    }
+  }
 });

@@ -2,13 +2,13 @@ import type { LieuxRouteResponse } from '@/libraries/inclusion-numerique-api';
 
 type Lieu = LieuxRouteResponse[number];
 
-export const indexLieuxById = (lieux: LieuxRouteResponse): Map<string, Lieu> => {
-  const index = new Map<string, Lieu>(lieux.map((lieu: Lieu): [string, Lieu] => [lieu.id, lieu]));
+const lieuHerite = (lieu: Lieu): [string, Lieu][] =>
+  lieu.id_cartographie_nationale != null && lieu.id_cartographie_nationale !== ''
+    ? [[lieu.id_cartographie_nationale, lieu]]
+    : [];
 
-  lieux.forEach((lieu: Lieu): void => {
-    const herite = lieu.id_cartographie_nationale;
-    if (herite != null && herite !== '' && !index.has(herite)) index.set(herite, lieu);
-  });
-
-  return index;
-};
+export const indexLieuxById = (lieux: LieuxRouteResponse): Map<string, Lieu> =>
+  new Map<string, Lieu>([
+    ...lieux.toReversed().flatMap(lieuHerite),
+    ...lieux.map((lieu: Lieu): [string, Lieu] => [lieu.id, lieu])
+  ]);

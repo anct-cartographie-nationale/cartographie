@@ -327,13 +327,7 @@ const FORBIDDEN_FEATURES = {
         pathNot: 'index[.](?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$'
       },
       to: {
-        pathNot: [
-          '^src/features/$1/domain',
-          '^src/external-api/',
-          '^src/libraries/',
-          '^src/env[.]',
-          '^node_modules/'
-        ]
+        pathNot: ['^src/features/$1/domain', '^src/external-api/', '^src/libraries/', '^src/env[.]', '^node_modules/']
       }
     }
   ],
@@ -391,8 +385,7 @@ const generateLibraryInterdependencyRules = () => {
 // Generate rule for libraries without declared dependencies
 const generateStrictLibraryRule = () => ({
   name: 'no-undeclared-library-interdependencies',
-  comment:
-    'Libraries without declared dependencies cannot depend on other libraries. Add to LIBRARY_DEPENDENCIES if needed.',
+  comment: 'Libraries without declared dependencies cannot depend on other libraries. Add to LIBRARY_DEPENDENCIES if needed.',
   severity: 'error',
   from: {
     path: '^src/libraries/([^/]+)/',
@@ -497,8 +490,7 @@ module.exports = {
         collapsePattern: 'node_modules/(?:@[^/]+/[^/]+|[^/]+)'
       },
       archi: {
-        collapsePattern:
-          '^(?:packages|src|lib(s?)|app(s?)|bin|test(s?)|spec(s?))/[^/]+|node_modules/(?:@[^/]+/[^/]+|[^/]+)'
+        collapsePattern: '^(?:packages|src|lib(s?)|app(s?)|bin|test(s?)|spec(s?))/[^/]+|node_modules/(?:@[^/]+/[^/]+|[^/]+)'
       },
       text: {
         highlightFocused: true

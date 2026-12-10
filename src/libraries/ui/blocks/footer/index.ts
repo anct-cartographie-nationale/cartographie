@@ -1,4 +1,4 @@
-export * from './footer';
-export * from './footer-legal';
-export * from './footer-links';
-export * from './footer-social-links';
+export { type Category, Footer } from './footer';
+export { FooterLegal } from './footer-legal';
+export { type FooterLink, FooterLinks } from './footer-links';
+export { FooterSocialLinks } from './footer-social-links';

@@ -72,7 +72,7 @@ export const IntegrationGenerator = ({ siteUrl, version }: IntegrationGeneratorP
     if (!territoire || !hasEmail) return;
     trackEvent({ category: TrackerCategory.EMBED, action: TrackerAction.EMBED_REQUEST_SEND, name: usage.sortie });
     startTransition(() => {
-      void sendIntegrationRequest({
+      sendIntegrationRequest({
         email,
         territoire: {
           type: territoire.type,

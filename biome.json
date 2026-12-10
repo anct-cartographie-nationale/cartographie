@@ -1,8 +1,21 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
-  "vcs": { "enabled": false, "clientKind": "git", "useIgnoreFile": false },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
   "files": {
-    "includes": ["infrastructure/**/*", "src/**/*", "!**/*.svg"]
+    "includes": [
+      "**",
+      "!public",
+      "!package.json",
+      "!tsconfig.json",
+      "!renovate.json",
+      "!**/*.svg",
+      "!**/*.md",
+      "!**/*.{yml,yaml}"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -21,18 +34,292 @@
     "enabled": true,
     "rules": {
       "preset": "recommended",
+      "performance": {
+        "noReExportAll": "error"
+      },
+      "complexity": {
+        "noExtraBooleanCast": "error",
+        "noForEach": "error",
+        "noStaticOnlyClass": "error",
+        "noUselessCatch": "error",
+        "noUselessConstructor": "error",
+        "noUselessLabel": "error",
+        "noUselessLoneBlockStatements": "error",
+        "noUselessRename": "error",
+        "noUselessStringConcat": "error",
+        "noUselessSwitchCase": "error",
+        "noUselessTernary": "error",
+        "noUselessUndefinedInitialization": "error",
+        "noVoid": "error",
+        "useDateNow": "error",
+        "useFlatMap": "error",
+        "useRegexLiterals": "error",
+        "noAdjacentSpacesInRegex": "error",
+        "noArguments": "error",
+        "noCommaOperator": "error",
+        "useNumericLiterals": "error",
+        "useLiteralKeys": "off"
+      },
       "correctness": {
+        "noConstAssign": "error",
+        "noConstantCondition": "error",
+        "noConstructorReturn": "error",
+        "noEmptyCharacterClassInRegex": "error",
+        "noEmptyPattern": "error",
+        "noGlobalObjectCalls": "error",
+        "noInnerDeclarations": "error",
+        "noInvalidBuiltinInstantiation": "error",
+        "noInvalidConstructorSuper": "error",
+        "noInvalidUseBeforeDeclaration": "error",
+        "noNonoctalDecimalEscape": "error",
+        "noPrecisionLoss": "error",
+        "noSelfAssign": "error",
+        "noSetterReturn": "error",
+        "noSwitchDeclarations": "error",
+        "noUndeclaredVariables": "error",
+        "noUnreachable": "error",
+        "noUnreachableSuper": "error",
+        "noUnsafeFinally": "error",
+        "noUnsafeOptionalChaining": "error",
+        "noUnusedImports": "error",
+        "noUnusedLabels": "error",
+        "noUnusedVariables": "error",
+        "useExhaustiveDependencies": "error",
+        "useHookAtTopLevel": "error",
+        "useIsNan": "error",
+        "useValidForDirection": "error",
+        "useYield": "error",
+        "useValidTypeof": "error",
         "noUnknownProperty": "off"
+      },
+      "security": {
+        "noGlobalEval": "error"
+      },
+      "style": {
+        "noEnum": "error",
+        "noParameterAssign": "error",
+        "noRestrictedGlobals": {
+          "level": "error",
+          "options": {
+            "deniedGlobals": {
+              "isFinite": "Utiliser Number.isFinite : la fonction globale convertit son argument avant de le tester.",
+              "isNaN": "Utiliser Number.isNaN : la fonction globale convertit son argument avant de le tester.",
+              "addEventListener": "Écrire window.addEventListener : ce global du navigateur se confond avec une variable locale du même nom.",
+              "blur": "Écrire window.blur : ce global du navigateur se confond avec une variable locale du même nom.",
+              "close": "Écrire window.close : ce global du navigateur se confond avec une variable locale du même nom.",
+              "closed": "Écrire window.closed : ce global du navigateur se confond avec une variable locale du même nom.",
+              "confirm": "Écrire window.confirm : ce global du navigateur se confond avec une variable locale du même nom.",
+              "defaultStatus": "Écrire window.defaultStatus : ce global du navigateur se confond avec une variable locale du même nom.",
+              "defaultstatus": "Écrire window.defaultstatus : ce global du navigateur se confond avec une variable locale du même nom.",
+              "event": "Écrire window.event : ce global du navigateur se confond avec une variable locale du même nom.",
+              "external": "Écrire window.external : ce global du navigateur se confond avec une variable locale du même nom.",
+              "find": "Écrire window.find : ce global du navigateur se confond avec une variable locale du même nom.",
+              "focus": "Écrire window.focus : ce global du navigateur se confond avec une variable locale du même nom.",
+              "frameElement": "Écrire window.frameElement : ce global du navigateur se confond avec une variable locale du même nom.",
+              "frames": "Écrire window.frames : ce global du navigateur se confond avec une variable locale du même nom.",
+              "history": "Écrire window.history : ce global du navigateur se confond avec une variable locale du même nom.",
+              "innerHeight": "Écrire window.innerHeight : ce global du navigateur se confond avec une variable locale du même nom.",
+              "innerWidth": "Écrire window.innerWidth : ce global du navigateur se confond avec une variable locale du même nom.",
+              "length": "Écrire window.length : ce global du navigateur se confond avec une variable locale du même nom.",
+              "location": "Écrire window.location : ce global du navigateur se confond avec une variable locale du même nom.",
+              "locationbar": "Écrire window.locationbar : ce global du navigateur se confond avec une variable locale du même nom.",
+              "menubar": "Écrire window.menubar : ce global du navigateur se confond avec une variable locale du même nom.",
+              "moveBy": "Écrire window.moveBy : ce global du navigateur se confond avec une variable locale du même nom.",
+              "moveTo": "Écrire window.moveTo : ce global du navigateur se confond avec une variable locale du même nom.",
+              "name": "Écrire window.name : ce global du navigateur se confond avec une variable locale du même nom.",
+              "onblur": "Écrire window.onblur : ce global du navigateur se confond avec une variable locale du même nom.",
+              "onerror": "Écrire window.onerror : ce global du navigateur se confond avec une variable locale du même nom.",
+              "onfocus": "Écrire window.onfocus : ce global du navigateur se confond avec une variable locale du même nom.",
+              "onload": "Écrire window.onload : ce global du navigateur se confond avec une variable locale du même nom.",
+              "onresize": "Écrire window.onresize : ce global du navigateur se confond avec une variable locale du même nom.",
+              "onunload": "Écrire window.onunload : ce global du navigateur se confond avec une variable locale du même nom.",
+              "open": "Écrire window.open : ce global du navigateur se confond avec une variable locale du même nom.",
+              "opener": "Écrire window.opener : ce global du navigateur se confond avec une variable locale du même nom.",
+              "opera": "Écrire window.opera : ce global du navigateur se confond avec une variable locale du même nom.",
+              "outerHeight": "Écrire window.outerHeight : ce global du navigateur se confond avec une variable locale du même nom.",
+              "outerWidth": "Écrire window.outerWidth : ce global du navigateur se confond avec une variable locale du même nom.",
+              "pageXOffset": "Écrire window.pageXOffset : ce global du navigateur se confond avec une variable locale du même nom.",
+              "pageYOffset": "Écrire window.pageYOffset : ce global du navigateur se confond avec une variable locale du même nom.",
+              "parent": "Écrire window.parent : ce global du navigateur se confond avec une variable locale du même nom.",
+              "print": "Écrire window.print : ce global du navigateur se confond avec une variable locale du même nom.",
+              "removeEventListener": "Écrire window.removeEventListener : ce global du navigateur se confond avec une variable locale du même nom.",
+              "resizeBy": "Écrire window.resizeBy : ce global du navigateur se confond avec une variable locale du même nom.",
+              "resizeTo": "Écrire window.resizeTo : ce global du navigateur se confond avec une variable locale du même nom.",
+              "screen": "Écrire window.screen : ce global du navigateur se confond avec une variable locale du même nom.",
+              "screenLeft": "Écrire window.screenLeft : ce global du navigateur se confond avec une variable locale du même nom.",
+              "screenTop": "Écrire window.screenTop : ce global du navigateur se confond avec une variable locale du même nom.",
+              "screenX": "Écrire window.screenX : ce global du navigateur se confond avec une variable locale du même nom.",
+              "screenY": "Écrire window.screenY : ce global du navigateur se confond avec une variable locale du même nom.",
+              "scroll": "Écrire window.scroll : ce global du navigateur se confond avec une variable locale du même nom.",
+              "scrollbars": "Écrire window.scrollbars : ce global du navigateur se confond avec une variable locale du même nom.",
+              "scrollBy": "Écrire window.scrollBy : ce global du navigateur se confond avec une variable locale du même nom.",
+              "scrollTo": "Écrire window.scrollTo : ce global du navigateur se confond avec une variable locale du même nom.",
+              "scrollX": "Écrire window.scrollX : ce global du navigateur se confond avec une variable locale du même nom.",
+              "scrollY": "Écrire window.scrollY : ce global du navigateur se confond avec une variable locale du même nom.",
+              "self": "Écrire window.self : ce global du navigateur se confond avec une variable locale du même nom.",
+              "status": "Écrire window.status : ce global du navigateur se confond avec une variable locale du même nom.",
+              "statusbar": "Écrire window.statusbar : ce global du navigateur se confond avec une variable locale du même nom.",
+              "stop": "Écrire window.stop : ce global du navigateur se confond avec une variable locale du même nom.",
+              "toolbar": "Écrire window.toolbar : ce global du navigateur se confond avec une variable locale du même nom.",
+              "top": "Écrire window.top : ce global du navigateur se confond avec une variable locale du même nom."
+            }
+          }
+        },
+        "noYodaExpression": "error",
+        "useCollapsedElseIf": "error",
+        "useConsistentBuiltinInstantiation": "error",
+        "useConst": "error",
+        "useDefaultParameterLast": "error",
+        "useDefaultSwitchClause": "error",
+        "useExplicitLengthCheck": "error",
+        "useExponentiationOperator": "error",
+        "useForOf": "error",
+        "useNodejsImportProtocol": "error",
+        "useNumberNamespace": "error",
+        "useShorthandAssign": "error",
+        "useSingleVarDeclarator": "error",
+        "useTemplate": "error",
+        "useThrowNewError": "error",
+        "useArrayLiterals": "error",
+        "noProcessEnv": "error"
+      },
+      "suspicious": {
+        "noAsyncPromiseExecutor": "error",
+        "noCatchAssign": "error",
+        "noClassAssign": "error",
+        "noCompareNegZero": "error",
+        "noConsole": "error",
+        "noControlCharactersInRegex": "error",
+        "noDebugger": "error",
+        "noDoubleEquals": "error",
+        "noDuplicateCase": "error",
+        "noDuplicateClassMembers": "error",
+        "noDuplicateObjectKeys": "error",
+        "noDuplicateParameters": "error",
+        "noEmptyBlockStatements": "error",
+        "noFallthroughSwitchClause": "error",
+        "noFunctionAssign": "error",
+        "noGlobalAssign": "error",
+        "noImportAssign": "error",
+        "noLabelVar": "error",
+        "noMisleadingCharacterClass": "error",
+        "noPrototypeBuiltins": "error",
+        "noRedeclare": "error",
+        "noSelfCompare": "error",
+        "noShadowRestrictedNames": "error",
+        "noSparseArray": "error",
+        "noThenProperty": "error",
+        "noUnsafeNegation": "error",
+        "useDefaultSwitchClauseLast": "error",
+        "useErrorMessage": "error",
+        "useGetterReturn": "error",
+        "useIsArray": "error",
+        "useNumberToFixedDigitsArgument": "error",
+        "noWith": "error",
+        "noVar": "error"
       }
     }
   },
   "overrides": [
     {
-      "includes": ["src/env.client.ts"],
+      "includes": ["src/features/**/domain/**", "!src/features/**/domain/**/*.spec.ts"],
+      "plugins": ["./biome/domaine-pur.grit", "./biome/ports-du-domaine.grit"]
+    },
+    {
+      "includes": ["src/features/**/domain/**/*.spec.ts"],
+      "plugins": ["./biome/tests-du-domaine.grit"],
       "linter": {
         "rules": {
-          "complexity": {
-            "useLiteralKeys": "off"
+          "suspicious": {
+            "noConditionalExpect": "error",
+            "useExpect": "error",
+            "noFocusedTests": "error",
+            "noSkippedTests": "error"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/app/*", "@/app/**"],
+                    "message": "Une feature ne dépend pas des points d'entrée : un composant client reçoit sa server action par inject(KEY), liée par la route."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/libraries/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/app/*", "@/app/**"],
+                    "message": "Une library ne dépend pas des points d'entrée : ce qu'elle doit appeler lui est passé en paramètre."
+                  },
+                  {
+                    "group": ["@/features/*", "@/features/**"],
+                    "message": "Une library est sans métier : elle n'importe aucune feature."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/env.client.ts",
+        "src/env.server.ts",
+        "src/instrumentation.ts",
+        "infrastructure/src/env.ts",
+        "infrastructure/nginx/nginx.spec.ts",
+        "*.config.{ts,mjs,js,cjs}"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noProcessEnv": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["release.config.cjs"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noTemplateCurlyInString": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "scripts/**",
+        "src/features/cartographie/abilities/controls/geolocate.tsx",
+        "src/web-components/api/stats.ts"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "off"
           }
         }
       }
@@ -51,7 +338,11 @@
       "bracketSpacing": true
     }
   },
-  "html": { "formatter": { "selfCloseVoidElements": "always" } },
+  "html": {
+    "formatter": {
+      "selfCloseVoidElements": "always"
+    }
+  },
   "css": {
     "parser": {
       "tailwindDirectives": true
@@ -59,6 +350,10 @@
   },
   "assist": {
     "enabled": true,
-    "actions": { "source": { "organizeImports": "on" } }
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
   }
 }

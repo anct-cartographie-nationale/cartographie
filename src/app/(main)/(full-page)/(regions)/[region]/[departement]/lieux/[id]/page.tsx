@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { sendLieuErrorReportAction } from '@/app/_actions/contact/send-lieu-error-report.action';
 import { pageBuilder, withClientBinder } from '@/configuration/nextjs';
 import { logger } from '@/configuration/telemetry/logger/server';
+import { clientEnv } from '@/env.client';
 import { appendCollectivites } from '@/features/collectivites-territoriales';
 import { withDepartement, withRegion } from '@/features/collectivites-territoriales/middlewares/page';
 import { EditLieuAction } from '@/features/contact';
@@ -62,7 +63,7 @@ export default pageBuilder()
   .use(withRequired('lieu'))
   .use(withCanonicalLieuId())
   .render(async ({ region, departement, lieu, urlSearchParams }) => {
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+    const siteUrl = clientEnv.NEXT_PUBLIC_SITE_URL;
     const lieuPath = `/${region.slug}/${departement.slug}/lieux/${encodeURIComponent(lieu.id)}`;
     const lieuUrl = siteUrl ? `${siteUrl}${lieuPath}` : lieuPath;
 

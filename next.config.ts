@@ -10,9 +10,7 @@ const nextConfig: NextConfig = {
   async headers() {
     const assetPrefix = process.env.NEXT_ASSET_PREFIX;
     return [
-      ...(assetPrefix
-        ? [{ source: '/:path*', headers: [{ key: 'Link', value: `<${assetPrefix}>; rel=preconnect` }] }]
-        : []),
+      ...(assetPrefix ? [{ source: '/:path*', headers: [{ key: 'Link', value: `<${assetPrefix}>; rel=preconnect` }] }] : []),
       {
         source: '/api/:path*',
         headers: [
@@ -20,7 +18,7 @@ const nextConfig: NextConfig = {
           { key: 'Access-Control-Allow-Methods', value: 'GET, OPTIONS' },
           { key: 'Access-Control-Allow-Headers', value: 'Content-Type' }
         ]
-      },
+      }
     ];
   },
   async redirects() {

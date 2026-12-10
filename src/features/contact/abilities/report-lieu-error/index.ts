@@ -1,1 +1,1 @@
-export * from './ui';
+export { EditLieuAction } from './ui';

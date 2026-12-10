@@ -1,1 +1,1 @@
-export * from './abilities/layout';
+export { Navbar } from './abilities/layout';

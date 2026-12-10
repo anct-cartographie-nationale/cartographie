@@ -3,6 +3,7 @@
 @import "./dsfr/dsfr.css";
 @source "../../node_modules/@arckit/daisyui/dist";
 @source "../../node_modules/@arckit/form/dist";
+@source not "../../biome.json";
 
 .maplibregl-ctrl-attrib a {
   text-decoration: underline;

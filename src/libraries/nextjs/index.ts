@@ -1,4 +1,4 @@
-export * from './has-navigated-within-app';
-export * from './href-with-search-params';
-export * from './shared-across-bundles';
-export * from './split-href';
+export { hasNavigatedWithinApp } from './has-navigated-within-app';
+export { hrefWithSearchParams } from './href-with-search-params';
+export { sharedAcrossBundles } from './shared-across-bundles';
+export { splitHref } from './split-href';

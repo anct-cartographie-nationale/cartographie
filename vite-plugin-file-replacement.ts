@@ -14,14 +14,10 @@ const candidatePaths = (basePath: string, suffix: string): readonly string[] =>
   );
 
 const findReplacement = (basePath: string, suffix: string): string | undefined =>
-  [basePath, join(basePath, 'index')]
-    .flatMap((p) => candidatePaths(p, suffix))
-    .find(exists);
+  [basePath, join(basePath, 'index')].flatMap((p) => candidatePaths(p, suffix)).find(exists);
 
 const resolveAlias = (source: string, importerDir: string, srcDir: string) =>
-  source.startsWith('@/')
-    ? { source: source.slice(2), baseDir: srcDir }
-    : { source, baseDir: importerDir };
+  source.startsWith('@/') ? { source: source.slice(2), baseDir: srcDir } : { source, baseDir: importerDir };
 
 export const fileReplacement = (suffix: string, srcDir: string): Plugin => ({
   name: 'file-replacement',

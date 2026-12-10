@@ -1,1 +1,1 @@
-export * from './smtp-transporter';
+export { type SmtpConfig, smtpTransporter } from './smtp-transporter';

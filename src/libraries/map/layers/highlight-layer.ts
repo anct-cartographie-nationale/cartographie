@@ -19,12 +19,12 @@ const layerIds = (sourceLayer: string) => ({
 });
 
 export const removeHighlightLayers = (map: MapLibreMap, sourceLayers: string[]) => {
-  sourceLayers.forEach((sourceLayer) => {
+  for (const sourceLayer of sourceLayers) {
     const ids = layerIds(sourceLayer);
     if (map.getLayer(ids.fill)) map.removeLayer(ids.fill);
     if (map.getLayer(ids.borderBackground)) map.removeLayer(ids.borderBackground);
     if (map.getLayer(ids.border)) map.removeLayer(ids.border);
-  });
+  }
 };
 
 export const addHighlightLayers = (map: MapLibreMap, config: HighlightLayerConfig) => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { integrationRequestSubject } from './integration-request.schema';
+import { type IntegrationRequest, integrationRequestSubject, type Sortie } from './integration-request.schema';
 
-const territoire = { type: 'departement', code: '29', nom: 'Finistère' } as const;
+const territoire: IntegrationRequest['territoire'] = { type: 'departement', code: '29', nom: 'Finistère' };
 
 describe('integrationRequestSubject', () => {
   it('should describe a copied link', () => {
@@ -10,7 +10,7 @@ describe('integrationRequestSubject', () => {
     );
   });
 
-  it.each(['iframe', 'web-component'] as const)('should describe a copied %s code', (sortie) => {
+  it.each<Sortie>(['iframe', 'web-component'])('should describe a copied %s code', (sortie) => {
     expect(integrationRequestSubject({ sortie, territoire })).toBe(
       '[Cartographie] Nouvelle intégration de la cartographie via une intégration - Finistère'
     );

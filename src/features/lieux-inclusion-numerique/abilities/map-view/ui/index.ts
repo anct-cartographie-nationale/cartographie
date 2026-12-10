@@ -1,1 +1,1 @@
-export * from './lieux-on-map';
+export { LieuxOnMap, LieuxOnMapContent } from './lieux-on-map';

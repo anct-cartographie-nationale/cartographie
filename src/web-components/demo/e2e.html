@@ -10,7 +10,7 @@
   </div>
   <div style="height: 1500px"></div>
   <script>
-    new URLSearchParams(location.search).forEach((value, name) => {
+    new URLSearchParams(window.location.search).forEach((value, name) => {
       document.querySelector('cartographie-inclusion-numerique').setAttribute(name, value);
     });
   </script>

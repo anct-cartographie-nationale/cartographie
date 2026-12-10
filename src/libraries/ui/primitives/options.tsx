@@ -45,7 +45,7 @@ export const Options = <T,>({
     <div
       className={cn(
         'menu bg-input rounded-field border-base-200 absolute z-10 mt-1.5 w-72 flex-nowrap border shadow-lg',
-        !(isOpen && (items.length || showEmpty)) && 'hidden'
+        !(isOpen && (items.length > 0 || showEmpty)) && 'hidden'
       )}
     >
       <ul className='max-h-50 overflow-scroll' {...getMenuProps?.()}>

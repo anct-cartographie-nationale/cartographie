@@ -1,1 +1,1 @@
-export * from './arrays-equal';
+export { arraysEqual } from './arrays-equal';
