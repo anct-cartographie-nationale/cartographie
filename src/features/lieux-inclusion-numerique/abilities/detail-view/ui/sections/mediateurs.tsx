@@ -1,11 +1,10 @@
-import { RiCheckLine, RiMailLine, RiPhoneLine } from 'react-icons/ri';
+import { RiCheckLine, RiMailLine } from 'react-icons/ri';
 
 type MediateursProps = {
   mediateurs: {
     nom: string;
     labels?: string[];
     email?: string;
-    telephone?: string;
   }[];
 };
 
@@ -26,24 +25,11 @@ export const Mediateurs = ({ mediateurs }: MediateursProps) => (
               </span>
             ))}
           </div>
-          {(mediateur.email || mediateur.telephone) && (
-            <div className='flex items-center gap-2'>
-              {mediateur.email && (
-                <>
-                  <span className='flex items-center gap-2'>
-                    <RiMailLine aria-hidden={true} />
-                    {mediateur.email}
-                  </span>
-                  {mediateur.telephone && '·'}
-                </>
-              )}
-              {mediateur.telephone && (
-                <span className='flex items-center gap-2'>
-                  <RiPhoneLine aria-hidden={true} />
-                  {mediateur.telephone}
-                </span>
-              )}
-            </div>
+          {mediateur.email && (
+            <span className='flex items-center gap-2'>
+              <RiMailLine aria-hidden={true} />
+              {mediateur.email}
+            </span>
           )}
         </li>
       ))}

@@ -199,14 +199,12 @@ describe('to lieu details', () => {
         {
           nom: 'Bruno Desmarais',
           labels: ['Conseiller Numérique', 'Aidants Connect'],
-          email: 'nomprenom@mail.com',
-          telephone: '06 12 34 56 78'
+          email: 'nomprenom@mail.com'
         },
         {
           nom: 'Sofia Ben Youssef-Dubois',
           labels: ['Aidants Connect'],
-          email: 'nomprenom@mail.com',
-          telephone: '06 98 76 54 32'
+          email: 'nomprenom@mail.com'
         },
         {
           nom: 'Lucie Marchand',
