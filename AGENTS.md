@@ -7,3 +7,181 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# AGENTS.md
+
+Consignes pour les agents qui travaillent dans ce dépôt. Elles valent aussi pour toute personne qui y contribue.
+
+## Le projet
+
+La Cartographie nationale des lieux d'inclusion numérique affiche les lieux d'inclusion numérique de France. Les données viennent de l'API du Dataspace de l'ANCT (Agence nationale de la cohésion des territoires).
+
+Le même code produit deux choses :
+
+- **le site**, une application Next.js, déployée chez Scaleway ;
+- **le web component** `<cartographie-inclusion-numerique>`, construit avec Vite et publié sur npm.
+
+Les décisions d'architecture et leurs raisons sont dans [`docs/decisions`](./docs/decisions/README.md).
+
+## Commandes
+
+Node 24 (`.node-version`) et pnpm, dans la version de `packageManager`.
+
+```bash
+pnpm dev                  # site sur http://localhost:3000
+pnpm dev:wc               # web component, dans sa page de démonstration
+pnpm dev:email            # aperçu des courriels
+pnpm build                # construction du site
+pnpm build:wc             # construction du web component, dans dist-wc/
+```
+
+```bash
+pnpm test -- --run        # tests unitaires, une fois (sans --run : en continu)
+pnpm test -- --run <f>    # un seul fichier
+pnpm test:coverage        # tests unitaires avec leur couverture, dans coverage/
+pnpm test:e2e             # tests Playwright : le site sur le port 3000, le web component sur le 5173
+pnpm test:infra           # tests de nginx sur l'image Docker, après pnpm build
+```
+
+```bash
+pnpm code:check           # corrige le style avec Biome, et vérifie la configuration de nginx
+pnpm biome:ci             # vérifie le style, sans corriger
+pnpm tsc                  # types
+pnpm lint:architecture    # imports (dependency-cruiser) et arborescence (folderslint)
+pnpm lint:adr             # décisions d'architecture (mdbook-lint et markdownlint)
+pnpm lint:commit          # messages de commit depuis main
+pnpm lint:historique      # absence de commits de fusion
+```
+
+```bash
+pnpm docs:build           # site de documentation, dans docs/site/dist
+pnpm docs:dev             # le même, sur http://localhost:4321
+pnpm docs:collect         # seulement son contenu
+```
+
+## Architecture
+
+### Arborescence
+
+- `src/app/` : points d'entrée de Next.js
+  - `(main)/(with-map)/` : pages avec la carte ; `(main)/(full-page)/` : listes et fiches, sans la carte
+  - `(integration)/` : générateur de code d'intégration ; `(legal)/` : pages légales, en MDX
+  - `api/` : API du site, que le web component appelle aussi ; `_actions/` : server actions
+  - `cartographie/` : redirections des anciennes adresses
+- `src/web-components/` : points d'entrée du web component, avec son routeur TanStack ; `index.ts` déclare la balise, `demo/` contient la page de démonstration
+- `src/features/` : capacités métier, découpées en `abilities/`
+- `src/shared/` : code partagé entre features, propre à la cartographie (clés d'injection, hooks, interface)
+- `src/libraries/` : bibliothèques techniques, sans feature
+- `src/configuration/` : branchement de Next.js et de la télémétrie
+- `src/env.client.ts`, `src/env.server.ts` : variables d'environnement, validées par Zod
+- `infrastructure/` : ressources Scaleway (Pulumi) et configuration de nginx
+- `docs/` : documentation ; `docs/site` est généré et ignoré par git
+
+### Règles d'imports
+
+`pnpm lint:architecture` les vérifie. Les principales :
+
+- une feature n'importe ni une autre feature, ni `src/app` ;
+- une ability n'importe d'une autre ability de sa feature que son `ui/` ;
+- le domaine d'une feature n'importe que lui-même, Zod et les bibliothèques ;
+- une bibliothèque n'importe que celles déclarées pour elle dans `.dependency-cruiser.cjs` ;
+- le web component n'importe pas `src/app`.
+
+### Structure d'une feature
+
+```text
+src/features/<feature>/
+├── index.ts            # ce que la feature expose
+├── domain/             # facultatif : modèle pur
+├── implementations/    # facultatif : adaptateurs
+├── injection/          # facultatif : clés d'injection
+├── middlewares/        # facultatif : middlewares de pages et de routes
+├── ui/                 # facultatif : interface commune aux abilities
+└── abilities/<ability>/
+    ├── query/          # lecture des données, flux RxJS
+    ├── presenter/      # mise en forme
+    └── ui/             # composants, avec sections/ et pages/ au besoin
+```
+
+| Type | Nom | Exemple |
+|------|-----|---------|
+| Page | `<nom>.page.tsx` | `lieux-autour.page.tsx` |
+| Presenter | `<nom>.presenter.ts` | `opening-hours.presenter.ts` |
+| Flux RxJS | `<nom>.stream.ts` | `lieux.stream.ts` |
+| Clé d'injection | `<nom>.key.ts` | `lieux-cache.key.ts` |
+| Test unitaire | `<nom>.spec.ts` | `filter-lieux.spec.ts` |
+| Test de bout en bout | `<nom>.e2e.ts` | `page.e2e.ts` |
+
+Les imports depuis `src/` passent par l'alias `@/`.
+
+### Web component : substitution ou injection
+
+Quand Vite construit le web component, un fichier `.wc.ts(x)` remplace le fichier du même nom (`vite-plugin-file-replacement.ts`). Par exemple, `navigation.wc.tsx` remplace `navigation.tsx` et utilise TanStack Router au lieu de Next.js.
+
+| Besoin | Moyen |
+|--------|-------|
+| Liens, navigation, paramètres de recherche | substitution, dans `src/libraries/nextjs/shim/` |
+| Variables d'environnement du client | substitution, `src/env.client.wc.ts` |
+| Adresse de l'API, filtre de territoire, position, mesure d'audience | injection |
+
+Ne jamais importer `next/link` ou `next/navigation` depuis une feature : passer par les façades. Ne pas réexporter de code serveur depuis un fichier que le web component importe : il entrerait dans le composant publié, et casserait à son chargement.
+
+### Injection de dépendances
+
+Avec [piqure](https://github.com/Gnuk/piqure) :
+
+```ts
+export const API_BASE_URL = key<string>('api-base-url');
+
+provide(API_BASE_URL, '/api');
+
+const baseUrl = inject(API_BASE_URL);
+```
+
+Les clés partagées sont dans `src/shared/injection/keys/`, celles d'une feature dans son dossier `injection/`. Le site fournit les valeurs dans `ConfigProvider`, le web component dans `src/web-components/app.tsx`, depuis les attributs de sa balise. Une clé ajoutée se fournit des deux côtés.
+
+### Carte réactive
+
+L'état de la carte vit dans des flux RxJS, et la vue en découle. Les flux de la carte sont dans `src/libraries/map/streams/` (`map$`, `zoom$`, `boundingBox$`, `hoveredLieu$`…). Pour les consommer : `Subscribe`, `useSubscribe` et `useTap`, dans `src/libraries/reactivity`. Pour un nouvel état partagé entre la carte et la liste, ajouter un flux plutôt qu'un état impératif.
+
+### Données
+
+- Le serveur charge tous les lieux en mémoire au démarrage (`src/libraries/lieux-cache`). L'import des données les fait recharger par `POST /api/cache/reset`.
+- Les appels au Dataspace passent par `inclusionNumeriqueFetchApi()`, dans `src/libraries/inclusion-numerique-api/`, au format PostgREST et depuis le serveur seulement.
+- Next.js charge un même module dans plusieurs couches du serveur : un état global du serveur passe par `sharedAcrossBundles`.
+
+### Télémétrie
+
+Erreurs dans Sentry, requêtes journalisées par nginx, événements applicatifs par pino : voir [`docs/observabilité.md`](./docs/observabilité.md). Le code utilise le rapporteur de `src/configuration/telemetry`, pas Sentry directement.
+
+## Tests
+
+La logique est extraite dans des fonctions pures, et ce sont elles qui sont testées. Jamais de mock ni d'espion : un test donne des valeurs et vérifie le résultat. Les composants React n'ont pas de test unitaire ; les parcours sont testés avec Playwright, à côté des pages.
+
+## Style
+
+- **Aucun commentaire** dans le code ni la configuration, sauf la version à côté d'une empreinte (`# v1.2.3`). Le raisonnement va dans le message de commit ou dans un ADR.
+- Textes en français, sans point médian.
+- Biome : guillemets simples, points-virgules, pas de virgule finale, 128 colonnes.
+- TypeScript strict, avec `noUncheckedIndexedAccess` et `exactOptionalPropertyTypes`.
+
+## Documentation
+
+- Un ADR suit le modèle et les règles de [`docs/decisions/README.md`](./docs/decisions/README.md).
+- Le site de documentation rassemble les ADR, les guides de `docs/`, les graphes d'imports et les rapports. `scripts/documentation/collecter.mjs` en génère le contenu ; il lui faut Graphviz (`dot`). Une page dont la source manque est sautée : spécifications (`*.ability.md`), couverture (`coverage/`), Storybook (`storybook-static/`), infrastructure (fichiers `.tf`, avec `tofu` et `terraform-docs`), bundles (`pnpm next analyze --output`).
+- Un lien interne cassé fait échouer sa construction. `BASE` et `ORIGINE` règlent son adresse ; vides en local.
+- Les guides de `docs/` ne changent pas de chemin : des liens publics pointent vers eux, et la release met à jour la version dans `docs/integration-web-component.md`.
+
+## Branches, CI et release
+
+- Préfixes de branche : `build/`, `chore/`, `ci/`, `docs/`, `feat/`, `fix/`, `perf/`, `refactor/`, `revert/`, `style/`, `test/`. Les autres ne sont pas admis.
+- Commits Conventionnels, signés. Historique linéaire : rebaser, ne pas fusionner `main`.
+- Ne jamais contourner les hooks (`--no-verify`). Au commit : Biome, ADR, architecture, secrets. Au push : historique, Biome, architecture, types.
+- Une PR passe toute la CI, puis la file de fusion, qui la fusionne en squash. Son titre devient le message du commit : il suit les Commits Conventionnels.
+- Les noms des jobs de `ci.yml` et `pr-title.yml` sont des checks obligatoires : en renommer un bloque toutes les fusions.
+- Une fusion sur `main` lance la release (`release.yml`) : semantic-release publie la version sur npm, puis le site est déployé depuis son tag. La CI publie ensuite la documentation, à part.
+- Renovate propose les montées de dépendances. Une version publiée depuis moins de 15 jours est refusée : ne pas abaisser ce délai.
+
+## Variables d'environnement
+
+Partir de `.env.example`. Obligatoires : `NEXT_PUBLIC_APP_NAME`, `INCLUSION_NUMERIQUE_API_TOKEN` (jeton du Dataspace) et `CACHE_RESET_TOKEN`. Les variables `NEXT_PUBLIC_*` sont figées à la construction.
