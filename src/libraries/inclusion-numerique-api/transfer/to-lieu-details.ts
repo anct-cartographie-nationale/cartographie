@@ -1,6 +1,7 @@
 import type { LieuxRouteResponse } from '../routes';
 import type { LieuDetails } from '../types';
 import { formatPhoneNumber } from './format-phone-number';
+import { toSafeHtml } from './to-safe-html';
 
 const COMPETENCES_SERVICES = [
   'Aide aux démarches administratives',
@@ -16,6 +17,11 @@ const MATERIEL_INFORMATIQUE_SERVICES = [
   'Accès internet et matériel informatique',
   'Acquisition de matériel informatique à prix solidaire'
 ];
+
+const toDescription = (presentation = ''): Pick<LieuDetails, 'description'> => {
+  const description = toSafeHtml(presentation);
+  return description ? { description } : {};
+};
 
 export const toLieuDetails = ({
   id,
@@ -64,8 +70,7 @@ export const toLieuDetails = ({
   ...(site_web ? { siteInternet: site_web } : {}),
   ...(fiche_acces_libre ? { accessibilite: fiche_acces_libre } : {}),
   ...(prise_rdv ? { priseRDV: prise_rdv } : {}),
-  ...(presentation_resume ? { description: presentation_resume } : {}),
-  ...(presentation_detail ? { description: presentation_detail } : {}),
+  ...toDescription(presentation_detail || presentation_resume),
   labels: [...(formations_labels ? formations_labels : []), ...(autres_formations_labels ? autres_formations_labels : [])],
   services: {
     competences: services.filter((service) => COMPETENCES_SERVICES.includes(service)),
