@@ -90,6 +90,18 @@ jobs:
           name: dist-wc
           path: dist-wc
 
+      - name: Install ghcommit
+        env:
+          VERSION: 0.1.78
+          EMPREINTE: 31577897d2d288afb08d6915918c136a2e25c2e0a1b332fae554fec65d9a182a
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --output ghcommit.tar.gz "https://github.com/planetscale/ghcommit/releases/download/v${VERSION}/ghcommit_linux_amd64.tar.gz"
+          echo "${EMPREINTE}  ghcommit.tar.gz" | sha256sum --check --strict
+          mkdir ghcommit
+          tar --extract --gzip --file ghcommit.tar.gz --directory ghcommit
+          sudo install ghcommit/ghcommit /usr/local/bin/ghcommit
+
       - name: Release and publish
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
