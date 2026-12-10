@@ -1,3 +1,15 @@
+# [6.36.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.35.6...v6.36.0) (2026-12-10)
+
+
+### Bug Fixes
+
+* **fiche:** mettre en forme la description au lieu d'afficher ses balises ([#273](https://github.com/anct-cartographie-nationale/cartographie/issues/273)) ([04691d6](https://github.com/anct-cartographie-nationale/cartographie/commit/04691d64528bdbf9513cdd67b6e4c3d1863e3ebb))
+
+
+### Features
+
+* **fiche:** proposer de modifier un lieu sur la Coop, sur MIN ou par signalement ([#274](https://github.com/anct-cartographie-nationale/cartographie/issues/274)) ([c587f9a](https://github.com/anct-cartographie-nationale/cartographie/commit/c587f9a2143e629a17992d6f5f3b52c5b68c8ed4))
+
 ## [6.35.6](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.35.5...v6.35.6) (2026-12-10)
 
 
