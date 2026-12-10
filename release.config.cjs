@@ -17,10 +17,9 @@ module.exports = {
       }
     ],
     [
-      '@semantic-release/git',
+      '@semantic-release/exec',
       {
-        assets: ['package.json', 'CHANGELOG.md', 'docs/integration-web-component.md'],
-        message: 'chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}'
+        prepareCmd: 'bash scripts/commit-de-release.sh ${nextRelease.version}'
       }
     ],
     '@semantic-release/github'
