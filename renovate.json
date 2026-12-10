@@ -1,0 +1,166 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices",
+    ":timezone(Europe/Paris)",
+    ":semanticCommits"
+  ],
+  "description": "Paquets npm par pnpm, actions GitHub et images Docker. Chaque semaine, montées mineures et correctives regroupées ; une version publiée depuis moins de quinze jours est écartée, comme le fait la quarantaine de pnpm (minimumReleaseAge).",
+  "schedule": [
+    "before 8am on saturday"
+  ],
+  "minimumReleaseAge": "15 days",
+  "internalChecksFilter": "strict",
+  "osvVulnerabilityAlerts": true,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "before 8am on saturday"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Regrouper les montées mineures et correctives dans une PR hebdomadaire ; chaque montée majeure garde sa propre PR.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "minor and patch updates"
+    },
+    {
+      "description": "Les bibliothèques publiées depuis leur CI avec attestation de provenance, que pnpm exclut de sa quarantaine : Renovate les propose sans attendre non plus.",
+      "matchPackageNames": [
+        "@arckit/**",
+        "@gouvfr-anct/lieux-de-mediation-numerique"
+      ],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "React, React DOM et leurs types suivent la même version : ils montent ensemble.",
+      "matchPackageNames": [
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom"
+      ],
+      "groupName": "React"
+    },
+    {
+      "description": "Next et ses modules publient ensemble : ils montent ensemble.",
+      "matchPackageNames": [
+        "next",
+        "@next/**"
+      ],
+      "groupName": "Next.js"
+    },
+    {
+      "description": "Vitest et son fournisseur de couverture suivent la même version : ils montent ensemble.",
+      "matchPackageNames": [
+        "vitest",
+        "@vitest/coverage-v8"
+      ],
+      "groupName": "Vitest"
+    },
+    {
+      "description": "Les paquets de React Email publient ensemble : ils montent ensemble.",
+      "matchPackageNames": [
+        "react-email",
+        "@react-email/**"
+      ],
+      "groupName": "React Email"
+    },
+    {
+      "description": "Le CLI de commitlint et sa configuration conventionnelle publient ensemble : ils montent ensemble.",
+      "matchPackageNames": [
+        "@commitlint/**"
+      ],
+      "groupName": "commitlint"
+    },
+    {
+      "description": "semantic-release et ses modules montent ensemble.",
+      "matchPackageNames": [
+        "semantic-release",
+        "@semantic-release/**"
+      ],
+      "groupName": "semantic-release"
+    },
+    {
+      "description": "Une version majeure de Node.js se décide à la main, depuis le tableau de bord des dépendances : .node-version, image Docker et @types/node montent ensemble.",
+      "matchDepNames": [
+        "node",
+        "@types/node"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": "Node.js",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "À partir d'Alpine 3.24, les paquets lua-resty tirent openresty, en conflit avec nginx et ses modules : l'image reste sur Alpine 3.23.",
+      "matchManagers": [
+        "dockerfile"
+      ],
+      "matchDepNames": [
+        "node"
+      ],
+      "allowedVersions": "/-alpine3\\.23$/"
+    },
+    {
+      "description": "piqure 2.3.0 n'exporte plus InjectionKey : les types du web component ne se construisent plus.",
+      "matchPackageNames": [
+        "piqure"
+      ],
+      "matchCurrentVersion": "<2.3.0",
+      "allowedVersions": "!/^2\\.3\\.0$/"
+    },
+    {
+      "description": "TypeScript 7 casse la construction des types du web component : la montée se décide à la main, depuis le tableau de bord des dépendances.",
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Les services locaux imitent la production : leurs versions majeures se décident à la main, depuis le tableau de bord des dépendances.",
+      "matchManagers": [
+        "docker-compose"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "Version de CrowdSec installée dans l'image.",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^Dockerfile$/"
+      ],
+      "matchStrings": [
+        "ARG CROWDSEC_VERSION=(?<currentValue>\\S+)"
+      ],
+      "depNameTemplate": "crowdsecurity/crowdsec",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "description": "Version du bouncer CrowdSec installée dans l'image.",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^Dockerfile$/"
+      ],
+      "matchStrings": [
+        "ARG BOUNCER_VERSION=(?<currentValue>\\S+)"
+      ],
+      "depNameTemplate": "crowdsecurity/cs-openresty-bouncer",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    }
+  ]
+}
