@@ -1,13 +1,13 @@
 import { withFetch } from '@arckit/nextjs/page';
 import { withParams, withRequired, withSearchParams } from '@arckit/nextjs/page/middlewares';
 import type { Metadata } from 'next';
-import { sendContactMessageAction } from '@/app/_actions/contact/send-contact-message.action';
+import { sendLieuErrorReportAction } from '@/app/_actions/contact/send-lieu-error-report.action';
 import { pageBuilder, withClientBinder } from '@/configuration/nextjs';
 import { logger } from '@/configuration/telemetry/logger/server';
 import { appendCollectivites } from '@/features/collectivites-territoriales';
 import { withDepartement, withRegion } from '@/features/collectivites-territoriales/middlewares/page';
-import { ContactAction } from '@/features/contact';
-import { SEND_CONTACT_MESSAGE_ACTION } from '@/features/contact/abilities/send-message/injection/send-contact-message-action.key';
+import { EditLieuAction } from '@/features/contact';
+import { SEND_LIEU_ERROR_REPORT_ACTION } from '@/features/contact/abilities/report-lieu-error/injection/send-lieu-error-report-action.key';
 import { FicheLieuPage } from '@/features/lieux-inclusion-numerique';
 import { fetchLieuDetails } from '@/features/lieux-inclusion-numerique/abilities/detail-view/query/fetch-lieu-details';
 import { withCanonicalLieuId } from '@/features/lieux-inclusion-numerique/middlewares/page';
@@ -15,7 +15,7 @@ import { toLieuDetails } from '@/libraries/inclusion-numerique-api/transfer/to-l
 import { getCacheStatus } from '@/libraries/lieux-cache';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { appPageTitle } from '@/libraries/utils';
-import { CONTACT_ACTION } from '@/shared/injection/keys/contact-action.key';
+import { EDIT_LIEU_ACTION } from '@/shared/injection/keys/edit-lieu-action.key';
 
 type PageProps = {
   params: Promise<{ region: string; departement: string; id: string }>;
@@ -49,7 +49,10 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
 };
 
 export default pageBuilder()
-  .use(withClientBinder(CONTACT_ACTION, ContactAction), withClientBinder(SEND_CONTACT_MESSAGE_ACTION, sendContactMessageAction))
+  .use(
+    withClientBinder(EDIT_LIEU_ACTION, EditLieuAction),
+    withClientBinder(SEND_LIEU_ERROR_REPORT_ACTION, sendLieuErrorReportAction)
+  )
   .use(withRegion(), withDepartement(), withParams('id'), withSearchParams())
   .use(
     withFetch('lieu', ({ id }) => fetchLieuDetails(id), {

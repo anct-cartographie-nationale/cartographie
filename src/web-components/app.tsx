@@ -5,12 +5,13 @@ import { type FC, useMemo } from 'react';
 import { EVENT_TRACKER_CONFIG } from '@/configuration/telemetry/event-tracker';
 import { NAVBAR_CONFIG } from '@/features/brand/injection';
 import { MAP_CONFIG } from '@/features/cartographie/injection';
-import { ContactAction } from '@/features/contact';
+import { ContactAction, EditLieuAction } from '@/features/contact';
 import { provide } from '@/libraries/injection';
 
 import { invalidateMapLocationIfChanged, THEME_COLORS } from '@/libraries/map';
 import { API_BASE_URL } from '@/shared/injection/keys/api-base-url.key';
 import { CONTACT_ACTION } from '@/shared/injection/keys/contact-action.key';
+import { EDIT_LIEU_ACTION } from '@/shared/injection/keys/edit-lieu-action.key';
 import { ERROR_REPORTER } from '@/shared/injection/keys/error-reporter.key';
 import { SITE_URL } from '@/shared/injection/keys/site-url.key';
 import { TERRITOIRE_FILTER, type TerritoireType } from '@/shared/injection/keys/territoire-filter.key';
@@ -75,6 +76,7 @@ export const App: FC<AppProps> = ({
   provide(EVENT_TRACKER_CONFIG, { url: matomoUrl, siteId: matomoSiteId });
   provide(THEME_COLORS, getThemeColors);
   provide(CONTACT_ACTION, ContactAction);
+  provide(EDIT_LIEU_ACTION, EditLieuAction);
 
   const router = useMemo(() => createAppRouter(routeInitiale), [routeInitiale]);
 

@@ -2,7 +2,7 @@
 
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { ReactNode } from 'react';
-import { RiAlertLine, RiArrowGoBackLine, RiLink } from 'react-icons/ri';
+import { RiArrowGoBackLine, RiLink } from 'react-icons/ri';
 import type { LieuDetails } from '@/libraries/inclusion-numerique-api';
 import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
@@ -11,7 +11,7 @@ import { ClipboardButton } from '@/libraries/ui/blocks/clipboard-button';
 import { contentId } from '@/libraries/ui/blocks/skip-links/skip-links';
 import SkipLinksPortal from '@/libraries/ui/blocks/skip-links/skip-links-portal';
 import { BackButtonLink } from '@/libraries/ui/primitives/back-button-link';
-import { CONTACT_ACTION } from '@/shared/injection/keys/contact-action.key';
+import { EDIT_LIEU_ACTION } from '@/shared/injection/keys/edit-lieu-action.key';
 import { Accompagnement } from './sections/accompagnement';
 import { ContactCard } from './sections/contact-card';
 import { Description } from './sections/description';
@@ -27,7 +27,7 @@ type FicheLieuPageProps = {
 };
 
 export const FicheLieuPage = ({ breadcrumbsItems = [], listHref, lieu, lieuUrl }: FicheLieuPageProps): ReactNode => {
-  const ContactAction = inject(CONTACT_ACTION);
+  const EditLieuAction = inject(EDIT_LIEU_ACTION);
 
   return (
     <div className='overflow-scroll'>
@@ -65,10 +65,7 @@ export const FicheLieuPage = ({ breadcrumbsItems = [], listHref, lieu, lieuUrl }
               <hr className='border-base-200 my-6' />
             </>
           )}
-          <ContactAction kind='btn-outline' color='btn-primary' pageUrl={lieuUrl}>
-            <RiAlertLine aria-hidden={true} />
-            Signaler une erreur sur les informations du lieu
-          </ContactAction>
+          <EditLieuAction lieuId={lieu.id} lieuNom={lieu.nom} lieuUrl={lieuUrl} />
         </article>
         <aside className='flex-1/2 lg:flex-1/3 2xl:flex-1/4 mb-12 sticky top-0 self-start'>
           <div className='text-right'>
