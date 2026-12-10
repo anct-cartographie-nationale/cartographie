@@ -52,6 +52,15 @@ const waitForMapToSettle = async (page: Page) => {
     .toBe(true);
 };
 
+const visiblePin = (page: Page): Promise<{ x: number; y: number } | null> =>
+  page.evaluate(() => {
+    const visible = [...document.querySelectorAll('.maplibregl-marker')]
+      .filter((marker) => !/\d/.test(marker.textContent ?? ''))
+      .map((marker) => marker.getBoundingClientRect())
+      .find(({ top, left, bottom, right }) => top >= 0 && left >= 0 && bottom <= innerHeight && right <= innerWidth);
+    return visible ? { x: visible.left + visible.width / 2, y: visible.top + visible.height / 2 } : null;
+  });
+
 const backToList = (page: Page) => page.getByRole('link', { name: /Retour à la liste/ });
 
 test.describe('Web component', () => {
@@ -138,19 +147,11 @@ test.describe('Web component', () => {
     await expect(page.locator('h1')).toHaveText(/centre de la carte/, { timeout: 30_000 });
     await waitForMapToSettle(page);
     await page.waitForTimeout(1500);
+    await expect.poll(() => visiblePin(page), { timeout: 30_000 }).not.toBeNull();
     const markers = await mapMarkers(page).count();
     const before = JSON.parse((await storedLocation(page)) ?? '{}');
 
-    const pin = await page.evaluate(() => {
-      const centres = [...document.querySelectorAll('.maplibregl-marker')]
-        .filter((marker) => !/\d/.test(marker.textContent ?? ''))
-        .map((marker) => marker.getBoundingClientRect());
-      const visible = centres.find(
-        ({ top, left, bottom, right }) => top >= 0 && left >= 0 && bottom <= innerHeight && right <= innerWidth
-      );
-      return visible && { x: visible.left + visible.width / 2, y: visible.top + visible.height / 2 };
-    });
-    expect(pin).toBeDefined();
+    const pin = await visiblePin(page);
     await page.mouse.click(pin?.x ?? 0, pin?.y ?? 0);
     await backToList(page).click();
 

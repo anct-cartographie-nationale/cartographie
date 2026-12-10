@@ -195,6 +195,13 @@ jobs:
           echo CACHE_RESET_TOKEN="${{ secrets.CACHE_RESET_TOKEN }}" >> .env
       - name: Run E2E tests
         run: pnpm test:e2e --shard=${{ matrix.shard }}/4
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-${{ matrix.shard }}
+          path: playwright-report
+          retention-days: 7
 
   deploy-preview:
     name: Deploy Preview
