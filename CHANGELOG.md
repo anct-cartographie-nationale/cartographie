@@ -1,3 +1,10 @@
+## [6.35.4](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.35.3...v6.35.4) (2026-12-10)
+
+
+### Bug Fixes
+
+* deployer sans coupure des assets ni secret dans l'image ([a4654fb](https://github.com/anct-cartographie-nationale/cartographie/commit/a4654fb3921601fe261808ef4665c2365d9e6f20))
+
 ## [6.35.3](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.35.2...v6.35.3) (2026-11-05)
 
 
