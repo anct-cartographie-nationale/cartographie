@@ -85,6 +85,8 @@ jobs:
         run: pnpm lint:knip --reporter github-actions
       - name: Types
         run: pnpm tsc
+      - name: ADR
+        run: pnpm --silent lint:adr --output github
 
   commit-check:
     name: Commit check
