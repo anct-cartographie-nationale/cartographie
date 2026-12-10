@@ -31,7 +31,7 @@ export type LieuxRouteResponse = {
   source: string;
   presentation_resume?: string;
   presentation_detail?: string;
-  services: string[];
+  services?: string[];
   publics_specifiquement_adresses?: string[];
   prise_en_charge_specifique?: string[];
   frais_a_charge?: string[];

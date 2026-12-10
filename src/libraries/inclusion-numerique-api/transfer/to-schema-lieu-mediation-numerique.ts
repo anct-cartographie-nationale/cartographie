@@ -27,7 +27,7 @@ export const toSchemaLieuMediationNumerique = (lieu: LieuxRouteResponse[number])
   prise_en_charge_specifique: lieu.prise_en_charge_specifique?.join('|') ?? '',
   prise_rdv: lieu.prise_rdv ?? '',
   publics_specifiquement_adresses: lieu.publics_specifiquement_adresses?.join('|') ?? '',
-  services: lieu.services.join('|'),
+  services: lieu.services?.join('|') ?? '',
   site_web: lieu.site_web ?? '',
   source: lieu.source,
   telephone: lieu.telephone ?? '',

@@ -35,7 +35,7 @@ export const toLieuDetails = ({
   source,
   presentation_resume,
   presentation_detail,
-  services,
+  services = [],
   dispositif_programmes_nationaux,
   formations_labels,
   autres_formations_labels,
