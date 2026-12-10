@@ -1,3 +1,11 @@
+## [6.35.6](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.35.5...v6.35.6) (2026-12-10)
+
+
+### Bug Fixes
+
+* **horaires:** afficher la condition d'ouverture au lieu de Ferme ([#272](https://github.com/anct-cartographie-nationale/cartographie/issues/272)) ([ab4b9c3](https://github.com/anct-cartographie-nationale/cartographie/commit/ab4b9c31ab21354a94432b0b003f029346200704))
+* **lieux:** ne plus faire echouer l'export et la fiche d'un lieu sans services ([#271](https://github.com/anct-cartographie-nationale/cartographie/issues/271)) ([456ed11](https://github.com/anct-cartographie-nationale/cartographie/commit/456ed1117aa36b1a7c1afbaa97af30fd2be0d437))
+
 ## [6.35.5](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.35.4...v6.35.5) (2026-12-10)
 
 
