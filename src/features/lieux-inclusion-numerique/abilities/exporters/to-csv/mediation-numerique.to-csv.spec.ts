@@ -321,4 +321,20 @@ describe('output', (): void => {
         '"8fffbaf6-56e2-4501-958a-25dc56a572a4","79227291600042","EMMAUS CONNECT FONDATEUR ABBE PIERRE","Lille","59000","59350","83 Rue de l\'Abbé Aerts",,"50.624933","3.051349","ASSO","+33180059880","cslille@emmaus-connect.org","https://emmaus-connect.org/","Tu 09:15-18:30;We 09:15-18:30;Th 09:15-18:30;Fr 09:15-18:30;Sa 09:15-12:30; fermé au public les lundis, horaires variables","Faire du numérique une chance pour tous.","Emmaüs Connect agit depuis 2013 pour permettre aux personnes en situation de précarité sociale et numérique d’accéder aux outils en ligne devenus indispensables. Être coupé d’internet aujourd’hui, c’est être exclu de services essentiels de la vie quotidienne, c’est s’éloigner du retour à l’emploi, du lien social.<br><br>**L’association a la particularité de travailler sur les 3 aspects de la précarité numérique : l’accès au matériel, l’accès aux moyens de connexion et l’accompagnement vers des compétences essentielles.**A ce jour, plus de 135 000 personnes ont pu être aidées au sein de nos [lieux d’accueil](<https://emmaus-connect.org/nous-trouver/>) ou de Relais Numériques partenaires.L’association propose également des [formations et des outils](<https://emmaus-connect.org/formations-professionnels/>) aux acteurs sociaux et opérateurs de services publics pour transmettre ses méthodes avec l’ambition de changer d’échelle dans l’inclusion numérique sur tout le territoire.","dora",,"2023-06-22","Maîtrise des outils numériques du quotidien|Loisirs et créations numériques",,,"Gratuit","Conseillers numériques|Certification PIX",,,,"Avec de l\'aide : je suis accompagné seul dans l\'usage du numérique",,'
     );
   });
+
+  it('should convert as many lieux as there are in France', (): void => {
+    const lieu: SchemaLieuMediationNumerique = {
+      id: '1',
+      nom: 'Anonymal',
+      adresse: '12 RUE DE LECLERCQ',
+      code_postal: '51100',
+      commune: 'Reims',
+      date_maj: '2022-06-02',
+      services: Service.AideAuxDemarchesAdministratives
+    };
+
+    const csv: string = mediationNumeriqueToCsv(Array.from({ length: 30_000 }, () => lieu));
+
+    expect(csv.split('\n')).toHaveLength(30_001);
+  });
 });
