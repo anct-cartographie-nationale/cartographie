@@ -46,6 +46,8 @@
     "lint:architecture": "depcruise src && folderslint",
     "doc:architecture": "depcruise src --include-only \"^src\" --output-type dot | dot -T svg > docs/architecture.svg",
     "lint:commit": "commitlint --from origin/main",
+    "lint:historique": "test -z \"$(git rev-list --merges origin/main..HEAD)\" || (echo 'La branche contient des commits de fusion : la rebaser sur main' && exit 1)",
+    "tsc": "next typegen && tsc --noEmit",
     "prepare": "husky"
   },
   "dependencies": {

@@ -1,0 +1,2 @@
+pnpm --silent lint:historique
+pnpm run "/^(biome:ci|lint:architecture|tsc)$/"

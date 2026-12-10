@@ -14,7 +14,7 @@
 Assurez-vous d’avoir les outils suivants installés avant de configurer le projet :
 
 - [Git](https://git-scm.com/): système de gestion de versions distribué
-- [Node.js](https://nodejs.org/): environnement d’exécution pour JavaScript
+- [Node.js](https://nodejs.org/): environnement d’exécution pour JavaScript, dans la version indiquée par `.node-version`
 - [pnpm](https://pnpm.io/): gestionnaire de paquets pour projets Node.js
 
 ### Recommandation
@@ -86,6 +86,7 @@ Vérifie la syntaxe des commits réalisés depuis le dernier commit commun avec 
 ### Commits
 
 - **Respecter la spécification des Commits Conventionnels** : Tous les messages de commit doivent suivre la spécification des [Commits Conventionnels](https://www.conventionalcommits.org/fr).
+- **Laisser passer les hooks** : au commit, Biome, l’architecture et la recherche de secrets ; au push, l’absence de commits de fusion, Biome, l’architecture et les types. Ne jamais les contourner (`--no-verify`).
 - **Signer les commits** : Les commits doivent être signés avec une clé GPG. Voir [About commit signature verification](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification) pour l’activer.
 
 ### Étapes de création d'une nouvelle fonctionnalité
@@ -119,7 +120,8 @@ Vérifie la syntaxe des commits réalisés depuis le dernier commit commun avec 
   - `INCLUSION_NUMERIQUE_API_TOKEN`: Token d’authentification pour l’API ANCT DataSpace
   - `CACHE_RESET_TOKEN`: Token Bearer pour l’endpoint `POST /api/cache/reset`, permet de déclencher le rechargement du cache des lieux en mémoire après une mise à jour des données
 - Workflows:
-  - [Validation des branches](./.github/workflows/validate-feature-branch.yml): Exécuté à chaque création de branche avec préfixe conventionnel. Vérifie la qualité avant fusion dans la branche `main`
+  - [CI](./.github/workflows/ci.yml): Exécuté à chaque push sur une branche avec préfixe conventionnel, sur `main` et dans la file de fusion. Vérifie la qualité avant fusion dans la branche `main`
+  - [Titre de PR](./.github/workflows/pr-title.yml): Vérifie que le titre d’une PR suit les Commits Conventionnels, puisqu’il devient le message du commit de fusion
   - [Publication et déploiement](./.github/workflows/release.yml): Exécuté à chaque fusion dans la branche `main`, une seule exécution à la fois
     1. `semantic-release` déduit la version des commits, met à jour `package.json`, le changelog et la documentation, publie le web component sur npm, puis pousse le commit et le tag de la version
     2. L’application est construite depuis ce tag, ou depuis le commit fusionné s’il n’y a pas de nouvelle version, puis déployée sur Scaleway

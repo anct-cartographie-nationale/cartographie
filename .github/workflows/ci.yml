@@ -1,5 +1,5 @@
 ---
-name: Validate feature branch
+name: CI
 
 on:
   push:
@@ -15,10 +15,18 @@ on:
       - 'revert/*'
       - 'style/*'
       - 'test/*'
+      - 'renovate/**'
+      - 'main'
+  merge_group:
+    types:
+      - checks_requested
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   code-check:
@@ -32,9 +40,12 @@ jobs:
         uses: ./.github/actions/setup
       - name: Biome
         run: pnpm biome:ci --reporter=github
+      - name: Types
+        run: pnpm tsc
 
   commit-check:
     name: Commit check
+    if: github.ref != 'refs/heads/main' && github.event_name != 'merge_group'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -46,9 +57,12 @@ jobs:
         uses: ./.github/actions/setup
       - name: CommitLint
         run: pnpm lint:commit
+      - name: Linear history
+        run: pnpm lint:historique
 
   secret-scan:
     name: Secret scan
+    if: github.ref != 'refs/heads/main' && github.event_name != 'merge_group'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -184,6 +198,7 @@ jobs:
 
   deploy-preview:
     name: Deploy Preview
+    if: github.ref != 'refs/heads/main' && github.event_name != 'merge_group'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -193,7 +208,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version-file: '.node-version'
       - name: Install pnpm
         uses: pnpm/action-setup@v6
       - name: Install dependencies
