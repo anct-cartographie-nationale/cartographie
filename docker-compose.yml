@@ -1,6 +1,6 @@
 services:
   matomo:
-    image: matomo:5
+    image: matomo:5@sha256:ba13c4fc70f67c5b68a441cba06ae12904e58318ba86fcbf6603bd4bf5ee35c6
     container_name: matomo
     restart: unless-stopped
     ports:
@@ -19,7 +19,7 @@ services:
         condition: service_healthy
 
   matomo-db:
-    image: mariadb:11
+    image: mariadb:11@sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24
     container_name: matomo-db
     restart: unless-stopped
     environment:
@@ -36,7 +36,7 @@ services:
       retries: 5
 
   mailpit:
-    image: axllent/mailpit
+    image: axllent/mailpit:latest@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
     container_name: mailpit
     restart: unless-stopped
     ports:
@@ -47,7 +47,7 @@ services:
   # Log in at http://localhost:8090 with admin@bugsink.local / admin, create a project, then copy its DSN into
   # NEXT_PUBLIC_SENTRY_DSN in .env. Data is lost when the container is removed (down -v / rm).
   bugsink:
-    image: bugsink/bugsink:2
+    image: bugsink/bugsink:2@sha256:661e8796ae4f6e505d22ca8205bc7ad77214a5e9a18c820299e0f1aa4dc6b1ad
     container_name: bugsink
     restart: unless-stopped
     ports:

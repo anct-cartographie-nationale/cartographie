@@ -127,6 +127,11 @@ Vérifie la syntaxe des commits réalisés depuis le dernier commit commun avec 
     2. L’application est construite depuis ce tag, ou depuis le commit fusionné s’il n’y a pas de nouvelle version, puis déployée sur Scaleway
 - L’étape de publication utilise une GitHub App, seule autorisée à pousser sur `main`. Son identifiant (variable `RELEASE_APP_CLIENT_ID`) et sa clé (secret `RELEASE_APP_PRIVATE_KEY`) sont dans l’environnement GitHub `release`, réservé à la branche `main`
 
+### Dépendances
+
+- [Renovate](https://docs.renovatebot.com), configuré dans [`renovate.json`](./renovate.json), propose chaque samedi les montées de paquets npm, d’actions GitHub et d’images Docker. Ses PR passent toute la CI et se relisent comme les autres ; aucune n’est fusionnée automatiquement
+- Une version publiée depuis moins de 15 jours est refusée, par Renovate comme par pnpm (`minimumReleaseAge` dans `pnpm-workspace.yaml`). Ne pas abaisser ce délai : un correctif de sécurité plus récent s’ajoute aux exclusions de ce fichier, pour sa seule version
+
 ### Déploiement continu
 
 - [Scaleway](https://www.scaleway.com/) : hébergement de l’application dans un conteneur serverless, voir [l’infrastructure](./infrastructure/README.md)
