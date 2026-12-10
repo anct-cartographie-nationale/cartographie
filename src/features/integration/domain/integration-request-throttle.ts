@@ -13,7 +13,7 @@ export type ThrottleDecision =
   | { dispatch: 'later'; entry: ThrottleEntry; at: number }
   | { dispatch: 'none'; entry: ThrottleEntry };
 
-export const fingerprint = (request: IntegrationRequest): string => JSON.stringify(request);
+const fingerprint = (request: IntegrationRequest): string => JSON.stringify(request);
 
 export const throttleKey = ({ email, territoire }: IntegrationRequest): string =>
   `${email.toLowerCase()}|${territoire.type}:${territoire.code}`;

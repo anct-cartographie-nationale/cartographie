@@ -70,7 +70,7 @@ const fieldsArrayFrom = (lieuMediationNumerique: SchemaLieuMediationNumerique): 
   lieuMediationNumerique.prise_rdv
 ];
 
-export const csvLineFrom = (cells: (string | undefined)[]): string => cells.map(toDoubleQuoted).join(',');
+const csvLineFrom = (cells: (string | undefined)[]): string => cells.map(toDoubleQuoted).join(',');
 
 const separator = { object: ' | ', array: '/', field: ', ' };
 

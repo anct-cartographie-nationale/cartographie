@@ -1,1 +1,1 @@
-export { Cartographie, DepartementsOnMap, DepartementsPage, FragiliteNumeriqueLayers, RegionsOnMap, RegionsPage } from './ui';
+export { Cartographie, DepartementsPage, RegionsPage } from './ui';

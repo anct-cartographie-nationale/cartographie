@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": ["src/**/*.wc.{ts,tsx,css}!", "scripts/update-doc-version.js"],
+      "project": ["src/**/*.{ts,tsx,css,mdx}!", "scripts/**/*.js"],
+      "ignoreBinaries": ["dot"],
+      "ignoreDependencies": ["@semantic-release/github"]
+    },
+    "infrastructure": {
+      "project": ["src/**/*.ts!", "nginx/**/*.ts"]
+    }
+  }
+}

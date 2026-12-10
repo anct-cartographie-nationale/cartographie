@@ -1,1 +1,1 @@
-export { MAP_CONFIG, type MapConfig } from '@/shared/injection';
+export { MAP_CONFIG } from '@/shared/injection';

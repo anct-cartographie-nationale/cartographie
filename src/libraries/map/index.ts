@@ -1,27 +1,21 @@
 export {
   boundingBoxCenter,
   MAP_CHUNK_OPTIONS,
-  type MapChunkOptions,
   mapChunk,
   type Position2D,
-  type SpiderifyPoint,
   spiderifyOffsets,
   splitBondingBox
 } from './geo';
-export { addHighlightLayers, type HighlightLayerConfig, removeHighlightLayers } from './layers';
+export { addHighlightLayers, removeHighlightLayers } from './layers';
 export {
   boundingBox$,
   endLoad,
   forgetUserMapCentre,
   hoveredLieu$,
-  hoverLieu,
   isLastUserMapCentre,
-  isLieuHovered$,
   isSameCentre,
   lastUserMapCentre$,
-  leaveLieu,
   load$,
-  type MapCentre,
   map$,
   setBoundingBox,
   setMap,
@@ -31,5 +25,5 @@ export {
   userMapCentre$,
   zoom$
 } from './streams';
-export { THEME_COLORS, type ThemeColors } from './theme-colors.key';
+export { THEME_COLORS } from './theme-colors.key';
 export { invalidateMapLocationIfChanged, useMapLocation } from './use-map-location';

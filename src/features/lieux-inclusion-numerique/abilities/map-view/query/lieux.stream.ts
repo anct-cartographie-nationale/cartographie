@@ -62,7 +62,7 @@ const toPointFeature = <T extends { latitude: number; longitude: number }>(prope
   }
 });
 
-export const lieux$ = (
+const lieux$ = (
   supercluster: Supercluster<Lieu, ClusterProperties>
 ): Observable<{
   features: (PointFeature<Lieu> | ClusterFeature<ClusterProperties>)[];

@@ -29,8 +29,8 @@ export const TrackerAction = {
   EMBED_REQUEST_SEND: 'embed_request_send'
 } as const;
 
-export type TrackerCategoryType = (typeof TrackerCategory)[keyof typeof TrackerCategory];
-export type TrackerActionType = (typeof TrackerAction)[keyof typeof TrackerAction];
+type TrackerCategoryType = (typeof TrackerCategory)[keyof typeof TrackerCategory];
+type TrackerActionType = (typeof TrackerAction)[keyof typeof TrackerAction];
 
 type TrackEvent = {
   category: TrackerCategoryType;
@@ -39,7 +39,7 @@ type TrackEvent = {
   value?: number;
 };
 
-export const eventTracker = matomoBrowserEventTracker();
+const eventTracker = matomoBrowserEventTracker();
 
 export const trackEvent = ({ category, action, ...properties }: TrackEvent): void => {
   eventTracker.track({ event: `${category} ${action}`, properties });

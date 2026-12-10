@@ -1,8 +1,5 @@
 export {
-  type AllStats,
-  type DepartementWithCount,
   fetchAllStats,
   fetchDepartementsStats,
-  fetchRegionsStats,
-  type RegionWithCount
+  fetchRegionsStats
 } from './stats';

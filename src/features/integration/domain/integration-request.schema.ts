@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const emailSchema = z.email('Adresse e-mail invalide');
 
-export const sortieSchema = z.enum(['lien', 'qr-code', 'iframe', 'web-component']);
+const sortieSchema = z.enum(['lien', 'qr-code', 'iframe', 'web-component']);
 
 export type Sortie = z.infer<typeof sortieSchema>;
 

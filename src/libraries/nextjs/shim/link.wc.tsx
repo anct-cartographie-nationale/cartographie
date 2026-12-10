@@ -15,5 +15,3 @@ export const Link = ({ href, scroll: _scroll, children, target, ...props }: Link
     {children}
   </TanStackLink>
 );
-
-export default Link;
