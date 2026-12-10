@@ -1,3 +1,10 @@
+## [6.36.1](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.0...v6.36.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** mettre a jour les dependances ([#280](https://github.com/anct-cartographie-nationale/cartographie/issues/280)) ([8c0e603](https://github.com/anct-cartographie-nationale/cartographie/commit/8c0e603b3ac1bab6adec1504aed4765a605a0291))
+
 # [6.36.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.35.6...v6.36.0) (2026-12-10)
 
 
