@@ -16,6 +16,7 @@ Assurez-vous d’avoir les outils suivants installés avant de configurer le pro
 - [Git](https://git-scm.com/): système de gestion de versions distribué
 - [Node.js](https://nodejs.org/): environnement d’exécution pour JavaScript, dans la version indiquée par `.node-version`
 - [pnpm](https://pnpm.io/): gestionnaire de paquets pour projets Node.js
+- [OpenTofu](https://opentofu.org/docs/intro/install/): seulement pour lire un plan d’infrastructure en local
 
 ### Recommandation
 
@@ -120,16 +121,16 @@ Vérifie la syntaxe des commits réalisés depuis le dernier commit commun avec 
   - `INCLUSION_NUMERIQUE_API_TOKEN`: Token d’authentification pour l’API ANCT DataSpace
   - `CACHE_RESET_TOKEN`: Token Bearer pour l’endpoint `POST /api/cache/reset`, permet de déclencher le rechargement du cache des lieux en mémoire après une mise à jour des données
 - Workflows:
-  - [CI](./.github/workflows/ci.yml): Exécuté à chaque push sur une branche avec préfixe conventionnel, sur `main` et dans la file de fusion. Vérifie la qualité avant fusion dans la branche `main`
+  - [CI](./.github/workflows/ci.yml): Exécuté à chaque push sur une branche avec préfixe conventionnel, sur `main` et dans la file de fusion. Vérifie la qualité avant fusion dans la branche `main`. Si la branche touche `infrastructure/`, publie le plan OpenTofu dans le résumé du run
   - [Titre de PR](./.github/workflows/pr-title.yml): Vérifie que le titre d’une PR suit les Commits Conventionnels, puisqu’il devient le message du commit de fusion
   - [Publication et déploiement](./.github/workflows/release.yml): Exécuté à chaque fusion dans la branche `main`, une seule exécution à la fois
     1. `semantic-release` déduit la version des commits, met à jour `package.json`, le changelog et la documentation, publie le web component sur npm, puis pousse le commit et le tag de la version
-    2. L’application est construite depuis ce tag, ou depuis le commit fusionné s’il n’y a pas de nouvelle version, puis déployée sur Scaleway
+    2. L’application est construite depuis ce tag, ou depuis le commit fusionné s’il n’y a pas de nouvelle version, puis déployée sur Scaleway avec OpenTofu
 - L’étape de publication utilise une GitHub App, seule autorisée à pousser sur `main`. Le commit de la version est créé par l’API de GitHub, avec [ghcommit](https://github.com/planetscale/ghcommit) : GitHub le signe au nom de l’App. Son identifiant (variable `RELEASE_APP_CLIENT_ID`) et sa clé (secret `RELEASE_APP_PRIVATE_KEY`) sont dans l’environnement GitHub `release`, réservé à la branche `main`
 
 ### Dépendances
 
-- [Renovate](https://docs.renovatebot.com), configuré dans [`renovate.json`](./renovate.json), propose chaque samedi les montées de paquets npm, d’actions GitHub et d’images Docker. Ses PR passent toute la CI et se relisent comme les autres ; aucune n’est fusionnée automatiquement
+- [Renovate](https://docs.renovatebot.com), configuré dans [`renovate.json`](./renovate.json), propose chaque samedi les montées de paquets npm, d’actions GitHub, d’images Docker et d’OpenTofu. Ses PR passent toute la CI et se relisent comme les autres ; aucune n’est fusionnée automatiquement
 - Une version publiée depuis moins de 15 jours est refusée, par Renovate comme par pnpm (`minimumReleaseAge` dans `pnpm-workspace.yaml`). Ne pas abaisser ce délai : un correctif de sécurité plus récent s’ajoute aux exclusions de ce fichier, pour sa seule version
 
 ### Déploiement continu

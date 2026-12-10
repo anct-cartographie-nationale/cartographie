@@ -5,7 +5,7 @@
     ":timezone(Europe/Paris)",
     ":semanticCommits"
   ],
-  "description": "Paquets npm par pnpm, actions GitHub et images Docker. Chaque semaine, montées mineures et correctives regroupées ; une version publiée depuis moins de quinze jours est écartée, comme le fait la quarantaine de pnpm (minimumReleaseAge).",
+  "description": "Paquets npm par pnpm, actions GitHub, images Docker, fournisseur OpenTofu et version d'OpenTofu. Chaque semaine, montées mineures et correctives regroupées ; une version publiée depuis moins de quinze jours est écartée, comme le fait la quarantaine de pnpm (minimumReleaseAge).",
   "schedule": [
     "before 8am on saturday"
   ],
@@ -133,9 +133,51 @@
         "major"
       ],
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "L'infrastructure s'applique avec OpenTofu, dont le lockfile référence le registre d'OpenTofu, pas celui de Terraform.",
+      "matchDatasources": [
+        "terraform-provider",
+        "terraform-module"
+      ],
+      "registryUrls": [
+        "https://registry.opentofu.org"
+      ]
+    },
+    {
+      "description": "La contrainte required_version vise OpenTofu, alors que le manager terraform la compare aux versions de Terraform : un manager dédié la suit à sa place.",
+      "matchManagers": [
+        "terraform"
+      ],
+      "matchDepTypes": [
+        "required_version"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "La contrainte de version de l'infrastructure, suivie par le manager dédié, et la version installée en CI, que le manager github-actions lit dans l'entrée tofu_version de setup-opentofu, montent ensemble dans une PR à part.",
+      "matchDepNames": [
+        "opentofu"
+      ],
+      "groupName": "OpenTofu"
     }
   ],
   "customManagers": [
+    {
+      "description": "La contrainte de version d'OpenTofu de l'infrastructure suit les versions publiées par OpenTofu, pas celles de Terraform que lirait le manager terraform.",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^infrastructure/.+\\.tf$/"
+      ],
+      "matchStrings": [
+        "required_version\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+      ],
+      "depNameTemplate": "opentofu",
+      "packageNameTemplate": "opentofu/opentofu",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "hashicorp",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
     {
       "description": "Version de CrowdSec installée dans l'image.",
       "customType": "regex",
