@@ -23,7 +23,7 @@ export default defineConfig({
     exclude: ['node_modules', '.next', 'e2e', 'infrastructure'],
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'html', 'lcov'],
+      reporter: ['text', 'html', 'lcovonly', 'json-summary'],
       include: ['src/libraries/**/*.ts', 'src/features/**/*.ts'],
       exclude: ['**/*.spec.ts', '**/*.d.ts', '**/index.ts']
     }

@@ -49,6 +49,7 @@
   ],
   "exclude": [
     "node_modules",
+    "docs",
     "playwright.config.ts"
   ]
 }
