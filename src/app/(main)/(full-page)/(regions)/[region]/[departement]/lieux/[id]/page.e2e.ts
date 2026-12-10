@@ -11,6 +11,15 @@ test.describe('Lieu detail HTML', () => {
   });
 });
 
+const openEditModal = async (page: Page) => {
+  const button = page.getByRole('button', { name: 'Modifier les informations de ce lieu' });
+  const modal = page.getByRole('dialog', { name: 'Modifier les informations de ce lieu' });
+  await expect(async () => {
+    if (!(await modal.isVisible())) await button.click();
+    await expect(modal).toBeVisible({ timeout: 1000 });
+  }).toPass();
+};
+
 test.describe('Lieu detail page', () => {
   test.beforeEach(async ({ page }) => {
     // Navigate to a lieu detail from the list
@@ -26,8 +35,31 @@ test.describe('Lieu detail page', () => {
     await expect(page.getByRole('link', { name: /Retour à la liste/ })).toBeVisible();
   });
 
-  test('should display report error button', async ({ page }) => {
-    await expect(page.getByRole('button', { name: /Signaler une erreur/ })).toBeVisible();
+  test('should offer to edit the lieu on La Coop and on Mon Inclusion Numérique', async ({ page }) => {
+    const lieuId = new URL(page.url()).pathname.split('/').at(-1);
+    await openEditModal(page);
+
+    const modal = page.getByRole('dialog', { name: 'Modifier les informations de ce lieu' });
+    await expect(modal.getByRole('link', { name: /Modifier sur La Coop/ })).toHaveAttribute(
+      'href',
+      `https://coop-numerique.anct.gouv.fr/coop/lieux-activite/registre/${lieuId}`
+    );
+    await expect(modal.getByRole('link', { name: /Modifier sur MIN/ })).toHaveAttribute(
+      'href',
+      `https://mon.inclusion-numerique.anct.gouv.fr/lieu/${lieuId}`
+    );
+  });
+
+  test('should ask which information is wrong before sending a report', async ({ page }) => {
+    await openEditModal(page);
+    await page.getByRole('button', { name: 'Signaler une erreur' }).click();
+
+    const modal = page.getByRole('dialog', { name: 'Signaler une erreur' });
+    await modal.getByRole('button', { name: 'Envoyer le signalement' }).click();
+    await expect(modal.getByText('Sélectionnez au moins une information inexacte')).toBeVisible();
+
+    await modal.getByRole('button', { name: 'Retour' }).click();
+    await expect(page.getByRole('dialog', { name: 'Modifier les informations de ce lieu' })).toBeVisible();
   });
 
   test('should display copy link button', async ({ page }) => {
