@@ -5,7 +5,7 @@ import { filtersSchema } from '@/libraries/inclusion-numerique-api';
 export const GET = routeBuilder()
   .use(withSearchParams((raw) => filtersSchema.parse(raw)))
   .use(
-    withFetch('regionsStats', ({ searchParams }) => fetchRegionsStats(searchParams), {
+    withFetch('regionsStats', ({ searchParams }) => fetchRegionsStats(searchParams, new Date()), {
       cache: { cacheKey: ({ searchParams }) => ['regions', searchParams], revalidate: false, tags: ['lieux'] }
     })
   )

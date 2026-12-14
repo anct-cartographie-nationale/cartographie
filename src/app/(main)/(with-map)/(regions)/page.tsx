@@ -12,7 +12,7 @@ import { LocationFranceIllustration } from '@/libraries/ui/pictograms/map/locati
 export default pageBuilder()
   .use(withSearchParams((raw) => filtersSchema.parse(raw)))
   .use(
-    withFetch('totalLieux', ({ searchParams }) => countLieux()(searchParams), {
+    withFetch('totalLieux', ({ searchParams }) => countLieux()(searchParams, new Date()), {
       cache: { cacheKey: ({ searchParams }) => ['totalLieux', searchParams], revalidate: false, tags: ['lieux'] }
     }),
     withMap('regions', ({ searchParams }) => filterRegionsByTerritoire(searchParams))

@@ -96,6 +96,8 @@
     "carte-facile": "^0.10.2",
     "clsx": "^2.1.1",
     "daisyui": "^5.8.2",
+    "date-fns": "4.4.0",
+    "date-fns-tz": "3.2.0",
     "downshift": "^9.5.0",
     "effect": "^4.1.5",
     "framer-motion": "^14.14.0",

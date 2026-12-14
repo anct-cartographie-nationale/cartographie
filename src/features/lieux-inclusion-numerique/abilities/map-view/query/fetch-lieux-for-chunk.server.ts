@@ -5,7 +5,7 @@ import { MAP_CHUNK_OPTIONS, mapChunk, type Position2D } from '@/libraries/map';
 
 export const fetchLieuxForChunkServerFrom =
   ({ getAllLieux, getOpeningHoursCache }: LieuxSource) =>
-  async (position: Position2D, filters: FiltersSchema) => {
+  async (position: Position2D, filters: FiltersSchema, maintenant: Date) => {
     const [minLon, minLat, maxLon, maxLat]: BBox = mapChunk(position, MAP_CHUNK_OPTIONS);
     const [allLieux, ohCache] = await Promise.all([getAllLieux(), getOpeningHoursCache()]);
 
@@ -19,7 +19,7 @@ export const fetchLieuxForChunkServerFrom =
         lieu.longitude <= maxLon
     );
 
-    return filterLieux(chunkLieux, filters, undefined, ohCache).map(({ id, nom, latitude, longitude }) => ({
+    return filterLieux(chunkLieux, filters, undefined, { ohCache, maintenant }).map(({ id, nom, latitude, longitude }) => ({
       id,
       nom,
       latitude,

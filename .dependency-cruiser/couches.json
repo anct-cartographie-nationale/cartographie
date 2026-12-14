@@ -19,10 +19,15 @@
     "integration/abilities/generate-embed/ui"
   ],
   "configuration/telemetry": ["brand/abilities/layout", "cartographie/abilities/search"],
-  "effect": [
     "cartographie/abilities/search",
+  "date-fns": ["lieux-inclusion-numerique/abilities/detail-view/presenter"],
+  "date-fns-tz": [,
+  "effect": [,
+  "effect": ["integration/abilities/generate-embed/implementations", "integration/abilities/generate-embed/ui"],
     "integration/abilities/generate-embed/implementations",
-    "integration/abilities/generate-embed/ui"
+    "integration/abilities/generate-embed/ui",
+    "lieux-inclusion-numerique/abilities/detail-view/presenter",
+    "lieux-inclusion-numerique/abilities/list-view/presenter",
   ],
   "features/lieux-inclusion-numerique/abilities/map-view/query/lieu.ts": ["lieux-inclusion-numerique/injection"],
   "framer-motion": ["lieux-inclusion-numerique/abilities/detail-view/ui"],
@@ -37,6 +42,7 @@
     "integration/abilities/generate-embed/ui",
     "integration/domain",
     "lieux-inclusion-numerique/abilities/count",
+    "lieux-inclusion-numerique/abilities/detail-view",
     "lieux-inclusion-numerique/abilities/export",
     "lieux-inclusion-numerique/abilities/list-view/presenter",
     "lieux-inclusion-numerique/abilities/list-view/ui"
@@ -98,7 +104,7 @@
   "next-themes": ["cartographie/abilities/map-view/ui", "lieux-inclusion-numerique/abilities/detail-view/ui"],
   "opening_hours": [
     "lieux-inclusion-numerique/abilities/detail-view/presenter",
-    "lieux-inclusion-numerique/abilities/list-view/ui"
+    "lieux-inclusion-numerique/abilities/list-view/presenter"
   ],
   "qrcode": ["integration/abilities/generate-embed/ui"],
   "react": ["brand/abilities/layout", "cartographie/abilities/search", "lieux-inclusion-numerique/abilities/detail-view/query"],

@@ -2,13 +2,13 @@ import assert from 'node:assert';
 import { type DataTable, Then, When } from '@cucumber/cucumber';
 import { departements, regions } from '@/libraries/collectivites';
 import type { Collectivite } from '@/libraries/inclusion-numerique-api';
-import { filtresDuTableau, lieuxReferences } from '../../lieux-inclusion-numerique.cucumber';
+import { filtresDuTableau, lieuxReferences, maintenant } from '../../lieux-inclusion-numerique.cucumber';
 import { countLieuxFrom } from './count-lieux';
 
 const etat: { nombre?: number } = {};
 
 const compter = async (collectivite?: Collectivite, filtres?: DataTable) => {
-  etat.nombre = await countLieuxFrom(lieuxReferences())(collectivite)(filtresDuTableau(filtres));
+  etat.nombre = await countLieuxFrom(lieuxReferences())(collectivite)(filtresDuTableau(filtres), maintenant());
 };
 
 When('je compte les lieux', async () => {

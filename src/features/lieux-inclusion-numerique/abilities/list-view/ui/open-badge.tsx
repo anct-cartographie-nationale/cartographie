@@ -1,17 +1,12 @@
 'use client';
 
 import { Badge } from '@arckit/daisyui/primitives';
-import OpeningHours from 'opening_hours';
+import { fuseauHoraireDuCodeInsee } from '@/libraries/collectivites';
+import { isOpenAt } from '../presenter/open-badge.presenter';
 
-export const OpenBadge = ({ horaires }: { horaires: string }) => {
-  try {
-    const isOpen = new OpeningHours(horaires).getState(new Date());
-    return isOpen ? (
-      <Badge color='badge-success' scale='badge-sm' className='font-bold uppercase'>
-        Ouvert
-      </Badge>
-    ) : null;
-  } catch {
-    return null;
-  }
-};
+export const OpenBadge = ({ horaires, codeInsee }: { horaires: string; codeInsee: string }) =>
+  isOpenAt(new Date(), fuseauHoraireDuCodeInsee(codeInsee))(horaires) ? (
+    <Badge color='badge-success' scale='badge-sm' className='font-bold uppercase'>
+      Ouvert
+    </Badge>
+  ) : null;

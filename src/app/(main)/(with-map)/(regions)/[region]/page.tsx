@@ -42,7 +42,7 @@ export default pageBuilder()
     withSearchParams((raw) => filtersSchema.parse(raw))
   )
   .use(
-    withFetch('totalLieux', ({ region, searchParams }) => countLieux(region)(searchParams), {
+    withFetch('totalLieux', ({ region, searchParams }) => countLieux(region)(searchParams, new Date()), {
       cache: {
         cacheKey: ({ region, searchParams }) => ['totalLieux', region.code, searchParams],
         revalidate: false,

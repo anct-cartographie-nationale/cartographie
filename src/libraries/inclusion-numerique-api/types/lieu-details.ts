@@ -9,6 +9,7 @@ export type LieuDetails = {
   adresse: string;
   region: string;
   departement: string;
+  fuseauHoraire: string;
   siteInternet?: string;
   accessibilite?: string;
   telephone?: string;

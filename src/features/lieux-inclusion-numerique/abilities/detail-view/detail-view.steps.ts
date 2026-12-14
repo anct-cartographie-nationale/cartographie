@@ -1,5 +1,6 @@
 import assert from 'node:assert';
 import { type DataTable, Then, When } from '@cucumber/cucumber';
+import { fuseauHoraireDuCodeInsee } from '@/libraries/collectivites';
 import type { LieuxRouteResponse } from '@/libraries/inclusion-numerique-api';
 import { lieuxReferences } from '../../lieux-inclusion-numerique.cucumber';
 import { type Fraicheur, fraicheurDuLieu, origineDesInformations } from './presenter/fraicheur.presenter';
@@ -32,9 +33,6 @@ const etat: {
   origine?: string;
 } = { fraicheurs: [] };
 
-const heure = (date: Date | undefined): string | undefined =>
-  date && `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
-
 const jourParJour = (semaine: WeekOpeingHours) =>
   SEMAINE.map((jour) => ({
     jour: JOURS[jour],
@@ -45,8 +43,8 @@ const enOuverture = (etatDuLieu: OpeningState | undefined) =>
   etatDuLieu && 'isOpen' in etatDuLieu
     ? {
         ouvert: etatDuLieu.isOpen,
-        ...(etatDuLieu.isOpen ? {} : { jour: JOURS[etatDuLieu.day] }),
-        heure: heure(etatDuLieu.time)
+        ...(etatDuLieu.isOpen ? {} : { jour: etatDuLieu.today ? 'aujourd’hui' : JOURS[etatDuLieu.day] }),
+        heure: etatDuLieu.time
       }
     : undefined;
 
@@ -54,14 +52,23 @@ When("j'ouvre la fiche du lieu {string}", async (id: string) => {
   etat.lieu = await fetchLieuDetailsFrom(lieuxReferences())(encodeURIComponent(id));
 });
 
-When('je lis les horaires {string} la semaine du lundi 14 décembre 2026', (horaires: string) => {
-  const semaine = parseWeekOsmOpeningHours(new Date('2026-12-14T12:00'))(horaires);
-  etat.semaine = semaine && jourParJour(semaine);
-});
+When(
+  "je lis les horaires {string} d'un lieu de la commune {string} la semaine du lundi 14 décembre 2026",
+  (horaires: string, codeInsee: string) => {
+    const semaine = parseWeekOsmOpeningHours(
+      new Date('2026-12-14T12:00:00+01:00'),
+      fuseauHoraireDuCodeInsee(codeInsee)
+    )(horaires);
+    etat.semaine = semaine && jourParJour(semaine);
+  }
+);
 
-When("je consulte la fiche le {string} d'un lieu ouvert {string}", (date: string, horaires: string) => {
-  etat.ouverture = enOuverture(openingState(new Date(date))(horaires));
-});
+When(
+  "je consulte le {string} la fiche d'un lieu de la commune {string} ouvert {string}",
+  (instant: string, codeInsee: string, horaires: string) => {
+    etat.ouverture = enOuverture(openingState(new Date(instant), fuseauHoraireDuCodeInsee(codeInsee))(horaires));
+  }
+);
 
 When("j'évalue au {string} la fraîcheur d'informations mises à jour le :", (maintenant: string, dates: DataTable) => {
   etat.fraicheurs = dates

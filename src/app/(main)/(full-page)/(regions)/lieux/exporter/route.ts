@@ -13,7 +13,7 @@ const ERROR_MESSAGE_MAP: { [key: number]: string } = {
 
 export const GET = routeBuilder()
   .use(withSearchParams((raw) => filtersSchema.parse(raw)))
-  .use(withFetch('lieux', ({ searchParams }) => fetchAllLieux()(searchParams)))
+  .use(withFetch('lieux', ({ searchParams }) => fetchAllLieux()(searchParams, new Date())))
   .handle(
     withErrorHandler(
       ERROR_MESSAGE_MAP,

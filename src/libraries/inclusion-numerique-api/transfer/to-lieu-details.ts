@@ -1,3 +1,4 @@
+import { fuseauHoraireDuCodeInsee } from '@/libraries/collectivites';
 import type { LieuxRouteResponse } from '../routes';
 import type { LieuDetails } from '../types';
 import { formatPhoneNumber } from './format-phone-number';
@@ -63,6 +64,7 @@ export const toLieuDetails = ({
   ].join(', '),
   departement,
   region,
+  fuseauHoraire: fuseauHoraireDuCodeInsee(adresse.code_insee),
   ...ifPresent('latitude', latitude),
   ...ifPresent('longitude', longitude),
   ...ifPresent('osmOpeningHours', horaires),

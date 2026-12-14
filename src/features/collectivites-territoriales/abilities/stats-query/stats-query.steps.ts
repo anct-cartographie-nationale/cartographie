@@ -4,6 +4,8 @@ import { filtersSchema, type LieuxRouteResponse } from '@/libraries/inclusion-nu
 import { inMemoryLieuxSource } from '@/libraries/lieux-cache';
 import { type AllStats, fetchAllStatsFrom } from './stats';
 
+const MAINTENANT = new Date('2026-12-14T10:00:00Z');
+
 const etat: { lieux: LieuxRouteResponse; statistiques?: AllStats } = { lieux: [] };
 
 const liste = (valeur: string | undefined): string[] =>
@@ -35,7 +37,7 @@ const statistiques = (): AllStats => {
 };
 
 const consulter = async (filtres: Record<string, string>) => {
-  etat.statistiques = await fetchAllStatsFrom(inMemoryLieuxSource(etat.lieux))(filtersSchema.parse(filtres));
+  etat.statistiques = await fetchAllStatsFrom(inMemoryLieuxSource(etat.lieux))(filtersSchema.parse(filtres), MAINTENANT);
 };
 
 Given('les lieux recensés :', (lieux: DataTable) => {

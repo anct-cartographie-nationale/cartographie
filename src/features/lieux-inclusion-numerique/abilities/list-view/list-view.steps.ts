@@ -4,7 +4,7 @@ import type { Paginated } from '@arckit/resultset';
 import { type DataTable, Then, When } from '@cucumber/cucumber';
 import type { LieuxRouteResponse } from '@/libraries/inclusion-numerique-api';
 import { autourSchema } from '@/libraries/inclusion-numerique-api/filters/autour';
-import { filtresDuTableau, lieuxReferences, liste } from '../../lieux-inclusion-numerique.cucumber';
+import { filtresDuTableau, lieuxReferences, liste, maintenant } from '../../lieux-inclusion-numerique.cucumber';
 import { autourBreadcrumbs, autourStatus, autourTitle } from './presenter/autour.presenter';
 import { distanceLabel } from './presenter/distance.presenter';
 import { fetchLieuByIdFrom } from './query/fetch-lieu-by-id';
@@ -32,13 +32,17 @@ const lieuListe = (nom: string): Lieu | undefined => listeConsultee().items.find
 const PREMIERE_PAGE = { page: 1, limit: 10 };
 
 const listerAutour = async (latitude: number, longitude: number) => {
-  etat.liste = await fetchLieuxAutourFrom(lieuxReferences())({ latitude, longitude })(filtresDuTableau(), PREMIERE_PAGE);
+  etat.liste = await fetchLieuxAutourFrom(lieuxReferences())({ latitude, longitude })(
+    filtresDuTableau(),
+    PREMIERE_PAGE,
+    maintenant()
+  );
 };
 
 const premierLieu = () => listeConsultee().items[0];
 
 When('je liste les lieux, page {int} par pages de {int}', async (page: number, limit: number) => {
-  etat.liste = await fetchLieuxFrom(lieuxReferences())()(filtresDuTableau(), { page, limit });
+  etat.liste = await fetchLieuxFrom(lieuxReferences())()(filtresDuTableau(), { page, limit }, maintenant());
 });
 
 When('je liste les lieux autour de la position {float}, {float}', async (latitude: number, longitude: number) => {

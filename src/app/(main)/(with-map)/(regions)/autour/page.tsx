@@ -25,7 +25,11 @@ export default pageBuilder()
   .use(withPagination((value) => pageSchema.parse(value)))
   .use(
     withFetch('lieuxData', ({ searchParams, page }) =>
-      fetchLieuxAutour({ latitude: searchParams.lat, longitude: searchParams.lng })(searchParams, { page, limit: PAGE_SIZE })
+      fetchLieuxAutour({ latitude: searchParams.lat, longitude: searchParams.lng })(
+        searchParams,
+        { page, limit: PAGE_SIZE },
+        new Date()
+      )
     )
   )
   .render(async ({ searchParams: { lat, lng, adresse, commune, geolocalise }, lieuxData }) => (

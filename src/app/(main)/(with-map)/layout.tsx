@@ -6,7 +6,7 @@ import { ClientLayout } from './client.layout';
 export default layoutBuilder()
   .use(withSearchParamsFromHeaders((raw) => filtersSchema.parse(raw)))
   .use(
-    withFetch('stats', ({ searchParams }) => fetchAllStats(searchParams), {
+    withFetch('stats', ({ searchParams }) => fetchAllStats(searchParams, new Date()), {
       cache: { cacheKey: ({ searchParams }) => ['stats', searchParams], revalidate: false, tags: ['lieux'] }
     })
   )

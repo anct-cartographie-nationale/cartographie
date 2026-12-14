@@ -7,9 +7,13 @@ import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer/to-
 export const GET = routeBuilder()
   .use(withSearchParams((raw) => listeNationale.parse(raw)))
   .use(
-    withFetch('lieuxData', ({ searchParams: { page, limit, ...filters } }) => fetchLieux()(filters, { page, limit }), {
-      cache: { cacheKey: ({ searchParams }) => ['lieux', searchParams], revalidate: false, tags: ['lieux'] }
-    })
+    withFetch(
+      'lieuxData',
+      ({ searchParams: { page, limit, ...filters } }) => fetchLieux()(filters, { page, limit }, new Date()),
+      {
+        cache: { cacheKey: ({ searchParams }) => ['lieux', searchParams], revalidate: false, tags: ['lieux'] }
+      }
+    )
   )
   .handle(async ({ lieuxData: { items, totalItems } }) =>
     Response.json({ lieux: items.map((lieu) => toLieuListItem()(appendCollectivites(lieu))), totalLieux: totalItems })

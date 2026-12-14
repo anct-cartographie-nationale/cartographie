@@ -21,7 +21,7 @@ export default pageBuilder()
   .use(withSearchParams((raw) => filtersSchema.parse(raw)))
   .use(withPagination((value) => pageSchema.parse(value)))
   .use(
-    withFetch('lieuxData', ({ searchParams, page }) => fetchLieux()(searchParams, { page, limit: PAGE_SIZE }), {
+    withFetch('lieuxData', ({ searchParams, page }) => fetchLieux()(searchParams, { page, limit: PAGE_SIZE }, new Date()), {
       cache: {
         cacheKey: ({ searchParams, page }) => ['lieuxData', searchParams, page, PAGE_SIZE],
         revalidate: false,

@@ -5,6 +5,8 @@
   "@radix-ui/react-tooltip": ["ui"],
   "@tanstack/react-router": ["nextjs"],
   "clsx": ["utils"],
+  "date-fns": ["lieux-cache"],
+  "date-fns-tz": ["lieux-cache"],
   "downshift": ["ui"],
   "effect": ["geoplateforme", "inclusion-numerique-api", "ui"],
   "env.client.ts": ["utils"],

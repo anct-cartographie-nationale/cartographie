@@ -29,18 +29,26 @@ const toPaginatedListItems = (
 export const fetchLieuxFrom =
   ({ getAllLieux, getOpeningHoursCache }: LieuxSource) =>
   (collectivite?: Collectivite) =>
-  async (filters: FiltersSchema, pagination: PaginationParams): Promise<Paginated<LieuxRouteResponse[number]>> => {
+  async (
+    filters: FiltersSchema,
+    pagination: PaginationParams,
+    maintenant: Date
+  ): Promise<Paginated<LieuxRouteResponse[number]>> => {
     const [allLieux, ohCache] = await Promise.all([getAllLieux(), getOpeningHoursCache()]);
-    return toPaginatedListItems(filterLieux(allLieux, filters, collectivite, ohCache), pagination);
+    return toPaginatedListItems(filterLieux(allLieux, filters, collectivite, { ohCache, maintenant }), pagination);
   };
 
 export const fetchLieuxAutourFrom =
   ({ getAllLieux, getOpeningHoursCache }: LieuxSource) =>
   (centre: Localisation) =>
-  async (filters: FiltersSchema, pagination: PaginationParams): Promise<Paginated<LieuxRouteResponse[number]>> => {
+  async (
+    filters: FiltersSchema,
+    pagination: PaginationParams,
+    maintenant: Date
+  ): Promise<Paginated<LieuxRouteResponse[number]>> => {
     const [allLieux, ohCache] = await Promise.all([getAllLieux(), getOpeningHoursCache()]);
     return toPaginatedListItems(
-      nearestLieux(centre, LIEUX_AUTOUR_LIMIT)(filterLieux(allLieux, filters, undefined, ohCache)),
+      nearestLieux(centre, LIEUX_AUTOUR_LIMIT)(filterLieux(allLieux, filters, undefined, { ohCache, maintenant })),
       pagination
     );
   };

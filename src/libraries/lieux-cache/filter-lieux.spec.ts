@@ -14,6 +14,8 @@ const emptyFilters: FiltersSchema = {
   territoires: []
 };
 
+const UN_MERCREDI = new Date('2026-12-16T10:00:00Z');
+
 const lieu = (overrides: Partial<LieuxRouteResponse[number]> = {}): LieuxRouteResponse[number] =>
   ({
     id: 'lieu-1',
@@ -25,6 +27,19 @@ const lieu = (overrides: Partial<LieuxRouteResponse[number]> = {}): LieuxRouteRe
     services: [],
     ...overrides
   }) as LieuxRouteResponse[number];
+
+const lieuDeLaCommune = (id: string, code_insee: string, horaires: string): LieuxRouteResponse[number] =>
+  lieu({
+    id,
+    horaires,
+    adresse: { code_insee, commune: '', nom_voie: '', code_postal: '', numero_voie: '', repetition: '' }
+  });
+
+const PARIS = '75056';
+const SAINT_DENIS_DE_LA_REUNION = '97411';
+const BASSE_TERRE = '97105';
+const FORT_DE_FRANCE = '97209';
+const CAYENNE = '97302';
 
 describe('filterLieux', () => {
   describe('sans filtre', () => {
@@ -260,7 +275,10 @@ describe('filterLieux', () => {
       const ohCache = new OpeningHoursCache(lieux);
       const wednesdayAt12UTC = '2026-05-06T12:00:00.000Z';
 
-      const result = filterLieux(lieux, { ...emptyFilters, ouvert_actuellement: wednesdayAt12UTC }, undefined, ohCache);
+      const result = filterLieux(lieux, { ...emptyFilters, ouvert_actuellement: wednesdayAt12UTC }, undefined, {
+        ohCache,
+        maintenant: UN_MERCREDI
+      });
 
       expect(result).toHaveLength(1);
       expect(result[0]?.id).toBe('1');
@@ -270,12 +288,10 @@ describe('filterLieux', () => {
       const lieux = [lieu({ id: '1' })];
       const ohCache = new OpeningHoursCache(lieux);
 
-      const result = filterLieux(
-        lieux,
-        { ...emptyFilters, ouvert_actuellement: '2026-05-06T12:00:00.000Z' },
-        undefined,
-        ohCache
-      );
+      const result = filterLieux(lieux, { ...emptyFilters, ouvert_actuellement: '2026-05-06T12:00:00.000Z' }, undefined, {
+        ohCache,
+        maintenant: UN_MERCREDI
+      });
 
       expect(result).toHaveLength(0);
     });
@@ -284,12 +300,10 @@ describe('filterLieux', () => {
       const lieux = [lieu({ id: '1', horaires: 'invalid format' })];
       const ohCache = new OpeningHoursCache(lieux);
 
-      const result = filterLieux(
-        lieux,
-        { ...emptyFilters, ouvert_actuellement: '2026-05-06T12:00:00.000Z' },
-        undefined,
-        ohCache
-      );
+      const result = filterLieux(lieux, { ...emptyFilters, ouvert_actuellement: '2026-05-06T12:00:00.000Z' }, undefined, {
+        ohCache,
+        maintenant: UN_MERCREDI
+      });
 
       expect(result).toHaveLength(0);
     });
@@ -300,7 +314,10 @@ describe('filterLieux', () => {
       const lieux = [lieu({ id: '1', horaires: 'Mo-Sa 09:00-18:00' }), lieu({ id: '2', horaires: 'Mo-Fr 09:00-18:00' })];
       const ohCache = new OpeningHoursCache(lieux);
 
-      const result = filterLieux(lieux, { ...emptyFilters, ouvert_le_week_end: true }, undefined, ohCache);
+      const result = filterLieux(lieux, { ...emptyFilters, ouvert_le_week_end: true }, undefined, {
+        ohCache,
+        maintenant: UN_MERCREDI
+      });
 
       expect(result).toHaveLength(1);
       expect(result[0]?.id).toBe('1');
@@ -310,7 +327,10 @@ describe('filterLieux', () => {
       const lieux = [lieu({ id: '1', horaires: 'Su 10:00-16:00' }), lieu({ id: '2', horaires: 'Mo-Fr 09:00-18:00' })];
       const ohCache = new OpeningHoursCache(lieux);
 
-      const result = filterLieux(lieux, { ...emptyFilters, ouvert_le_week_end: true }, undefined, ohCache);
+      const result = filterLieux(lieux, { ...emptyFilters, ouvert_le_week_end: true }, undefined, {
+        ohCache,
+        maintenant: UN_MERCREDI
+      });
 
       expect(result).toHaveLength(1);
       expect(result[0]?.id).toBe('1');
@@ -320,7 +340,10 @@ describe('filterLieux', () => {
       const lieux = [lieu({ id: '1' })];
       const ohCache = new OpeningHoursCache(lieux);
 
-      const result = filterLieux(lieux, { ...emptyFilters, ouvert_le_week_end: true }, undefined, ohCache);
+      const result = filterLieux(lieux, { ...emptyFilters, ouvert_le_week_end: true }, undefined, {
+        ohCache,
+        maintenant: UN_MERCREDI
+      });
 
       expect(result).toHaveLength(0);
     });
@@ -351,6 +374,7 @@ describe('filterLieux', () => {
         code: '64',
         nom: 'Pyrénées-Atlantiques',
         slug: 'pyrenees-atlantiques',
+        fuseauHoraire: 'Europe/Paris',
         zoom: 9,
         localisation: { latitude: 0, longitude: 0 }
       };
@@ -382,6 +406,7 @@ describe('filterLieux', () => {
         departements: ['75', '77', '78', '91', '92', '93', '94', '95'],
         nom: 'Île-de-France',
         slug: 'ile-de-france',
+        fuseauHoraire: 'Europe/Paris',
         zoom: 9,
         localisation: { latitude: 0, longitude: 0 }
       };
@@ -413,6 +438,7 @@ describe('filterLieux', () => {
         code: '64',
         nom: 'Pyrénées-Atlantiques',
         slug: 'pyrenees-atlantiques',
+        fuseauHoraire: 'Europe/Paris',
         zoom: 9,
         localisation: { latitude: 0, longitude: 0 }
       };
@@ -447,6 +473,116 @@ describe('filterLieux', () => {
       const lieux = [lieu({ id: '1' })];
 
       expect(filterLieux(lieux, { ...emptyFilters, territoire_type: 'regions', territoires: ['99'] })).toStrictEqual([]);
+    });
+  });
+
+  describe('fuseau horaire du lieu', () => {
+    it('should keep a lieu of La Reunion open at 09:15 there while it is 06:15 in Paris', () => {
+      const reunion = lieuDeLaCommune('reunion', SAINT_DENIS_DE_LA_REUNION, 'Mo-Fr 08:30-12:00');
+      const paris = lieuDeLaCommune('paris', PARIS, 'Mo-Fr 08:30-12:00');
+      const lieux = [reunion, paris];
+
+      const result = filterLieux(lieux, { ...emptyFilters, ouvert_actuellement: '2026-12-15T05:15:00.000Z' }, undefined, {
+        ohCache: new OpeningHoursCache(lieux),
+        maintenant: UN_MERCREDI
+      });
+
+      expect(result).toStrictEqual([reunion]);
+    });
+
+    it('should keep the lieux of Guadeloupe and Martinique open at 17:15 there while it is 22:15 in Paris', () => {
+      const guadeloupe = lieuDeLaCommune('guadeloupe', BASSE_TERRE, 'Mo-Fr 14:00-18:00');
+      const martinique = lieuDeLaCommune('martinique', FORT_DE_FRANCE, 'Mo-Fr 14:00-18:00');
+      const paris = lieuDeLaCommune('paris', PARIS, 'Mo-Fr 14:00-18:00');
+      const lieux = [guadeloupe, martinique, paris];
+
+      const result = filterLieux(lieux, { ...emptyFilters, ouvert_actuellement: '2026-12-15T21:15:00.000Z' }, undefined, {
+        ohCache: new OpeningHoursCache(lieux),
+        maintenant: UN_MERCREDI
+      });
+
+      expect(result).toStrictEqual([guadeloupe, martinique]);
+    });
+
+    it('should keep a lieu of Guyane open at 09:30 there while it is 13:30 in Paris', () => {
+      const guyane = lieuDeLaCommune('guyane', CAYENNE, 'Mo-Fr 09:00-12:00');
+      const paris = lieuDeLaCommune('paris', PARIS, 'Mo-Fr 09:00-12:00');
+      const lieux = [guyane, paris];
+
+      const result = filterLieux(lieux, { ...emptyFilters, ouvert_actuellement: '2026-12-15T12:30:00.000Z' }, undefined, {
+        ohCache: new OpeningHoursCache(lieux),
+        maintenant: UN_MERCREDI
+      });
+
+      expect(result).toStrictEqual([guyane]);
+    });
+
+    it('should keep a metropolitan lieu open at 09:30 in Paris on the monday after the switch to summer time', () => {
+      const lieux = [lieuDeLaCommune('paris', PARIS, 'Mo-Fr 09:00-10:00')];
+
+      const result = filterLieux(lieux, { ...emptyFilters, ouvert_actuellement: '2026-03-30T07:30:00.000Z' }, undefined, {
+        ohCache: new OpeningHoursCache(lieux),
+        maintenant: UN_MERCREDI
+      });
+
+      expect(result).toStrictEqual(lieux);
+    });
+
+    it('should exclude a metropolitan lieu at 10:30 in Paris on the friday before the switch to winter time', () => {
+      const lieux = [lieuDeLaCommune('paris', PARIS, 'Mo-Fr 09:00-10:00')];
+
+      const result = filterLieux(lieux, { ...emptyFilters, ouvert_actuellement: '2026-10-23T08:30:00.000Z' }, undefined, {
+        ohCache: new OpeningHoursCache(lieux),
+        maintenant: UN_MERCREDI
+      });
+
+      expect(result).toStrictEqual([]);
+    });
+
+    it('should keep a metropolitan lieu open at 09:30 in Paris on the monday after the switch to winter time', () => {
+      const lieux = [lieuDeLaCommune('paris', PARIS, 'Mo-Fr 09:00-10:00')];
+
+      const result = filterLieux(lieux, { ...emptyFilters, ouvert_actuellement: '2026-10-26T08:30:00.000Z' }, undefined, {
+        ohCache: new OpeningHoursCache(lieux),
+        maintenant: UN_MERCREDI
+      });
+
+      expect(result).toStrictEqual(lieux);
+    });
+
+    it('should keep a metropolitan lieu open on the sunday of the switch to summer time', () => {
+      const lieux = [lieuDeLaCommune('paris', PARIS, '2026 Mar 29 10:00-12:00')];
+
+      const result = filterLieux(lieux, { ...emptyFilters, ouvert_le_week_end: true }, undefined, {
+        ohCache: new OpeningHoursCache(lieux),
+        maintenant: new Date('2026-03-27T10:00:00Z')
+      });
+
+      expect(result).toStrictEqual(lieux);
+    });
+
+    it('should keep a metropolitan lieu open on the sunday of the switch to winter time', () => {
+      const lieux = [lieuDeLaCommune('paris', PARIS, '2026 Oct 25 10:00-12:00')];
+
+      const result = filterLieux(lieux, { ...emptyFilters, ouvert_le_week_end: true }, undefined, {
+        ohCache: new OpeningHoursCache(lieux),
+        maintenant: new Date('2026-10-23T10:00:00Z')
+      });
+
+      expect(result).toStrictEqual(lieux);
+    });
+
+    it('should keep a lieu of Guadeloupe open on the coming saturday when it is already saturday in Paris', () => {
+      const guadeloupe = lieuDeLaCommune('guadeloupe', BASSE_TERRE, '2026 Dec 19 09:00-12:00');
+      const paris = lieuDeLaCommune('paris', PARIS, '2026 Dec 19 09:00-12:00');
+      const lieux = [guadeloupe, paris];
+
+      const result = filterLieux(lieux, { ...emptyFilters, ouvert_le_week_end: true }, undefined, {
+        ohCache: new OpeningHoursCache(lieux),
+        maintenant: new Date('2026-12-19T02:00:00Z')
+      });
+
+      expect(result).toStrictEqual([guadeloupe]);
     });
   });
 });
