@@ -12,4 +12,4 @@ export const FICHIERS_EXCLUS = [
   'src/libraries/temoin/**'
 ];
 
-export const SEUILS = { lines: 46, statements: 46, functions: 38, branches: 42 };
+export const SEUILS = { lines: 51, statements: 52, functions: 43, branches: 48 };

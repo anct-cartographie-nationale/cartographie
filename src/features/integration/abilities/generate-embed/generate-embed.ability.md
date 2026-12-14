@@ -132,3 +132,12 @@
 * Alors aucun nouvel envoi n'est prévu
 * Quand l'heure de 11:00 arrive
 * Alors l'équipe est prévenue de la demande sous forme de "iframe"
+
+### Scénario: Une demande revenue dans l'heure à sa version déjà envoyée n'est pas renvoyée
+
+* Étant donné que "jeanne@example.org" a demandé l'intégration de "Lyon" sous forme de "lien" à 10:00
+* Quand elle la redemande sous forme de "qr-code" à 10:20
+* Alors l'envoi est reporté à 11:00
+* Quand elle la redemande sous forme de "lien" à 10:40
+* Et l'heure de 11:00 arrive
+* Alors l'équipe n'est prévenue d'aucune nouvelle demande

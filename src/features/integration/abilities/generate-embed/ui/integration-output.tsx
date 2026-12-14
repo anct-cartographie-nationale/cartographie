@@ -59,8 +59,8 @@ type IntegrationOutputProps = {
 
 const copyMessage = { success: 'Copié !', error: 'Impossible de copier' };
 
-const CodeBlock = ({ children, className }: { children: string; className?: string }) => (
-  <pre className={cn('bg-base-200 rounded-box p-4 text-sm overflow-x-auto whitespace-pre-wrap break-all', className)}>
+const CodeBlock = ({ children }: { children: string }) => (
+  <pre className='bg-base-200 rounded-box p-4 text-sm whitespace-pre-wrap break-all'>
     <code>{children}</code>
   </pre>
 );
@@ -211,13 +211,13 @@ export const IntegrationOutput = ({ siteUrl, version, territoire, vue, onUse }: 
             <>
               <div className='grid gap-4 sm:grid-cols-2'>
                 <div>
-                  <label htmlFor={ids.appName} className='label mb-1'>
+                  <label htmlFor={ids.appName} className='mb-1 block'>
                     Titre affiché dans la barre de navigation
                   </label>
                   <Input id={ids.appName} className='w-full' value={appName} onChange={(e) => setAppName(e.target.value)} />
                 </div>
                 <div>
-                  <label htmlFor={ids.logoUrl} className='label mb-1'>
+                  <label htmlFor={ids.logoUrl} className='mb-1 block'>
                     Adresse de votre logo
                   </label>
                   <Input
@@ -256,7 +256,7 @@ export const IntegrationOutput = ({ siteUrl, version, territoire, vue, onUse }: 
                   )}
                 </div>
               </div>
-              <CodeBlock className='max-h-96 overflow-y-auto'>{webComponentHtml}</CodeBlock>
+              <CodeBlock>{webComponentHtml}</CodeBlock>
               <div className='flex flex-wrap items-center gap-4'>
                 <ClipboardButton
                   color='btn-primary'
