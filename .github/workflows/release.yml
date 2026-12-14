@@ -179,9 +179,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: List old production tags and orphan preview images
+      - name: Delete old production tags and orphan preview images
         env:
           SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
           GH_TOKEN: ${{ github.token }}
           IMAGE: ${{ needs.build-production.outputs.image }}
-        run: .github/scripts/elaguer-le-registre.sh "$IMAGE" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: .github/scripts/elaguer-le-registre.sh "$IMAGE" --appliquer | tee -a "$GITHUB_STEP_SUMMARY"
