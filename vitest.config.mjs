@@ -20,7 +20,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     env: { TZ: 'UTC' },
-    exclude: ['node_modules', '.next', 'e2e', 'infrastructure'],
+    exclude: ['node_modules', '.next', '.stryker-tmp', 'e2e', 'infrastructure'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'lcovonly', 'json-summary'],
