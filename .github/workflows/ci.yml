@@ -267,6 +267,8 @@ jobs:
           echo NEXT_PUBLIC_APP_NAME="${{ vars.NEXT_PUBLIC_APP_NAME }}" >> .env
       - name: Build
         run: pnpm build:wc
+      - name: Size budget
+        run: pnpm --silent lint:taille
 
   stories:
     name: Stories

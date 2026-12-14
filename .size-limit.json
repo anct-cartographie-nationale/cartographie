@@ -1,0 +1,5 @@
+[
+  { "name": "Web component ES", "path": "dist-wc/cartographie.es.js", "limit": "850 kB" },
+  { "name": "Web component UMD", "path": "dist-wc/cartographie.umd.js", "limit": "710 kB" },
+  { "name": "Styles du web component", "path": "dist-wc/cartographie-nationale.css", "limit": "30 kB" }
+]
