@@ -1,17 +1,10 @@
 'use client';
 
 import { Link as TanStackLink } from '@tanstack/react-router';
-import type { AnchorHTMLAttributes, ReactNode } from 'react';
-import { splitHref } from '../split-href';
+import { type LinkProps, toTanStackLinkProps } from '../to-tanstack-link-props';
 
-export type LinkProps = {
-  href: string;
-  scroll?: boolean;
-  children?: ReactNode;
-} & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>;
+export type { LinkProps };
 
-export const Link = ({ href, scroll: _scroll, children, target, ...props }: LinkProps) => (
-  <TanStackLink {...splitHref(href)} {...(target == null ? {} : { target })} {...props}>
-    {children}
-  </TanStackLink>
+export const Link = ({ children, ...props }: LinkProps) => (
+  <TanStackLink {...toTanStackLinkProps(props)}>{children}</TanStackLink>
 );
