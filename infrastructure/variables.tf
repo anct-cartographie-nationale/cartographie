@@ -7,20 +7,6 @@ variable "namespace" {
   }
 }
 
-variable "import_ids" {
-  type = object({
-    container_namespace = string
-    container           = string
-    registry_namespace  = string
-  })
-  default = null
-
-  validation {
-    condition     = var.import_ids == null || alltrue([for id in values(coalesce(var.import_ids, {})) : can(regex("^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$", id))])
-    error_message = "Chaque identifiant à importer est un UUID, sans la région."
-  }
-}
-
 variable "SCW_PROJECT_ID" {
   type = string
 }
