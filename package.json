@@ -48,7 +48,7 @@
     "docs:collect": "node scripts/documentation/collecter.mjs",
     "docs:build": "pnpm --silent docs:collect && astro build --root docs/site --config ../astro.config.mjs && cp -r docs/site/annexes docs/site/dist/annexes",
     "docs:dev": "pnpm --silent docs:collect && astro dev --root docs/site --config ../astro.config.mjs --port 4321",
-    "lint:adr": "bash ./scripts/lint-adr.sh",
+    "lint:adr": "bash ./scripts/lint-adr.sh && markdownlint-cli2 \"docs/decisions/*.md\"",
     "lint:knip": "knip",
     "lint:architecture": "pnpm --silent lint:imports && pnpm --silent lint:imports:wc && folderslint",
     "lint:imports": "depcruise src mdx-components.tsx next.config.ts next-sitemap.config.js playwright.config.ts postcss.config.mjs release.config.cjs tailwind.config.ts vite.config.wc.ts vite-plugin-file-replacement.ts vitest.config.mjs vitest.config.infra.mjs",

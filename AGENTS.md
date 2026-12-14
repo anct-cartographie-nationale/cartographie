@@ -74,7 +74,7 @@ pnpm docs:collect         # seulement son contenu
 - `src/libraries/` : bibliothèques techniques, sans feature
 - `src/configuration/` : branchement de Next.js et de la télémétrie
 - `src/env.client.ts`, `src/env.server.ts` : variables d'environnement, validées par Zod
-- `infrastructure/` : ressources Scaleway (Pulumi) et configuration de nginx
+- `infrastructure/` : ressources Scaleway (OpenTofu) et configuration de nginx
 - `docs/` : documentation ; `docs/site` est généré et ignoré par git
 
 ### Règles d'imports

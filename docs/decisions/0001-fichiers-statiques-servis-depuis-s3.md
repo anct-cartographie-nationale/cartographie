@@ -89,7 +89,7 @@ la demande et n'a pas d'API.
 ### Où trouver le détail
 
 - [Workflow de publication et de déploiement](../../.github/workflows/release.yml)
-- [Déclaration du bucket](../../infrastructure/src/resources/static.ts)
+- [Déclaration du bucket](../../infrastructure/static.tf)
 
 ### Références
 
