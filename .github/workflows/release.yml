@@ -164,3 +164,24 @@ jobs:
       contents: read
       deployments: write
     secrets: inherit
+
+  prune-registry:
+    name: Prune registry
+    needs: [build-production, deploy-production]
+    if: ${{ !cancelled() && needs.deploy-production.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: List old production tags and orphan preview images
+        env:
+          SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          IMAGE: ${{ needs.build-production.outputs.image }}
+        run: .github/scripts/elaguer-le-registre.sh "$IMAGE" | tee -a "$GITHUB_STEP_SUMMARY"

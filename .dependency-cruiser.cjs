@@ -102,8 +102,9 @@ const GLOBAL = [
   {
     name: 'pas-d-orphelin',
     severity: 'error',
-    comment: 'Un module de src/ est importé ou importe : sinon il ne sert plus',
-    from: { orphan: true, path: '^src/', pathNot: '[.]d[.]ts$' },
+    comment:
+      'Un module de src/ est importé ou importe : sinon il ne sert plus. Next.js charge les route.ts de src/app par convention',
+    from: { orphan: true, path: '^src/', pathNot: ['[.]d[.]ts$', '^src/app/.+/route[.]ts$'] },
     to: {}
   },
   {

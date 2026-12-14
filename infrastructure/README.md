@@ -55,6 +55,8 @@ L'état est dans le bucket `cartographie-nationale-terraform-state`, sous la cl�
 2. `infrastructure-plan.reusable.yml` planifie avec l'image déjà déployée : le plan ne montre que les changements d'infrastructure. S'il en contient, le déploiement attend une approbation dans l'environnement GitHub `infrastructure-approval` ;
 3. `deploy.reusable.yml` envoie les fichiers statiques dans le bucket, **avant** le conteneur : une nouvelle page ne doit jamais demander un fichier absent. Il planifie ensuite avec la nouvelle image, refuse un plan dangereux, applique le plan lu, puis attend que le conteneur réponde.
 
+Après un déploiement réussi, `.github/scripts/elaguer-le-registre.sh` liste les tags de l'image de production au-delà des 10 plus récents (hors `latest` et l'image déployée), et les images de preview dont aucune PR ouverte ne porte le label `preview`. Il ne supprime qu'avec l'option `--appliquer`.
+
 Sur une branche qui touche `infrastructure/`, le job `Infrastructure plan` de `ci.yml` publie le plan dans le résumé du run. Il ne prend pas le verrou, pour ne pas bloquer un déploiement.
 
 S'il manque une source de données dans Grafana, la resynchroniser : `POST https://api.scaleway.com/cockpit/v1/grafana/sync-data-sources`, avec l'en-tête `X-Auth-Token` et le corps `{"project_id": "..."}`.
