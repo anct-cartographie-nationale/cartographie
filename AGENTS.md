@@ -47,7 +47,8 @@ pnpm test:infra           # tests de nginx sur l'image Docker, après pnpm build
 pnpm code:check           # corrige le style avec Biome, et vérifie la configuration de nginx
 pnpm biome:ci             # vérifie le style, sans corriger
 pnpm tsc                  # types
-pnpm lint:architecture    # imports (dependency-cruiser) et arborescence (folderslint)
+pnpm lint:architecture    # imports (dependency-cruiser) et arborescence (alint)
+pnpm lint:structure       # arborescence et nommage seuls (alint, .alint.yml)
 pnpm lint:adr             # décisions d'architecture (mdbook-lint et markdownlint)
 pnpm lint:commit          # messages de commit depuis main
 pnpm lint:historique      # absence de commits de fusion
@@ -86,6 +87,10 @@ pnpm docs:collect         # seulement son contenu
 - le domaine d'une feature n'importe que lui-même, Zod et les bibliothèques ;
 - une bibliothèque n'importe que celles déclarées pour elle dans `.dependency-cruiser.cjs` ;
 - le web component n'importe pas `src/app`.
+
+### Règles d'arborescence
+
+`pnpm lint:structure` vérifie `.alint.yml` : dossiers admis, nommage, catégories rangées dans leur dossier, un test à côté de chaque source du domaine, une story à côté de chaque page de feature, de chaque courriel et de chaque composant de `src/libraries/ui`, une spécification par ability. L'existant qui n'y satisfait pas encore est listé en négation (`!chemin`) dans la règle concernée : qui ajoute le test, la story ou la spécification retire la ligne.
 
 ### Structure d'une feature
 
@@ -162,7 +167,7 @@ La logique est extraite dans des fonctions pures, et ce sont elles qui sont test
 
 - **Aucun commentaire** dans le code ni la configuration, sauf la version à côté d'une empreinte (`# v1.2.3`). Le raisonnement va dans le message de commit ou dans un ADR.
 - Textes en français, sans point médian.
-- Biome : guillemets simples, points-virgules, pas de virgule finale, 128 colonnes.
+- Biome : guillemets simples, points-virgules, pas de virgule finale, 128 colonnes. Accolades obligatoires, pas de ternaire imbriqué, complexité cognitive limitée à 15, pas d'`async` sans `await`. Pas d'export par défaut, sauf là où Next.js, React Email ou un outil l'exigent (overrides de `biome.json`).
 - TypeScript strict, avec `noUncheckedIndexedAccess` et `exactOptionalPropertyTypes`.
 
 ## Documentation

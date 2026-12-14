@@ -73,6 +73,10 @@ Analyse statiquement le code source et affiche les erreurs de style et de syntax
 
 Vérifie les imports entre les modules et l’arborescence de `src`.
 
+### `pnpm lint:structure`
+
+Vérifie seulement l’arborescence et le nommage des fichiers de `src`, avec [alint](https://alint.org/) et les règles de `.alint.yml`.
+
 ### `pnpm lint:adr`
 
 Vérifie le format des [décisions d’architecture](./docs/decisions/README.md).
@@ -124,6 +128,7 @@ L’architecture et les conventions de code sont décrites dans [AGENTS.md](./AG
 - [Husky](https://typicode.github.io/husky/#/) : exécute des scripts git automatiques
 - [Commitlint](https://github.com/conventional-changelog/commitlint): vérifie que les messages de commits respectent bien la spécification des [Commits Conventionnels](https://www.conventionalcommits.org/fr)
 - [Lint-staged](https://github.com/okonet/lint-staged): applique les linters aux fichiers stagés dans Git
+- [alint](https://alint.org/) : vérifie l’arborescence et le nommage des fichiers
 
 ### Intégration continue
 
