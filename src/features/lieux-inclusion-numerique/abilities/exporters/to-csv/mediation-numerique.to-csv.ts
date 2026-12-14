@@ -104,10 +104,8 @@ const toLieuMediationNumeriqueCsvLine =
 
 const notInSchemaLieuMediationNumerique = (field: string) => !(HEADERS as string[]).includes(field);
 
-const toObjectFields = (fields: string[], obj: Record<string, unknown>) => [...fields, ...Object.keys(obj)];
-
 const extraFieldsFor = (lieuxMediationNumerique: SchemaLieuMediationNumerique[]): string[] =>
-  Array.from(new Set(lieuxMediationNumerique.reduce(toObjectFields, []).filter(notInSchemaLieuMediationNumerique)));
+  Array.from(new Set(lieuxMediationNumerique.flatMap((lieu) => Object.keys(lieu)).filter(notInSchemaLieuMediationNumerique)));
 
 export function* mediationNumeriqueToCsvLines(lieuxMediationNumerique: SchemaLieuMediationNumerique[]): Generator<string> {
   const extraFields: string[] = extraFieldsFor(lieuxMediationNumerique);
