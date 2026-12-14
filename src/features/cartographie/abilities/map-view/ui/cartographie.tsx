@@ -7,8 +7,9 @@ import '@/libraries/map/maplibre-worker';
 import { Button, Loading } from '@arckit/daisyui/primitives';
 import { useTheme } from 'next-themes';
 import type { ReactNode } from 'react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { RiFullscreenExitLine, RiFullscreenLine, RiListUnordered, RiStackLine } from 'react-icons/ri';
+import { distinctUntilChanged, ReplaySubject } from 'rxjs';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
 import { type Departement, departementMatchingSlug, france, type Region, regionMatchingSlug } from '@/libraries/collectivites';
 import { inject } from '@/libraries/injection';
@@ -24,7 +25,7 @@ import {
 } from '@/libraries/map';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { usePathname, useSearchParams } from '@/libraries/nextjs/shim';
-import { Subscribe } from '@/libraries/reactivity/Subscribe';
+import { Subscribe, useTap } from '@/libraries/reactivity/Subscribe';
 import { DropdownControls } from '@/libraries/ui/map/dropdown-controls';
 import { InternalButtonLink } from '@/libraries/ui/primitives/internal-link';
 import { cn } from '@/libraries/utils';
@@ -44,6 +45,19 @@ export const saveMapLocation = (zoom: number, lng: number, lat: number) => {
 const publishBoundingBox = (target: ViewStateChangeEvent['target']) => {
   const lngLatBounds = target.getBounds();
   setBoundingBox([lngLatBounds.getWest(), lngLatBounds.getSouth(), lngLatBounds.getEast(), lngLatBounds.getNorth()]);
+};
+
+const publishMap = (map: ViewStateChangeEvent['target']) => {
+  addOverlay(map, Overlay.administrativeBoundaries);
+  setMap(map);
+  publishBoundingBox(map);
+};
+
+const usePublishMapOnceStyled = () => {
+  const styledMap$ = useMemo(() => new ReplaySubject<ViewStateChangeEvent['target']>(1), []);
+  const firstStyledMap$ = useMemo(() => styledMap$.pipe(distinctUntilChanged()), [styledMap$]);
+  useTap(firstStyledMap$, publishMap);
+  return (map: ViewStateChangeEvent['target']) => styledMap$.next(map);
 };
 
 const handleZoomEnd = ({ target }: ViewStateChangeEvent) => {
@@ -76,6 +90,7 @@ export const Cartographie = ({
   const savedLocation = useMapLocation();
 
   useAutourFromMapMoves();
+  const publishStyledMap = usePublishMapOnceStyled();
 
   if (defaultConfig == null) return null;
 
@@ -151,11 +166,7 @@ export const Cartographie = ({
             <MapLibre
               onZoomEnd={handleZoomEnd}
               onMoveEnd={handleMoveEnd}
-              onLoad={({ target: map }) => {
-                addOverlay(map, Overlay.administrativeBoundaries);
-                setMap(map);
-                publishBoundingBox(map);
-              }}
+              onStyleData={({ target }) => publishStyledMap(target)}
               initialViewState={{ ...config.localisation, zoom }}
               style={{ width: '100%', height: '100%' }}
               mapStyle={mapStyles.simple}
