@@ -45,6 +45,7 @@
     "test:interactions": "vitest run --config vitest.stories.config.ts --mode interactions $(grep -rl \"'interaction'\" src --include='*.stories.tsx')",
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build",
+    "test:storybook-publie": "playwright test --config playwright.storybook.config.ts",
     "test:mutation": "stryker run",
     "test:e2e": "playwright test",
     "test:e2e:coverage": "rm -rf coverage-e2e && COUVERTURE_V8=coverage-e2e/v8 playwright test",
