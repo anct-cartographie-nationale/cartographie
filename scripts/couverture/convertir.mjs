@@ -52,4 +52,5 @@ const carte = couvertures.reduce((acc, couverture) => {
 const contexte = createContext({ dir: dossierDuRapport, coverageMap: carte });
 
 create('lcovonly', { projectRoot: process.cwd() }).execute(contexte);
+create('json').execute(contexte);
 create('text-summary').execute(contexte);

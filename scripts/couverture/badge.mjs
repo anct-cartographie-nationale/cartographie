@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { makeBadge } from 'badge-maker';
 
-const { total } = JSON.parse(readFileSync('coverage/coverage-summary.json', 'utf8'));
+const { total } = JSON.parse(readFileSync('coverage-total/coverage-summary.json', 'utf8'));
 
 const COULEURS = [
   { seuil: 80, couleur: 'brightgreen' },
@@ -11,7 +11,10 @@ const COULEURS = [
 
 const { couleur } = COULEURS.find(({ seuil }) => total.lines.pct >= seuil);
 
-writeFileSync('coverage/badge.svg', makeBadge({ label: 'couverture', message: `${total.lines.pct} %`, color: couleur }));
+writeFileSync(
+  'coverage-total/rapport/badge.svg',
+  makeBadge({ label: 'couverture', message: `${total.lines.pct} %`, color: couleur })
+);
 
 const MESURES = [
   ['Lignes', total.lines],
@@ -21,7 +24,7 @@ const MESURES = [
 
 process.stdout.write(
   `${[
-    '## Couverture des tests unitaires',
+    '## Couverture des tests unitaires, d’acceptation et d’interaction',
     '',
     '| Mesure | Taux | Couvertes | Total |',
     '| --- | --- | --- | --- |',

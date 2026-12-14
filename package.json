@@ -53,6 +53,7 @@
     "biome:ci": "pnpm exec biome ci",
     "lint": "pnpm run \"/^(biome:ci|lint:knip|lint:architecture|lint:adr|lint:api)$/\"",
     "coverage:badge": "node scripts/couverture/badge.mjs",
+    "coverage:merge": "node scripts/couverture/fusionner.mjs",
     "coverage:cucumber": "node scripts/couverture/convertir.mjs coverage-cucumber/v8 coverage-cucumber",
     "docs:collect": "node scripts/documentation/collecter.mjs",
     "docs:build": "pnpm --silent docs:collect && astro build --root docs/site --config ../astro.config.mjs && cp -r docs/site/annexes docs/site/dist/annexes",

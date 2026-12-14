@@ -23,7 +23,7 @@ export default defineConfig({
     exclude: ['node_modules', '.next', '.stryker-tmp', 'e2e', 'infrastructure'],
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'html', 'lcovonly', 'json-summary'],
+      reporter: ['text', 'html', 'lcovonly', 'json-summary', 'json'],
       include: ['src/libraries/**/*.ts', 'src/features/**/*.ts'],
       exclude: ['**/*.spec.ts', '**/*.steps.ts', '**/*.cucumber.ts', '**/*.exemples.ts', '**/*.d.ts', '**/index.ts']
     }

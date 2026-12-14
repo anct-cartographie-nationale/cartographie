@@ -85,7 +85,7 @@ export default defineConfig(({ mode }) => {
         include: ['src/**/*.{ts,tsx}'],
         exclude: ['src/**/*.stories.tsx', 'src/**/*.spec.ts', 'src/**/*.d.ts', 'src/libraries/temoin/**', '.storybook/**'],
         excludeAfterRemap: true,
-        reporter: ['lcov', 'text-summary'],
+        reporter: ['lcov', 'json', 'text-summary'],
         reportsDirectory: depuisIci('./coverage-interactions')
       },
       reporters: interactions
