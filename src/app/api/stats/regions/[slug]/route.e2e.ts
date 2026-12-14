@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '@e2e';
 
 test.describe('Stats region by slug endpoint', () => {
   test('should return total lieux for a region', async ({ request }) => {

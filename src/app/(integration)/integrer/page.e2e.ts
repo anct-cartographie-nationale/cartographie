@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '@e2e';
 
 const fillEmailAndPickFinistere = async (page: Parameters<Parameters<typeof test>[2]>[0]['page']) => {
   await page.goto('/integrer');

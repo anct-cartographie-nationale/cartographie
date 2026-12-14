@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page, test } from '@e2e';
 
 const LANDERNEAU = '/autour?lat=48.450798&lng=-4.257626&adresse=59+rue+de+Brest+29800+Landerneau&commune=29103';
 

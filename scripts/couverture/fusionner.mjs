@@ -1,22 +1,29 @@
 import { readFileSync } from 'node:fs';
-import { matchesGlob, relative } from 'node:path';
+import { relative } from 'node:path';
 import { createCoverageMap } from '@vitest/istanbul-lib-coverage';
 import { create, createContext } from '@vitest/istanbul-lib-report';
-import { FICHIERS_COUVERTS, FICHIERS_EXCLUS, SEUILS } from './perimetre.mjs';
+import { estDansLePerimetre, SEUILS } from './perimetre.mjs';
 
 const RAPPORT = 'coverage-total';
 
-const estDansLePerimetre = (fichier) => {
-  const chemin = relative(process.cwd(), fichier);
-  return (
-    FICHIERS_COUVERTS.some((motif) => matchesGlob(chemin, motif)) &&
-    !FICHIERS_EXCLUS.some((motif) => matchesGlob(chemin, motif))
+const DOSSIER_DES_SOURCES = '/src/';
+
+const cheminDansLeDepot = (chemin) =>
+  chemin.includes(DOSSIER_DES_SOURCES)
+    ? chemin.slice(chemin.indexOf(DOSSIER_DES_SOURCES) + 1)
+    : relative(process.cwd(), chemin);
+
+const depuisLaRacine = (couvertures) =>
+  Object.fromEntries(
+    Object.values(couvertures).map((couverture) => {
+      const chemin = cheminDansLeDepot(couverture.path);
+      return [chemin, { ...couverture, path: chemin }];
+    })
   );
-};
 
 const fusion = process.argv
   .slice(2)
-  .map((fichier) => createCoverageMap(JSON.parse(readFileSync(fichier, 'utf8'))))
+  .map((fichier) => createCoverageMap(depuisLaRacine(JSON.parse(readFileSync(fichier, 'utf8')))))
   .reduce((acc, suite) => {
     acc.merge(suite);
     return acc;

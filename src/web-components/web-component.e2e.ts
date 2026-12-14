@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page, test } from '@e2e';
 
 const HOST_PAGE = 'http://localhost:5173/e2e.html';
 const DEPARTEMENT = '/ile-de-france/seine-et-marne';

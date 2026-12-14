@@ -24,7 +24,7 @@ const MESURES = [
 
 process.stdout.write(
   `${[
-    '## Couverture des tests unitaires, d’acceptation et d’interaction',
+    '## Couverture des tests unitaires, d’acceptation, d’interaction et de bout en bout',
     '',
     '| Mesure | Taux | Couvertes | Total |',
     '| --- | --- | --- | --- |',

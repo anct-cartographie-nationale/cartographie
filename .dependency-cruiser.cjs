@@ -180,9 +180,9 @@ const GLOBAL = [
   {
     name: 'test-de-bout-en-bout-isole',
     severity: 'error',
-    comment: "Un test de bout en bout n'importe que Playwright : il ne connaît de l'application que ses pages",
+    comment: "Un test de bout en bout n'importe que Playwright et ses fixtures : il ne connaît de l'application que ses pages",
     from: { path: '[.]e2e[.]ts$' },
-    to: { pathNot: 'node_modules/@playwright/test/' }
+    to: { pathNot: ['node_modules/@playwright/test/', '^playwright[.]fixtures[.]ts$'] }
   },
   {
     name: 'rien-hors-de-src',

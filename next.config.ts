@@ -2,8 +2,12 @@ import createMDX from '@next/mdx';
 import { withSentryConfig } from '@sentry/nextjs/config';
 import type { NextConfig } from 'next';
 
+const couverture = Boolean(process.env['COUVERTURE_V8']);
+
 const nextConfig: NextConfig = {
   output: 'standalone',
+  productionBrowserSourceMaps: couverture,
+  experimental: { turbopackMinify: !couverture, turbopackScopeHoisting: !couverture },
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
   basePath: process.env.NEXT_PUBLIC_BASE_PATH,
   assetPrefix: process.env.NEXT_ASSET_PREFIX,

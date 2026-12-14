@@ -37,6 +37,9 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@e2e": [
+        "./playwright.fixtures.ts"
       ]
     }
   },

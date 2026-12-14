@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '@e2e';
 
 test.describe('Mentions légales page', () => {
   test('should display the page with content', async ({ page }) => {
