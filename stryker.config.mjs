@@ -7,10 +7,11 @@ const codePurTeste = globSync(['src/**/domain/**/*.ts', 'src/**/presenter/**/*.t
   .filter((fichier) => existsSync(fichier.replace(/\.ts$/, '.spec.ts')))
   .sort();
 
+const fichiersModifies = process.env.MUTATION_FICHIERS?.split('\n').filter(Boolean);
+
 export default {
   plugins: ['@stryker-mutator/vitest-runner'],
   testRunner: 'vitest',
-  mutate: codePurTeste,
-  incremental: true,
+  mutate: fichiersModifies === undefined ? codePurTeste : codePurTeste.filter((fichier) => fichiersModifies.includes(fichier)),
   thresholds: { high: 90, low: 80, break: 88 }
 };
