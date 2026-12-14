@@ -37,4 +37,11 @@ describe('region', () => {
       region: 'guadeloupe'
     });
   });
+  it('should append empty departement and region to lieu with an unknown code insee', () => {
+    expect(appendCollectivites({ adresse: { code_insee: '00000' } })).toStrictEqual({
+      adresse: { code_insee: '00000' },
+      departement: '',
+      region: ''
+    });
+  });
 });

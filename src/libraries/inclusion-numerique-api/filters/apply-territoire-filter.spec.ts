@@ -57,4 +57,7 @@ describe('applyTerritoireFilter', () => {
     expect(result.or).toContain('adresse->>code_insee.like.77*');
     expect(result.or).toContain('adresse->>code_insee.like.78*');
   });
+  it('should return empty object when the region is unknown', () => {
+    expect(applyTerritoireFilter({ territoire_type: 'regions', territoires: ['99'] })).toStrictEqual({});
+  });
 });

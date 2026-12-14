@@ -156,4 +156,15 @@ describe('countFromHeaders', () => {
 
     expect(countFromHeaders(headers)).toBe(0);
   });
+  it('should ignore an undefined filter value', () => {
+    const options: FilterOptions<{ id: string }> = {
+      filter: { id: undefined }
+    };
+
+    expect(toQueryParams(options)).toStrictEqual('');
+  });
+
+  it('should join array options with a comma by default', () => {
+    expect(toQueryParams({ select: ['id', 'name'] })).toStrictEqual('select=id%2Cname');
+  });
 });

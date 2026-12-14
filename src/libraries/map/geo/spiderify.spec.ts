@@ -72,4 +72,9 @@ describe('spiderify offsets', () => {
 
     expect(reversedOffsets).toEqual(offsets);
   });
+  it('should not offset a point placed before a group of points sharing a position', () => {
+    const offsets = spiderifyOffsets([{ id: 'brest', position: BREST }, ...pointsAt(LANDERNEAU, 2)]);
+
+    expect(offsets.get('brest')).toEqual([0, 0]);
+  });
 });

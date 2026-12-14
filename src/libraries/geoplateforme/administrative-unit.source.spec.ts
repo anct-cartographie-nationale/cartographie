@@ -72,3 +72,15 @@ describe('featureToEpci', () => {
     ).toStrictEqual([]);
   });
 });
+
+describe('municipalityToCommune defaults', () => {
+  it('should default a missing population', () => {
+    expect(
+      municipalityToCommune({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [1, 2] },
+        properties: { citycode: '29019', name: 'Brest', context: '29, Finistère, Bretagne' }
+      }).population
+    ).toBe(0);
+  });
+});

@@ -132,3 +132,11 @@ describe('withoutAutourParams', () => {
     expect(withoutAutourParams(searchParams).toString()).toBe('services=b&page=2');
   });
 });
+
+describe('autourHref with geolocation', () => {
+  it('keeps the geolocation flag in the href', () => {
+    expect(autourHref({ lat: 48.45, lng: -4.25, geolocalise: '1' }, new URLSearchParams())).toBe(
+      '/autour?lat=48.45&lng=-4.25&geolocalise=1'
+    );
+  });
+});

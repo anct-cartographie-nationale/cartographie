@@ -23,4 +23,7 @@ describe('add nombre lieux', (): void => {
       { code: '03', departements: ['05', '06'], nombreLieux: 15 }
     ]);
   });
+  it('should count no lieu for a collectivite missing from the response', () => {
+    expect(addNombreLieux([])([{ code: '01' }])).toStrictEqual([{ code: '01', nombreLieux: 0 }]);
+  });
 });
