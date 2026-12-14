@@ -1,4 +1,4 @@
-import type { FilterOptions, OrderOptions, PaginateOptions, SelectOptions } from '@/libraries/api/options';
+import type { FilterOptions, OrderOptions, PaginateOptions, SelectOptions } from '@/libraries/api';
 
 export const LIEUX_ROUTE = 'carto' as const;
 

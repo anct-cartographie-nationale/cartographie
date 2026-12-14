@@ -1,7 +1,7 @@
 import { Badge, Card } from '@arckit/daisyui/primitives';
 import type { ReactNode } from 'react';
 import { RiMapPin2Line, RiPhoneLine } from 'react-icons/ri';
-import type { LieuListItem } from '@/libraries/inclusion-numerique-api';
+import type { LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { ConumLogo, FranceServicesLogo } from '@/libraries/ui/logos';
 import { LieuLogo } from '@/libraries/ui/logos/lieu.logo';
 import { cn } from '@/libraries/utils';

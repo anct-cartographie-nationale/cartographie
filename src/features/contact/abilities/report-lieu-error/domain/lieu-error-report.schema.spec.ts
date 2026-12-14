@@ -9,37 +9,38 @@ const report = {
   email: ''
 };
 
-const errorsOf = (input: unknown): string[] =>
-  lieuErrorReportSchema.safeParse(input).error?.issues.map(({ message }) => message) ?? [];
+const issuesOf = (input: unknown) => lieuErrorReportSchema.safeParse(input).error?.issues;
 
 describe('lieu error report schema', () => {
   it('should accept a report without precision nor email', () => {
-    expect(errorsOf(report)).toEqual([]);
+    expect(issuesOf(report)).toBeUndefined();
   });
 
   it('should accept a report with an email', () => {
-    expect(errorsOf({ ...report, email: 'jeanne@example.org' })).toEqual([]);
+    expect(issuesOf({ ...report, email: 'jeanne@example.org' })).toBeUndefined();
   });
 
   it('should refuse an invalid email', () => {
-    expect(errorsOf({ ...report, email: 'jeanne' })).toEqual(['Adresse e-mail invalide']);
+    expect(issuesOf({ ...report, email: 'jeanne' })).toMatchObject([{ message: 'Adresse e-mail invalide' }]);
   });
 
   it('should refuse a report without any wrong information', () => {
-    expect(errorsOf({ ...report, informations: [] })).toEqual(['Sélectionnez au moins une information inexacte']);
+    expect(issuesOf({ ...report, informations: [] })).toMatchObject([
+      { message: 'Sélectionnez au moins une information inexacte' }
+    ]);
   });
 
   it('should refuse an unknown information', () => {
-    expect(errorsOf({ ...report, informations: ['Inconnue'] })).toHaveLength(1);
+    expect(issuesOf({ ...report, informations: ['Inconnue'] })).toHaveLength(1);
   });
 
   it('should refuse a too long precision', () => {
-    expect(errorsOf({ ...report, precision: 'a'.repeat(5001) })).toEqual([
-      'La précision ne doit pas dépasser 5 000 caractères'
+    expect(issuesOf({ ...report, precision: 'a'.repeat(5001) })).toMatchObject([
+      { message: 'La précision ne doit pas dépasser 5 000 caractères' }
     ]);
   });
 
   it('should refuse a lieu url that is not a web page', () => {
-    expect(errorsOf({ ...report, lieuUrl: 'javascript:alert(1)' })).toHaveLength(1);
+    expect(issuesOf({ ...report, lieuUrl: 'javascript:alert(1)' })).toHaveLength(1);
   });
 });

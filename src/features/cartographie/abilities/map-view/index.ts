@@ -1,1 +1,1 @@
-export * from './ui';
+export { Cartographie, DepartementsPage, RegionsPage } from './ui';

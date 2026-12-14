@@ -1,4 +1,4 @@
-export * from './map-chunk';
-export * from './map-chunk-options';
-export * from './position-2d';
-export * from './spiderify';
+export { boundingBoxCenter, mapChunk, splitBondingBox } from './map-chunk';
+export { MAP_CHUNK_OPTIONS } from './map-chunk-options';
+export type { Position2D } from './position-2d';
+export { spiderifyOffsets } from './spiderify';

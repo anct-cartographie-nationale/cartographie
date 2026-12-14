@@ -1,508 +1,658 @@
-/** @type {import('dependency-cruiser').IConfiguration} */
+const { readdirSync, readFileSync } = require('node:fs');
 
-const FORBIDDEN_GLOBAL = [
+const donnees = (nom) => require(`./.dependency-cruiser/${nom}.json`);
+
+const {
+  'dev-dependencies-admises': DEV_DEPENDENCIES_ADMISES,
+  'hors-de-src-admis': HORS_DE_SRC_ADMIS,
+  'racine-du-depot-admise': RACINE_DU_DEPOT_ADMISE,
+  'racine-d-une-feature-admise': RACINE_D_UNE_FEATURE_ADMISE,
+  'serveur-admis-dans-un-client': SERVEUR_ADMIS_DANS_UN_CLIENT
+} = donnees('global');
+
+const { routes: ROUTES_ADMISES, 'server-actions': SERVER_ACTIONS_ADMISES } = donnees('app');
+
+const IMPORTS_ADMIS_DES_COUCHES = donnees('couches');
+
+const IMPORTS_ADMIS_DES_LIBRARIES = donnees('libraries');
+
+const IMPORTS_ADMIS_DE_LA_CONFIGURATION = donnees('configuration');
+
+const IMPORTS_ADMIS_DE_SHARED = donnees('shared');
+
+const IMPORTS_ADMIS_DES_WEB_COMPONENTS = donnees('web-components');
+
+const ENTREES_ADMISES = donnees('entrees');
+
+const CONFINEMENT = donnees('confinement');
+
+const FICHIER_DE_TEST = '[.](?:spec|e2e)[.]tsx?$';
+
+const MODULES_NODE_DEPRECIES = [
+  '^v8/tools/codemap$',
+  '^v8/tools/consarray$',
+  '^v8/tools/csvparser$',
+  '^v8/tools/logreader$',
+  '^v8/tools/profile_view$',
+  '^v8/tools/profile$',
+  '^v8/tools/SourceMap$',
+  '^v8/tools/splaytree$',
+  '^v8/tools/tickprocessor-driver$',
+  '^v8/tools/tickprocessor$',
+  '^node-inspect/lib/_inspect$',
+  '^node-inspect/lib/internal/inspect_client$',
+  '^node-inspect/lib/internal/inspect_repl$',
+  '^async_hooks$',
+  '^punycode$',
+  '^domain$',
+  '^constants$',
+  '^sys$',
+  '^_linklist$',
+  '^_stream_wrap$'
+];
+
+const cles = (table) => Object.keys(table);
+
+const litteral = (chemin) =>
+  chemin.replace(/[.()[\]$^+?*{}|\\]/g, (caractere) => (caractere === ']' ? '\\]' : `[${caractere}]`));
+
+const fichier = (chemin) => `^${litteral(`src/${chemin}`)}$`;
+
+const dossier = (chemin) => `^${litteral(`src/${chemin}`)}/`;
+
+const emplacement = (chemin) => (/[.][a-z]+$/.test(chemin) ? fichier(chemin) : dossier(chemin));
+
+const cible = (nom) =>
+  nom.startsWith('node:')
+    ? `^(?:node:)?${nom.slice(5)}$`
+    : nom === 'package.json'
+      ? '^package[.]json$'
+      : /^(?:app|libraries|configuration|features|shared|web-components|styles|content)\/|^env[.]/.test(nom)
+        ? emplacement(nom)
+        : `node_modules/${nom}/`;
+
+const parModule = (table) =>
+  Object.fromEntries(
+    Object.entries(
+      Object.groupBy(
+        Object.entries(table).flatMap(([cibleAdmise, modules]) => modules.map((module) => ({ module, cibleAdmise }))),
+        ({ module }) => module
+      )
+    ).map(([module, lignes]) => [module, lignes.map(({ cibleAdmise }) => cibleAdmise)])
+  );
+
+const OUTILS_DE_TEST = ['vitest'].map(cible);
+
+const exceptions = (nom, table, regle) =>
+  Object.entries(table).map(([de, admis]) => ({
+    name: `${nom} (${de})`,
+    severity: 'error',
+    comment: `Exception de ${nom} : ce fichier n'importe en plus que ${admis.join(', ')}`,
+    ...regle(de, admis)
+  }));
+
+const GLOBAL = [
   {
-    name: 'no-circular',
-    severity: 'warn',
-    comment:
-      'This dependency is part of a circular relationship. You might want to revise ' +
-      'your solution (i.e. use dependency inversion, make sure the modules have a single responsibility) ',
+    name: 'pas-de-cycle',
+    severity: 'error',
+    comment: 'Aucun cycle, imports de type compris : un module ne dépend pas, même indirectement, de ce qui dépend de lui',
     from: {},
-    to: {
-      circular: true
-    }
+    to: { circular: true }
   },
   {
-    name: 'no-orphans',
-    comment:
-      "This is an orphan module - it's likely not used (anymore?). Either use it or " +
-      "remove it. If it's logical this module is an orphan (i.e. it's a config file), " +
-      'add an exception for it in your dependency-cruiser configuration. By default ' +
-      'this rule does not scrutinize dot-files (e.g. .eslintrc.js), TypeScript declaration ' +
-      'files (.d.ts), tsconfig.json and some of the babel and webpack configs.',
-    severity: 'warn',
-    from: {
-      orphan: true,
-      pathNot: [
-        '(^|/)[.][^/]+[.](?:js|cjs|mjs|ts|cts|mts|json)$', // dot files
-        '[.]d[.]ts$', // TypeScript declaration files
-        '(^|/)tsconfig[.]json$', // TypeScript config
-        '(^|/)(?:babel|webpack|vite)[.]config[.](?:js|cjs|mjs|ts|cts|mts|json)$', // other configs
-        '@[^/]+/default[.]tsx$', // Next.js parallel routes default files
-        '[.]wc[.]tsx?$', // Web Components variants
-        '^src/app/api/.*route[.]ts$' // Next.js API routes
-      ]
-    },
+    name: 'pas-d-orphelin',
+    severity: 'error',
+    comment: 'Un module de src/ est importé ou importe : sinon il ne sert plus',
+    from: { orphan: true, path: '^src/', pathNot: '[.]d[.]ts$' },
     to: {}
   },
   {
-    name: 'no-deprecated-core',
-    comment:
-      'A module depends on a node core module that has been deprecated. Find an alternative - these are ' +
-      "bound to exist - node doesn't deprecate lightly.",
-    severity: 'warn',
-    from: {},
-    to: {
-      dependencyTypes: ['core'],
-      path: [
-        '^v8/tools/codemap$',
-        '^v8/tools/consarray$',
-        '^v8/tools/csvparser$',
-        '^v8/tools/logreader$',
-        '^v8/tools/profile_view$',
-        '^v8/tools/profile$',
-        '^v8/tools/SourceMap$',
-        '^v8/tools/splaytree$',
-        '^v8/tools/tickprocessor-driver$',
-        '^v8/tools/tickprocessor$',
-        '^node-inspect/lib/_inspect$',
-        '^node-inspect/lib/internal/inspect_client$',
-        '^node-inspect/lib/internal/inspect_repl$',
-        '^async_hooks$',
-        '^punycode$',
-        '^domain$',
-        '^constants$',
-        '^sys$',
-        '^_linklist$',
-        '^_stream_wrap$'
-      ]
-    }
-  },
-  {
-    name: 'not-to-deprecated',
-    comment:
-      'This module uses a (version of an) npm module that has been deprecated. Either upgrade to a later ' +
-      'version of that module, or find an alternative. Deprecated modules are a security risk.',
-    severity: 'warn',
-    from: {},
-    to: {
-      dependencyTypes: ['deprecated']
-    }
-  },
-  {
-    name: 'no-non-package-json',
+    name: 'import-resolu',
     severity: 'error',
-    comment:
-      "This module depends on an npm package that isn't in the 'dependencies' section of your package.json. " +
-      "That's problematic as the package either (1) won't be available on live (2 - worse) will be " +
-      'available on live with an non-guaranteed version. Fix it by adding the package to the dependencies ' +
-      'in your package.json.',
+    comment: 'Tout import se résout vers un fichier ou un paquet existant',
     from: {},
-    to: {
-      dependencyTypes: ['npm-no-pkg', 'npm-unknown']
-    }
+    to: { couldNotResolve: true }
   },
   {
-    name: 'not-to-unresolvable',
-    comment:
-      "This module depends on a module that cannot be found ('resolved to disk'). If it's an npm " +
-      'module: add it to your package.json. In all other cases you likely already know what to do.',
+    name: 'paquet-declare',
     severity: 'error',
+    comment: 'Un paquet importé est déclaré dans package.json',
     from: {},
-    to: {
-      couldNotResolve: true
-    }
+    to: { dependencyTypes: ['npm-no-pkg', 'npm-unknown'] }
   },
   {
-    name: 'no-duplicate-dep-types',
-    comment:
-      "Likely this module depends on an external ('npm') package that occurs more than once " +
-      'in your package.json i.e. bot as a devDependencies and in dependencies. This will cause ' +
-      'maintenance problems later on.',
-    severity: 'warn',
-    from: {},
-    to: {
-      moreThanOneDependencyType: true,
-      dependencyTypesNot: ['type-only']
-    }
-  },
-  {
-    name: 'not-to-spec',
-    comment:
-      'This module depends on a spec (test) file. The sole responsibility of a spec file is to test code. ' +
-      "If there's something in a spec that's of use to other modules, it doesn't have that single " +
-      'responsibility anymore. Factor it out into (e.g.) a separate utility/ helper or a mock.',
+    name: 'paquet-declare-une-seule-fois',
     severity: 'error',
+    comment: "Un paquet n'est déclaré que dans une section de package.json",
     from: {},
-    to: {
-      path: '[.](?:spec|test|e2e|feature|stories)[.](?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$'
-    }
+    to: { moreThanOneDependencyType: true, dependencyTypesNot: ['type-only'] }
   },
   {
-    name: 'not-to-dev-dep',
+    name: 'paquet-non-deprecie',
     severity: 'error',
-    comment:
-      "This module depends on an npm package from the 'devDependencies' section of your " +
-      'package.json. It looks like something that ships to production, though. To prevent problems ' +
-      "with npm packages that aren't there on production declare it (only!) in the 'dependencies'" +
-      'section of your package.json. If this module is development only - add it to the ' +
-      'from.pathNot re of the not-to-dev-dep rule in the dependency-cruiser configuration',
-    from: {
-      path: '^(src)',
-      pathNot: ['[.](?:spec|test|e2e|feature|stories)[.](?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$']
-    },
-    to: {
-      dependencyTypes: ['npm-dev'],
-      dependencyTypesNot: ['type-only'],
-      pathNot: ['node_modules/@types/']
-    }
-  }
+    comment: 'Aucun paquet déprécié',
+    from: {},
+    to: { dependencyTypes: ['deprecated'] }
+  },
+  {
+    name: 'module-node-non-deprecie',
+    severity: 'error',
+    comment: 'Aucun module de Node déprécié',
+    from: {},
+    to: { dependencyTypes: ['core'], path: MODULES_NODE_DEPRECIES }
+  },
+  {
+    name: 'pas-de-dev-dependency-en-production',
+    severity: 'error',
+    comment: "Le code de production n'importe aucune devDependency : elle n'est pas installée en production",
+    from: { path: '^src/', pathNot: [FICHIER_DE_TEST, ...cles(DEV_DEPENDENCIES_ADMISES)] },
+    to: { dependencyTypes: ['npm-dev'] }
+  },
+  ...exceptions('pas-de-dev-dependency-en-production', DEV_DEPENDENCIES_ADMISES, (de, admis) => ({
+    from: { path: de },
+    to: { dependencyTypes: ['npm-dev'], pathNot: admis }
+  })),
+  {
+    name: 'pas-d-import-d-un-test',
+    severity: 'error',
+    comment: "Aucun fichier n'importe un test",
+    from: {},
+    to: { path: FICHIER_DE_TEST }
+  },
+  {
+    name: 'test-de-bout-en-bout-isole',
+    severity: 'error',
+    comment: "Un test de bout en bout n'importe que Playwright : il ne connaît de l'application que ses pages",
+    from: { path: '[.]e2e[.]ts$' },
+    to: { pathNot: 'node_modules/@playwright/test/' }
+  },
+  {
+    name: 'rien-hors-de-src',
+    severity: 'error',
+    comment: "Le code de src/ n'importe rien hors de src/, sauf des paquets",
+    from: { path: '^src/', pathNot: cles(HORS_DE_SRC_ADMIS) },
+    to: { pathNot: ['^src/', '^node_modules/'], dependencyTypesNot: ['core'] }
+  },
+  ...exceptions('rien-hors-de-src', HORS_DE_SRC_ADMIS, (de, admis) => ({
+    from: { path: de },
+    to: { pathNot: ['^src/', '^node_modules/', ...admis], dependencyTypesNot: ['core'] }
+  })),
+  {
+    name: 'racine-du-depot',
+    severity: 'error',
+    comment: "Les fichiers de configuration des outils n'importent que des paquets",
+    from: { pathNot: ['^src/', ...cles(RACINE_DU_DEPOT_ADMISE)] },
+    to: { pathNot: '^node_modules/', dependencyTypesNot: ['core'] }
+  },
+  ...exceptions('racine-du-depot', RACINE_DU_DEPOT_ADMISE, (de, admis) => ({
+    from: { path: de },
+    to: { pathNot: ['^node_modules/', ...admis], dependencyTypesNot: ['core'] }
+  }))
 ];
 
-const FORBIDDEN_APP = [
-  {
-    name: 'no-interdependencies-in-app',
-    comment:
-      'Each file inside the `src/app` folder represents a primary entry point, such as a page or an API route. ' +
-      'These entry points must remain isolated from one another. The only allowed dependencies are `src/features`, ' +
-      'which host business capabilities, `src/libraries` for shared technical utilities, `src/configuration` for ' +
-      'framework wiring, `src/external-api` for API clients, and global styles.',
-    severity: 'error',
-    from: {
-      path: ['^src/app']
+const IMPORTS_D_UNE_ROUTE = [
+  '^src/features/[^/]+/index[.]ts$',
+  '^src/features/[^/]+/middlewares/',
+  '^src/features/[^/]+/(?:domain|injection)/',
+  '^src/features/[^/]+/abilities/[^/]+/(?:domain|query|implementations|injection)/',
+  '^src/app/_actions/',
+  '^src/configuration/nextjs/index[.]ts$',
+  '^src/configuration/telemetry/[^/]+/(?:index|server)[.]ts$',
+  '^src/libraries/nextjs/',
+  ...['next', 'react', '@arckit/nextjs'].map(cible)
+];
+
+const IMPORTS_D_UNE_SERVER_ACTION = [
+  '^src/features/[^/]+/domain/',
+  '^src/features/[^/]+/abilities/[^/]+/(?:domain|implementations)/',
+  '^src/configuration/telemetry/[^/]+/server[.]ts$',
+  cible('@arckit/nextjs')
+];
+
+const zoneDeFichiers = ({ regle, nom, path, pathNot, socle, table }) => {
+  const admis = parModule(table);
+  return [
+    {
+      name: regle,
+      severity: 'error',
+      comment: `${nom} n'importe que ce que sa règle admet ; le reste est une ligne de sa table d'imports admis`,
+      from: { path, pathNot: [FICHIER_DE_TEST, ...pathNot, ...cles(admis).map(fichier)] },
+      to: { pathNot: socle }
     },
-    to: {
+    ...Object.entries(admis).map(([module, noms]) => ({
+      name: `${regle} (${module})`,
+      severity: 'error',
+      comment: `Exception : ce fichier importe en plus ${noms.join(', ')}`,
+      from: { path: fichier(module) },
+      to: { pathNot: [...socle, ...noms.map(cible)] }
+    }))
+  ];
+};
+
+const APP = [
+  ...zoneDeFichiers({
+    regle: 'imports-d-une-route',
+    nom: 'Une route compose : elle',
+    path: ['^src/app/', '^src/instrumentation(?:-client)?[.]ts$', '^src/proxy[.]ts$'],
+    pathNot: ['^src/app/_actions/'],
+    socle: IMPORTS_D_UNE_ROUTE,
+    table: ROUTES_ADMISES
+  }),
+  ...zoneDeFichiers({
+    regle: 'imports-d-une-server-action',
+    nom: 'Une server action compose : elle',
+    path: '^src/app/_actions/',
+    pathNot: [],
+    socle: IMPORTS_D_UNE_SERVER_ACTION,
+    table: SERVER_ACTIONS_ADMISES
+  })
+];
+
+const FEATURES = [
+  {
+    name: 'feature-sans-app',
+    severity: 'error',
+    comment: "Une feature n'importe ni app/ ni les web components : ce sont les points d'entrée qui l'importent",
+    from: { path: '^src/features/' },
+    to: { path: '^src/(?:app|web-components)/' }
+  },
+  {
+    name: 'feature-isolee',
+    severity: 'error',
+    comment: "Une feature n'importe aucune autre feature : seuls les points d'entrée composent plusieurs features",
+    from: { path: '^src/features/([^/]+)/' },
+    to: { path: '^src/features/', pathNot: '^src/features/$1/' }
+  },
+  {
+    name: 'ability-isolee',
+    severity: 'error',
+    comment: "Une ability n'importe aucune autre ability",
+    from: { path: '^src/features/([^/]+)/abilities/([^/]+)/' },
+    to: { path: '^src/features/$1/abilities/', pathNot: '^src/features/$1/abilities/$2/' }
+  },
+  {
+    name: 'racine-d-une-feature-sans-ses-abilities',
+    severity: 'error',
+    comment: "La racine d'une feature n'importe pas ses abilities ; seule son entrée index.ts les réexporte",
+    from: {
+      path: '^src/features/([^/]+)/',
       pathNot: [
-        'node_modules',
-        '^src/libraries',
-        '^src/configuration',
-        '^src/features',
-        '^src/shared',
-        '^src/external-api',
-        '^src/styles',
-        '^src/content',
-        '^src/app/\\(main\\)/metadata[.]ts$',
-        'client[.]layout[.]tsx$',
-        '^src/env[.]',
-        '^src/app/_actions',
-        '^path$',
-        '^fs$'
+        '^src/features/[^/]+/abilities/',
+        '^src/features/[^/]+/index[.]ts$',
+        ...cles(RACINE_D_UNE_FEATURE_ADMISE).map(fichier)
       ]
-    }
+    },
+    to: { path: '^src/features/$1/abilities/' }
+  },
+  ...exceptions('racine-d-une-feature-sans-ses-abilities', RACINE_D_UNE_FEATURE_ADMISE, (de, admis) => ({
+    from: { path: fichier(de) },
+    to: { path: '^src/features/[^/]+/abilities/', pathNot: admis.map(cible) }
+  })),
+  {
+    name: 'feature-sans-son-entree',
+    severity: 'error',
+    comment: "Un module d'une feature n'importe pas l'entrée de sa feature : il importe ses voisins",
+    from: { path: '^src/features/([^/]+)/.+/' },
+    to: { path: '^src/features/$1/index[.]ts$' }
+  },
+  {
+    name: 'entree-d-une-feature',
+    severity: 'error',
+    comment: "L'entrée d'une feature ne fait que réexporter ses abilities et ses clés",
+    from: { path: '^src/features/([^/]+)/index[.]ts$' },
+    to: { pathNot: '^src/features/$1/(?:abilities|injection)/' }
+  },
+  {
+    name: 'entree-d-une-ability',
+    severity: 'error',
+    comment: "L'entrée d'une ability ne fait que réexporter ses modules",
+    from: { path: '^src/features/([^/]+)/abilities/([^/]+)/index[.]ts$' },
+    to: { pathNot: '^src/features/$1/abilities/$2/' }
   }
 ];
 
-const FORBIDDEN_FEATURES = {
-  GLOBAL: [
-    {
-      name: 'no-app-dependencies-in-features',
-      comment:
-        'Features represent self-contained, business-oriented capabilities. They must never depend on application code. ' +
-        'The `src/app` folder defines framework-specific entry points, while `src/features` hosts the autonomous business capabilities.',
-      severity: 'error',
-      from: {
-        path: ['^src/features']
-      },
-      to: {
-        path: ['^src/app']
-      }
-    },
-    {
-      name: 'no-interdependencies-between-features',
-      comment:
-        'Features must never depend on other features. Each feature under `src/features` encapsulates its own domain, ' +
-        'abilities, and supporting implementations, forming a fully autonomous unit of business capability.',
-      severity: 'error',
-      from: { path: '^src/features/([^/]+)/' },
-      to: { path: '^src/features', pathNot: '^src/features/$1' }
-    }
+const SOCLES_DES_COUCHES = {
+  domain: ['zod'],
+  query: ['rxjs', 'libraries/inclusion-numerique-api', 'libraries/lieux-cache'],
+  presenter: [],
+  injection: ['piqure', '@arckit/nextjs'],
+  implementations: ['react-email', 'libraries/email', 'libraries/react-email', 'env.server.ts'],
+  middlewares: ['next', '@arckit/nextjs', 'libraries/collectivites', 'libraries/nextjs'],
+  ui: [
+    'react',
+    'react-icons',
+    '@arckit/daisyui',
+    'configuration/telemetry',
+    'libraries/injection',
+    'libraries/nextjs',
+    'libraries/reactivity',
+    'libraries/ui',
+    'libraries/utils',
+    'shared/hooks',
+    'shared/injection',
+    'shared/ui'
   ],
-  ABILITIES: [
-    {
-      name: 'no-interdependencies-between-abilities',
-      comment:
-        'An ability represents a distinct, self-contained business behavior within a feature. ' +
-        'Abilities must never depend on other abilities within the same feature, except for shared UI components.',
-      severity: 'error',
-      from: { path: 'src/features/([^/]+)/abilities/([^/]+)/' },
-      to: {
-        path: 'src/features/$1/abilities/',
-        pathNot: ['src/features/$1/abilities/$2', 'src/features/$1/abilities/[^/]+/ui']
-      }
-    },
-    {
-      name: 'no-dependencies-between-ability-operations',
-      comment:
-        'Queries represent read operations of an ability. Each query must remain fully isolated. ' +
-        'They can only depend on the feature domain, shared implementations, libraries, and their own validation schemas.',
-      severity: 'error',
-      from: {
-        path: ['^src/features/([^/]+)/abilities/([^/]+)/query/'],
-        pathNot: '[.](?:spec|test|e2e|feature|stories)[.](?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$'
-      },
-      to: {
-        pathNot: [
-          '^src/features/$1/[^/]+[.]ts$',
-          '^src/features/$1/domain',
-          '^src/features/$1/keys',
-          '^src/features/$1/injection',
-          '^src/features/$1/implementations',
-          '^src/features/$1/abilities/$2/query/',
-          '^src/features/$1/abilities/$2/implementations/',
-          '^src/libraries/',
-          '^src/shared/',
-          '^src/external-api/',
-          '^node_modules/'
-        ]
-      }
-    },
-    {
-      name: 'no-external-dependencies-in-ability-shared',
-      comment:
-        'Shared UI components within an ability can be imported by other abilities in the same feature, ' +
-        'but they can only depend on their own ability, the feature domain, feature-level UI components, and shared libraries.',
-      severity: 'error',
-      from: {
-        path: ['^src/features/([^/]+)/abilities/([^/]+)/ui/shared'],
-        pathNot: '[.](?:spec|test|e2e|feature|stories)[.](?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$'
-      },
-      to: {
-        pathNot: [
-          '^src/features/$1/abilities/$2/',
-          '^src/features/$1/domain',
-          '^src/features/$1/ui',
-          '^src/libraries/',
-          '^node_modules/'
-        ]
-      }
-    },
-    {
-      name: 'no-external-dependencies-in-ability-ui',
-      comment:
-        "UI for an ability can depend on its own components, the feature's domain, shared libraries, " +
-        'and shared UI components from other abilities within the same feature.',
-      severity: 'error',
-      from: {
-        path: ['^src/features/([^/]+)/abilities/([^/]+)/ui'],
-        pathNot: [
-          '[.](?:spec|test|e2e|feature|stories)[.](?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$',
-          '^src/features/[^/]+/abilities/[^/]+/ui/shared'
-        ]
-      },
-      to: {
-        pathNot: [
-          '^src/features/$1/abilities/$2/ui',
-          '^src/features/$1/abilities/$2/query',
-          '^src/features/$1/abilities/$2/presenter',
-          '^src/features/$1/abilities/$2/domain',
-          '^src/features/$1/abilities/$2/.+[.]key[.]ts$',
-          '^src/features/$1/domain',
-          '^src/features/$1/injection',
-          '^src/features/$1/ui',
-          '^src/configuration/',
-          '^src/libraries/',
-          '^src/shared/',
-          '^src/external-api/',
-          '^node_modules/',
-          '^src/features/$1/abilities/[^/]+/ui'
-        ]
-      }
-    }
-  ],
-  DOMAIN: [
-    {
-      name: 'no-dependencies-in-domain',
-      comment:
-        'Domain code represents the core business concepts and rules of a feature. It is the pure model of the problem ' +
-        'the feature solves. Domain code must be pure, fully self-contained and can only depend on itself or Zod for validation.',
-      severity: 'error',
-      from: {
-        path: ['^src/features/([^/]+)/domain'],
-        pathNot: '[.](?:spec|test|e2e|feature|stories)[.](?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$'
-      },
-      to: {
-        pathNot: ['node_modules/.*zod', '^src/features/$1/domain', '^src/libraries/']
-      }
-    }
-  ],
-  IMPLEMENTATIONS: [
-    {
-      name: 'no-other-dependencies-than-domain-in-feature-implementations',
-      comment:
-        "Feature implementations provide concrete realizations of secondary adapters. They can only depend on the feature's domain, " +
-        'npm packages, and external-api clients.',
-      severity: 'error',
-      from: {
-        path: '^src/features/([^/]+)/implementations/',
-        pathNot: 'index[.](?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$'
-      },
-      to: {
-        pathNot: [
-          '^src/features/$1/domain',
-          '^src/external-api/',
-          '^src/libraries/',
-          '^src/env[.]',
-          '^node_modules/'
-        ]
-      }
-    }
-  ],
-  KEYS: [
-    {
-      name: 'no-other-dependencies-than-domain-in-feature-keys',
-      comment:
-        "Keys act as isolated pivots between a feature's domain contracts and their concrete implementations. " +
-        "They serve as a dedicated layer for dependency inversion. Code under `src/features/<feature>/keys` can only depend on the feature's domain or piqure.",
-      severity: 'error',
-      from: {
-        path: '^src/features/([^/]+)/keys',
-        pathNot: 'index[.](?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$'
-      },
-      to: {
-        pathNot: ['^src/features/$1/domain', '^src/libraries/injection']
-      }
-    }
-  ]
+  racine: []
 };
 
-// Define allowed library dependencies graph
-// Each library can only depend on libraries explicitly listed here
-const LIBRARY_DEPENDENCIES = {
-  ui: ['utils', 'injection', 'nextjs'],
-  form: ['ui', 'utils'],
-  reactivity: [],
-  api: [],
-  injection: [],
-  analytics: ['injection'],
-  nextjs: ['injection'],
-  'inclusion-numerique-api': ['api', 'utils', 'collectivites', 'geoplateforme', 'injection'],
-  'lieux-cache': ['inclusion-numerique-api', 'collectivites', 'nextjs'],
-  collectivites: [],
-  map: [],
-  geoplateforme: [],
-  'react-email': [],
-  email: []
+const COUCHES = cles(SOCLES_DES_COUCHES).filter((couche) => couche !== 'racine');
+
+const COUCHES_PAR_NIVEAU = {
+  feature: ['domain', 'injection', 'middlewares'],
+  ability: COUCHES.filter((couche) => couche !== 'middlewares')
 };
 
-// Generate interdependency rules for each library
-const generateLibraryInterdependencyRules = () => {
-  return Object.entries(LIBRARY_DEPENDENCIES).map(([lib, allowedDeps]) => ({
-    name: `library-${lib}-allowed-deps`,
-    comment: `Library '${lib}' can only depend on: ${allowedDeps.join(', ') || 'nothing'}`,
+const VOISINES = {
+  domain: ['domain'],
+  query: ['domain', 'injection', 'query'],
+  presenter: ['domain', 'presenter'],
+  injection: ['domain', 'injection'],
+  implementations: ['domain', 'implementations'],
+  middlewares: ['domain', 'middlewares'],
+  ui: ['domain', 'injection', 'presenter', 'query', 'ui'],
+  racine: ['domain', 'injection']
+};
+
+const racineDe = ({ feature, ability }) =>
+  ability ? `^src/features/${feature}/abilities/${ability}/` : `^src/features/${feature}/`;
+
+const admisDans = ({ feature, ability, couche }, supplementaires) => [
+  ...[racineDe({ feature }), ...(ability ? [racineDe({ feature, ability })] : [])].map(
+    (racine) => `${racine}(?:${VOISINES[couche].join('|')})/`
+  ),
+  ...(couche === 'racine' ? [racineDe({ feature, ability })] : []),
+  ...[...SOCLES_DES_COUCHES[couche], ...supplementaires].map(cible),
+  ...OUTILS_DE_TEST
+];
+
+const depuisLaCouche = (racine, couche) =>
+  couche === 'racine'
+    ? { path: racine, pathNot: [`${racine}(?:${COUCHES.join('|')})/`, `${racine}index[.]ts$`] }
+    : { path: `${racine}${couche}/`, pathNot: [] };
+
+const DOSSIERS_ADMIS = parModule(IMPORTS_ADMIS_DES_COUCHES);
+
+const emplacementDuDossier = (chemin) => {
+  const [, feature, ability, couche] = chemin.match(/^([^/]+)(?:\/abilities\/([^/]+))?(?:\/([^/]+))?$/);
+  return { feature, ability, couche: couche ?? 'racine' };
+};
+
+const FEATURE_CAPTUREE = { feature: '([^/]+)' };
+
+const ABILITY_CAPTUREE = { feature: '([^/]+)', ability: '([^/]+)' };
+
+const DEPUIS_LES_DOSSIERS_ADMIS = cles(DOSSIERS_ADMIS).map((chemin) => ({
+  chemin,
+  depuis: depuisLaCouche(racineDe(emplacementDuDossier(chemin)), emplacementDuDossier(chemin).couche)
+}));
+
+const horsDesDossiersAdmis = (couche) =>
+  DEPUIS_LES_DOSSIERS_ADMIS.filter(({ chemin }) => emplacementDuDossier(chemin).couche === couche).map(
+    ({ depuis }) => depuis.path
+  );
+
+const regleDeCouche = (niveau, capturee, referencee) => (couche) => {
+  const { path, pathNot } = depuisLaCouche(racineDe(capturee), couche);
+  return {
+    name: `couche-${couche}-d-une-${niveau}`,
     severity: 'error',
-    from: { path: `^src/libraries/${lib}/` },
-    to: {
-      path: '^src/libraries/',
-      pathNot: [`^src/libraries/${lib}/`, ...allowedDeps.map((dep) => `^src/libraries/${dep}/`)]
-    }
-  }));
+    comment: `Ce que la couche ${couche} d'une ${niveau} peut importer : ses couches voisines, son socle, et les lignes de sa table`,
+    from: {
+      path,
+      pathNot: [
+        ...pathNot,
+        ...horsDesDossiersAdmis(couche),
+        ...(niveau === 'feature' ? ['^src/features/[^/]+/abilities/'] : [])
+      ]
+    },
+    to: { pathNot: admisDans({ ...referencee, couche }, []) }
+  };
 };
 
-// Generate rule for libraries without declared dependencies
-const generateStrictLibraryRule = () => ({
-  name: 'no-undeclared-library-interdependencies',
-  comment:
-    'Libraries without declared dependencies cannot depend on other libraries. Add to LIBRARY_DEPENDENCIES if needed.',
-  severity: 'error',
-  from: {
-    path: '^src/libraries/([^/]+)/',
-    pathNot: Object.keys(LIBRARY_DEPENDENCIES).map((lib) => `^src/libraries/${lib}/`)
+const COUCHES_REGLES = [
+  ...COUCHES_PAR_NIVEAU.feature.map(regleDeCouche('feature', FEATURE_CAPTUREE, { feature: '$1' })),
+  ...[...COUCHES_PAR_NIVEAU.ability, 'racine'].map(
+    regleDeCouche('ability', ABILITY_CAPTUREE, { feature: '$1', ability: '$2' })
+  ),
+  {
+    name: 'couche-connue',
+    severity: 'error',
+    comment: "La racine d'une feature ne contient que son entrée, ses abilities, son domaine, ses clés et ses middlewares",
+    from: {
+      path: '^src/features/([^/]+)/',
+      pathNot: `^src/features/[^/]+/(?:abilities|index[.]ts$|${COUCHES_PAR_NIVEAU.feature.join('|')})`
+    },
+    to: {}
   },
-  to: {
-    path: '^src/libraries/',
-    pathNot: ['^src/libraries/$1/']
+  ...DEPUIS_LES_DOSSIERS_ADMIS.map(({ chemin, depuis }) => ({
+    name: `couches (${chemin})`,
+    severity: 'error',
+    comment: `Exception des couches : ${chemin} importe en plus ${DOSSIERS_ADMIS[chemin].join(', ')}`,
+    from: depuis,
+    to: { pathNot: admisDans(emplacementDuDossier(chemin), DOSSIERS_ADMIS[chemin]) }
+  })),
+  {
+    name: 'ui-sans-jsx-sans-composant',
+    severity: 'error',
+    comment: "Un fichier de l'UI sans JSX, hors entrée, n'importe aucun composant",
+    from: { path: '^src/features/.+/ui/.+[.]ts$', pathNot: '/index[.]ts$' },
+    to: { path: '^src/features/.+/ui/.+[.]tsx$' }
   }
+];
+
+const sousDossiers = (racine) =>
+  readdirSync(racine, { withFileTypes: true })
+    .filter((entree) => entree.isDirectory())
+    .map((entree) => entree.name);
+
+const zoneDeModules = ({ racine, nom, regles, entrees, interdits, table }) => {
+  const admis = parModule(table);
+  const admisDansLeModule = (module, supplementaires) => [
+    `^src/${racine}/${module}/`,
+    ...OUTILS_DE_TEST,
+    ...supplementaires.map(cible)
+  ];
+  return [
+    {
+      name: regles.sansMetier,
+      severity: 'error',
+      comment: `${nom} n'importe ni ${interdits.join(', ni ')}`,
+      from: { path: `^src/${racine}/` },
+      to: { path: `^src/(?:${interdits.join('|')})/` }
+    },
+    ...sousDossiers(`src/${racine}`).map((module) => ({
+      name: `${regles.entrees} (${module})`,
+      severity: 'error',
+      comment: `Hors de lui-même, ${racine}/${module} s'importe par ses entrées`,
+      from: { pathNot: `^src/${racine}/${module}/` },
+      to: {
+        path: `^src/${racine}/${module}/`,
+        pathNot: [
+          ...entrees.map((entree) => `^src/${racine}/${module}/${entree}`),
+          ...(ENTREES_ADMISES[`${racine}/${module}`] ?? []).map((entree) => fichier(`${racine}/${module}/${entree}`))
+        ]
+      }
+    })),
+    {
+      name: regles.imports,
+      severity: 'error',
+      comment: `${nom} n'importe que lui-même et ses outils de test ; le reste est une ligne de sa table d'imports admis`,
+      from: { path: `^src/${racine}/([^/]+)/`, pathNot: cles(admis).map((module) => `^src/${racine}/${module}/`) },
+      to: { pathNot: admisDansLeModule('$1', []) }
+    },
+    ...Object.entries(admis).map(([module, noms]) => ({
+      name: `${regles.imports} (${module})`,
+      severity: 'error',
+      comment: `Exception : ${racine}/${module} importe en plus ${noms.join(', ')}`,
+      from: { path: `^src/${racine}/${module}/` },
+      to: { pathNot: admisDansLeModule(module, noms) }
+    }))
+  ];
+};
+
+const LIBRARIES_REGLES = zoneDeModules({
+  racine: 'libraries',
+  nom: 'Une library',
+  regles: {
+    sansMetier: 'library-sans-metier',
+    entrees: 'entrees-de-la-library',
+    imports: 'imports-d-une-library'
+  },
+  entrees: ['index[.]tsx?$', '[^/]+/index[.]tsx?$'],
+  interdits: ['app', 'features', 'configuration', 'web-components'],
+  table: IMPORTS_ADMIS_DES_LIBRARIES
 });
 
-const FORBIDDEN_LIBRARIES = [
-  {
-    name: 'no-app-dependencies-in-libraries',
-    comment: 'Libraries should never depend on app code.',
-    severity: 'error',
-    from: { path: ['^src/libraries'] },
-    to: { path: ['^src/app'] }
+const CONFIGURATION_REGLES = zoneDeModules({
+  racine: 'configuration',
+  nom: 'Un module de configuration',
+  regles: {
+    sansMetier: 'configuration-sans-metier',
+    entrees: 'entrees-du-module-de-configuration',
+    imports: 'imports-d-un-module-de-configuration'
   },
+  entrees: ['(?:index|client|server)[.]tsx?$', '[^/]+/(?:index|client|server)[.]tsx?$'],
+  interdits: ['app', 'features', 'shared', 'web-components'],
+  table: IMPORTS_ADMIS_DE_LA_CONFIGURATION
+});
+
+const SHARED_REGLES = [
   {
-    name: 'no-features-dependencies-in-libraries',
-    comment: 'Libraries should not depend on features.',
+    name: 'shared-sans-web-components',
     severity: 'error',
-    from: {
-      path: ['^src/libraries'],
-      pathNot: ['[.](?:spec|test)[.](?:ts|tsx)$']
-    },
-    to: { path: ['^src/features'] }
+    comment: "Le code partagé entre features n'importe pas les web components",
+    from: { path: '^src/shared/' },
+    to: { path: '^src/web-components/' }
   },
-  ...generateLibraryInterdependencyRules(),
-  generateStrictLibraryRule()
+  ...zoneDeFichiers({
+    regle: 'imports-de-shared',
+    nom: 'Le code partagé entre features',
+    path: '^src/shared/',
+    pathNot: [],
+    socle: ['^src/shared/', ...['piqure', 'react'].map(cible), ...OUTILS_DE_TEST],
+    table: IMPORTS_ADMIS_DE_SHARED
+  })
 ];
 
-const FORBIDDEN_EXTERNAL_API = [
+const WEB_COMPONENTS_REGLES = [
   {
-    name: 'no-app-dependencies-in-external-api',
-    comment: 'External API clients should never depend on app code.',
+    name: 'web-components-sans-app',
     severity: 'error',
-    from: { path: ['^src/external-api'] },
-    to: { path: ['^src/app'] }
+    comment: "Les web components n'importent pas les routes de Next",
+    from: { path: '^src/web-components/' },
+    to: { path: '^src/app/' }
   },
   {
-    name: 'no-features-dependencies-in-external-api',
-    comment: 'External API clients should not depend on features.',
+    name: 'web-components-importes-par-personne',
     severity: 'error',
-    from: { path: ['^src/external-api'] },
-    to: { path: ['^src/features'] }
+    comment: "Les web components sont un point d'entrée : seuls eux-mêmes s'importent",
+    from: { pathNot: '^src/web-components/' },
+    to: { path: '^src/web-components/' }
+  },
+  ...zoneDeFichiers({
+    regle: 'imports-des-web-components',
+    nom: 'Les web components',
+    path: '^src/web-components/',
+    pathNot: [],
+    socle: [
+      '^src/web-components/',
+      '^src/features/[^/]+/index[.]ts$',
+      ...[
+        'react',
+        '@tanstack/react-query',
+        '@tanstack/react-router',
+        'libraries/collectivites',
+        'libraries/injection',
+        'libraries/nextjs',
+        'shared/injection'
+      ].map(cible),
+      ...OUTILS_DE_TEST
+    ],
+    table: IMPORTS_ADMIS_DES_WEB_COMPONENTS
+  })
+];
+
+const ENV_REGLES = [
+  {
+    name: 'environnement-sans-rien',
+    severity: 'error',
+    comment: "Les fichiers d'environnement n'importent que zod",
+    from: { path: '^src/env[.]' },
+    to: { pathNot: cible('zod') }
+  },
+  {
+    name: 'jumeau-du-web-component-jamais-importe',
+    severity: 'error',
+    comment: "Un fichier .wc est substitué à son jumeau par la construction du web component : personne ne l'importe",
+    from: {},
+    to: { path: '[.]wc[.](?:tsx?|css)$' }
   }
 ];
 
-const FORBIDDEN_WEB_COMPONENTS = [
+const CONFINEMENT_REGLES = Object.entries(CONFINEMENT).map(([paquet, lieux]) => ({
+  name: `confinement (${paquet})`,
+  severity: 'error',
+  comment: `${paquet} n'est importé que là où sa ligne de confinement l'admet, tests et fichiers racine compris`,
+  from: { pathNot: lieux },
+  to: { path: cible(paquet) }
+}));
+
+const MODULES_CLIENT = readdirSync('src', { recursive: true })
+  .filter((chemin) => /[.]tsx?$/.test(chemin))
+  .filter((chemin) => /^\s*['"]use client['"]/.test(readFileSync(`src/${chemin}`, 'utf8')));
+
+const MODULES_SERVEUR = [
+  '^src/env[.]server[.]ts$',
+  '^src/libraries/email/',
+  '^src/libraries/lieux-cache/',
+  '^src/configuration/telemetry/.+/server[.]ts$',
+  '^src/.+[.]server[.]ts$',
+  'node_modules/(?:nodemailer|pino|server-only|react-email|sanitize-html)/',
+  '^(?:node:)?(?:fs|path|crypto|child_process|net|tls)$'
+];
+
+const ENVIRONNEMENTS = [
   {
-    name: 'web-components-allowed-dependencies',
+    name: 'client-sans-serveur',
+    severity: 'error',
     comment:
-      'Web components can depend on features, configuration, libraries, external-api, and other web-components files, but not on app.',
-    severity: 'error',
-    from: { path: ['^src/web-components'] },
-    to: {
-      pathNot: [
-        '^src/web-components',
-        '^src/features',
-        '^src/configuration',
-        '^src/libraries',
-        '^src/shared',
-        '^src/external-api',
-        '^src/styles',
-        '^node_modules/'
-      ]
-    }
-  }
+      "Un module 'use client' n'atteint, même indirectement, ni l'environnement serveur, ni l'envoi de mails, ni le cache des lieux, ni les journaux",
+    from: {
+      path: MODULES_CLIENT.map(fichier),
+      pathNot: cles(SERVEUR_ADMIS_DANS_UN_CLIENT).map(fichier)
+    },
+    to: { path: MODULES_SERVEUR, reachable: true }
+  },
+  ...exceptions('client-sans-serveur', SERVEUR_ADMIS_DANS_UN_CLIENT, (de, admis) => ({
+    from: { path: fichier(de) },
+    to: { path: MODULES_SERVEUR, pathNot: admis.map(cible), reachable: true }
+  }))
 ];
+
+const OPTIONS = {
+  doNotFollow: { path: ['node_modules'] },
+  tsPreCompilationDeps: true,
+  tsConfig: { fileName: 'tsconfig.json' },
+  enhancedResolveOptions: {
+    exportsFields: ['exports'],
+    conditionNames: ['import', 'require', 'node', 'default', 'types'],
+    mainFields: ['module', 'main', 'types', 'typings']
+  }
+};
 
 module.exports = {
   forbidden: [
-    ...FORBIDDEN_GLOBAL,
-    ...FORBIDDEN_APP,
-    ...FORBIDDEN_FEATURES.GLOBAL,
-    ...FORBIDDEN_FEATURES.ABILITIES,
-    ...FORBIDDEN_FEATURES.DOMAIN,
-    ...FORBIDDEN_FEATURES.IMPLEMENTATIONS,
-    ...FORBIDDEN_FEATURES.KEYS,
-    ...FORBIDDEN_LIBRARIES,
-    ...FORBIDDEN_EXTERNAL_API,
-    ...FORBIDDEN_WEB_COMPONENTS
+    ...GLOBAL,
+    ...APP,
+    ...FEATURES,
+    ...COUCHES_REGLES,
+    ...LIBRARIES_REGLES,
+    ...CONFIGURATION_REGLES,
+    ...SHARED_REGLES,
+    ...WEB_COMPONENTS_REGLES,
+    ...ENV_REGLES,
+    ...CONFINEMENT_REGLES,
+    ...ENVIRONNEMENTS
   ],
-  options: {
-    doNotFollow: {
-      path: ['node_modules']
-    },
-    tsPreCompilationDeps: true,
-    tsConfig: {
-      fileName: 'tsconfig.json'
-    },
-    enhancedResolveOptions: {
-      exportsFields: ['exports'],
-      conditionNames: ['import', 'require', 'node', 'default', 'types'],
-      mainFields: ['module', 'main', 'types', 'typings']
-    },
-    skipAnalysisNotInRules: true,
-    reporterOptions: {
-      dot: {
-        collapsePattern: 'node_modules/(?:@[^/]+/[^/]+|[^/]+)'
-      },
-      archi: {
-        collapsePattern:
-          '^(?:packages|src|lib(s?)|app(s?)|bin|test(s?)|spec(s?))/[^/]+|node_modules/(?:@[^/]+/[^/]+|[^/]+)'
-      },
-      text: {
-        highlightFocused: true
-      }
-    }
-  }
+  options: OPTIONS
 };

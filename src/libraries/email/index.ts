@@ -1,1 +1,1 @@
-export * from './smtp-transporter';
+export { smtpTransporter } from './smtp-transporter';

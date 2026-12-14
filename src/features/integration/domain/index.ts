@@ -1,9 +1,30 @@
-export * from './contrast-color';
-export * from './iframe-html';
-export * from './integration-mode';
-export * from './integration-request.schema';
-export * from './integration-request-throttle';
-export * from './integration-url';
-export * from './territoire';
-export * from './territoire-source';
-export * from './web-component-html';
+export { contrastColor } from './contrast-color';
+export { buildIframeHtml } from './iframe-html';
+export { isIframeMode } from './integration-mode';
+export {
+  emailSchema,
+  type IntegrationRequest,
+  integrationRequestSchema,
+  integrationRequestSubject,
+  SORTIE_LABELS,
+  type Sortie
+} from './integration-request.schema';
+export {
+  flushPending,
+  receiveRequest,
+  type ThrottleEntry,
+  throttleKey
+} from './integration-request-throttle';
+export { buildIntegrationUrl, type Vue } from './integration-url';
+export {
+  type Commune,
+  type Epci,
+  type Territoire,
+  type TerritoireType,
+  territoireFromCommune,
+  territoireFromDepartement,
+  territoireFromEpci,
+  territoireFromRegion
+} from './territoire';
+export type { TerritoireSource } from './territoire-source';
+export { buildWebComponentHtml } from './web-component-html';

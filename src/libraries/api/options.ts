@@ -53,16 +53,9 @@ export const toQueryParams = <T extends Record<string, object>>(options: T, sepa
 export const filterUnion = (values: string[]) => (filterTemplate: (value: string) => string) =>
   values.length > 0 ? { or: `(${values.map(filterTemplate).join(',')})` } : {};
 
-export const asCount = <T extends PaginateOptions>(options: T): [T, Headers] => [
-  { ...options, paginate: { limit: 0, offset: 0 } },
-  new Headers({ Prefer: 'count=exact' })
-];
-
-export const withCount = (): Headers => new Headers({ Prefer: 'count=exact' });
-
 export const countFromHeaders = (headers: Headers): number => {
   const match = headers.get('content-range')?.match(/\/(\d+)$/);
-  return match?.[1] == null ? 0 : parseInt(match[1], 10);
+  return match?.[1] == null ? 0 : Number.parseInt(match[1], 10);
 };
 
 type OrFilter = { or?: string };

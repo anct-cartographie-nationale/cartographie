@@ -1,1 +1,1 @@
-export * from './Subscribe';
+export { Subscribe, useSubscribe, useTap } from './Subscribe';

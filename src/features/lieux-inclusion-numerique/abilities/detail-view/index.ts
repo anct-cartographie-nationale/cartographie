@@ -1,2 +1,1 @@
-export * from './presenter';
-export * from './ui';
+export { FicheLieuPage } from './ui';

@@ -29,6 +29,47 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  architecture-rules-changes:
+    name: Architecture rules changes
+    if: github.ref != 'refs/heads/main' && github.event_name != 'merge_group'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changes: ${{ steps.changes.outputs.changes }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Detect architecture rules changes
+        id: changes
+        run: |
+          regles=(biome.json biome knip.json .folderslintrc .dependency-cruiser.cjs .dependency-cruiser.wc.cjs .dependency-cruiser)
+          if git diff --quiet origin/main...HEAD -- "${regles[@]}"; then
+            echo "changes=false" >> "$GITHUB_OUTPUT"
+            echo "Aucune règle d'architecture modifiée" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changes=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "## Règles d'architecture modifiées"
+              echo
+              echo '```diff'
+              git diff origin/main...HEAD -- "${regles[@]}"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  approve-architecture-rules:
+    name: Approve architecture rules
+    needs: architecture-rules-changes
+    if: needs.architecture-rules-changes.outputs.changes == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: regles-d-architecture
+    steps:
+      - name: Architecture rules approved
+        run: echo "Changements de règles d'architecture approuvés"
+
   code-check:
     name: Code check
     runs-on: ubuntu-latest
@@ -40,6 +81,8 @@ jobs:
         uses: ./.github/actions/setup
       - name: Biome
         run: pnpm biome:ci --reporter=github
+      - name: Dead code
+        run: pnpm lint:knip --reporter github-actions
       - name: Types
         run: pnpm tsc
 

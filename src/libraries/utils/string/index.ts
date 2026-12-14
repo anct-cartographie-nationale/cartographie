@@ -1,1 +1,1 @@
-export * from './no-empty-string';
+export { noEmptyString } from './no-empty-string';

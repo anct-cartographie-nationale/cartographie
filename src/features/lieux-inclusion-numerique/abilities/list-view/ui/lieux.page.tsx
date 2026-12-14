@@ -2,7 +2,7 @@ import { Pagination } from '@arckit/daisyui/blocks';
 import type { Paginated } from '@arckit/resultset';
 import type { ReactNode } from 'react';
 import { RiRoadMapLine } from 'react-icons/ri';
-import type { LieuListItem } from '@/libraries/inclusion-numerique-api';
+import type { LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { Breadcrumbs } from '@/libraries/ui/blocks/breadcrumbs';
 import { NextPageLink, PageLink, PreviousPageLink } from '@/libraries/ui/blocks/pagination-links';

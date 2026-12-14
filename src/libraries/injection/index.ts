@@ -1,2 +1,1 @@
-export * from './container';
-export { withInjectable } from './with-injectable';
+export { inject, provide, provideLazy } from './container';

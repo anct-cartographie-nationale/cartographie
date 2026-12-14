@@ -57,7 +57,9 @@ const visiblePin = (page: Page): Promise<{ x: number; y: number } | null> =>
     const visible = [...document.querySelectorAll('.maplibregl-marker')]
       .filter((marker) => !/\d/.test(marker.textContent ?? ''))
       .map((marker) => marker.getBoundingClientRect())
-      .find(({ top, left, bottom, right }) => top >= 0 && left >= 0 && bottom <= innerHeight && right <= innerWidth);
+      .find(
+        ({ top, left, bottom, right }) => top >= 0 && left >= 0 && bottom <= window.innerHeight && right <= window.innerWidth
+      );
     return visible ? { x: visible.left + visible.width / 2, y: visible.top + visible.height / 2 } : null;
   });
 

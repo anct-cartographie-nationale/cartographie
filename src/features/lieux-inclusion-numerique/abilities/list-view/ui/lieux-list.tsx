@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { LieuListItem } from '@/libraries/inclusion-numerique-api';
+import type { LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { LieuListLink } from './lieu-list-link';
 

@@ -1,2 +1,2 @@
-export * from './lieux.source';
-export * from './mediateurs.source';
+export { fetchLieuxSuggestions } from './lieux.source';
+export { fetchMediateursSuggestions } from './mediateurs.source';

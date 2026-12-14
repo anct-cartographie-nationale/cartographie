@@ -1,10 +1,11 @@
 import * as docker from '@pulumi/docker';
 import { registry } from '@pulumiverse/scaleway';
 import { config } from '../config';
+import { env } from '../env';
 import { name } from '../utils/name';
 import { scalewayProvider } from './scaleway.provider';
 
-const commitSha = process.env.GITHUB_SHA?.substring(0, 8) ?? 'dev';
+const commitSha = env.GITHUB_SHA?.substring(0, 8) ?? 'dev';
 
 const namespace = new registry.Namespace(
   name('registry-namespace'),
@@ -36,8 +37,8 @@ new docker.Image(name('image-latest'), {
   skipPush: false,
   registry: {
     server: namespace.endpoint,
-    username: process.env.SCW_ACCESS_KEY,
-    password: process.env.SCW_SECRET_KEY
+    username: env.SCW_ACCESS_KEY,
+    password: env.SCW_SECRET_KEY
   }
 });
 
@@ -47,8 +48,8 @@ const image = new docker.Image(name('image-commit'), {
   skipPush: false,
   registry: {
     server: namespace.endpoint,
-    username: process.env.SCW_ACCESS_KEY,
-    password: process.env.SCW_SECRET_KEY
+    username: env.SCW_ACCESS_KEY,
+    password: env.SCW_SECRET_KEY
   }
 });
 

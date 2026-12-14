@@ -1,4 +1,4 @@
-import type { FilterOptions } from '@/libraries/api/options';
+import type { FilterOptions } from '@/libraries/api';
 
 export const MEDIATEURS_ROUTE = 'rpc/get_carto_mediateur' as const;
 

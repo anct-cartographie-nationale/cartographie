@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef } from 'react';
 import { hoverLieu, isLieuHovered$, leaveLieu } from '@/libraries/map/streams/hovered-lieu.stream';
-import { useSubscribe } from '@/libraries/reactivity/Subscribe';
+import { useSubscribe } from '@/libraries/reactivity';
 
 export const useLieuHighlight = (id: string) => {
   const highlighted$ = useMemo(() => isLieuHovered$(id), [id]);

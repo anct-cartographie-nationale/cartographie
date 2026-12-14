@@ -9,7 +9,7 @@ import { provide } from '@/libraries/injection';
 import { map$, type Position2D, spiderifyOffsets } from '@/libraries/map';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { Link, useSearchParams } from '@/libraries/nextjs/shim';
-import { Subscribe, useSubscribe } from '@/libraries/reactivity/Subscribe';
+import { Subscribe, useSubscribe } from '@/libraries/reactivity';
 import { ClusterMarker, LieuMarker } from '@/libraries/ui/map/markers';
 import { useFilteredSearchParams } from '@/shared/hooks/use-filtered-search-params';
 import { useLieuHighlight } from '@/shared/hooks/use-lieu-highlight';

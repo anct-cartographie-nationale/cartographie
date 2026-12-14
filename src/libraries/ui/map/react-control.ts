@@ -24,7 +24,7 @@ export const ReactControl = ({ position = 'top-right', children }: ReactControlP
 
         return container;
       },
-      onRemove() {}
+      onRemove: () => undefined
     }),
     { position }
   );

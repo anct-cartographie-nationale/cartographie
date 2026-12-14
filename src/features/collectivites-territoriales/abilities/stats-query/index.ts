@@ -1,1 +1,5 @@
-export * from './stats';
+export {
+  fetchAllStats,
+  fetchDepartementsStats,
+  fetchRegionsStats
+} from './stats';

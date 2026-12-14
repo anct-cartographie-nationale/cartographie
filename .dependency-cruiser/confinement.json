@@ -1,0 +1,88 @@
+{
+  "@sentry/nextjs": ["^src/configuration/telemetry/error-reporter/", "^next[.]config[.]ts$"],
+  "@arckit/telemetry": [
+    "^src/configuration/telemetry/",
+    "^src/shared/injection/keys/error-reporter[.]key[.]ts$",
+    "^src/web-components/app[.]tsx$"
+  ],
+  "pino": ["^src/configuration/telemetry/logger/"],
+  "nodemailer": ["^src/libraries/email/"],
+  "react-email": ["^src/libraries/react-email/", "/implementations/"],
+  "maplibre-gl": [
+    "^src/libraries/map/",
+    "^src/shared/ui/highlight-decoupage-administratif[.]ts$",
+    "^src/features/cartographie/abilities/map-view/ui/cartographie[.]tsx$",
+    "^src/features/lieux-inclusion-numerique/abilities/detail-view/ui/fiche-lieu[.]page[.]tsx$"
+  ],
+  "react-map-gl": [
+    "^src/libraries/ui/map/",
+    "^src/features/cartographie/abilities/map-view/ui/",
+    "^src/features/lieux-inclusion-numerique/abilities/(?:detail|map)-view/ui/",
+    "^src/app/\\(main\\)/\\(with-map\\)/client[.]layout[.]tsx$",
+    "^src/web-components/layout[.]tsx$",
+    "^src/web-components/layouts/"
+  ],
+  "carte-facile": [
+    "^src/features/cartographie/abilities/map-view/ui/cartographie[.]tsx$",
+    "^src/features/lieux-inclusion-numerique/abilities/detail-view/ui/sections/contact-card[.]tsx$"
+  ],
+  "mutable-supercluster": ["^src/features/lieux-inclusion-numerique/abilities/map-view/"],
+  "supercluster": ["^src/features/lieux-inclusion-numerique/abilities/map-view/"],
+  "next": ["^next[.]config[.]ts$", "^src/app/", "^src/proxy[.]ts$", "^src/libraries/nextjs/", "/middlewares/"],
+  "nuqs": ["^src/libraries/nextjs/shim/", "^src/app/layout[.]tsx$"],
+  "@arckit/nextjs": [
+    "^src/app/",
+    "^src/configuration/",
+    "/middlewares/",
+    "/injection/[^/]+[.]key[.]ts$",
+    "/ui/[^/]+-form(?:-modal)?[.]tsx$"
+  ],
+  "@tanstack/react-query": ["^src/web-components/"],
+  "@tanstack/react-router": ["^src/web-components/", "[.]wc[.]tsx$"],
+  "@tanstack/router-zod-adapter": ["^src/web-components/router[.]tsx$"],
+  "@r2wc/react-to-web-component": ["^src/web-components/index[.]ts$"],
+  "piqure": ["^src/libraries/injection/", "[.]key[.]ts$"],
+  "rxjs": [
+    "^src/libraries/(?:map|reactivity)/",
+    "[.]stream[.]ts$",
+    "^src/features/lieux-inclusion-numerique/abilities/(?:list|map)-view/"
+  ],
+  "effect": [
+    "^src/libraries/(?:geoplateforme|inclusion-numerique-api/search|ui/primitives)/",
+    "^src/features/cartographie/abilities/search/",
+    "^src/features/integration/abilities/generate-embed/"
+  ],
+  "sanitize-html": ["^src/libraries/inclusion-numerique-api/transfer/to-safe-html[.]ts$"],
+  "html-react-parser": ["^src/features/lieux-inclusion-numerique/abilities/detail-view/ui/sections/description[.]tsx$"],
+  "opening_hours": [
+    "^src/libraries/lieux-cache/",
+    "^src/features/lieux-inclusion-numerique/abilities/detail-view/presenter/",
+    "^src/features/lieux-inclusion-numerique/abilities/list-view/ui/open-badge[.]tsx$"
+  ],
+  "qrcode": ["^src/features/integration/abilities/generate-embed/ui/"],
+  "framer-motion": ["^src/features/lieux-inclusion-numerique/abilities/detail-view/ui/sections/informations-generales[.]tsx$"],
+  "downshift": ["^src/libraries/ui/primitives/"],
+  "@radix-ui/react-tooltip": ["^src/libraries/ui/primitives/"],
+  "@gouvfr-anct/lieux-de-mediation-numerique": [
+    "^src/libraries/inclusion-numerique-api/transfer/",
+    "^src/features/lieux-inclusion-numerique/abilities/exporters/to-csv/"
+  ],
+  "clsx": ["^src/libraries/utils/cn[.]ts$"],
+  "tailwind-merge": ["^src/libraries/utils/cn[.]ts$"],
+  "env.server.ts": [
+    "^src/@types/env[.]d[.]ts$",
+    "^src/app/",
+    "^src/libraries/inclusion-numerique-api/inclusion-numerique[.]fetch-api[.]ts$",
+    "/implementations/"
+  ],
+  "configuration/nextjs": ["^src/app/.+/page[.]tsx$", "/ui/[^/]+[.]tsx$", "^src/configuration/nextjs/"],
+  "libraries/email": ["/implementations/", "^src/libraries/email/"],
+  "libraries/react-email": ["/implementations/", "^src/libraries/react-email/"],
+  "libraries/lieux-cache": [
+    "^src/app/",
+    "^src/instrumentation[.]ts$",
+    "/query/",
+    "/abilities/(?:count|stats-query)/",
+    "^src/libraries/lieux-cache/"
+  ]
+}

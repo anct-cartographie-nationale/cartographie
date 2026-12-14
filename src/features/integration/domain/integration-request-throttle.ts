@@ -13,7 +13,7 @@ export type ThrottleDecision =
   | { dispatch: 'later'; entry: ThrottleEntry; at: number }
   | { dispatch: 'none'; entry: ThrottleEntry };
 
-export const fingerprint = (request: IntegrationRequest): string => JSON.stringify(request);
+const fingerprint = (request: IntegrationRequest): string => JSON.stringify(request);
 
 export const throttleKey = ({ email, territoire }: IntegrationRequest): string =>
   `${email.toLowerCase()}|${territoire.type}:${territoire.code}`;
@@ -21,10 +21,9 @@ export const throttleKey = ({ email, territoire }: IntegrationRequest): string =
 export const receiveRequest = (
   entry: ThrottleEntry | undefined,
   request: IntegrationRequest,
-  now: number,
-  windowMs: number = THROTTLE_WINDOW_MS
+  now: number
 ): ThrottleDecision => {
-  if (entry == null || now - entry.sentAt >= windowMs) {
+  if (entry == null || now - entry.sentAt >= THROTTLE_WINDOW_MS) {
     return { dispatch: 'now', entry: { sentAt: now, sentFingerprint: fingerprint(request) } };
   }
   if (fingerprint(request) === entry.sentFingerprint) {
@@ -33,7 +32,7 @@ export const receiveRequest = (
   return {
     dispatch: entry.pending == null ? 'later' : 'none',
     entry: { ...entry, pending: request },
-    at: entry.sentAt + windowMs
+    at: entry.sentAt + THROTTLE_WINDOW_MS
   };
 };
 

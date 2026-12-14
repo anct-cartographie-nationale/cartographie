@@ -1,6 +1,6 @@
 import { collectivitesFromInsee, type Departement, type Region } from '@/libraries/collectivites';
-import type { LieuListItem } from '@/libraries/inclusion-numerique-api';
 import { type Autour, isMapCentreAutour } from '@/libraries/inclusion-numerique-api/filters/autour';
+import type { LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 
 type BreadcrumbItem = { label: string; href?: string };

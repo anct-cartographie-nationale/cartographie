@@ -1,1 +1,1 @@
-export { addHighlightLayers, type HighlightLayerConfig, removeHighlightLayers } from './highlight-layer';
+export { addHighlightLayers, removeHighlightLayers } from './highlight-layer';

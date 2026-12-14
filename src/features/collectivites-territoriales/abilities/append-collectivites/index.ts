@@ -1,1 +1,1 @@
-export * from './append-collectivites';
+export { appendCollectivites } from './append-collectivites';

@@ -1,1 +1,1 @@
-export { NAVBAR_CONFIG, type NavbarConfig } from './navbar-config.key';
+export { NAVBAR_CONFIG } from './navbar-config.key';

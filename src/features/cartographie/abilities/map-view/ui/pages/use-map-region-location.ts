@@ -3,7 +3,7 @@
 import type { Region } from '@/libraries/collectivites';
 import { inject } from '@/libraries/injection';
 import { forgetUserMapCentre, map$, setZoom } from '@/libraries/map';
-import { useTap } from '@/libraries/reactivity/Subscribe';
+import { useTap } from '@/libraries/reactivity';
 import { MAP_CONFIG } from '@/shared/injection';
 import { highlightRegion } from '@/shared/ui/highlight-decoupage-administratif';
 

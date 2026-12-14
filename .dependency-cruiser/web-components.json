@@ -1,0 +1,38 @@
+{
+  "@arckit/daisyui": ["web-components/app.tsx", "web-components/layout.tsx", "web-components/layouts/with-map.layout.tsx"],
+  "@arckit/resultset": [
+    "web-components/pages/autour.page.tsx",
+    "web-components/pages/departement-lieux.page.tsx",
+    "web-components/pages/departement.page.tsx",
+    "web-components/pages/lieux.page.tsx",
+    "web-components/pages/region-lieux.page.tsx"
+  ],
+  "@arckit/telemetry": ["web-components/app.tsx"],
+  "@r2wc/react-to-web-component": ["web-components/index.ts"],
+  "@tanstack/router-zod-adapter": ["web-components/router.tsx"],
+  "configuration/telemetry": ["web-components/app.tsx", "web-components/layout.tsx"],
+  "features/brand/abilities/layout/index.ts": ["web-components/layout.tsx"],
+  "features/brand/injection/index.ts": ["web-components/app.tsx"],
+  "features/cartographie/injection/index.ts": ["web-components/app.tsx"],
+  "libraries/inclusion-numerique-api": [
+    "web-components/api/stats.ts",
+    "web-components/layouts/with-map.layout.tsx",
+    "web-components/pages/autour.page.tsx"
+  ],
+  "libraries/map": ["web-components/app.tsx", "web-components/components/load-stream-sync.tsx"],
+  "libraries/utils": ["web-components/layouts/with-map.layout.tsx"],
+  "react-map-gl": ["web-components/layout.tsx", "web-components/layouts/with-map.layout.tsx"],
+  "shared/hooks": [
+    "web-components/layouts/with-map.layout.tsx",
+    "web-components/pages/autour.page.tsx",
+    "web-components/pages/departement-lieux.page.tsx",
+    "web-components/pages/departement.page.tsx",
+    "web-components/pages/departements.page.tsx",
+    "web-components/pages/lieux.page.tsx",
+    "web-components/pages/region-lieux.page.tsx",
+    "web-components/pages/regions.page.tsx"
+  ],
+  "shared/ui": ["web-components/app.tsx"],
+  "styles/globals.css": ["web-components/index.ts"],
+  "zod": ["web-components/search-params.schema.ts"]
+}

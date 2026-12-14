@@ -1,3 +1,3 @@
-export * from './with-legacy-departement';
-export * from './with-legacy-id';
-export * from './with-legacy-region';
+export { withLegacyDepartement, withLegacyDepartementOnly } from './with-legacy-departement';
+export { withLegacyId } from './with-legacy-id';
+export { withLegacyRegion } from './with-legacy-region';

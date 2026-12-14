@@ -1,3 +1,3 @@
-export * from './resources/cockpit';
-export * from './resources/container';
-export * from './resources/static';
+export { grafanaSyncDataSources } from './resources/cockpit';
+export { APP_URL } from './resources/container';
+export { APP_STATIC_ENDPOINT } from './resources/static';

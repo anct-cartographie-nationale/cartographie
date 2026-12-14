@@ -1,0 +1,105 @@
+{
+  "@arckit/daisyui": ["brand/abilities/layout", "cartographie/abilities/controls", "cartographie/abilities/search"],
+  "@arckit/form": [
+    "contact/abilities/report-lieu-error/ui",
+    "contact/abilities/send-message/ui",
+    "lieux-inclusion-numerique/abilities/filters/ui"
+  ],
+  "@arckit/nextjs": ["contact/abilities/report-lieu-error/ui", "contact/abilities/send-message/ui"],
+  "@arckit/resultset": [
+    "lieux-inclusion-numerique/abilities/list-view/query",
+    "lieux-inclusion-numerique/abilities/list-view/ui"
+  ],
+  "@gouvfr-anct/lieux-de-mediation-numerique": ["lieux-inclusion-numerique/abilities/exporters"],
+  "carte-facile": ["cartographie/abilities/map-view/ui", "lieux-inclusion-numerique/abilities/detail-view/ui"],
+  "configuration/nextjs": [
+    "contact/abilities/report-lieu-error/ui",
+    "contact/abilities/send-message/ui",
+    "integration/abilities/generate-embed/ui"
+  ],
+  "configuration/telemetry": ["brand/abilities/layout", "cartographie/abilities/search"],
+  "effect": [
+    "cartographie/abilities/search",
+    "integration/abilities/generate-embed/implementations",
+    "integration/abilities/generate-embed/ui"
+  ],
+  "features/lieux-inclusion-numerique/abilities/map-view/query/lieu.ts": ["lieux-inclusion-numerique/injection"],
+  "framer-motion": ["lieux-inclusion-numerique/abilities/detail-view/ui"],
+  "geojson": ["lieux-inclusion-numerique/abilities/map-view/query"],
+  "html-react-parser": ["lieux-inclusion-numerique/abilities/detail-view/ui"],
+  "libraries/collectivites": [
+    "cartographie/abilities/map-view/ui",
+    "cartographie/abilities/search",
+    "collectivites-territoriales/abilities/append-collectivites",
+    "collectivites-territoriales/abilities/stats-query",
+    "integration/abilities/generate-embed/ui",
+    "integration/domain",
+    "lieux-inclusion-numerique/abilities/list-view/presenter",
+    "lieux-inclusion-numerique/abilities/list-view/ui"
+  ],
+  "libraries/geoplateforme": ["cartographie/abilities/search", "integration/abilities/generate-embed/implementations"],
+  "libraries/inclusion-numerique-api": [
+    "cartographie/abilities/controls",
+    "cartographie/abilities/map-view/ui",
+    "cartographie/abilities/search",
+    "collectivites-territoriales/abilities/stats-query",
+    "lieux-inclusion-numerique/abilities/count",
+    "lieux-inclusion-numerique/abilities/detail-view/ui",
+    "lieux-inclusion-numerique/abilities/list-view/presenter",
+    "lieux-inclusion-numerique/abilities/list-view/ui",
+    "lieux-inclusion-numerique/abilities/map-view/ui"
+  ],
+  "libraries/injection": ["brand/abilities/layout", "lieux-inclusion-numerique/abilities/map-view/query"],
+  "libraries/lieux-cache": ["collectivites-territoriales/abilities/stats-query", "lieux-inclusion-numerique/abilities/count"],
+  "libraries/map": [
+    "cartographie/abilities/map-view/ui",
+    "cartographie/abilities/search",
+    "lieux-inclusion-numerique/abilities/detail-view/ui",
+    "lieux-inclusion-numerique/abilities/filters/ui",
+    "lieux-inclusion-numerique/abilities/list-view/ui",
+    "lieux-inclusion-numerique/abilities/map-view/query",
+    "lieux-inclusion-numerique/abilities/map-view/ui",
+    "lieux-inclusion-numerique/injection"
+  ],
+  "libraries/nextjs": [
+    "brand/abilities/layout",
+    "cartographie/abilities/controls",
+    "cartographie/abilities/search",
+    "lieux-inclusion-numerique/abilities/list-view/presenter",
+    "lieux-inclusion-numerique/abilities/map-view/query"
+  ],
+  "libraries/reactivity": ["cartographie/abilities/search"],
+  "libraries/ui": ["brand/abilities/layout", "cartographie/abilities/search"],
+  "libraries/utils": ["cartographie/abilities/search"],
+  "maplibre-gl": ["cartographie/abilities/map-view/ui", "lieux-inclusion-numerique/abilities/detail-view/ui"],
+  "mutable-supercluster": [
+    "lieux-inclusion-numerique/abilities/map-view/query",
+    "lieux-inclusion-numerique/abilities/map-view/ui"
+  ],
+  "next-themes": ["cartographie/abilities/map-view/ui", "lieux-inclusion-numerique/abilities/detail-view/ui"],
+  "opening_hours": [
+    "lieux-inclusion-numerique/abilities/detail-view/presenter",
+    "lieux-inclusion-numerique/abilities/list-view/ui"
+  ],
+  "qrcode": ["integration/abilities/generate-embed/ui"],
+  "react": ["brand/abilities/layout", "cartographie/abilities/search", "lieux-inclusion-numerique/abilities/detail-view/query"],
+  "react-hot-toast": [
+    "contact/abilities/report-lieu-error/ui",
+    "contact/abilities/send-message/ui",
+    "lieux-inclusion-numerique/abilities/list-view/ui"
+  ],
+  "react-icons": ["brand/abilities/layout", "cartographie/abilities/controls", "cartographie/abilities/search"],
+  "react-map-gl": [
+    "cartographie/abilities/map-view/ui",
+    "lieux-inclusion-numerique/abilities/detail-view/ui",
+    "lieux-inclusion-numerique/abilities/map-view/ui"
+  ],
+  "rxjs": ["lieux-inclusion-numerique/abilities/list-view/ui"],
+  "shared/injection": [
+    "brand/abilities/layout",
+    "cartographie/injection",
+    "lieux-inclusion-numerique/abilities/map-view/query"
+  ],
+  "shared/ui": ["cartographie/abilities/controls", "cartographie/abilities/search"],
+  "supercluster": ["lieux-inclusion-numerique/abilities/map-view/query", "lieux-inclusion-numerique/abilities/map-view/ui"]
+}

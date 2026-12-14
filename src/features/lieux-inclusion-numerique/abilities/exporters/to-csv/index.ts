@@ -1,1 +1,1 @@
-export * from './mediation-numerique.to-csv';
+export { mediationNumeriqueToCsvLines } from './mediation-numerique.to-csv';

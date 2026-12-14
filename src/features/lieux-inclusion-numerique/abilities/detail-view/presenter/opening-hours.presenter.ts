@@ -4,15 +4,17 @@ type Digit = `${0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9}`;
 
 export type Time = `${0 | 1 | 2}${Digit}:${0 | 1 | 2 | 3 | 4 | 5}${Digit}`;
 
-export enum WeekDay {
-  Sunday = 0,
-  Monday = 1,
-  Tuesday = 2,
-  Wednesday = 3,
-  Thursday = 4,
-  Friday = 5,
-  Saturday = 6
-}
+export const WeekDay = {
+  Sunday: 0,
+  Monday: 1,
+  Tuesday: 2,
+  Wednesday: 3,
+  Thursday: 4,
+  Friday: 5,
+  Saturday: 6
+} as const;
+
+export type WeekDay = (typeof WeekDay)[keyof typeof WeekDay];
 
 export type WeekOpeingHours = {
   [day in WeekDay]: { start: Time; end: Time; startAM: boolean }[];

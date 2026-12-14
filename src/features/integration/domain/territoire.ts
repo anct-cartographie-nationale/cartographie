@@ -8,9 +8,9 @@ import {
 
 export type TerritoireType = 'region' | 'departement' | 'epci' | 'commune';
 
-export type TerritoireFilterType = 'regions' | 'departements' | 'communes';
+type TerritoireFilterType = 'regions' | 'departements' | 'communes';
 
-export type Localisation = {
+type Localisation = {
   latitude: number;
   longitude: number;
 };
