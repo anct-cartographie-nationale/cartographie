@@ -1,0 +1,53 @@
+# Fonctionnalité: Écrire à l'équipe de la cartographie
+
+> Le formulaire de contact transmet une demande à l'équipe de la cartographie,
+> qui répond à l'adresse e-mail donnée.
+
+## Règle: Le prénom, le nom, l'e-mail, le statut et le type de demande sont obligatoires
+
+### Scénario: Une demande complète est acceptée
+
+* Étant donné une demande de contact de "Jeanne Martin"
+* Quand j'envoie la demande de contact
+* Alors la demande de contact est acceptée
+
+### Scénario: Une demande sans prénom ni type de demande est refusée
+
+* Étant donné une demande de contact de "Jeanne Martin"
+* Et la demande de contact porte :
+  | prenom      |  |
+  | typeDemande |  |
+* Quand j'envoie la demande de contact
+* Alors la demande de contact est refusée :
+  | Le champ prénom est obligatoire          |
+  | Le champ type de demande est obligatoire |
+
+## Règle: L'équipe répond à une adresse e-mail valide
+
+### Scénario: Une adresse e-mail invalide est refusée
+
+* Étant donné une demande de contact de "Jeanne Martin"
+* Et la demande de contact porte :
+  | email | jeanne.martin |
+* Quand j'envoie la demande de contact
+* Alors la demande de contact est refusée :
+  | Adresse e-mail invalide |
+
+## Règle: La page concernée est facultative, mais doit être un lien valide si elle est donnée
+
+### Scénario: Une demande sans page concernée est acceptée
+
+* Étant donné une demande de contact de "Jeanne Martin"
+* Et la demande de contact porte :
+  | pageUrl |  |
+* Quand j'envoie la demande de contact
+* Alors la demande de contact est acceptée
+
+### Scénario: Une page concernée qui n'est pas un lien est refusée
+
+* Étant donné une demande de contact de "Jeanne Martin"
+* Et la demande de contact porte :
+  | pageUrl | la page de Lyon |
+* Quand j'envoie la demande de contact
+* Alors la demande de contact est refusée :
+  | URL invalide |

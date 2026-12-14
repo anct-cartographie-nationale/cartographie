@@ -7,6 +7,7 @@
   ],
   "@arckit/nextjs": ["contact/abilities/report-lieu-error/ui", "contact/abilities/send-message/ui"],
   "@arckit/resultset": [
+    "lieux-inclusion-numerique/abilities/list-view",
     "lieux-inclusion-numerique/abilities/list-view/query",
     "lieux-inclusion-numerique/abilities/list-view/ui"
   ],
@@ -28,8 +29,11 @@
     "cartographie/abilities/search",
     "collectivites-territoriales/abilities/append-collectivites",
     "collectivites-territoriales/abilities/stats-query",
+    "integration/abilities/generate-embed",
     "integration/abilities/generate-embed/ui",
     "integration/domain",
+    "lieux-inclusion-numerique/abilities/count",
+    "lieux-inclusion-numerique/abilities/export",
     "lieux-inclusion-numerique/abilities/list-view/presenter",
     "lieux-inclusion-numerique/abilities/list-view/ui"
   ],
@@ -40,12 +44,20 @@
     "cartographie/abilities/search",
     "collectivites-territoriales/abilities/stats-query",
     "lieux-inclusion-numerique/abilities/count",
+    "lieux-inclusion-numerique/abilities/detail-view",
     "lieux-inclusion-numerique/abilities/detail-view/ui",
+    "lieux-inclusion-numerique/abilities/export",
+    "lieux-inclusion-numerique/abilities/list-view",
     "lieux-inclusion-numerique/abilities/list-view/presenter",
     "lieux-inclusion-numerique/abilities/list-view/ui",
+    "lieux-inclusion-numerique/abilities/map-view",
     "lieux-inclusion-numerique/abilities/map-view/ui"
   ],
-  "libraries/injection": ["brand/abilities/layout", "lieux-inclusion-numerique/abilities/map-view/query"],
+  "libraries/injection": [
+    "brand/abilities/layout",
+    "lieux-inclusion-numerique/abilities/map-view",
+    "lieux-inclusion-numerique/abilities/map-view/query"
+  ],
   "libraries/lieux-cache": ["collectivites-territoriales/abilities/stats-query", "lieux-inclusion-numerique/abilities/count"],
   "libraries/map": [
     "cartographie/abilities/map-view/ui",
@@ -53,6 +65,7 @@
     "lieux-inclusion-numerique/abilities/detail-view/ui",
     "lieux-inclusion-numerique/abilities/filters/ui",
     "lieux-inclusion-numerique/abilities/list-view/ui",
+    "lieux-inclusion-numerique/abilities/map-view",
     "lieux-inclusion-numerique/abilities/map-view/query",
     "lieux-inclusion-numerique/abilities/map-view/ui",
     "lieux-inclusion-numerique/injection"
@@ -69,6 +82,7 @@
   "libraries/utils": ["cartographie/abilities/search"],
   "maplibre-gl": ["cartographie/abilities/map-view/ui", "lieux-inclusion-numerique/abilities/detail-view/ui"],
   "mutable-supercluster": [
+    "lieux-inclusion-numerique/abilities/map-view",
     "lieux-inclusion-numerique/abilities/map-view/query",
     "lieux-inclusion-numerique/abilities/map-view/ui"
   ],
@@ -91,12 +105,16 @@
     "lieux-inclusion-numerique/abilities/detail-view/ui",
     "lieux-inclusion-numerique/abilities/map-view/ui"
   ],
-  "rxjs": ["lieux-inclusion-numerique/abilities/list-view/ui"],
+  "rxjs": ["lieux-inclusion-numerique/abilities/list-view/ui", "lieux-inclusion-numerique/abilities/map-view"],
   "shared/injection": [
     "brand/abilities/layout",
     "cartographie/injection",
     "lieux-inclusion-numerique/abilities/map-view/query"
   ],
   "shared/ui": ["cartographie/abilities/controls", "cartographie/abilities/search"],
-  "supercluster": ["lieux-inclusion-numerique/abilities/map-view/query", "lieux-inclusion-numerique/abilities/map-view/ui"]
+  "supercluster": [
+    "lieux-inclusion-numerique/abilities/map-view",
+    "lieux-inclusion-numerique/abilities/map-view/query",
+    "lieux-inclusion-numerique/abilities/map-view/ui"
+  ]
 }
