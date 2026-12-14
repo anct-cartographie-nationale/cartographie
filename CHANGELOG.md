@@ -1,3 +1,10 @@
+## [6.36.3](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.2...v6.36.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* **export:** ne plus bloquer le serveur pendant l'export national ([#281](https://github.com/anct-cartographie-nationale/cartographie/issues/281)) ([a3170f3](https://github.com/anct-cartographie-nationale/cartographie/commit/a3170f36910539f539b13f7db5f4d15f6958a7a8))
+
 ## [6.36.2](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.1...v6.36.2) (2026-12-14)
 
 
