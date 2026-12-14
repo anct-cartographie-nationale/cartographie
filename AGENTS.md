@@ -47,6 +47,7 @@ pnpm test:infra           # tests de nginx sur l'image Docker, après pnpm build
 ```bash
 pnpm storybook            # Storybook sur http://localhost:6006
 pnpm build-storybook      # Storybook statique, dans storybook-static/
+pnpm test:storybook-publie  # chaque story du Storybook statique, servi sur le port 6116, après pnpm build-storybook
 pnpm test:stories         # toutes les stories dans Chromium : rendu, interactions et accessibilité
 pnpm test:stories:captures  # les mêmes sans les interactions, avec les captures comparées à captures/
 pnpm test:interactions    # les seules stories étiquetées 'interaction' ; --coverage pour leur couverture
@@ -184,6 +185,7 @@ Chaque page d'une feature (`*.page.tsx`) et chaque composant de `src/libraries/u
 - Une story qui teste un comportement porte l'étiquette `'interaction'` et joue un scénario dans `play`. Une action injectée est remplacée par une doublure de `src/libraries/temoin` (`actionTemoin`, `Recus`, `recus`) qui affiche ce qu'elle reçoit ; le test lit l'écran. Avec `parameters: { adresses: '?…' }`, la story part de cette adresse et affiche l'adresse courante de la page, ce qui permet de lire les filtres appliqués.
 - L'analyse d'axe fait échouer une story en cas de violation. Corriger le composant ; une exception se justifie dans la story, avec `parameters.a11y`.
 - L'heure est figée au 15 juin 2026, 10 h à Paris.
+- `pnpm test:stories` exécute les stories depuis leurs sources, pas le Storybook publié dans la documentation. `pnpm test:storybook-publie` ouvre chaque story de `storybook-static/` avec Playwright, comme le recommande Storybook à la place de `@storybook/test-runner`, abandonné en version 11. La CI l'exécute sur l'artefact publié, construit sans `.env`.
 - Les stories de `src/web-components` s'exécutent avec `.storybook-wc` : Storybook pour React et Vite, sans Next.js, avec la substitution des fichiers `.wc` du build du web component. Elles rendent l'application et la balise ; l'API et la carte leur sont fournies par injection, avec les doublures de `src/web-components/doublures.tsx`, qui affichent les appels reçus.
 
 ## Style

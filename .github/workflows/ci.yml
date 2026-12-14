@@ -417,6 +417,37 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  storybook-publie:
+    name: Published Storybook
+    needs:
+      - playwright-image
+      - storybook
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    container:
+      image: ${{ needs.playwright-image.outputs.image }}
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ github.token }}
+      options: --user 1001
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Download Storybook
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: storybook
+          path: storybook-static
+      - name: Check that every published story renders
+        run: pnpm --silent test:storybook-publie
+
   test-infra:
     name: Test Infrastructure
     runs-on: ubuntu-latest
@@ -603,6 +634,7 @@ jobs:
       - coverage
       - stories
       - storybook
+      - storybook-publie
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10

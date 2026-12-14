@@ -85,6 +85,10 @@ Lance [Storybook](https://storybook.js.org/) sur [http://localhost:6006](http://
 
 Exécute toutes les stories dans Chromium, avec leurs interactions et l’analyse d’accessibilité. `pnpm test:interactions` n’exécute que les stories qui testent un comportement.
 
+### `pnpm test:storybook-publie`
+
+Ouvre dans Chromium chaque story du Storybook statique construit par `pnpm build-storybook`, tel qu’il est publié dans la documentation, et échoue si l’une d’elles ne s’affiche pas.
+
 ### `pnpm code:check`
 
 Analyse statiquement le code source et applique les corrections automatiques de style et de syntaxe.
