@@ -1,7 +1,9 @@
 import type Supercluster from 'mutable-supercluster';
 import {
+  catchError,
   combineLatest,
   distinctUntilChanged,
+  EMPTY,
   filter,
   from,
   map,
@@ -10,7 +12,8 @@ import {
   type Observable,
   of,
   scan,
-  switchMap
+  switchMap,
+  tap
 } from 'rxjs';
 import type { ClusterFeature, ClusterProperties, PointFeature } from 'supercluster';
 import { inject } from '@/libraries/injection';
@@ -26,12 +29,18 @@ import {
 import { LIEUX_CACHE, LIEUX_FOR_CHUNK } from '../../../injection';
 import { clusterContainingLieu } from './cluster-containing-lieu';
 import type { Lieu } from './lieu';
-import { touchCache } from './lieux.cache';
+import { cacheKeyAt, storeInCache, touchCache } from './lieux.cache';
 import { searchParams$ } from './search-params.stream';
 
 type PositionsWithCache = { lieux: Lieu[]; positions: Position2D[] };
 
 const EMPTY_POSITIONS_WITH_CACHE: PositionsWithCache = { lieux: [], positions: [] };
+
+const lieuxOfChunk = (position: Position2D, searchParams: URLSearchParams): Observable<Lieu[]> =>
+  from(inject(LIEUX_FOR_CHUNK)(position, searchParams)).pipe(
+    tap((lieux: Lieu[]) => storeInCache(inject(LIEUX_CACHE), cacheKeyAt(position, searchParams), lieux)),
+    catchError(() => EMPTY)
+  );
 
 const resolvePositions = ({ lieux, positions }: PositionsWithCache, searchParams: URLSearchParams): Observable<Lieu[]> =>
   positions.length === 0
@@ -39,19 +48,20 @@ const resolvePositions = ({ lieux, positions }: PositionsWithCache, searchParams
     : merge(
         of(lieux),
         from(positions).pipe(
-          mergeMap((position: Position2D): Observable<Lieu[]> => from(inject(LIEUX_FOR_CHUNK)(position, searchParams)), 6),
+          mergeMap((position: Position2D): Observable<Lieu[]> => lieuxOfChunk(position, searchParams), 6),
           scan((accumulated: Lieu[], newLieux: Lieu[]): Lieu[] => [...accumulated, ...newLieux], lieux)
         )
       );
 
-const toPositionsWithCache = ({ lieux, positions }: PositionsWithCache, position: Position2D) => {
-  const cacheKey = `${position}`;
-  const cached = touchCache(inject(LIEUX_CACHE), cacheKey);
+const toPositionsWithCache =
+  (searchParams: URLSearchParams) =>
+  ({ lieux, positions }: PositionsWithCache, position: Position2D): PositionsWithCache => {
+    const cached = touchCache(inject(LIEUX_CACHE), cacheKeyAt(position, searchParams));
 
-  return cached === undefined
-    ? { lieux: lieux, positions: [...positions, position] }
-    : { lieux: [...lieux, ...cached], positions };
-};
+    return cached === undefined
+      ? { lieux: lieux, positions: [...positions, position] }
+      : { lieux: [...lieux, ...cached], positions };
+  };
 
 const toPointFeature = <T extends { latitude: number; longitude: number }>(properties: T): PointFeature<T> => ({
   type: 'Feature',
@@ -84,7 +94,7 @@ const lieux$ = (
       return centers.length === 0
         ? of({ features: [] })
         : resolvePositions(
-            centers.reduce<PositionsWithCache>(toPositionsWithCache, EMPTY_POSITIONS_WITH_CACHE),
+            centers.reduce<PositionsWithCache>(toPositionsWithCache(searchParams), EMPTY_POSITIONS_WITH_CACHE),
             searchParams
           ).pipe(
             map((lieux: Lieu[]) => ({

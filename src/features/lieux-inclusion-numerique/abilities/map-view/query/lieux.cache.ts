@@ -1,10 +1,11 @@
+import type { Position2D } from '@/libraries/map';
 import type { Lieu } from './lieu';
 
 const MAX_CACHE_SIZE = 100;
 
 export const lieuxCache = new Map<string, Lieu[]>();
 
-export const ensureCacheLimit = (cache: Map<string, Lieu[]>): void => {
+const ensureCacheLimit = (cache: Map<string, Lieu[]>): void => {
   if (cache.size >= MAX_CACHE_SIZE) {
     const firstKey = cache.keys().next().value;
     if (firstKey) {
@@ -20,4 +21,17 @@ export const touchCache = (cache: Map<string, Lieu[]>, key: string): Lieu[] | un
     cache.set(key, value);
   }
   return value;
+};
+
+export const storeInCache = (cache: Map<string, Lieu[]>, key: string, lieux: Lieu[]): void => {
+  ensureCacheLimit(cache);
+  cache.set(key, lieux);
+};
+
+export const cacheKeyAt = ([longitude, latitude]: Position2D, searchParams: URLSearchParams): string => {
+  const filters = new URLSearchParams(searchParams);
+  filters.delete('page');
+  filters.delete('latitude');
+  filters.delete('longitude');
+  return `${latitude.toFixed(4)},${longitude.toFixed(4)}|${filters.toString()}`;
 };

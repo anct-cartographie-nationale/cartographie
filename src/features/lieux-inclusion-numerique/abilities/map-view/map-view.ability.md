@@ -63,6 +63,21 @@
 * Et je regarde la carte au zoom 10 entre les positions 45.70, 4.70 et 45.90, 5.00
 * Alors le regroupement mis en évidence contient "Espace des Terreaux, Médiathèque de Lyon"
 
+## Règle: Une zone déjà chargée s'affiche sans attendre
+
+> La carte garde en mémoire les lieux des zones qu'elle a chargées : y revenir
+> les présente dès le premier affichage, sans les redemander.
+
+### Scénario: Revenir sur le centre de Lyon présente aussitôt ses lieux
+
+* Étant donné les lieux :
+  | id | nom                    | code INSEE | latitude | longitude |
+  | 1  | Médiathèque de Lyon    | 69123      | 45.7578  | 4.8320    |
+  | 2  | Espace des Terreaux    | 69123      | 45.7670  | 4.8340    |
+* Quand je regarde la carte au zoom 16 entre les positions 45.70, 4.70 et 45.90, 5.00
+* Et je reviens sur la carte au zoom 16 entre les positions 45.70, 4.70 et 45.90, 5.00
+* Alors la carte présente "Espace des Terreaux, Médiathèque de Lyon"
+
 ## Règle: La recherche d'un lieu par son nom ignore les majuscules et propose au plus dix lieux
 
 ### Scénario: Une recherche en majuscules trouve le lieu
