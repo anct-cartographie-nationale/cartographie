@@ -1,3 +1,10 @@
+## [6.36.7](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.6...v6.36.7) (2026-12-14)
+
+
+### Bug Fixes
+
+* **infra:** raccourcir le nom de l'espace de noms des previews ([#294](https://github.com/anct-cartographie-nationale/cartographie/issues/294)) ([e825deb](https://github.com/anct-cartographie-nationale/cartographie/commit/e825deb3090070ab90f7d48fb5c740bde7b623a3))
+
 ## [6.36.6](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.5...v6.36.6) (2026-12-14)
 
 
