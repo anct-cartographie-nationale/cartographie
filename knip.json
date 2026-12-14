@@ -3,9 +3,12 @@
   "workspaces": {
     ".": {
       "entry": ["src/**/*.wc.{ts,tsx,css}!", "scripts/update-doc-version.js"],
-      "project": ["src/**/*.{ts,tsx,css,mdx}!", "scripts/**/*.js", "infrastructure/nginx/**/*.ts"],
+      "project": ["src/**/*.{ts,tsx,css,mdx}!", "scripts/**/*.{js,mjs}", "infrastructure/nginx/**/*.ts"],
       "ignoreBinaries": ["dot"],
-      "ignoreDependencies": ["@semantic-release/github"]
+      "ignoreDependencies": ["@semantic-release/github"],
+      "astro": {
+        "config": ["docs/astro.config.mjs"]
+      }
     }
   }
 }

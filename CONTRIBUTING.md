@@ -54,11 +54,7 @@ La page se rechargera automatiquement en cas de modifications.
 
 ### `pnpm build`
 
-Construit l’application pour la production dans le dossier `build`.\
-L’optimisation est effectuée, React est configuré en mode production.
-
-Les fichiers sont minifiés et leurs noms contiennent des signatures.\
-L’application est prête à être déployée !
+Construit l’application pour la production dans le dossier `.next`.
 
 ### `pnpm test`
 
@@ -72,6 +68,18 @@ Analyse statiquement le code source et applique les corrections automatiques de 
 ### `pnpm biome:ci`
 
 Analyse statiquement le code source et affiche les erreurs de style et de syntaxe dans la console.
+
+### `pnpm lint:architecture`
+
+Vérifie les imports entre les modules et l’arborescence de `src`.
+
+### `pnpm lint:adr`
+
+Vérifie le format des [décisions d’architecture](./docs/decisions/README.md).
+
+### `pnpm docs:dev`
+
+Génère le site de documentation et l’ouvre sur [http://localhost:4321](http://localhost:4321). Il faut [Graphviz](https://graphviz.org/) pour dessiner les graphes d’imports.
 
 ### `pnpm lint:commit`
 
@@ -87,7 +95,7 @@ Vérifie la syntaxe des commits réalisés depuis le dernier commit commun avec 
 ### Commits
 
 - **Respecter la spécification des Commits Conventionnels** : Tous les messages de commit doivent suivre la spécification des [Commits Conventionnels](https://www.conventionalcommits.org/fr).
-- **Laisser passer les hooks** : au commit, Biome, l’architecture et la recherche de secrets ; au push, l’absence de commits de fusion, Biome, l’architecture et les types. Ne jamais les contourner (`--no-verify`).
+- **Laisser passer les hooks** : au commit, Biome, les ADR modifiés, l’architecture et la recherche de secrets ; au push, l’absence de commits de fusion, Biome, l’architecture et les types. Ne jamais les contourner (`--no-verify`).
 - **Signer les commits** : Les commits doivent être signés avec une clé GPG. Voir [About commit signature verification](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification) pour l’activer.
 
 ### Étapes de création d'une nouvelle fonctionnalité
@@ -95,7 +103,11 @@ Vérifie la syntaxe des commits réalisés depuis le dernier commit commun avec 
 1. **Créer une branche** : `git checkout -b feat/ma-fonction-geniale`
 2. **Commiter vos changements** : `git commit -m "feat: ajout d'une fonctionnalité géniale"`
 3. **Pousser la branche** : `git push origin feat/ma-fonction-geniale`
-4. **Créer une Pull Request** : Une fois poussée, ouvrez une PR vers la branche `main`, décrivez vos changements et demandez une revue
+4. **Créer une Pull Request** : Une fois poussée, ouvrez une PR vers la branche `main` et décrivez vos changements. Son titre suit les Commits Conventionnels : la PR est fusionnée en un seul commit, qui le reprend
+
+### Conventions et décisions
+
+L’architecture et les conventions de code sont décrites dans [AGENTS.md](./AGENTS.md). Les décisions structurantes sont consignées dans les [ADR](./docs/decisions/README.md).
 
 <h2 id="built-with">🏗️ Technologies utilisées</h2>
 
@@ -121,7 +133,7 @@ Vérifie la syntaxe des commits réalisés depuis le dernier commit commun avec 
   - `INCLUSION_NUMERIQUE_API_TOKEN`: Token d’authentification pour l’API ANCT DataSpace
   - `CACHE_RESET_TOKEN`: Token Bearer pour l’endpoint `POST /api/cache/reset`, permet de déclencher le rechargement du cache des lieux en mémoire après une mise à jour des données
 - Workflows:
-  - [CI](./.github/workflows/ci.yml): Exécuté à chaque push sur une branche avec préfixe conventionnel, sur `main` et dans la file de fusion. Vérifie la qualité avant fusion dans la branche `main`. Si la branche touche `infrastructure/`, publie le plan OpenTofu dans le résumé du run
+  - [CI](./.github/workflows/ci.yml): Exécuté à chaque push sur une branche avec préfixe conventionnel, sur `main` et dans la file de fusion. Vérifie la qualité avant fusion dans la branche `main`. Si la branche touche `infrastructure/`, publie le plan OpenTofu dans le résumé du run. Sur `main`, mesure aussi la couverture des tests et publie la [documentation](https://anct-cartographie-nationale.github.io/cartographie/) sur GitHub Pages, sans effet sur le déploiement
   - [Titre de PR](./.github/workflows/pr-title.yml): Vérifie que le titre d’une PR suit les Commits Conventionnels, puisqu’il devient le message du commit de fusion
   - [Publication et déploiement](./.github/workflows/release.yml): Exécuté à chaque fusion dans la branche `main`, une seule exécution à la fois
     1. `semantic-release` déduit la version des commits, met à jour `package.json`, le changelog et la documentation, publie le web component sur npm, puis pousse le commit et le tag de la version

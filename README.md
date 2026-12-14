@@ -1,5 +1,7 @@
 # Cartographie nationale des lieux d’inclusion numérique
 
+[![Couverture](https://anct-cartographie-nationale.github.io/cartographie/annexes/couverture/badge.svg)](https://anct-cartographie-nationale.github.io/cartographie/annexes/couverture/index.html)
+
 <h2 id="about">🪧 À propos</h2>
 
 **La Cartographie nationale des lieux d’inclusion numérique** répond à un besoin clair : proposer une solution simple, accessible et ouverte pour référencer et valoriser les lieux qui œuvrent en faveur de l'inclusion numérique partout en France. Conçu comme un outil open source, ce projet vise à fournir une base solide et facile à adapter pour recenser ces lieux et en afficher les informations de manière claire et efficace.
@@ -15,6 +17,7 @@ Les données affichées dans cette cartographie proviennent du [DataSpace de l�
 - 🎬 [Démo](#demo)
 - 📦 [Intégrer la Cartographie dans votre site web](#integration)
 - 🎨 [Design & prototype](#design)
+- 📚 [Documentation](#documentation)
 - 🤗 [Contribuer](#contributing)
 - 📝 [Licence](#license)
 
@@ -53,6 +56,12 @@ Intégrez la cartographie dans votre site web avec votre logo, vos couleurs et v
 Les maquettes et le prototype interactif sont disponibles sur Figma :
 - [Lien vers les maquettes Figma](https://www.figma.com/design/IFH80doDOEvJvbMlUnQIOC/%E2%AD%90%EF%B8%8F-Outil-gestionnaire-FNE?node-id=12382-58602&t=fqUCwIdmPZpHHArx-4)
 - [Lien vers le prototype interactif](https://www.figma.com/proto/IFH80doDOEvJvbMlUnQIOC/%E2%AD%90%EF%B8%8F-Outil-gestionnaire-FNE?page-id=10781%3A56285&node-id=12382-58603&viewport=-12465%2C25248%2C0.49&t=b7DcLpZyD3fz353L-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=12382%3A58603&show-proto-sidebar=1)
+
+<h2 id="documentation">📚 Documentation</h2>
+
+- [Documentation technique](https://anct-cartographie-nationale.github.io/cartographie/) : les guides d’intégration, les décisions d’architecture, les graphes d’imports et les rapports, publiés à chaque fusion sur `main`
+- [Décisions d’architecture](./docs/decisions/README.md)
+- [AGENTS.md](./AGENTS.md) : l’architecture et les conventions de code, rédigées pour les agents et utiles à tout le monde
 
 <h2 id="contributing">🤗 Contribuer</h2>
 

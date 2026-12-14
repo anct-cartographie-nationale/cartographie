@@ -85,6 +85,15 @@
       "groupName": "semantic-release"
     },
     {
+      "description": "Astro, Starlight et son vérificateur de liens publient ensemble : ils montent ensemble.",
+      "matchPackageNames": [
+        "astro",
+        "@astrojs/**",
+        "starlight-links-validator"
+      ],
+      "groupName": "Astro"
+    },
+    {
       "description": "Une version majeure de Node.js se décide à la main, depuis le tableau de bord des dépendances : .node-version, image Docker et @types/node montent ensemble.",
       "matchDepNames": [
         "node",

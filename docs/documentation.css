@@ -1,0 +1,15 @@
+.graphe {
+  overflow-x: auto;
+  background: white;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.graphe svg {
+  max-width: none;
+  height: auto;
+}
+
+:root[data-has-sidebar]:not([data-has-toc]) {
+  --sl-content-width: 100%;
+}

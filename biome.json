@@ -289,6 +289,8 @@
         "src/env.server.ts",
         "src/instrumentation.ts",
         "infrastructure/nginx/nginx.spec.ts",
+        "docs/astro.config.mjs",
+        "scripts/documentation/markdown.mjs",
         "*.config.{ts,mjs,js,cjs}"
       ],
       "linter": {
