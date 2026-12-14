@@ -3,6 +3,9 @@
   "configuration/telemetry": ["event-tracker/register.ts"],
   "libraries/inclusion-numerique-api": [
     "filters/autour.ts",
+    "filters/filters.schema.ts",
+    "pagination.ts",
+    "routes/mediateurs.ts",
     "transfer/geographic-distance.ts",
     "transfer/to-lieu-details.ts",
     "transfer/to-lieu-list-item.ts",

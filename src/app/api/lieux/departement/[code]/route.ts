@@ -1,14 +1,12 @@
 import { routeBuilder, withFetch, withMap, withParams, withRequired, withSearchParams } from '@arckit/nextjs/route';
 import { appendCollectivites } from '@/features/collectivites-territoriales';
 import { fetchLieux } from '@/features/lieux-inclusion-numerique/abilities/list-view/query/fetch-lieux';
+import { listeLocale } from '@/libraries/api-publique';
 import { departementMatchingCode, departements } from '@/libraries/collectivites';
-import { filtersSchema, paginationSchema } from '@/libraries/inclusion-numerique-api';
 import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer/to-lieu-list-item';
 
-const PAGE_SIZE = 10;
-
 export const GET = routeBuilder()
-  .use(withSearchParams((raw) => paginationSchema(PAGE_SIZE).extend(filtersSchema.shape).parse(raw)))
+  .use(withSearchParams((raw) => listeLocale.parse(raw)))
   .use(withParams('code'))
   .use(withMap('departement', ({ code }) => departements.find(departementMatchingCode(code))))
   .use(withRequired('departement'))

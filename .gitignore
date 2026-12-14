@@ -16,6 +16,8 @@
 /junit
 /playwright-report
 /test-results
+/reports
+/.stryker-tmp
 
 # next.js
 /.next/

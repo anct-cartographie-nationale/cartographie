@@ -3,15 +3,16 @@ import { z } from 'zod';
 const coordinate = (min: number, max: number) => z.string().min(1).transform(Number).pipe(z.number().min(min).max(max));
 
 export const autourSchema = z.object({
-  lat: coordinate(-90, 90),
-  lng: coordinate(-180, 180),
-  adresse: z.string().trim().min(1).max(200).optional().catch(undefined),
+  lat: coordinate(-90, 90).meta({ description: 'Latitude du point de recherche' }),
+  lng: coordinate(-180, 180).meta({ description: 'Longitude du point de recherche' }),
+  adresse: z.string().trim().min(1).max(200).optional().catch(undefined).meta({ description: 'Adresse cherchée' }),
   commune: z
     .string()
     .regex(/^(\d{5}|2[AB]\d{3})$/)
     .optional()
-    .catch(undefined),
-  geolocalise: z.literal('1').optional().catch(undefined)
+    .catch(undefined)
+    .meta({ description: 'Code INSEE de la commune cherchée' }),
+  geolocalise: z.literal('1').optional().catch(undefined).meta({ description: 'Position issue de la géolocalisation' })
 });
 
 export type Autour = z.infer<typeof autourSchema>;
