@@ -1,3 +1,10 @@
+# [6.38.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.37.0...v6.38.0) (2026-12-14)
+
+
+### Features
+
+* **api:** versionner le contrat OpenAPI, tester par mutation et borner la taille du web component ([#303](https://github.com/anct-cartographie-nationale/cartographie/issues/303)) ([11a0875](https://github.com/anct-cartographie-nationale/cartographie/commit/11a0875bdbbcc7d048dea81779f4f99184cf2c9a))
+
 # [6.37.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.7...v6.37.0) (2026-12-14)
 
 
