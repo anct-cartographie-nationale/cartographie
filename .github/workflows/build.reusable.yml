@@ -48,19 +48,18 @@ jobs:
             echo NEXT_PUBLIC_APP_NAME="${{ vars.NEXT_PUBLIC_APP_NAME }}"
             echo INCLUSION_NUMERIQUE_API_TOKEN="${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}"
             echo CACHE_RESET_TOKEN="${{ secrets.CACHE_RESET_TOKEN }}"
-            echo NEXT_PUBLIC_SENTRY_DSN="${{ vars.NEXT_PUBLIC_SENTRY_DSN }}"
           } > .env
           if [ "$NAMESPACE" = main ]; then
             {
               echo NEXT_ASSET_PREFIX="${{ vars.NEXT_ASSET_PREFIX }}"
               echo NEXT_PUBLIC_MATOMO_URL="${{ vars.NEXT_PUBLIC_MATOMO_URL }}"
               echo NEXT_PUBLIC_MATOMO_SITE_ID="${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}"
+              echo NEXT_PUBLIC_SENTRY_DSN="${{ vars.NEXT_PUBLIC_SENTRY_DSN }}"
               echo NEXT_PUBLIC_SENTRY_ENVIRONMENT="${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}"
             } >> .env
           else
             {
               echo NEXT_ASSET_PREFIX="https://cartographie-$NAMESPACE-app-static-assets.s3.fr-par.scw.cloud"
-              echo NEXT_PUBLIC_SENTRY_ENVIRONMENT="$NAMESPACE"
               echo ROBOTS_NOINDEX=true
             } >> .env
           fi
@@ -68,7 +67,7 @@ jobs:
       - name: Build
         run: pnpm build
         env:
-          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_AUTH_TOKEN: ${{ inputs.namespace == 'main' && secrets.SENTRY_AUTH_TOKEN || '' }}
           SENTRY_ORG: ${{ vars.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
           SENTRY_URL: ${{ vars.SENTRY_URL }}

@@ -5,8 +5,8 @@ locals {
     NEXT_ASSET_PREFIX              = local.asset_prefix
     NEXT_PUBLIC_MATOMO_URL         = var.NEXT_PUBLIC_MATOMO_URL
     NEXT_PUBLIC_MATOMO_SITE_ID     = var.NEXT_PUBLIC_MATOMO_SITE_ID
-    NEXT_PUBLIC_SENTRY_DSN         = var.NEXT_PUBLIC_SENTRY_DSN
-    NEXT_PUBLIC_SENTRY_ENVIRONMENT = local.is_main ? var.NEXT_PUBLIC_SENTRY_ENVIRONMENT : var.namespace
+    NEXT_PUBLIC_SENTRY_DSN         = local.is_main ? var.NEXT_PUBLIC_SENTRY_DSN : ""
+    NEXT_PUBLIC_SENTRY_ENVIRONMENT = local.is_main ? var.NEXT_PUBLIC_SENTRY_ENVIRONMENT : ""
     CONTACT_EMAIL_TO               = "carto@inclusion-numerique.anct.gouv.fr"
     CONTACT_EMAIL_FROM             = "noreply@coop-numerique.anct.gouv.fr"
   })
