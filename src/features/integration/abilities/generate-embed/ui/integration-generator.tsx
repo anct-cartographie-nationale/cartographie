@@ -96,7 +96,7 @@ export const IntegrationGenerator = ({ siteUrl, version }: IntegrationGeneratorP
     <div className='flex flex-col gap-10'>
       <Step number={1} title='Vos coordonnées'>
         <div className='max-w-md'>
-          <label htmlFor={emailId} className='label mb-1'>
+          <label htmlFor={emailId} className='mb-1 block'>
             Adresse e-mail <span className='text-error-content'>*</span>
           </label>
           <Input

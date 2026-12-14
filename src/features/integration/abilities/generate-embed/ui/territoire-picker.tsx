@@ -73,7 +73,7 @@ export const TerritoirePicker = ({ onChange }: TerritoirePickerProps) => {
       </fieldset>
       {type === 'region' && (
         <div>
-          <label htmlFor={selectId} className='label mb-1'>
+          <label htmlFor={selectId} className='mb-1 block'>
             Région
           </label>
           <Select
@@ -98,7 +98,7 @@ export const TerritoirePicker = ({ onChange }: TerritoirePickerProps) => {
       )}
       {type === 'departement' && (
         <div>
-          <label htmlFor={selectId} className='label mb-1'>
+          <label htmlFor={selectId} className='mb-1 block'>
             Département
           </label>
           <Select

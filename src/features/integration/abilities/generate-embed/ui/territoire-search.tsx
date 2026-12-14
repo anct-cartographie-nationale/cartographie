@@ -65,7 +65,7 @@ export const TerritoireSearch = <TItem extends Searchable>({
     >
       {({ getLabelProps, getInputProps, getToggleButtonProps, payload, ...options }) => (
         <div className='relative'>
-          <label htmlFor={inputId} {...getLabelProps()} className='label mb-1'>
+          <label htmlFor={inputId} {...getLabelProps()} className='mb-1 block'>
             {label}
           </label>
           <Input
