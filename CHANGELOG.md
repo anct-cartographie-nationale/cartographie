@@ -1,3 +1,10 @@
+## [6.36.6](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.5...v6.36.6) (2026-12-14)
+
+
+### Bug Fixes
+
+* **infra:** n'envoyer du trafic au conteneur qu'une fois les lieux charges ([#290](https://github.com/anct-cartographie-nationale/cartographie/issues/290)) ([05a74a5](https://github.com/anct-cartographie-nationale/cartographie/commit/05a74a55be78cbbb3648dce662a16922d8728b75))
+
 ## [6.36.5](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.4...v6.36.5) (2026-12-14)
 
 
