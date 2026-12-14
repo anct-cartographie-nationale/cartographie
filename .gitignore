@@ -63,7 +63,17 @@ next-env.d.ts
 
 # AI tools
 .agents/
-.claude/
+/.claude/*
+!/.claude/agents
+!/.claude/conventions
+!/.claude/skills
+/.claude/skills/*
+!/.claude/skills/audit-feature
+!/.claude/skills/build-ability
+!/.claude/skills/build-feature
+!/.claude/skills/build-form
+!/.claude/skills/gate
+!/.claude/workflows
 
 # Browser automation artifacts
 .playwright-mcp/

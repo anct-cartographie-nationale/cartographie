@@ -200,6 +200,16 @@ Chaque page d'une feature (`*.page.tsx`) et chaque composant de `src/libraries/u
 - Un lien interne cassé fait échouer sa construction. `BASE` et `ORIGINE` règlent son adresse ; vides en local.
 - Les guides de `docs/` ne changent pas de chemin : des liens publics pointent vers eux, et la release met à jour la version dans `docs/integration-web-component.md`.
 
+## Agents et skills
+
+Le dossier `.claude/` versionne ce qui aide un agent à écrire une feature au standard du dépôt. Les règles, avec des identifiants stables, sont dans [`.claude/conventions/feature-architecture.md`](./.claude/conventions/feature-architecture.md) ; leurs raisons restent dans les ADR.
+
+- Agents, en lecture seule : `domain-modeler` propose le modèle du domaine avant tout code ; `convention-reviewer` note un diff contre les règles avant la relecture humaine ; `feature-auditor` mesure où en est une feature entière.
+- Skills : `/build-feature` découpe une feature en abilities et les enchaîne ; `/build-ability` construit une ability de bout en bout, sur le site et dans le web component ; `/build-form` écrit un formulaire avec `@arckit/form` et sa server action ; `/gate` lance les vérifications puis committe ; `/audit-feature` restitue l'audit d'une feature.
+- Workflow : `review-increment` enchaîne `convention-reviewer` et une contre-lecture de ses constats, pour écarter les faux positifs.
+
+Une règle qui change se change dans l'outil qui la vérifie et dans ce référentiel, dans le même commit. `settings.local.json` et les skills installées localement restent hors de git.
+
 ## Branches, CI et release
 
 - Préfixes de branche : `build/`, `chore/`, `ci/`, `docs/`, `feat/`, `fix/`, `perf/`, `refactor/`, `revert/`, `style/`, `test/`. Les autres ne sont pas admis.
