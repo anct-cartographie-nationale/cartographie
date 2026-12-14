@@ -1,0 +1,657 @@
+version: 1
+rules:
+  - id: zones-de-src
+    kind: dir_absent
+    level: error
+    message: "src ne contient que app, features, libraries, shared, configuration, web-components, content, styles et @types (AGENTS.md)"
+    paths:
+      - "src/*"
+      - "!src/{app,features,libraries,shared,configuration,web-components,content,styles,@types}"
+
+  - id: fichiers-a-la-racine-de-src
+    kind: file_absent
+    level: error
+    message: "À la racine de src, seules les conventions de Next (proxy.ts, instrumentation.ts, instrumentation-client.ts) et les variables d'environnement"
+    paths:
+      - "src/*"
+      - "!src/{proxy,instrumentation,instrumentation-client}.ts"
+      - "!src/env.{client,server}.ts"
+      - "!src/env.client.wc.ts"
+
+  - id: dossiers-d-une-feature
+    kind: dir_absent
+    level: error
+    message: "Dossier hors de la structure d'une feature (AGENTS.md, Structure d'une feature)"
+    paths:
+      - "src/features/**"
+      - "!src/features/*"
+      - "!src/features/*/{abilities,domain,fixtures,implementations,injection,middlewares,ui}"
+      - "!src/features/*/middlewares/{page,route}"
+      - "!src/features/*/abilities/*"
+      - "!src/features/*/abilities/*/{domain,implementations,injection,presenter,query,ui}"
+      - "!src/features/*/abilities/*/ui/{pages,sections}"
+      - "!src/features/lieux-inclusion-numerique/abilities/exporters/to-csv"
+
+  - id: racine-d-une-feature
+    kind: for_each_dir
+    level: error
+    message: "À la racine d'une feature, seuls son entrée index.ts, ses hooks Cucumber partagés et la spécification d'une feature sans ability, nommée d'après elle"
+    select: "src/features/*"
+    require:
+      - kind: dir_only_contains
+        select: "{path}"
+        allow: ["index.ts", "*.cucumber.ts", "{basename}.feature.md", "{basename}.steps.ts"]
+
+  - id: racine-d-une-ability
+    kind: for_each_dir
+    level: error
+    message: "À la racine d'une ability, du TypeScript et sa spécification, nommée d'après elle"
+    select: "src/features/*/abilities/*"
+    require:
+      - kind: dir_only_contains
+        select: "{path}"
+        allow: ["*.ts", "*.tsx", "{basename}.ability.md"]
+
+  - id: specification-de-l-ability
+    kind: for_each_dir
+    level: error
+    message: "Toute ability a sa spécification exécutable au nom de son dossier, et ses steps"
+    select:
+      - "src/features/*/abilities/*"
+      - "!src/features/brand/abilities/layout"
+      - "!src/features/cartographie/abilities/controls"
+      - "!src/features/cartographie/abilities/map-view"
+      - "!src/features/cartographie/abilities/search"
+      - "!src/features/collectivites-territoriales/abilities/append-collectivites"
+      - "!src/features/collectivites-territoriales/abilities/stats-query"
+      - "!src/features/contact/abilities/report-lieu-error"
+      - "!src/features/contact/abilities/send-message"
+      - "!src/features/integration/abilities/generate-embed"
+      - "!src/features/lieux-inclusion-numerique/abilities/count"
+      - "!src/features/lieux-inclusion-numerique/abilities/detail-view"
+      - "!src/features/lieux-inclusion-numerique/abilities/export"
+      - "!src/features/lieux-inclusion-numerique/abilities/exporters"
+      - "!src/features/lieux-inclusion-numerique/abilities/filters"
+      - "!src/features/lieux-inclusion-numerique/abilities/list-view"
+      - "!src/features/lieux-inclusion-numerique/abilities/map-view"
+      - "!src/features/lieux-inclusion-numerique/abilities/mediateurs-search"
+    require:
+      - kind: file_exists
+        paths: "{path}/{basename}.ability.md"
+      - kind: file_exists
+        paths: "{path}/{basename}.steps.ts"
+
+  - id: injection
+    kind: dir_only_contains
+    level: error
+    message: "injection/ ne contient que des clés .key.ts et leur entrée index.ts"
+    select: "src/features/**/injection"
+    allow: ["*.key.ts", "index.ts"]
+
+  - id: domaine
+    kind: dir_only_contains
+    level: error
+    message: "domain/ ne contient que du TypeScript sans JSX"
+    select: "{src/features/**/domain,src/features/**/domain/*}"
+    allow: ["*.ts"]
+
+  - id: middlewares
+    kind: file_absent
+    level: error
+    message: "middlewares/page et middlewares/route ne contiennent que des with-<nom>.ts et leur entrée index.ts"
+    paths:
+      - "src/features/*/middlewares/*/*"
+      - "!src/features/*/middlewares/*/{index,with-*}.ts"
+      - "!src/features/*/middlewares/*/with-*.spec.ts"
+      - "!src/features/cartographie/middlewares/page/normalize-legacy-param.ts"
+
+  - id: fixtures
+    kind: dir_only_contains
+    level: error
+    message: "fixtures/ ne contient que des données de test en TypeScript"
+    select: "src/features/*/fixtures"
+    allow: ["*.ts"]
+
+  - id: dossiers-sans-fichier
+    kind: file_absent
+    level: error
+    message: "Ce dossier ne contient que des dossiers"
+    paths:
+      - "src/features/*/abilities/*"
+      - "src/features/*/middlewares/*"
+      - "src/app/_actions/*"
+      - "src/libraries/ui/*"
+      - "src/configuration/telemetry/*"
+      - "src/shared/injection/keys/*/**"
+
+  - id: nom-d-un-fichier-du-domaine
+    kind: filename_regex
+    level: error
+    message: "Un fichier du domaine se nomme <nom>.ts, ou <nom>.schema.ts pour un schéma Zod ; son test <nom>.spec.ts"
+    paths: ["src/features/**/domain/**"]
+    pattern: '^[a-z0-9]+(-[a-z0-9]+)*(\.schema)?(\.spec)?\.ts$'
+
+  - id: un-test-a-cote-de-chaque-source-du-domaine
+    kind: for_each_file
+    level: error
+    message: "Chaque source du domaine a son test à côté d'elle, <nom>.spec.ts"
+    select:
+      - "src/features/**/domain/**/*.ts"
+      - "!src/features/**/domain/**/*.spec.ts"
+      - "!src/features/**/domain/**/{index,ports}.ts"
+      - "!src/features/contact/abilities/send-message/domain/contact-form.schema.ts"
+      - "!src/features/contact/abilities/send-message/domain/send-contact-message.ts"
+      - "!src/features/integration/domain/territoire-source.ts"
+    require:
+      - kind: file_exists
+        paths: "{dir}/{stem}.spec.ts"
+
+  - id: implementations
+    kind: dir_only_contains
+    level: error
+    message: "implementations/ ne contient que du TypeScript, et des courriels React Email avec leurs tests et leurs stories"
+    select: "src/features/**/implementations"
+    allow:
+      - "*.ts"
+      - "*.email.tsx"
+      - "*.email.spec.tsx"
+      - "*.email.stories.tsx"
+
+  - id: presenters
+    kind: dir_only_contains
+    level: error
+    message: "presenter/ ne contient que des .presenter.ts et leurs tests"
+    select: "src/features/**/presenter"
+    allow: ["*.presenter.ts", "*.presenter.spec.ts"]
+
+  - id: presenter-teste
+    kind: file_graph
+    level: error
+    message: "Un presenter a son test à côté de lui, <nom>.presenter.spec.ts"
+    nodes: "src/**/*.presenter.ts"
+    edges:
+      derive_target:
+        from: '^(.+)\.presenter\.ts$'
+        to: "$1.presenter.spec.ts"
+    require: no_dangling
+
+  - id: transfert-teste
+    kind: file_graph
+    level: error
+    message: "Une transformation des données du Dataspace a son test à côté d'elle, <nom>.spec.ts"
+    nodes: "src/libraries/inclusion-numerique-api/transfer/*.ts"
+    edges:
+      derive_target:
+        from: '^(.+?)(\.spec)?\.ts$'
+        to: "$1.spec.ts"
+    require: no_dangling
+
+  - id: pages-d-une-ability
+    kind: file_absent
+    level: error
+    message: "ui/pages/ ne contient que des <nom>.page.tsx, leurs stories et leur entrée index.ts"
+    paths:
+      - "src/features/**/ui/pages/*"
+      - "!src/features/**/ui/pages/*.page.tsx"
+      - "!src/features/**/ui/pages/*.page.stories.tsx"
+      - "!src/features/**/ui/pages/index.ts"
+      - "!src/features/cartographie/abilities/map-view/ui/pages/use-map-initial-location.ts"
+      - "!src/features/cartographie/abilities/map-view/ui/pages/use-map-region-location.ts"
+
+  - id: sections
+    kind: dir_only_contains
+    level: error
+    message: "ui/sections/ ne contient que des composants .tsx et leurs stories"
+    select: "src/features/**/ui/sections"
+    allow: ["*.tsx"]
+
+  - id: categorie-dans-son-dossier
+    kind: file_absent
+    level: error
+    message: "Une catégorie ne vit que dans le dossier de son rôle"
+    paths:
+      - "src/**/*.{presenter,key,action,email,provider}.{ts,tsx}"
+      - "src/**/*.page.tsx"
+      - "src/**/*.layout.tsx"
+      - "!src/features/**/presenter/*.presenter.ts"
+      - "!src/features/**/injection/*.key.ts"
+      - "!src/shared/injection/keys/*.key.ts"
+      - "!src/libraries/**/*.key.ts"
+      - "!src/configuration/**/*.key.ts"
+      - "!src/app/_actions/*/*.action.ts"
+      - "!src/features/**/implementations/*.email.tsx"
+      - "!src/shared/injection/providers/*.provider.tsx"
+      - "!src/features/*/abilities/*/ui/*.page.tsx"
+      - "!src/features/*/abilities/*/ui/pages/*.page.tsx"
+      - "!src/web-components/pages/*.page.tsx"
+      - "!src/web-components/layouts/*.layout.tsx"
+      - "!src/app/**/client.layout.tsx"
+
+  - id: un-test-a-cote-de-sa-source-ts
+    kind: file_graph
+    level: error
+    message: "Un test porte le nom du fichier qu'il exerce et vit à côté de lui"
+    nodes: "src/**/*.spec.ts"
+    edges:
+      derive_target:
+        from: '^(.+)\.spec\.ts$'
+        to: "$1.ts"
+    require: no_dangling
+
+  - id: un-test-a-cote-de-sa-source-tsx
+    kind: file_graph
+    level: error
+    message: "Un test porte le nom du fichier qu'il exerce et vit à côté de lui"
+    nodes: "src/**/*.{spec,stories}.tsx"
+    edges:
+      derive_target:
+        from: '^(.+)\.(spec|stories)\.tsx$'
+        to: "$1.tsx"
+    require: no_dangling
+
+  - id: substitution-du-web-component-ts
+    kind: file_graph
+    level: error
+    message: "Un .wc.ts remplace, dans le web component, le fichier du même nom à côté de lui"
+    nodes: "src/**/*.wc.ts"
+    edges:
+      derive_target:
+        from: '^(.+)\.wc\.ts$'
+        to: "$1.ts"
+    require: no_dangling
+
+  - id: substitution-du-web-component-tsx
+    kind: file_graph
+    level: error
+    message: "Un .wc.tsx remplace, dans le web component, le fichier du même nom à côté de lui"
+    nodes: "src/**/*.wc.tsx"
+    edges:
+      derive_target:
+        from: '^(.+)\.wc\.tsx$'
+        to: "$1.tsx"
+    require: no_dangling
+
+  - id: substitution-du-web-component-css
+    kind: file_graph
+    level: error
+    message: "Un .wc.css remplace, dans le web component, la feuille du même nom à côté de lui"
+    nodes: "src/**/*.wc.css"
+    edges:
+      derive_target:
+        from: '^(.+)\.wc\.css$'
+        to: "$1.css"
+    require: no_dangling
+
+  - id: page-avec-story
+    kind: for_each_file
+    level: error
+    message: "Une page de feature a sa story à côté d'elle, <nom>.page.stories.tsx"
+    select:
+      - "src/features/**/*.page.tsx"
+      - "!src/features/cartographie/abilities/map-view/ui/pages/departements.page.tsx"
+      - "!src/features/cartographie/abilities/map-view/ui/pages/regions.page.tsx"
+      - "!src/features/lieux-inclusion-numerique/abilities/detail-view/ui/fiche-lieu.page.tsx"
+      - "!src/features/lieux-inclusion-numerique/abilities/list-view/ui/departement-lieux.page.tsx"
+      - "!src/features/lieux-inclusion-numerique/abilities/list-view/ui/lieux-autour.page.tsx"
+      - "!src/features/lieux-inclusion-numerique/abilities/list-view/ui/lieux.page.tsx"
+    require:
+      - kind: file_exists
+        paths: "{dir}/{stem}.stories.tsx"
+
+  - id: courriel-avec-story
+    kind: for_each_file
+    level: error
+    message: "Un courriel a sa story à côté de lui, qui le montre tel qu'il sera reçu"
+    select:
+      - "src/features/**/*.email.tsx"
+      - "!src/features/contact/abilities/report-lieu-error/implementations/lieu-error-report.email.tsx"
+      - "!src/features/contact/abilities/send-message/implementations/contact-message.email.tsx"
+      - "!src/features/integration/abilities/generate-embed/implementations/integration-request.email.tsx"
+    require:
+      - kind: file_exists
+        paths: "{dir}/{stem}.stories.tsx"
+
+  - id: composant-de-librairie-avec-story
+    kind: for_each_file
+    level: error
+    message: "Un composant de la librairie d'interface a sa story à côté de lui"
+    select:
+      - "src/libraries/ui/**/*.tsx"
+      - "!src/libraries/ui/**/*.{stories,spec,wc}.tsx"
+      - "!src/libraries/ui/backgrounds/ovoid.background.tsx"
+      - "!src/libraries/ui/blocks/breadcrumbs.tsx"
+      - "!src/libraries/ui/blocks/clipboard-button.tsx"
+      - "!src/libraries/ui/blocks/export-button.tsx"
+      - "!src/libraries/ui/blocks/footer/footer-legal.tsx"
+      - "!src/libraries/ui/blocks/footer/footer-links.tsx"
+      - "!src/libraries/ui/blocks/footer/footer-social-links.tsx"
+      - "!src/libraries/ui/blocks/footer/footer.tsx"
+      - "!src/libraries/ui/blocks/loading/lieu-card.skeleton.tsx"
+      - "!src/libraries/ui/blocks/loading/lieu-detail.skeleton.tsx"
+      - "!src/libraries/ui/blocks/loading/lieux-list.skeleton.tsx"
+      - "!src/libraries/ui/blocks/loading/map.skeleton.tsx"
+      - "!src/libraries/ui/blocks/loading/stats.skeleton.tsx"
+      - "!src/libraries/ui/blocks/pagination-links.tsx"
+      - "!src/libraries/ui/blocks/skip-links/skip-links-portal.tsx"
+      - "!src/libraries/ui/blocks/skip-links/skip-links.tsx"
+      - "!src/libraries/ui/logos/conum.logo.tsx"
+      - "!src/libraries/ui/logos/coop.logo.tsx"
+      - "!src/libraries/ui/logos/france-services.logo.tsx"
+      - "!src/libraries/ui/logos/lieu.logo.tsx"
+      - "!src/libraries/ui/logos/mon-inclusion-numerique.logo.tsx"
+      - "!src/libraries/ui/logos/republique-francaise.logo.tsx"
+      - "!src/libraries/ui/map/dropdown-controls.tsx"
+      - "!src/libraries/ui/map/markers/cluster.marker.tsx"
+      - "!src/libraries/ui/map/markers/lieu.marker.tsx"
+      - "!src/libraries/ui/pictograms/digital/InternetIcon.tsx"
+      - "!src/libraries/ui/pictograms/map/location-france.illustration.tsx"
+      - "!src/libraries/ui/pictograms/system/technical-error.illustration.tsx"
+      - "!src/libraries/ui/pictograms/user/SittingAtATableIcon.tsx"
+      - "!src/libraries/ui/pictograms/user/TeacherIcon.tsx"
+      - "!src/libraries/ui/pictograms/work/PairIcon.tsx"
+      - "!src/libraries/ui/primitives/back-button-link.tsx"
+      - "!src/libraries/ui/primitives/combobox.tsx"
+      - "!src/libraries/ui/primitives/internal-link.tsx"
+      - "!src/libraries/ui/primitives/link.tsx"
+      - "!src/libraries/ui/primitives/options.tsx"
+      - "!src/libraries/ui/primitives/pagination-link.tsx"
+      - "!src/libraries/ui/primitives/skeleton.tsx"
+      - "!src/libraries/ui/primitives/tag.tsx"
+      - "!src/libraries/ui/primitives/tooltip.tsx"
+    require:
+      - kind: file_exists
+        paths: "{dir}/{stem}.stories.tsx"
+
+  - id: un-test-de-page-a-cote-de-sa-page
+    kind: file_graph
+    level: error
+    message: "Un parcours de page vit à côté d'elle, page.e2e.ts"
+    nodes: "src/app/**/page.e2e.ts"
+    edges:
+      derive_target:
+        from: '^(.+)/page\.e2e\.ts$'
+        to: "$1/page.tsx"
+    require: no_dangling
+
+  - id: un-test-de-route-a-cote-de-sa-route
+    kind: file_graph
+    level: error
+    message: "Un test de route vit à côté d'elle, route.e2e.ts"
+    nodes: "src/app/**/route.e2e.ts"
+    edges:
+      derive_target:
+        from: '^(.+)/route\.e2e\.ts$'
+        to: "$1/route.ts"
+    require: no_dangling
+
+  - id: au-plus-32-fichiers
+    kind: max_files_per_directory
+    level: error
+    message: "Au-delà de 32 fichiers à plat, regrouper par sujet ou scinder la feature"
+    paths:
+      - "src/**"
+      - "!src/**/*.{spec,e2e}.ts"
+      - "!src/**/*.{spec,stories}.tsx"
+    max_files: 32
+
+  - id: nommage
+    kind: filename_regex
+    level: error
+    message: "Fichier en kebab-case, sauf un .tsx dont l'export principal est un composant, en PascalCase, et un partiel CSS, préfixé d'un _"
+    paths:
+      - "src/**"
+      - "!src/app/**/{favicon.ico,favicon.svg}"
+    pattern: '^(_?[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)*\.[a-z]+|[A-Z][A-Za-z0-9]*(\.[a-z0-9]+(-[a-z0-9]+)*)*\.tsx)$'
+
+  - id: fichiers-d-une-route
+    kind: file_absent
+    level: error
+    message: "Une route de app ne contient que les fichiers de Next et ses parcours de bout en bout"
+    paths:
+      - "src/app/**"
+      - "!src/app/_actions/**"
+      - "!src/app/**/{page,layout,template,loading,error,not-found,global-error,default}.tsx"
+      - "!src/app/**/{route,manifest,robots,sitemap}.ts"
+      - "!src/app/**/{page,route}.e2e.ts"
+      - "!src/app/{favicon.ico,favicon.svg}"
+      - "!src/app/(main)/metadata.ts"
+      - "!src/app/(main)/(with-map)/client.layout.tsx"
+
+  - id: actions-par-feature
+    kind: for_each_dir
+    level: error
+    message: "app/_actions/<feature>/ porte le nom d'une feature existante"
+    select: "src/app/_actions/*"
+    require:
+      - kind: dir_exists
+        paths: "src/features/{basename}"
+
+  - id: actions
+    kind: dir_only_contains
+    level: error
+    message: "app/_actions/<feature>/ ne contient que des <ability>.action.ts"
+    select: "src/app/_actions/*"
+    allow: ["*.action.ts"]
+
+  - id: pas-de-sous-dossier
+    kind: dir_absent
+    level: error
+    message: "Les actions d'une feature tiennent dans un seul dossier"
+    paths: ["src/app/_actions/*/*"]
+
+  - id: libraries
+    kind: dir_only_contains
+    level: error
+    message: "Une library ne contient que du TypeScript, et du JSON de données"
+    select: "src/libraries/**"
+    allow: ["*.ts", "*.tsx", "*.json"]
+
+  - id: profondeur-des-libraries
+    kind: dir_absent
+    level: error
+    message: "Une library a au plus deux niveaux de sous-dossiers par sujet"
+    paths: ["src/libraries/*/*/*/*"]
+
+  - id: entree-d-une-library
+    kind: for_each_file
+    level: error
+    message: "Une library qui porte des fichiers à sa racine a une entrée, index.ts"
+    select:
+      - "src/libraries/*/*.{ts,tsx}"
+      - "!src/libraries/*/*.{spec,wc}.{ts,tsx}"
+    require:
+      - kind: file_exists
+        paths: "{dir}/index.ts"
+
+  - id: shared
+    kind: dir_absent
+    level: error
+    message: "shared/ ne contient que hooks, injection/keys, injection/providers et ui"
+    paths:
+      - "src/shared/**"
+      - "!src/shared/{hooks,injection,ui}"
+      - "!src/shared/injection/{keys,providers}"
+
+  - id: cles-partagees
+    kind: dir_only_contains
+    level: error
+    message: "shared/injection/keys/ ne contient que des clés .key.ts et les schémas de leurs valeurs"
+    select: "src/shared/injection/keys"
+    allow: ["*.key.ts", "*.schema.ts"]
+
+  - id: fournisseurs-partages
+    kind: dir_only_contains
+    level: error
+    message: "shared/injection/providers/ ne contient que des .provider.tsx"
+    select: "src/shared/injection/providers"
+    allow: ["*.provider.tsx"]
+
+  - id: configuration
+    kind: dir_only_contains
+    level: error
+    message: "configuration/ ne contient que du TypeScript"
+    select: "src/configuration/**"
+    allow: ["*.ts", "*.tsx"]
+
+  - id: entree-d-un-module-de-configuration
+    kind: for_each_dir
+    level: error
+    message: "Chaque module de configuration de la télémétrie et de Next.js a son entrée, un index"
+    select: "{src/configuration/nextjs,src/configuration/telemetry/*}"
+    require:
+      - kind: file_exists
+        paths: "{path}/{index,server}.{ts,tsx}"
+
+  - id: web-component
+    kind: dir_absent
+    level: error
+    message: "web-components/ ne contient que api, breadcrumb, components, demo, layouts et pages"
+    paths:
+      - "src/web-components/**"
+      - "!src/web-components/{api,breadcrumb,components,demo,layouts,pages}"
+
+  - id: pages-du-web-component
+    kind: dir_only_contains
+    level: error
+    message: "web-components/pages/ ne contient que des <nom>.page.tsx"
+    select: "src/web-components/pages"
+    allow: ["*.page.tsx"]
+
+  - id: layouts-du-web-component
+    kind: dir_only_contains
+    level: error
+    message: "web-components/layouts/ ne contient que des <nom>.layout.tsx"
+    select: "src/web-components/layouts"
+    allow: ["*.layout.tsx"]
+
+  - id: contenu
+    kind: dir_only_contains
+    level: error
+    message: "content/ ne contient que des pages en MDX"
+    select: "{src/content,src/content/**}"
+    allow: ["*.mdx"]
+
+  - id: styles
+    kind: dir_only_contains
+    level: error
+    message: "styles/ ne contient que du CSS"
+    select: "{src/styles,src/styles/**}"
+    allow: ["*.css"]
+
+  - id: dossiers-en-kebab-case
+    kind: dir_absent
+    level: error
+    message: "Dossier en kebab-case : minuscules sans accent, chiffres, tirets simples entre deux mots"
+    paths:
+      - "src/**/*[^a-z0-9/-]*"
+      - "src/**/-*"
+      - "src/**/*-"
+      - "src/**/*--*"
+      - "!src/app/**"
+      - "!src/@types"
+
+  - id: segments-de-route
+    kind: dir_absent
+    level: error
+    message: "Un segment de route est en kebab-case, ou une convention de Next : (groupe), [paramètre], _actions, .well-known"
+    paths:
+      - "src/app/**/*[A-Z]*"
+      - "src/app/**/_*"
+      - "src/app/**/*[^a-z0-9/()._@-]*"
+      - "!src/app/**/[[]*]"
+      - "!src/app/_actions"
+
+  - id: tests-executes
+    kind: file_absent
+    level: error
+    message: "Un test se nomme .spec.ts(x) pour Vitest, ou .e2e.ts pour Playwright : sinon personne ne l'exécute"
+    paths:
+      - "src/**/*.test.{ts,tsx}"
+      - "src/**/*.stories.ts"
+      - "src/**/*.e2e.tsx"
+      - "src/**/*.cy.{ts,tsx}"
+      - "src/**/*.integration.{ts,tsx}"
+
+  - id: parcours-de-bout-en-bout
+    kind: file_absent
+    level: error
+    message: "Un parcours de bout en bout vit à côté de la page ou de la route qu'il parcourt, ou à la racine du web component"
+    paths:
+      - "src/**/*.e2e.ts"
+      - "!src/app/**/{page,route}.e2e.ts"
+      - "!src/web-components/web-component.e2e.ts"
+
+  - id: declarations-de-types
+    kind: file_absent
+    level: error
+    message: "Un .d.ts vit dans src/@types"
+    paths:
+      - "src/**/*.d.ts"
+      - "!src/@types/*.d.ts"
+
+  - id: pas-de-fichier-blanc
+    kind: file_content_matches
+    level: error
+    message: "Un fichier qui ne contient que des blancs n'a rien à faire dans le dépôt"
+    paths: ["src/**/*.{ts,tsx,md,mdx,css,json,html}"]
+    pattern: '\S'
+
+  - id: pas-de-fichier-vide
+    kind: no_empty_files
+    level: error
+    message: "Un fichier vide n'a rien à faire dans le dépôt"
+    paths: ["src/**"]
+
+  - id: pas-de-collision-de-casse
+    kind: no_case_conflicts
+    level: error
+    message: "Deux chemins ne diffèrent pas que par la casse (macOS et Windows ne les distinguent pas)"
+    paths: ["src/**"]
+
+  - id: hook-client
+    kind: file_starts_with
+    level: error
+    message: "Un hook est du code client : il commence par 'use client'"
+    paths:
+      - "src/**/use-*.{ts,tsx}"
+      - "!src/**/*.{spec,stories}.{ts,tsx}"
+      - "!src/web-components/**"
+    prefix: "'use client'"
+
+  - id: specification-en-francais
+    kind: file_content_forbidden
+    level: error
+    message: "Une spécification s'écrit avec les mots-clés Gherkin français : un mot-clé anglais n'est plus reconnu"
+    paths:
+      - "src/features/*/*.feature.md"
+      - "src/features/*/abilities/*/*.ability.md"
+    pattern: '(?m)^(#+ +(Feature|Rule|Background|Scenario|Scenario Outline|Scenario Template|Example|Examples|Scenarios) *:|\* +(Given|When|Then|And|But) )'
+
+  - id: entree-sans-code
+    kind: file_content_forbidden
+    level: error
+    message: "Une entrée ne contient que des réexports : ni code, ni directive"
+    paths:
+      - "src/**/index.{ts,tsx}"
+      - "!src/web-components/index.ts"
+    pattern: '(?m)^(''use (client|server)''|"use (client|server)"|import |const |let |var |function |async |class |enum |interface |type |declare |export (const|let|var|function|async|class|enum|interface|default|declare)\b|export type [A-Za-z_$][\w$]*\s*[<=])'
+
+  - id: ports-d-un-orchestrateur
+    kind: for_each_dir
+    level: error
+    message: "Un orchestrateur d'ability, domain/<ability>.ts, a ses ports à côté de lui, dans domain/ports.ts"
+    select: "src/features/*/abilities/*"
+    require:
+      - kind: for_each_file
+        select: "{path}/domain/{basename}.ts"
+        require:
+          - kind: file_exists
+            paths: "{path}/domain/ports.ts"
+
+  - id: pas-de-fixtures-dans-le-domaine
+    kind: file_absent
+    level: error
+    message: "Pas de fixtures de test dans le domaine : un test unitaire écrit ses valeurs"
+    paths:
+      - "src/features/**/domain/fixtures.ts"
+      - "src/features/**/domain/**/fixtures.ts"
