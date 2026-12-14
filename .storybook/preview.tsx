@@ -1,3 +1,4 @@
+import 'maplibre-gl/dist/maplibre-gl.css';
 import '@/styles/globals.css';
 import { Toaster } from '@arckit/daisyui/blocks-client';
 import { createNoopReporter } from '@arckit/telemetry/error-reporter';

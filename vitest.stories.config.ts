@@ -21,7 +21,29 @@ export default defineConfig(({ mode }) => {
     ],
     server: { fs: { allow: [depuisIci('.')] } },
     optimizeDeps: {
-      entries: ['src/**/*.stories.tsx', '.storybook/*.{ts,tsx}']
+      entries: ['src/**/*.stories.tsx', '.storybook/*.{ts,tsx}'],
+      include: [
+        '@arckit/daisyui/blocks',
+        '@arckit/daisyui/blocks-client',
+        '@arckit/daisyui/primitives',
+        '@arckit/daisyui/primitives-client',
+        '@arckit/form',
+        '@arckit/nextjs/client',
+        '@arckit/resultset',
+        '@radix-ui/react-tooltip',
+        'carte-facile',
+        'downshift',
+        'effect',
+        'framer-motion',
+        'html-react-parser',
+        'maplibre-gl',
+        'next-themes',
+        'opening_hours',
+        'react-hot-toast',
+        'react-map-gl/maplibre',
+        'rxjs',
+        'zod'
+      ]
     },
     test: {
       name: captures || interactions ? mode : 'stories',
@@ -38,6 +60,7 @@ export default defineConfig(({ mode }) => {
         provider: playwright({
           contextOptions: {
             colorScheme: 'light',
+            permissions: ['clipboard-read', 'clipboard-write'],
             locale: 'fr-FR',
             reducedMotion: 'reduce',
             timezoneId: 'Europe/Paris'

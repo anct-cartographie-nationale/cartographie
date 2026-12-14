@@ -37,6 +37,8 @@ const afficherLaPageEntiere = async (): Promise<void> => {
   await pagePrete();
 };
 
+const indicateursDeChargementAnimes = (): Element[] => [...document.querySelectorAll('.loading')];
+
 const ignorerUneNouvelleStory = (erreur: Error) => {
   if (!SANS_REFERENCE.test(erreur.message)) throw erreur;
 };
@@ -49,5 +51,9 @@ afterEach(async ({ task }) => {
   await imagesChargees();
   await pagePrete();
   await afficherLaPageEntiere();
-  await expect(page.elementLocator(document.documentElement)).toMatchScreenshot().catch(ignorerUneNouvelleStory);
+  await expect(page.elementLocator(document.documentElement))
+    .toMatchScreenshot({
+      screenshotOptions: { animations: 'disabled', caret: 'hide', mask: indicateursDeChargementAnimes() }
+    })
+    .catch(ignorerUneNouvelleStory);
 });
