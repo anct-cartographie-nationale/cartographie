@@ -9,11 +9,11 @@ import { useTheme } from 'next-themes';
 import type { ReactNode } from 'react';
 import { useMemo, useState } from 'react';
 import { RiFullscreenExitLine, RiFullscreenLine, RiListUnordered, RiStackLine } from 'react-icons/ri';
-import { distinctUntilChanged, ReplaySubject } from 'rxjs';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
 import { type Departement, departementMatchingSlug, france, type Region, regionMatchingSlug } from '@/libraries/collectivites';
 import { inject } from '@/libraries/injection';
 import {
+  createStyledMapStream,
   isLastUserMapCentre,
   load$,
   setBoundingBox,
@@ -54,10 +54,9 @@ const publishMap = (map: ViewStateChangeEvent['target']) => {
 };
 
 const usePublishMapOnceStyled = () => {
-  const styledMap$ = useMemo(() => new ReplaySubject<ViewStateChangeEvent['target']>(1), []);
-  const firstStyledMap$ = useMemo(() => styledMap$.pipe(distinctUntilChanged()), [styledMap$]);
+  const { styledMap, firstStyledMap$ } = useMemo(createStyledMapStream<ViewStateChangeEvent['target']>, []);
   useTap(firstStyledMap$, publishMap);
-  return (map: ViewStateChangeEvent['target']) => styledMap$.next(map);
+  return styledMap;
 };
 
 const handleZoomEnd = ({ target }: ViewStateChangeEvent) => {

@@ -9,6 +9,7 @@ export {
 export { addHighlightLayers, removeHighlightLayers } from './layers';
 export {
   boundingBox$,
+  createStyledMapStream,
   endLoad,
   forgetUserMapCentre,
   hoveredLieu$,
