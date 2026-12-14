@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect } from 'storybook/test';
 import { lieuxExemples, plusieursPages, premierePage } from './lieux.exemples';
 import { LieuxPage } from './lieux.page';
 
@@ -30,4 +31,15 @@ export const PlusieursPages: Story = {
 export const AucunLieu: Story = {
   name: 'Aucun lieu',
   args: { paginated: premierePage([]) }
+};
+
+export const Exporter: Story = {
+  name: 'Exporter annonce l’export des lieux de la liste',
+  tags: ['interaction'],
+  args: { paginated: premierePage(lieuxExemples) },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Exporter' }));
+
+    await expect(await canvas.findByText('Export de 3 lieux en cours…')).toBeVisible();
+  }
 };

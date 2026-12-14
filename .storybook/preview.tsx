@@ -9,7 +9,7 @@ import { toast } from 'react-hot-toast';
 import { configure } from 'storybook/test';
 import { provide } from '@/libraries/injection';
 import { THEME_COLORS } from '@/libraries/map';
-import { Recus, temoin } from '@/libraries/temoin';
+import { Dernier, temoin } from '@/libraries/temoin';
 import { ERROR_REPORTER } from '@/shared/injection/keys/error-reporter.key';
 import { TERRITOIRE_FILTER } from '@/shared/injection/keys/territoire-filter.key';
 import { getThemeColors } from '@/shared/ui';
@@ -21,12 +21,12 @@ provide(TERRITOIRE_FILTER, {});
 provide(THEME_COLORS, getThemeColors);
 
 const AdressesTemoin = ({ recherche, children }: { recherche: string; children: ReactNode }) => {
-  const adresses = useMemo(temoin<string>, []);
+  const adresses = useMemo(() => temoin<string>(recherche), [recherche]);
 
   return (
     <NuqsTestingAdapter hasMemory searchParams={recherche} onUrlUpdate={({ queryString }) => adresses.recevoir(queryString)}>
       {children}
-      <Recus de={adresses} libelle='Adresses de la page' />
+      <Dernier de={adresses} libelle='Adresse de la page' />
     </NuqsTestingAdapter>
   );
 };
@@ -45,7 +45,9 @@ const preview: Preview = {
       );
 
       return parameters['adresses'] === undefined ? (
-        <NuqsTestingAdapter hasMemory>{page}</NuqsTestingAdapter>
+        <NuqsTestingAdapter hasMemory autoResetQueueOnUpdate={false}>
+          {page}
+        </NuqsTestingAdapter>
       ) : (
         <AdressesTemoin recherche={parameters['adresses']}>{page}</AdressesTemoin>
       );

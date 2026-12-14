@@ -1,1 +1,1 @@
-export { actionTemoin, Recus, recus, type Temoin, temoin } from './temoin';
+export { actionTemoin, Dernier, Recus, recus, temoin } from './temoin';

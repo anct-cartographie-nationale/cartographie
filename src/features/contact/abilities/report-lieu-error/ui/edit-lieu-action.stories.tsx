@@ -1,0 +1,85 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { useMemo } from 'react';
+import { expect, screen } from 'storybook/test';
+import { provide } from '@/libraries/injection';
+import { actionTemoin, Recus, recus } from '@/libraries/temoin';
+import { SEND_LIEU_ERROR_REPORT_ACTION } from '../injection/send-lieu-error-report-action.key';
+import { EditLieuAction } from './edit-lieu-action';
+
+type Reponse = { success: true; data: undefined } | { success: false; error: string };
+
+const SignalementTemoin = ({ reponse }: { reponse: Reponse }) => {
+  const signalement = useMemo(() => actionTemoin<unknown, Reponse>(reponse), [reponse]);
+  provide(SEND_LIEU_ERROR_REPORT_ACTION, signalement.action);
+
+  return (
+    <div className='p-4'>
+      <EditLieuAction
+        lieuId='mediatheque-de-bourges'
+        lieuNom='Médiathèque de Bourges'
+        lieuUrl='https://cartographie.example.fr/centre-val-de-loire/cher/lieux/mediatheque-de-bourges'
+      />
+      <Recus de={signalement} libelle='Signalements envoyés' />
+    </div>
+  );
+};
+
+const meta: Meta<typeof SignalementTemoin> = {
+  title: 'Contact/Modifier ou signaler une erreur sur un lieu',
+  component: SignalementTemoin,
+  args: { reponse: { success: true, data: undefined } }
+};
+
+export default meta;
+
+type Story = StoryObj<typeof SignalementTemoin>;
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0];
+
+const ouvrirLeSignalement = async ({ canvas, userEvent }: Scenario) => {
+  await userEvent.click(canvas.getByRole('button', { name: 'Modifier les informations de ce lieu' }));
+  await userEvent.click(await screen.findByRole('button', { name: 'Signaler une erreur' }));
+};
+
+export const Ferme: Story = { name: 'Fermé' };
+
+export const Choix: Story = {
+  name: 'Les choix pour modifier le lieu',
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Modifier les informations de ce lieu' }));
+  }
+};
+
+export const SignalementEnvoye: Story = {
+  name: 'Un signalement est envoyé avec le lieu concerné',
+  tags: ['interaction'],
+  play: async (scenario) => {
+    await ouvrirLeSignalement(scenario);
+    await scenario.userEvent.click(await screen.findByRole('checkbox', { name: 'Horaires d’ouverture' }));
+    await scenario.userEvent.type(screen.getByLabelText('Précisez l’erreur'), 'Fermé le samedi depuis septembre.');
+    await scenario.userEvent.click(screen.getByRole('button', { name: 'Envoyer le signalement' }));
+
+    await expect(await screen.findByText('Votre signalement a bien été envoyé.')).toBeVisible();
+    await expect(recus(scenario.canvas, 'Signalements envoyés')).toEqual([
+      {
+        lieuNom: 'Médiathèque de Bourges',
+        lieuUrl: 'https://cartographie.example.fr/centre-val-de-loire/cher/lieux/mediatheque-de-bourges',
+        informations: ['Horaires d’ouverture'],
+        precision: 'Fermé le samedi depuis septembre.',
+        email: ''
+      }
+    ]);
+  }
+};
+
+export const SansInformation: Story = {
+  name: 'Un signalement sans information inexacte n’est pas envoyé',
+  tags: ['interaction'],
+  play: async (scenario) => {
+    await ouvrirLeSignalement(scenario);
+    await scenario.userEvent.click(await screen.findByRole('button', { name: 'Envoyer le signalement' }));
+
+    await expect(await screen.findByText('Sélectionnez au moins une information inexacte')).toBeVisible();
+    await expect(recus(scenario.canvas, 'Signalements envoyés')).toEqual([]);
+  }
+};
