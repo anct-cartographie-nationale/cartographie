@@ -63,7 +63,7 @@
     "lint:knip": "knip",
     "lint:architecture": "pnpm --silent lint:imports && pnpm --silent lint:imports:wc && pnpm --silent lint:structure",
     "lint:structure": "alint check --no-spawn",
-    "lint:imports": "depcruise src mdx-components.tsx next.config.ts next-sitemap.config.js playwright.config.ts postcss.config.mjs release.config.cjs tailwind.config.ts vite.config.wc.ts vite-plugin-file-replacement.ts vitest.config.mjs vitest.domaine.config.mjs vitest.config.infra.mjs",
+    "lint:imports": "depcruise src mdx-components.tsx next.config.ts next-sitemap.config.js playwright.config.ts postcss.config.mjs release.config.cjs tailwind.config.ts vite.config.wc.ts vite-plugin-file-replacement.ts vitest.config.mjs vitest.domaine.config.mjs vitest.config.infra.mjs vitest.setup.mjs",
     "lint:taille": "size-limit",
     "lint:imports:wc": "depcruise src/web-components/index.ts --config .dependency-cruiser.wc.cjs",
     "lint:imports:tables": "node scripts/regenerer-imports-admis.mjs",

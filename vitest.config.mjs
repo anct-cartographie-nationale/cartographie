@@ -19,12 +19,28 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    env: {
+      INCLUSION_NUMERIQUE_API_TOKEN: 'specifications',
+      CACHE_RESET_TOKEN: 'specifications',
+      NEXT_PUBLIC_APP_NAME: 'Cartographie nationale'
+    },
+    server: { deps: { inline: ['@arckit/nextjs'] } },
+    setupFiles: ['./vitest.setup.mjs'],
     exclude: ['node_modules', '.next', '.stryker-tmp', 'e2e', 'infrastructure'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'lcovonly', 'json-summary', 'json'],
-      include: ['src/libraries/**/*.ts', 'src/features/**/*.ts'],
-      exclude: ['**/*.spec.ts', '**/*.steps.ts', '**/*.cucumber.ts', '**/*.exemples.ts', '**/*.d.ts', '**/index.ts']
+      include: ['src/libraries/**/*.ts', 'src/features/**/*.ts', 'src/app/**/route.ts', 'src/app/**/page.tsx'],
+      exclude: [
+        '**/*.spec.ts',
+        '**/*.spec.tsx',
+        '**/fixtures/**',
+        '**/*.steps.ts',
+        '**/*.cucumber.ts',
+        '**/*.exemples.ts',
+        '**/*.d.ts',
+        '**/index.ts'
+      ]
     }
   }
 });

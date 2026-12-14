@@ -29,7 +29,14 @@
   ],
   "mutable-supercluster": ["^src/features/lieux-inclusion-numerique/abilities/map-view/"],
   "supercluster": ["^src/features/lieux-inclusion-numerique/abilities/map-view/"],
-  "next": ["^next[.]config[.]ts$", "^src/app/", "^src/proxy[.]ts$", "^src/libraries/nextjs/", "/middlewares/"],
+  "next": [
+    "^next[.]config[.]ts$",
+    "^vitest[.]setup[.]mjs$",
+    "^src/app/",
+    "^src/proxy[.]ts$",
+    "^src/libraries/nextjs/",
+    "/middlewares/"
+  ],
   "nuqs": ["^src/libraries/nextjs/shim/", "^src/app/layout[.]tsx$"],
   "@arckit/nextjs": [
     "^src/app/",

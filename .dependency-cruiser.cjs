@@ -331,6 +331,7 @@ const FEATURES = [
 
 const SOCLES_DES_COUCHES = {
   domain: ['zod'],
+  fixtures: ['libraries/inclusion-numerique-api'],
   query: ['rxjs', 'libraries/inclusion-numerique-api', 'libraries/lieux-cache'],
   presenter: [],
   injection: ['piqure', '@arckit/nextjs'],
@@ -356,12 +357,13 @@ const SOCLES_DES_COUCHES = {
 const COUCHES = cles(SOCLES_DES_COUCHES).filter((couche) => couche !== 'racine');
 
 const COUCHES_PAR_NIVEAU = {
-  feature: ['domain', 'injection', 'middlewares'],
-  ability: COUCHES.filter((couche) => couche !== 'middlewares')
+  feature: ['domain', 'fixtures', 'injection', 'middlewares'],
+  ability: COUCHES.filter((couche) => couche !== 'middlewares' && couche !== 'fixtures')
 };
 
 const VOISINES = {
   domain: ['domain'],
+  fixtures: ['fixtures'],
   query: ['domain', 'injection', 'query'],
   presenter: ['domain', 'presenter'],
   injection: ['domain', 'injection'],
@@ -436,7 +438,8 @@ const COUCHES_REGLES = [
   {
     name: 'couche-connue',
     severity: 'error',
-    comment: "La racine d'une feature ne contient que son entrée, ses abilities, son domaine, ses clés et ses middlewares",
+    comment:
+      "La racine d'une feature ne contient que son entrée, ses abilities, son domaine, ses données de test, ses clés et ses middlewares",
     from: {
       path: '^src/features/([^/]+)/',
       pathNot: `^src/features/[^/]+/(?:abilities|index[.]ts$|[^/]+${SUPPORT_DE_SPECIFICATION}|${COUCHES_PAR_NIVEAU.feature.join('|')})`
