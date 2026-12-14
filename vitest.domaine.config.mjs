@@ -7,8 +7,8 @@ export default mergeConfig(
     test: {
       coverage: {
         thresholds: {
-          lines: 79,
-          branches: 73,
+          lines: 80,
+          branches: 74,
           functions: 80,
           statements: 80,
           'src/features/**/domain/**': {

@@ -41,6 +41,7 @@ const lieux: LieuListItem[] = [
 const mediatheque: LieuDetails = {
   id: 'mediatheque-de-bourges',
   nom: 'Médiathèque de Bourges',
+  fuseauHoraire: 'Europe/Paris',
   osmOpeningHours: 'Mo-Fr 09:00-12:00,14:00-18:00',
   adresse: '12 rue Moyenne, 18000 Bourges',
   region: 'centre-val-de-loire',
