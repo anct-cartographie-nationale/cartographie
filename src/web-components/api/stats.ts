@@ -17,20 +17,26 @@ export type AllStats = { regions: RegionWithCount[]; departements: DepartementWi
 
 export const fetchAllStats = async (searchParams?: URLSearchParams): Promise<AllStats> => {
   const response = await fetch(buildUrl('/stats', searchParams));
-  if (!response.ok) throw new Error('Failed to fetch stats');
+  if (!response.ok) {
+    throw new Error('Failed to fetch stats');
+  }
   return response.json();
 };
 
 export const fetchTotalLieux = async (searchParams?: URLSearchParams): Promise<number> => {
   const response = await fetch(buildUrl('/stats/total', searchParams));
-  if (!response.ok) throw new Error('Failed to fetch total lieux');
+  if (!response.ok) {
+    throw new Error('Failed to fetch total lieux');
+  }
   const data = await response.json();
   return data.totalLieux;
 };
 
 export const fetchRegionTotalLieux = async (slug: string, searchParams?: URLSearchParams): Promise<number> => {
   const response = await fetch(buildUrl(`/stats/regions/${slug}`, searchParams));
-  if (!response.ok) throw new Error('Failed to fetch region total lieux');
+  if (!response.ok) {
+    throw new Error('Failed to fetch region total lieux');
+  }
   const data = await response.json();
   return data.totalLieux;
 };
@@ -42,8 +48,8 @@ export type DepartementLieuxResponse = {
 
 export const fetchDepartementLieux = async (
   code: string,
-  page: number = 1,
-  limit: number = 10,
+  page = 1,
+  limit = 10,
   searchParams?: URLSearchParams
 ): Promise<DepartementLieuxResponse> => {
   const params = new URLSearchParams(searchParams);
@@ -51,13 +57,15 @@ export const fetchDepartementLieux = async (
   params.set('limit', String(limit));
 
   const response = await fetch(buildUrl(`/lieux/departement/${code}`, params));
-  if (!response.ok) throw new Error('Failed to fetch departement lieux');
+  if (!response.ok) {
+    throw new Error('Failed to fetch departement lieux');
+  }
   return response.json();
 };
 
 export const fetchLieuxAutour = async (
-  page: number = 1,
-  limit: number = 10,
+  page = 1,
+  limit = 10,
   searchParams?: URLSearchParams
 ): Promise<DepartementLieuxResponse> => {
   const params = new URLSearchParams(searchParams);
@@ -65,7 +73,9 @@ export const fetchLieuxAutour = async (
   params.set('limit', String(limit));
 
   const response = await fetch(buildUrl('/lieux/autour', params));
-  if (!response.ok) throw new Error('Failed to fetch lieux autour');
+  if (!response.ok) {
+    throw new Error('Failed to fetch lieux autour');
+  }
   return response.json();
 };
 
@@ -74,24 +84,22 @@ export type LieuxResponse = {
   totalLieux: number;
 };
 
-export const fetchAllLieux = async (
-  page: number = 1,
-  limit: number = 24,
-  searchParams?: URLSearchParams
-): Promise<LieuxResponse> => {
+export const fetchAllLieux = async (page = 1, limit = 24, searchParams?: URLSearchParams): Promise<LieuxResponse> => {
   const params = new URLSearchParams(searchParams);
   params.set('page', String(page));
   params.set('limit', String(limit));
 
   const response = await fetch(buildUrl('/lieux', params));
-  if (!response.ok) throw new Error('Failed to fetch lieux');
+  if (!response.ok) {
+    throw new Error('Failed to fetch lieux');
+  }
   return response.json();
 };
 
 export const fetchRegionLieux = async (
   slug: string,
-  page: number = 1,
-  limit: number = 24,
+  page = 1,
+  limit = 24,
   searchParams?: URLSearchParams
 ): Promise<LieuxResponse> => {
   const params = new URLSearchParams(searchParams);
@@ -99,20 +107,28 @@ export const fetchRegionLieux = async (
   params.set('limit', String(limit));
 
   const response = await fetch(buildUrl(`/lieux/region/${slug}`, params));
-  if (!response.ok) throw new Error('Failed to fetch region lieux');
+  if (!response.ok) {
+    throw new Error('Failed to fetch region lieux');
+  }
   return response.json();
 };
 
 export const fetchLieu = async (id: string): Promise<LieuDetails | null> => {
   const response = await fetch(buildUrl(`/lieux/${encodeURIComponent(id)}`));
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error('Failed to fetch lieu');
+  if (response.status === 404) {
+    return null;
+  }
+  if (!response.ok) {
+    throw new Error('Failed to fetch lieu');
+  }
   return response.json();
 };
 
 export const fetchSources = async (): Promise<string[]> => {
   const response = await fetch(buildUrl('/sources'));
-  if (!response.ok) throw new Error('Failed to fetch sources');
+  if (!response.ok) {
+    throw new Error('Failed to fetch sources');
+  }
   const data: { sources?: string[] } = await response.json();
   return data.sources ?? [];
 };

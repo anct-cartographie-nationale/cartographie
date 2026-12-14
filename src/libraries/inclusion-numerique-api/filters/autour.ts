@@ -22,7 +22,9 @@ const AUTOUR_PARAMS = ['lat', 'lng', 'adresse', 'commune', 'geolocalise'] as con
 
 export const withoutAutourParams = (searchParams: URLSearchParams): URLSearchParams => {
   const remaining = new URLSearchParams(searchParams);
-  for (const param of AUTOUR_PARAMS) remaining.delete(param);
+  for (const param of AUTOUR_PARAMS) {
+    remaining.delete(param);
+  }
   return remaining;
 };
 
@@ -31,9 +33,15 @@ export const autourHref = ({ lat, lng, adresse, commune, geolocalise }: Autour, 
   params.delete('page');
   params.set('lat', String(lat));
   params.set('lng', String(lng));
-  if (adresse != null) params.set('adresse', adresse);
-  if (commune != null) params.set('commune', commune);
-  if (geolocalise != null) params.set('geolocalise', geolocalise);
+  if (adresse != null) {
+    params.set('adresse', adresse);
+  }
+  if (commune != null) {
+    params.set('commune', commune);
+  }
+  if (geolocalise != null) {
+    params.set('geolocalise', geolocalise);
+  }
   return `${AUTOUR_PATH}?${params}`;
 };
 

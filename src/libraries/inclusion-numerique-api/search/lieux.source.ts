@@ -34,7 +34,9 @@ export const fetchLieuxSuggestions = (input: string): Effect<Address[], Error> =
   tryPromise({
     try: async () => {
       const res = await fetch(`${inject(API_BASE_URL)}/lieux/search?q=${encodeURIComponent(input)}`);
-      if (!res.ok) throw new Error(res.statusText);
+      if (!res.ok) {
+        throw new Error(res.statusText);
+      }
       const lieux: LieuSearchResult[] = await res.json();
       return lieux.map(lieuToAddress);
     },

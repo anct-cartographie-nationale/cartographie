@@ -47,7 +47,7 @@ type ClientLayoutProps = {
   departements: (Departement & { nombreLieux: number })[];
 };
 
-const ClientLayout = ({ children, regions, departements }: ClientLayoutProps) => {
+export const ClientLayout = ({ children, regions, departements }: ClientLayoutProps) => {
   const [showMap, setShowMap] = useState(false);
 
   return (
@@ -63,5 +63,3 @@ const ClientLayout = ({ children, regions, departements }: ClientLayoutProps) =>
     </>
   );
 };
-
-export default ClientLayout;

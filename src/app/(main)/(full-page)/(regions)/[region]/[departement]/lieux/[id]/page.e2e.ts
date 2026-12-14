@@ -15,7 +15,9 @@ const openEditModal = async (page: Page) => {
   const button = page.getByRole('button', { name: 'Modifier les informations de ce lieu' });
   const modal = page.getByRole('dialog', { name: 'Modifier les informations de ce lieu' });
   await expect(async () => {
-    if (!(await modal.isVisible())) await button.click();
+    if (!(await modal.isVisible())) {
+      await button.click();
+    }
     await expect(modal).toBeVisible({ timeout: 1000 });
   }).toPass();
 };

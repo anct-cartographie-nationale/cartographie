@@ -12,7 +12,7 @@ import { useTap } from '@/libraries/reactivity';
 import { Breadcrumbs } from '@/libraries/ui/blocks/breadcrumbs';
 import { NextPageLink, PageLink, PreviousPageLink } from '@/libraries/ui/blocks/pagination-links';
 import { contentId } from '@/libraries/ui/blocks/skip-links/skip-links';
-import SkipLinksPortal from '@/libraries/ui/blocks/skip-links/skip-links-portal';
+import { SkipLinksPortal } from '@/libraries/ui/blocks/skip-links/skip-links-portal';
 import { Link } from '@/libraries/ui/primitives/link';
 import { clearResultsFocusRequest, resultsFocusRequest$ } from '@/shared/ui/results-focus.stream';
 import { autourBreadcrumbs, autourExit, autourStatus, autourTitle, withNearestCommune } from '../presenter/autour.presenter';

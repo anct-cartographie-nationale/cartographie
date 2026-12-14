@@ -11,7 +11,9 @@ type ContactActionProps = ButtonClass & {
 };
 
 const resolvePageUrl = (pageUrl: string): string => {
-  if (pageUrl.startsWith('http')) return pageUrl;
+  if (pageUrl.startsWith('http')) {
+    return pageUrl;
+  }
   return `${window.location.origin}${pageUrl}`;
 };
 
@@ -27,7 +29,7 @@ export const ContactAction = ({ children, className, pageUrl, ...buttonProps }: 
         <ContactFormModal
           open
           onClose={() => setIsOpen(false)}
-          pageUrl={pageUrl != null ? resolvePageUrl(pageUrl) : undefined}
+          pageUrl={pageUrl == null ? undefined : resolvePageUrl(pageUrl)}
         />
       )}
     </>

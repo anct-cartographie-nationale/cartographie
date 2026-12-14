@@ -23,6 +23,9 @@ const toDescription = (presentation = ''): Pick<LieuDetails, 'description'> => {
   return description ? { description } : {};
 };
 
+const ifPresent = <K extends string, V>(key: K, value: V | null | undefined): Partial<Record<K, V>> =>
+  value ? ({ [key]: value } as Record<K, V>) : {};
+
 export const toLieuDetails = ({
   id,
   nom,
@@ -60,18 +63,18 @@ export const toLieuDetails = ({
   ].join(', '),
   departement,
   region,
-  ...(latitude ? { latitude } : {}),
-  ...(longitude ? { longitude } : {}),
-  ...(horaires ? { osmOpeningHours: horaires } : {}),
+  ...ifPresent('latitude', latitude),
+  ...ifPresent('longitude', longitude),
+  ...ifPresent('osmOpeningHours', horaires),
   isFranceServices: dispositif_programmes_nationaux?.includes('France Services') ?? false,
   isConum: dispositif_programmes_nationaux?.includes('Conseillers numériques') ?? false,
-  ...(telephone ? { telephone: formatPhoneNumber(telephone) } : {}),
-  ...(courriels ? { courriel: courriels } : {}),
-  ...(site_web ? { siteInternet: site_web } : {}),
-  ...(fiche_acces_libre ? { accessibilite: fiche_acces_libre } : {}),
-  ...(prise_rdv ? { priseRDV: prise_rdv } : {}),
+  ...ifPresent('telephone', telephone && formatPhoneNumber(telephone)),
+  ...ifPresent('courriel', courriels),
+  ...ifPresent('siteInternet', site_web),
+  ...ifPresent('accessibilite', fiche_acces_libre),
+  ...ifPresent('priseRDV', prise_rdv),
   ...toDescription(presentation_detail || presentation_resume),
-  labels: [...(formations_labels ? formations_labels : []), ...(autres_formations_labels ? autres_formations_labels : [])],
+  labels: [...(formations_labels ?? []), ...(autres_formations_labels ?? [])],
   services: {
     competences: services.filter((service) => COMPETENCES_SERVICES.includes(service)),
     cultureNumerique: services.filter((service) => CULTURE_NUMERIQUE_SERVICES.includes(service)),
@@ -88,6 +91,6 @@ export const toLieuDetails = ({
     mediateurs?.map((mediateur) => ({
       nom: `${mediateur.prenom} ${mediateur.nom}`,
       labels: mediateur?.label ?? [],
-      ...(mediateur.email ? { email: mediateur.email } : {})
+      ...ifPresent('email', mediateur.email)
     })) ?? []
 });

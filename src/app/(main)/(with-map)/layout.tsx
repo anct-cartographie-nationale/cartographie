@@ -1,7 +1,7 @@
 import { layoutBuilder, withFetch, withSearchParamsFromHeaders } from '@arckit/nextjs/layout';
 import { fetchAllStats } from '@/features/collectivites-territoriales/abilities/stats-query';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
-import ClientLayout from './client.layout';
+import { ClientLayout } from './client.layout';
 
 export default layoutBuilder()
   .use(withSearchParamsFromHeaders((raw) => filtersSchema.parse(raw)))

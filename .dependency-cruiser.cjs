@@ -62,14 +62,14 @@ const dossier = (chemin) => `^${litteral(`src/${chemin}`)}/`;
 
 const emplacement = (chemin) => (/[.][a-z]+$/.test(chemin) ? fichier(chemin) : dossier(chemin));
 
-const cible = (nom) =>
-  nom.startsWith('node:')
-    ? `^(?:node:)?${nom.slice(5)}$`
-    : nom === 'package.json'
-      ? '^package[.]json$'
-      : /^(?:app|libraries|configuration|features|shared|web-components|styles|content)\/|^env[.]/.test(nom)
-        ? emplacement(nom)
-        : `node_modules/${nom}/`;
+const CIBLES = [
+  [(nom) => nom.startsWith('node:'), (nom) => `^(?:node:)?${nom.slice(5)}$`],
+  [(nom) => nom === 'package.json', () => '^package[.]json$'],
+  [(nom) => /^(?:app|libraries|configuration|features|shared|web-components|styles|content)\/|^env[.]/.test(nom), emplacement],
+  [() => true, (nom) => `node_modules/${nom}/`]
+];
+
+const cible = (nom) => CIBLES.find(([concerne]) => concerne(nom))[1](nom);
 
 const parModule = (table) =>
   Object.fromEntries(

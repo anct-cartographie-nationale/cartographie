@@ -20,11 +20,15 @@ export const ClipboardButton = ({ target, message, duration = 750, onClick, ...p
     onClick?.(event);
     try {
       await navigator.clipboard.writeText(target ?? window.location.href);
-      if (message?.success == null) return;
+      if (message?.success == null) {
+        return;
+      }
       setContent(message.success);
       setOpen(true);
     } catch {
-      if (message?.error == null) return;
+      if (message?.error == null) {
+        return;
+      }
       setContent(message.error);
       setOpen(true);
     } finally {

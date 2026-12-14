@@ -98,7 +98,9 @@ const mapCanvas = (page: Page) => page.locator('canvas.maplibregl-canvas');
 
 const dragMap = async (page: Page, by: { x: number; y: number }) => {
   const box = await mapCanvas(page).boundingBox();
-  if (!box) throw new Error('Map canvas not found');
+  if (!box) {
+    throw new Error('Map canvas not found');
+  }
   const start = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 
   await page.mouse.move(start.x, start.y);
@@ -356,7 +358,9 @@ test.describe('Liste qui suit la carte', () => {
   test('should keep the searched location out of the marker links and of the map requests', async ({ page }) => {
     const chunkRequests: string[] = [];
     page.on('request', (request) => {
-      if (request.url().includes('/api/lieux/chunk')) chunkRequests.push(request.url());
+      if (request.url().includes('/api/lieux/chunk')) {
+        chunkRequests.push(request.url());
+      }
     });
 
     await page.goto('/autour?lat=47.998695&lng=-4.093228&adresse=Quimper&commune=29232');

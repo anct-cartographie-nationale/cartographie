@@ -9,7 +9,7 @@ import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { Breadcrumbs } from '@/libraries/ui/blocks/breadcrumbs';
 import { ClipboardButton } from '@/libraries/ui/blocks/clipboard-button';
 import { contentId } from '@/libraries/ui/blocks/skip-links/skip-links';
-import SkipLinksPortal from '@/libraries/ui/blocks/skip-links/skip-links-portal';
+import { SkipLinksPortal } from '@/libraries/ui/blocks/skip-links/skip-links-portal';
 import { BackButtonLink } from '@/libraries/ui/primitives/back-button-link';
 import { EDIT_LIEU_ACTION } from '@/shared/injection/keys/edit-lieu-action.key';
 import { Accompagnement } from './sections/accompagnement';

@@ -11,6 +11,8 @@ const relativeLuminance = (hex: string): number =>
 
 export const contrastColor = (color: string): string => {
   const hex = expandShortHex(color.replace(/^#/, '').toLowerCase());
-  if (!/^[0-9a-f]{6}$/.test(hex)) return LIGHT;
+  if (!/^[0-9a-f]{6}$/.test(hex)) {
+    return LIGHT;
+  }
   return relativeLuminance(hex) > LUMINANCE_THRESHOLD ? DARK : LIGHT;
 };

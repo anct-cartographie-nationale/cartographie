@@ -18,11 +18,7 @@
     "integration/abilities/generate-embed/ui"
   ],
   "configuration/telemetry": ["brand/abilities/layout", "cartographie/abilities/search"],
-  "effect": [
-    "cartographie/abilities/search",
-    "integration/abilities/generate-embed/implementations",
-    "integration/abilities/generate-embed/ui"
-  ],
+  "effect": ["integration/abilities/generate-embed/implementations", "integration/abilities/generate-embed/ui"],
   "features/lieux-inclusion-numerique/abilities/map-view/query/lieu.ts": ["lieux-inclusion-numerique/injection"],
   "framer-motion": ["lieux-inclusion-numerique/abilities/detail-view/ui"],
   "geojson": ["lieux-inclusion-numerique/abilities/map-view/query"],
@@ -84,6 +80,7 @@
   "qrcode": ["integration/abilities/generate-embed/ui"],
   "react": ["brand/abilities/layout", "cartographie/abilities/search", "lieux-inclusion-numerique/abilities/detail-view/query"],
   "react-hot-toast": [
+    "cartographie/abilities/controls",
     "contact/abilities/report-lieu-error/ui",
     "contact/abilities/send-message/ui",
     "lieux-inclusion-numerique/abilities/list-view/ui"

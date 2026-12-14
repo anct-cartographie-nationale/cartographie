@@ -24,7 +24,9 @@ const morceauxClients = async () => {
     .filter((ligne) => EST_UN_MORCEAU_CLIENT.test(ligne))
     .map((ligne) => JSON.parse(ligne))
     .toArray();
-  if ((await fin) !== 0) throw new Error('next analyze export a échoué');
+  if ((await fin) !== 0) {
+    throw new Error('next analyze export a échoué');
+  }
   return [
     ...new Map(
       morceaux.map(({ route, filename, source_path, size }) => [

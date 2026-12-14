@@ -5,7 +5,9 @@ type MapLocation = { zoom: number; lng: number; lat: number };
 const STORAGE_KEY = 'mapLocation';
 
 const getStoredLocation = (): MapLocation | null => {
-  if (typeof window === 'undefined') return null;
+  if (typeof window === 'undefined') {
+    return null;
+  }
   const raw = sessionStorage.getItem(STORAGE_KEY);
   return raw ? (JSON.parse(raw) as MapLocation) : null;
 };
@@ -15,11 +17,17 @@ export const invalidateMapLocationIfChanged = (config: {
   latitude?: number | undefined;
   longitude?: number | undefined;
 }): void => {
-  if (typeof window === 'undefined') return;
-  if (config.zoom == null && config.latitude == null && config.longitude == null) return;
+  if (typeof window === 'undefined') {
+    return;
+  }
+  if (config.zoom == null && config.latitude == null && config.longitude == null) {
+    return;
+  }
 
   const stored = getStoredLocation();
-  if (!stored) return;
+  if (!stored) {
+    return;
+  }
 
   const hasChanged =
     (config.zoom != null && config.zoom !== stored.zoom) ||

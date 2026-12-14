@@ -50,7 +50,8 @@
     "docs:dev": "pnpm --silent docs:collect && astro dev --root docs/site --config ../astro.config.mjs --port 4321",
     "lint:adr": "bash ./scripts/lint-adr.sh && markdownlint-cli2 \"docs/decisions/*.md\"",
     "lint:knip": "knip",
-    "lint:architecture": "pnpm --silent lint:imports && pnpm --silent lint:imports:wc && folderslint",
+    "lint:architecture": "pnpm --silent lint:imports && pnpm --silent lint:imports:wc && pnpm --silent lint:structure",
+    "lint:structure": "alint check --no-spawn",
     "lint:imports": "depcruise src mdx-components.tsx next.config.ts next-sitemap.config.js playwright.config.ts postcss.config.mjs release.config.cjs tailwind.config.ts vite.config.wc.ts vite-plugin-file-replacement.ts vitest.config.mjs vitest.config.infra.mjs",
     "lint:imports:wc": "depcruise src/web-components/index.ts --config .dependency-cruiser.wc.cjs",
     "lint:imports:tables": "node scripts/regenerer-imports-admis.mjs",
@@ -112,6 +113,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@asamarts/alint": "0.23.0",
     "@astrojs/starlight": "0.43.1",
     "@biomejs/biome": "^2.6.9",
     "@commitlint/cli": "^21.2.4",
@@ -135,7 +137,6 @@
     "astro": "7.4.13",
     "badge-maker": "6.0.0",
     "dependency-cruiser": "^18.9.0",
-    "folderslint": "^1.2.0",
     "husky": "^9.1.7",
     "jsdom": "^31.0.1",
     "knip": "^6.48.0",

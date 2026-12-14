@@ -26,8 +26,12 @@ const VUES: { value: Vue; label: string; description: string }[] = [
 const OUTPUT_HINT = "pour obtenir votre lien, votre code d'intégration ou votre QR code.";
 
 const missingHint = ({ hasEmail, hasTerritoire }: { hasEmail: boolean; hasTerritoire: boolean }): string => {
-  if (!hasEmail && !hasTerritoire) return `Renseignez votre adresse e-mail et sélectionnez un territoire ${OUTPUT_HINT}`;
-  if (!hasEmail) return `Renseignez votre adresse e-mail ${OUTPUT_HINT}`;
+  if (!hasEmail && !hasTerritoire) {
+    return `Renseignez votre adresse e-mail et sélectionnez un territoire ${OUTPUT_HINT}`;
+  }
+  if (!hasEmail) {
+    return `Renseignez votre adresse e-mail ${OUTPUT_HINT}`;
+  }
   return `Sélectionnez un territoire ${OUTPUT_HINT}`;
 };
 
@@ -69,7 +73,9 @@ export const IntegrationGenerator = ({ siteUrl, version }: IntegrationGeneratorP
   };
 
   const use = (usage: IntegrationUsage) => {
-    if (!territoire || !hasEmail) return;
+    if (!territoire || !hasEmail) {
+      return;
+    }
     trackEvent({ category: TrackerCategory.EMBED, action: TrackerAction.EMBED_REQUEST_SEND, name: usage.sortie });
     startTransition(() => {
       sendIntegrationRequest({

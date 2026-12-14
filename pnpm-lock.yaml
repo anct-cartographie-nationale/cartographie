@@ -322,6 +322,9 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
+      '@asamarts/alint':
+        specifier: 0.23.0
+        version: 0.23.0
       '@astrojs/starlight':
         specifier: 0.43.1
         version: 0.43.1(astro@7.4.13(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(supports-color@7.2.0)(typescript@6.0.3)
@@ -391,9 +394,6 @@ importers:
       dependency-cruiser:
         specifier: ^18.9.0
         version: 18.9.0
-      folderslint:
-        specifier: ^1.2.0
-        version: 1.2.0
       husky:
         specifier: ^9.1.7
         version: 9.1.7
@@ -546,6 +546,41 @@ packages:
         optional: true
       pino:
         optional: true
+
+  '@asamarts/alint-darwin-arm64@0.23.0':
+    resolution: {integrity: sha512-KpPB1UTbayF1aT3WCdEpBMVh3s3/OLSlk/iWOnu9SF5SXoW6fWllWoEFzaA7as6q9L3lLsAVYY82yr4IX5NTLw==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@asamarts/alint-darwin-x64@0.23.0':
+    resolution: {integrity: sha512-mpiQCmS6BXwzjmsLtU/n76GeYSx2J0AdTc//Bpp3GCjB7YNnR2xMFbZrxPl/jbNIf+Dg7U45VPubMfZYhE6m3A==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@asamarts/alint-linux-arm64@0.23.0':
+    resolution: {integrity: sha512-/hTHBLUdsMI6zYO32nRAaXmz5tCovjcFcF1H0SR6tmm/FgJU5o2rL0STpI9pCbjBVsY4BLO7KazLOiRPBia71Q==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@asamarts/alint-linux-x64@0.23.0':
+    resolution: {integrity: sha512-CvXQzWXFDcsiIJQG7t/2iQRvV1J6jzi5+du4wrAf3/BBaiSGjpYA5yHPtrc9QHA+Gz2B8YA1PGDWGQg0cy6eHg==}
+    cpu: [x64]
+    os: [linux]
+
+  '@asamarts/alint-win32-arm64@0.23.0':
+    resolution: {integrity: sha512-H+Vm5+PPI8cJbWq1GqInYesOG4ED4n2bt/bUy5XmA9AzqqczxjPH1XQzuVb50SXEH3fM0nw588bP6a2kqu8Hrw==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@asamarts/alint-win32-x64@0.23.0':
+    resolution: {integrity: sha512-lqUHIeuJ4OFm9VAa7ej2P/H2/j7PcosIzgIre5fjb17cXbZsZOVATy4URtTKLZ2LYRZZFaoIkUSgAZBMUKtFHw==}
+    cpu: [x64]
+    os: [win32]
+
+  '@asamarts/alint@0.23.0':
+    resolution: {integrity: sha512-nYkjWdUE8R6C+fjGXTO9pIoNALzY9LsZ/XLHIifvZqtubfhC/qkHdqpucPn7Ig7w0o19nej8eGXmnYHE1LUJdw==}
+    engines: {node: '>=18'}
+    hasBin: true
 
   '@astrojs/compiler-binding-android-arm64@0.5.3':
     resolution: {integrity: sha512-ThyoCqtrdp6UwmMvScluDll4vvj4kXwUPKHYozLbXJKPH5zrJ8sr5xQJVOk0YvgBrCvGBA/lPVVLyEp1aLuBYg==}
@@ -4356,10 +4391,6 @@ packages:
   fnv1a-64@0.1.2:
     resolution: {integrity: sha512-mJbcILTPybAR1jdOwt/lVv8N2cffeJFFP+gVbSAwLEx1ujXH27RpPd8Rokec/KX9c76UYIB6Co+H4lQzxPnJfA==}
 
-  folderslint@1.2.0:
-    resolution: {integrity: sha512-NBH69ny3vv0UhZ/6Ifs2ee0nMW6n+XS0q0K9swM2yU+Sx8rzo5ssx13yy5pKy5/t05w1Rf2X2wAiv7LkGeCAGw==}
-    hasBin: true
-
   fontace@0.4.1:
     resolution: {integrity: sha512-lDMvbAzSnHmbYMTEld5qdtvNH2/pWpICOqpean9IgC7vUbUJc3k+k5Dokp85CegamqQpFbXf0rAVkbzpyTA8aw==}
 
@@ -7426,6 +7457,33 @@ snapshots:
       '@opentelemetry/api': 1.10.0
       '@sentry/nextjs': 11.17.0(next@16.4.6(@opentelemetry/api@1.10.0)(@playwright/test@1.65.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vite@8.3.8(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       pino: 10.4.0
+
+  '@asamarts/alint-darwin-arm64@0.23.0':
+    optional: true
+
+  '@asamarts/alint-darwin-x64@0.23.0':
+    optional: true
+
+  '@asamarts/alint-linux-arm64@0.23.0':
+    optional: true
+
+  '@asamarts/alint-linux-x64@0.23.0':
+    optional: true
+
+  '@asamarts/alint-win32-arm64@0.23.0':
+    optional: true
+
+  '@asamarts/alint-win32-x64@0.23.0':
+    optional: true
+
+  '@asamarts/alint@0.23.0':
+    optionalDependencies:
+      '@asamarts/alint-darwin-arm64': 0.23.0
+      '@asamarts/alint-darwin-x64': 0.23.0
+      '@asamarts/alint-linux-arm64': 0.23.0
+      '@asamarts/alint-linux-x64': 0.23.0
+      '@asamarts/alint-win32-arm64': 0.23.0
+      '@asamarts/alint-win32-x64': 0.23.0
 
   '@astrojs/compiler-binding-android-arm64@0.5.3':
     optional: true
@@ -10973,12 +11031,6 @@ snapshots:
   flattie@1.1.1: {}
 
   fnv1a-64@0.1.2: {}
-
-  folderslint@1.2.0:
-    dependencies:
-      chalk: 4.1.2
-      glob: 7.2.3
-      minimist: 1.2.8
 
   fontace@0.4.1:
     dependencies:

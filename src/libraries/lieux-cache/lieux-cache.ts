@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto';
 import { inclusionNumeriqueFetchApi, LIEUX_ROUTE, type LieuxRouteResponse } from '@/libraries/inclusion-numerique-api';
 import { sharedAcrossBundles } from '@/libraries/nextjs/shared-across-bundles';
 import { indexLieuxById } from './index-lieux-by-id';
@@ -31,7 +30,7 @@ type LieuxCacheState = {
 const state = sharedAcrossBundles(
   'lieux-cache',
   (): LieuxCacheState => ({
-    instanceId: randomUUID(),
+    instanceId: crypto.randomUUID(),
     startedAt: new Date().toISOString(),
     currentData: null,
     currentStore: null,
@@ -89,7 +88,7 @@ const getStore = (): Promise<LieuxStore> => {
   return state.currentStore;
 };
 
-export const invalidateCache = async (): Promise<void> => {
+export const invalidateCache = (): Promise<void> => {
   if (!state.currentRefresh) {
     state.currentRefresh = inclusionNumeriqueFetchApi(LIEUX_ROUTE, {}, undefined, { noCache: true })
       .then(([data]) => data)

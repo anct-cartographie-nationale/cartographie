@@ -7,9 +7,9 @@ const nextConfig: NextConfig = {
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
   basePath: process.env.NEXT_PUBLIC_BASE_PATH,
   assetPrefix: process.env.NEXT_ASSET_PREFIX,
-  async headers() {
+  headers() {
     const assetPrefix = process.env.NEXT_ASSET_PREFIX;
-    return [
+    return Promise.resolve([
       ...(assetPrefix ? [{ source: '/:path*', headers: [{ key: 'Link', value: `<${assetPrefix}>; rel=preconnect` }] }] : []),
       ...(process.env['ROBOTS_NOINDEX'] === 'true'
         ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]
@@ -22,17 +22,17 @@ const nextConfig: NextConfig = {
           { key: 'Access-Control-Allow-Headers', value: 'Content-Type' }
         ]
       }
-    ];
+    ]);
   },
-  async redirects() {
-    return [
+  redirects() {
+    return Promise.resolve([
       { source: '/cartographie', destination: '/', permanent: true },
       { source: '/cartographie/regions', destination: '/', permanent: true },
       { source: '/cartographie/departements', destination: '/', permanent: true },
       { source: '/orientation/:path*', destination: '/', permanent: true },
       { source: '/coordinateurs/:path*', destination: '/', permanent: true },
       { source: '/presentation', destination: 'https://inclusion-numerique.anct.gouv.fr/', permanent: true }
-    ];
+    ]);
   }
 };
 

@@ -49,6 +49,11 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
   };
 };
 
+const lieuUrlOf = (lieuPath: string): string => {
+  const siteUrl = clientEnv.NEXT_PUBLIC_SITE_URL;
+  return siteUrl ? `${siteUrl}${lieuPath}` : lieuPath;
+};
+
 export default pageBuilder()
   .use(
     withClientBinder(EDIT_LIEU_ACTION, EditLieuAction),
@@ -62,25 +67,19 @@ export default pageBuilder()
   )
   .use(withRequired('lieu'))
   .use(withCanonicalLieuId())
-  .render(async ({ region, departement, lieu, urlSearchParams }) => {
-    const siteUrl = clientEnv.NEXT_PUBLIC_SITE_URL;
-    const lieuPath = `/${region.slug}/${departement.slug}/lieux/${encodeURIComponent(lieu.id)}`;
-    const lieuUrl = siteUrl ? `${siteUrl}${lieuPath}` : lieuPath;
-
-    return (
-      <FicheLieuPage
-        lieu={toLieuDetails(appendCollectivites(lieu))}
-        breadcrumbsItems={[
-          { label: 'France', href: hrefWithSearchParams('/')(urlSearchParams, ['page']) },
-          { label: region.nom, href: hrefWithSearchParams(`/${region.slug}`)(urlSearchParams, ['page']) },
-          {
-            label: departement.nom,
-            href: hrefWithSearchParams(`/${region.slug}/${departement.slug}`)(urlSearchParams, ['page'])
-          },
-          { label: `${lieu.adresse.code_postal} ${lieu.adresse.commune}` }
-        ]}
-        listHref={hrefWithSearchParams(`/${region.slug}/${departement.slug}`)(urlSearchParams, ['page'])}
-        lieuUrl={lieuUrl}
-      />
-    );
-  });
+  .render(async ({ region, departement, lieu, urlSearchParams }) => (
+    <FicheLieuPage
+      lieu={toLieuDetails(appendCollectivites(lieu))}
+      breadcrumbsItems={[
+        { label: 'France', href: hrefWithSearchParams('/')(urlSearchParams, ['page']) },
+        { label: region.nom, href: hrefWithSearchParams(`/${region.slug}`)(urlSearchParams, ['page']) },
+        {
+          label: departement.nom,
+          href: hrefWithSearchParams(`/${region.slug}/${departement.slug}`)(urlSearchParams, ['page'])
+        },
+        { label: `${lieu.adresse.code_postal} ${lieu.adresse.commune}` }
+      ]}
+      listHref={hrefWithSearchParams(`/${region.slug}/${departement.slug}`)(urlSearchParams, ['page'])}
+      lieuUrl={lieuUrlOf(`/${region.slug}/${departement.slug}/lieux/${encodeURIComponent(lieu.id)}`)}
+    />
+  ));

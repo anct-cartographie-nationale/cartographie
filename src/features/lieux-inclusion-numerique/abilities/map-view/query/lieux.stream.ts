@@ -48,9 +48,9 @@ const toPositionsWithCache = ({ lieux, positions }: PositionsWithCache, position
   const cacheKey = `${position}`;
   const cached = touchCache(inject(LIEUX_CACHE), cacheKey);
 
-  return cached !== undefined
-    ? { lieux: [...lieux, ...cached], positions }
-    : { lieux: lieux, positions: [...positions, position] };
+  return cached === undefined
+    ? { lieux: lieux, positions: [...positions, position] }
+    : { lieux: [...lieux, ...cached], positions };
 };
 
 const toPointFeature = <T extends { latitude: number; longitude: number }>(properties: T): PointFeature<T> => ({

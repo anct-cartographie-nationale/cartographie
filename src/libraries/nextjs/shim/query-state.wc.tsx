@@ -31,8 +31,11 @@ export const useQueryState = (
       } as Parameters<typeof navigate>[0]);
 
       const newParams = new URLSearchParams(search);
-      if (resolvedValue) newParams.set(key, resolvedValue);
-      else newParams.delete(key);
+      if (resolvedValue) {
+        newParams.set(key, resolvedValue);
+      } else {
+        newParams.delete(key);
+      }
 
       return newParams;
     },

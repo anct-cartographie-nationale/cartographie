@@ -6,6 +6,8 @@ export const fetchGeocodage = async <T>(params: Record<string, string>): Promise
   const res = await fetch(`${GEOCODAGE_SEARCH_URL}?${new URLSearchParams(params)}`, {
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
   });
-  if (!res.ok) throw new Error(res.statusText);
+  if (!res.ok) {
+    throw new Error(res.statusText);
+  }
   return res.json();
 };

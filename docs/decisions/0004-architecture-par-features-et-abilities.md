@@ -87,7 +87,7 @@ vérifiées.
 ### Où trouver le détail
 
 - [Règles d'imports](../../.dependency-cruiser.cjs)
-- [Règles d'arborescence](../../.folderslintrc)
+- [Règles d'arborescence](../../.alint.yml)
 - [Features](../../src/features)
 
 ### Références

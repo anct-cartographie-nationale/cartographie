@@ -32,7 +32,9 @@ const isOpenAt =
   (date: Date, ohCache: OpeningHoursCache): LieuPredicate =>
   (lieu) => {
     const oh = ohCache.get(lieu.id);
-    if (!oh) return false;
+    if (!oh) {
+      return false;
+    }
     try {
       return oh.getState(date);
     } catch {
@@ -57,14 +59,16 @@ const isOpenOnWeekend = (ohCache: OpeningHoursCache): LieuPredicate => {
 
   return (lieu) => {
     const oh = ohCache.get(lieu.id);
-    if (!oh) return false;
+    if (!oh) {
+      return false;
+    }
     return oh.getOpenIntervals(saturdayStart, saturdayEnd).length > 0 || oh.getOpenIntervals(sundayStart, sundayEnd).length > 0;
   };
 };
 
 const toFastPredicates = (filters: FiltersSchema, collectivite?: Collectivite): LieuPredicate[] =>
   [
-    collectivite != null ? codeInseeStartsWith(collectiviteCodes(collectivite)) : undefined,
+    collectivite == null ? undefined : codeInseeStartsWith(collectiviteCodes(collectivite)),
     filters.territoire_type && filters.territoires.length > 0
       ? TERRITOIRE_MATCHERS[filters.territoire_type](filters.territoires)
       : undefined,
@@ -75,7 +79,7 @@ const toFastPredicates = (filters: FiltersSchema, collectivite?: Collectivite): 
     containsAny((l) => l.dispositif_programmes_nationaux, filters.dispositif_programmes_nationaux),
     containsAny((l) => l.autres_formations_labels, filters.autres_formations_labels),
     filters.prise_rdv.length > 0 ? (lieu: Lieu) => lieu.prise_rdv != null : undefined,
-    filters.source != null ? (lieu: Lieu) => lieu.source === filters.source : undefined
+    filters.source == null ? undefined : (lieu: Lieu) => lieu.source === filters.source
   ].filter((p): p is LieuPredicate => p != null);
 
 const toOHPredicates = (filters: FiltersSchema, ohCache?: OpeningHoursCache): LieuPredicate[] =>

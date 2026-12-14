@@ -35,7 +35,10 @@
     "rules": {
       "preset": "recommended",
       "performance": {
-        "noReExportAll": "error"
+        "noReExportAll": "error",
+        "noAccumulatingSpread": "error",
+        "noDelete": "error",
+        "noNamespaceImport": "error"
       },
       "complexity": {
         "noExtraBooleanCast": "error",
@@ -58,7 +61,10 @@
         "noArguments": "error",
         "noCommaOperator": "error",
         "useNumericLiterals": "error",
-        "useLiteralKeys": "off"
+        "useLiteralKeys": "off",
+        "noExcessiveCognitiveComplexity": "error",
+        "noImplicitCoercions": "error",
+        "noUselessUndefined": "error"
       },
       "correctness": {
         "noConstAssign": "error",
@@ -90,7 +96,15 @@
         "useValidForDirection": "error",
         "useYield": "error",
         "useValidTypeof": "error",
-        "noUnknownProperty": "off"
+        "noUnknownProperty": "off",
+        "noGlobalDirnameFilename": "error",
+        "noNestedComponentDefinitions": "error",
+        "noNodejsModules": "error",
+        "noReactPropAssignments": "error",
+        "noUndeclaredDependencies": "error",
+        "noUnusedFunctionParameters": "error",
+        "noUnusedPrivateClassMembers": "error",
+        "noVoidTypeReturn": "error"
       },
       "security": {
         "noGlobalEval": "error"
@@ -181,7 +195,26 @@
         "useTemplate": "error",
         "useThrowNewError": "error",
         "useArrayLiterals": "error",
-        "noProcessEnv": "error"
+        "noProcessEnv": "error",
+        "noCommonJs": "error",
+        "noDefaultExport": "error",
+        "noInferrableTypes": "error",
+        "noNegationElse": "error",
+        "noNestedTernary": "error",
+        "noParameterProperties": "error",
+        "noSubstr": "error",
+        "useAtIndex": "error",
+        "useBlockStatements": "error",
+        "useCollapsedIf": "error",
+        "useConsistentArrayType": "error",
+        "useConsistentCurlyBraces": "error",
+        "useGroupedAccessorPairs": "error",
+        "useObjectSpread": "error",
+        "useReactFunctionComponents": "error",
+        "useReadonlyClassProperties": "error",
+        "useShorthandFunctionType": "error",
+        "useTrimStartEnd": "error",
+        "useUnifiedTypeSignatures": "error"
       },
       "suspicious": {
         "noAsyncPromiseExecutor": "error",
@@ -216,7 +249,17 @@
         "useIsArray": "error",
         "useNumberToFixedDigitsArgument": "error",
         "noWith": "error",
-        "noVar": "error"
+        "noVar": "error",
+        "noAlert": "error",
+        "noBitwiseOperators": "error",
+        "noConfusingVoidType": "error",
+        "noDuplicateElseIf": "error",
+        "noEvolvingTypes": "error",
+        "noFocusedTests": "error",
+        "noSkippedTests": "error",
+        "noUnassignedVariables": "error",
+        "useAwait": "error",
+        "useStaticResponseMethods": "error"
       }
     }
   },
@@ -313,10 +356,43 @@
     },
     {
       "includes": [
-        "scripts/**",
-        "src/features/cartographie/abilities/controls/geolocate.tsx",
-        "src/web-components/api/stats.ts"
+        "src/app/**/{page,layout,template,loading,error,global-error,not-found,default}.tsx",
+        "src/app/**/{manifest,robots,sitemap}.ts",
+        "src/@types/*.d.ts",
+        "src/**/*.email.tsx",
+        "docs/astro.config.mjs",
+        "*.config.{ts,mjs,js,cjs}",
+        "*.config.*.{ts,mjs}",
+        ".commitlintrc.mjs"
       ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDefaultExport": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/app/**/manifest.ts",
+        "scripts/**",
+        "docs/astro.config.mjs",
+        "*.config.{ts,mjs,js,cjs}",
+        "*.config.*.{ts,mjs}",
+        ".dependency-cruiser.cjs",
+        "vite-plugin-file-replacement.ts"
+      ],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noNodejsModules": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["scripts/**"],
       "linter": {
         "rules": {
           "suspicious": {

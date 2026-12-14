@@ -52,15 +52,16 @@ export const DisponibiliteFilters = ({ sources }: { sources: string[] }) => {
 
   const form = useAppForm({
     defaultValues,
-    onSubmit: async ({ value }) => {
+    onSubmit: ({ value }) => {
       if (
         arraysEqual(defaultValues.fraisACharge)(value.fraisACharge) &&
         arraysEqual(defaultValues.priseRdv)(value.priseRdv) &&
         arraysEqual(defaultValues.ouvertActuellement)(value.ouvertActuellement) &&
         arraysEqual(defaultValues.ouvertLeWeekEnd)(value.ouvertLeWeekEnd) &&
         defaultValues.source === value.source
-      )
+      ) {
         return;
+      }
 
       startTransition(async () => {
         await setFraisACharge(value.fraisACharge.filter(noEmptyString).join(','));

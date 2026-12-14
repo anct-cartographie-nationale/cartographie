@@ -24,16 +24,15 @@ const paquet = (cible) => {
   return segments[0].startsWith('@') ? segments.slice(0, 2).join('/') : segments[0];
 };
 
-const nomDeLaCible = (cible) =>
-  cible.includes('node_modules/')
-    ? paquet(cible)
-    : /^src\/(?:libraries|configuration|shared)\//.test(cible)
-      ? cible.split('/').slice(1, 3).join('/')
-      : cible.startsWith('src/')
-        ? cible.slice(4)
-        : cible === 'package.json'
-          ? cible
-          : `node:${cible.replace(/^node:/, '')}`;
+const NOMS_DE_CIBLE = [
+  [(cible) => cible.includes('node_modules/'), paquet],
+  [(cible) => /^src\/(?:libraries|configuration|shared)\//.test(cible), (cible) => cible.split('/').slice(1, 3).join('/')],
+  [(cible) => cible.startsWith('src/'), (cible) => cible.slice(4)],
+  [(cible) => cible === 'package.json', (cible) => cible],
+  [() => true, (cible) => `node:${cible.replace(/^node:/, '')}`]
+];
+
+const nomDeLaCible = (cible) => NOMS_DE_CIBLE.find(([concerne]) => concerne(cible))[1](cible);
 
 const dossierDeLaCouche = (source) =>
   source.match(

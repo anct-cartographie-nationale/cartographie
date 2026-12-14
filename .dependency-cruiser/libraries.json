@@ -18,7 +18,6 @@
   "libraries/utils": ["inclusion-numerique-api", "ui"],
   "maplibre-gl": ["map"],
   "next": ["nextjs"],
-  "node:crypto": ["lieux-cache"],
   "nodemailer": ["email"],
   "nuqs": ["nextjs"],
   "opening_hours": ["lieux-cache"],

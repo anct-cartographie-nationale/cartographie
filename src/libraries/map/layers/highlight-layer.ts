@@ -21,9 +21,15 @@ const layerIds = (sourceLayer: string) => ({
 export const removeHighlightLayers = (map: MapLibreMap, sourceLayers: string[]) => {
   for (const sourceLayer of sourceLayers) {
     const ids = layerIds(sourceLayer);
-    if (map.getLayer(ids.fill)) map.removeLayer(ids.fill);
-    if (map.getLayer(ids.borderBackground)) map.removeLayer(ids.borderBackground);
-    if (map.getLayer(ids.border)) map.removeLayer(ids.border);
+    if (map.getLayer(ids.fill)) {
+      map.removeLayer(ids.fill);
+    }
+    if (map.getLayer(ids.borderBackground)) {
+      map.removeLayer(ids.borderBackground);
+    }
+    if (map.getLayer(ids.border)) {
+      map.removeLayer(ids.border);
+    }
   }
 };
 

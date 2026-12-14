@@ -1,3 +1,5 @@
+'use client';
+
 import { useMemo } from 'react';
 import { inject } from '@/libraries/injection';
 import { TERRITOIRE_FILTER } from '@/shared/injection';

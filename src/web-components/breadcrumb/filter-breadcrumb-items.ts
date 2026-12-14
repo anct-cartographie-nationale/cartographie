@@ -23,14 +23,22 @@ const EXCLUDED_LEVELS: Record<
 };
 
 const getBreadcrumbLevel = (item: BreadcrumbItem, index: number): BreadcrumbLevel => {
-  if (item.label === 'France') return 'france';
-  if (index === 1) return 'region';
-  if (index === 2) return 'departement';
+  if (item.label === 'France') {
+    return 'france';
+  }
+  if (index === 1) {
+    return 'region';
+  }
+  if (index === 2) {
+    return 'departement';
+  }
   return 'other';
 };
 
 const getExcludedLevels = (filter: TerritoireFilter): Set<BreadcrumbLevel> => {
-  if (!filter.type) return new Set();
+  if (!filter.type) {
+    return new Set();
+  }
   const { single, multiple } = EXCLUDED_LEVELS[filter.type];
   return new Set((filter.codes?.length ?? 0) > 1 ? multiple : single);
 };

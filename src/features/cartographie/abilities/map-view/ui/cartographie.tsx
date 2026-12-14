@@ -66,7 +66,9 @@ const handleZoomEnd = ({ target }: ViewStateChangeEvent) => {
 const handleMoveEnd = ({ target, originalEvent }: ViewStateChangeEvent) => {
   publishBoundingBox(target);
   saveMapLocation(target.getZoom(), target.getCenter().lng, target.getCenter().lat);
-  if (originalEvent) setUserMapMove({ lat: target.getCenter().lat, lng: target.getCenter().lng, zoom: target.getZoom() });
+  if (originalEvent) {
+    setUserMapMove({ lat: target.getCenter().lat, lng: target.getCenter().lng, zoom: target.getZoom() });
+  }
 };
 
 export const Cartographie = ({
@@ -91,7 +93,9 @@ export const Cartographie = ({
   useAutourFromMapMoves();
   const publishStyledMap = usePublishMapOnceStyled();
 
-  if (defaultConfig == null) return null;
+  if (defaultConfig == null) {
+    return null;
+  }
 
   const mapConfig = inject(MAP_CONFIG);
   const isBackOnLastUserMove = isLastUserMapCentre({

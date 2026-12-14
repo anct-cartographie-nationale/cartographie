@@ -22,7 +22,9 @@ export type OrderOptions<TItem> = {
 };
 
 const toQueryParam = (urlSerachParams: URLSearchParams, [key, value]: [string, string | string[]]): URLSearchParams => {
-  if (value == null) return urlSerachParams;
+  if (value == null) {
+    return urlSerachParams;
+  }
 
   const values = Array.isArray(value) ? value : [value];
   values.map((v) => urlSerachParams.append(key, v));

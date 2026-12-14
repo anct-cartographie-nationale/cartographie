@@ -11,7 +11,9 @@ export const useLieuHighlight = (id: string) => {
 
   useEffect(
     () => () => {
-      if (isSource.current) leaveLieu(id);
+      if (isSource.current) {
+        leaveLieu(id);
+      }
       isSource.current = false;
     },
     [id]

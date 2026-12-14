@@ -7,7 +7,7 @@ import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { Breadcrumbs } from '@/libraries/ui/blocks/breadcrumbs';
 import { NextPageLink, PageLink, PreviousPageLink } from '@/libraries/ui/blocks/pagination-links';
 import { contentId } from '@/libraries/ui/blocks/skip-links/skip-links';
-import SkipLinksPortal from '@/libraries/ui/blocks/skip-links/skip-links-portal';
+import { SkipLinksPortal } from '@/libraries/ui/blocks/skip-links/skip-links-portal';
 import { InternalButtonLink } from '@/libraries/ui/primitives/internal-link';
 import { ExportLieux } from './export-lieux';
 import { LieuxCount } from './lieux-count';

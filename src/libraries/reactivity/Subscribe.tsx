@@ -40,7 +40,9 @@ export const Subscribe = <T,>({
 }) => {
   const [value, error] = useSubscribe(to$, startWith);
 
-  if (error) return onError?.(error) ?? null;
+  if (error) {
+    return onError?.(error) ?? null;
+  }
 
   return value === undefined ? (fallback ?? null) : children(value);
 };

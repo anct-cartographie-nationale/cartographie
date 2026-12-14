@@ -26,7 +26,9 @@ export const throttledIntegrationRequest =
     const decision = receiveRequest(current?.entry, request, Date.now());
 
     if (decision.dispatch === 'now') {
-      if (current?.timer) clearTimeout(current.timer);
+      if (current?.timer) {
+        clearTimeout(current.timer);
+      }
       state.set(key, { entry: decision.entry });
       await send(request);
       return;
@@ -35,10 +37,14 @@ export const throttledIntegrationRequest =
     if (decision.dispatch === 'later') {
       const timer = setTimeout(async () => {
         const scheduled = state.get(key);
-        if (scheduled == null) return;
+        if (scheduled == null) {
+          return;
+        }
         const { entry, request: pending } = flushPending(scheduled.entry, Date.now());
         state.set(key, { entry });
-        if (pending) await send(pending);
+        if (pending) {
+          await send(pending);
+        }
       }, decision.at - Date.now());
       timer.unref?.();
       state.set(key, { entry: decision.entry, timer });

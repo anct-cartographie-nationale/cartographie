@@ -48,7 +48,9 @@ const EPCI_ZOOM = 11;
 const regionPath = (region: Region | undefined): string => (region ? `/${region.slug}` : '/');
 
 const departementPath = (departement: Departement | undefined, regions: Region[]): string => {
-  if (!departement) return '/';
+  if (!departement) {
+    return '/';
+  }
   const region = regions.find(regionMatchingDepartement(departement));
   return region ? `/${region.slug}/${departement.slug}` : '/';
 };

@@ -11,10 +11,14 @@ export const useQrCode = (value: string): { canvasRef: RefObject<HTMLCanvasEleme
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (canvas == null) return;
+    if (canvas == null) {
+      return;
+    }
     let active = true;
     toCanvas(canvas, value, { width: QR_CODE_SIZE, margin: 2 }).then(() => {
-      if (active) setDataUrl(canvas.toDataURL('image/png'));
+      if (active) {
+        setDataUrl(canvas.toDataURL('image/png'));
+      }
     });
     return () => {
       active = false;

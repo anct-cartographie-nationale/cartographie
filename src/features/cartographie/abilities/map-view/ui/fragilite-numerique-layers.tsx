@@ -5,8 +5,12 @@ import { inject } from '@/libraries/injection';
 import { API_BASE_URL } from '@/shared/injection';
 
 const toAbsoluteUrl = (baseUrl: string): string => {
-  if (baseUrl.startsWith('http')) return baseUrl;
-  if (typeof window !== 'undefined') return `${window.location.origin}${baseUrl}`;
+  if (baseUrl.startsWith('http')) {
+    return baseUrl;
+  }
+  if (typeof window !== 'undefined') {
+    return `${window.location.origin}${baseUrl}`;
+  }
   return baseUrl;
 };
 

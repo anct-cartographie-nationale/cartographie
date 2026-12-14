@@ -26,6 +26,8 @@ export const useMapAutourLocation = ({ lat, lng, commune }: { lat: number; lng: 
     forgetUserMapCentre();
     setZoom(AUTOUR_ZOOM);
     target.flyTo({ center, zoom: AUTOUR_ZOOM, duration: 400 });
-    if (communeToHighlight && target.isStyleLoaded()) highlightCommune(target, communeToHighlight);
+    if (communeToHighlight && target.isStyleLoaded()) {
+      highlightCommune(target, communeToHighlight);
+    }
   });
 };

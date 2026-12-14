@@ -73,8 +73,10 @@ export const BesoinsFilters = () => {
 
   const form = useAppForm({
     defaultValues,
-    onSubmit: async ({ value }) => {
-      if (arraysEqual(defaultValues.services)(value.services)) return;
+    onSubmit: ({ value }) => {
+      if (arraysEqual(defaultValues.services)(value.services)) {
+        return;
+      }
 
       startTransition(async () => {
         await setServices(value.services.filter(noEmptyString).join(','));
