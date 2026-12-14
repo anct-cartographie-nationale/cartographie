@@ -1,3 +1,10 @@
+## [6.36.2](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.1...v6.36.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **carte:** ne plus attendre toutes les tuiles du fond de carte pour afficher les lieux ([#284](https://github.com/anct-cartographie-nationale/cartographie/issues/284)) ([427e8e7](https://github.com/anct-cartographie-nationale/cartographie/commit/427e8e7158cc1f44b21bd5721ac25b2a9e512bdb))
+
 ## [6.36.1](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.0...v6.36.1) (2026-12-10)
 
 
