@@ -1,3 +1,10 @@
+## [6.38.3](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.2...v6.38.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* corriger la fiche d'un lieu inconnu, les liens du web component et le cache de la carte ([#313](https://github.com/anct-cartographie-nationale/cartographie/issues/313)) ([4e34cdc](https://github.com/anct-cartographie-nationale/cartographie/commit/4e34cdcea562e7c4aa17565b63646ce62eb0e4eb))
+
 ## [6.38.2](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.1...v6.38.2) (2026-12-14)
 
 
