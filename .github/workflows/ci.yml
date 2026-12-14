@@ -245,12 +245,51 @@ jobs:
           version="$(yq --exit-status --no-doc '.importers["."].devDependencies["@playwright/test"].version | select(. != null)' pnpm-lock.yaml)"
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-  test-e2e:
-    name: Test E2E (${{ matrix.shard }}/4)
+  playwright-image:
+    name: Playwright image
     needs: playwright-version
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.copie.outputs.image }}
+    steps:
+      - name: Copy the Playwright image to the GitHub registry
+        id: copie
+        env:
+          VERSION: ${{ needs.playwright-version.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SOURCE="mcr.microsoft.com/playwright:v$VERSION-noble"
+          COPIE="ghcr.io/${GITHUB_REPOSITORY,,}/playwright:v$VERSION-noble"
+          echo "image=$COPIE" >> "$GITHUB_OUTPUT"
+          echo "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          if docker manifest inspect "$COPIE" > /dev/null 2>&1; then
+            echo "$COPIE est déjà dans le registre de GitHub"
+            exit 0
+          fi
+          for essai in 1 2 3; do
+            timeout 300 docker pull "$SOURCE" && break
+            echo "Téléchargement de $SOURCE interrompu, essai $essai sur 3"
+            [ "$essai" = 3 ] && exit 1
+          done
+          docker tag "$SOURCE" "$COPIE"
+          docker push "$COPIE"
+
+  test-e2e:
+    name: Test E2E (${{ matrix.shard }}/4)
+    needs: playwright-image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
     container:
-      image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-noble
+      image: ${{ needs.playwright-image.outputs.image }}
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ github.token }}
       options: --user 1001
     timeout-minutes: 15
     strategy:
