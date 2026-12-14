@@ -5,6 +5,7 @@ L'infrastructure de la Cartographie est décrite en HCL et déployée avec [Open
 - [Ressources](#ressources)
 - [État](#état)
 - [Déploiement](#déploiement)
+- [Previews](#previews)
 - [Lire un plan en local](#lire-un-plan-en-local)
 
 ## Ressources
@@ -25,14 +26,14 @@ L'infrastructure de la Cartographie est décrite en HCL et déployée avec [Open
 
 Une destruction voulue se fait donc depuis un poste, après lecture du plan.
 
-La variable `namespace` choisit l'environnement. Le modèle permet les previews, mais aucun workflow ne les déploie encore.
+La variable `namespace` choisit l'environnement : `main` pour la production, un nom tiré de la branche pour une preview (`.github/scripts/namespace-de-branche.sh`).
 
 |                              | Production (`main`)                        | Preview (nom de la branche)        |
 | ---------------------------- | ------------------------------------------ | ---------------------------------- |
 | Noms                         | `cartographie-prod-...`                    | `cartographie-<namespace>-...`     |
 | Instances                    | 1 à 5                                      | 0 à 1                              |
 | Adresse                      | Domaine public en CNAME                    | Domaine généré par Scaleway        |
-| E-mails                      | Brevo, mot de passe dans le Secret Manager | Serveur de test (`SMTP_PREVIEW_*`) |
+| E-mails                      | Brevo, mot de passe dans le Secret Manager | Aucun envoi                        |
 | Bucket de fichiers statiques | Protégé                                    | Détruit avec son contenu           |
 | Registre                     | Le sien                                    | Celui de la production             |
 
@@ -57,6 +58,14 @@ L'état est dans le bucket `cartographie-nationale-terraform-state`, sous la cl�
 Sur une branche qui touche `infrastructure/`, le job `Infrastructure plan` de `ci.yml` publie le plan dans le résumé du run. Il ne prend pas le verrou, pour ne pas bloquer un déploiement.
 
 S'il manque une source de données dans Grafana, la resynchroniser : `POST https://api.scaleway.com/cockpit/v1/grafana/sync-data-sources`, avec l'en-tête `X-Auth-Token` et le corps `{"project_id": "..."}`.
+
+## Previews
+
+Le label `preview` sur une PR déploie sa branche dans un environnement à part, avec `preview.yml` : construction, création du bucket des fichiers statiques, envoi des fichiers, puis conteneur. Chaque push sur la branche redéploie la preview. Son adresse est celle que Scaleway génère pour le conteneur ; elle s'affiche dans la PR.
+
+Une preview n'envoie pas d'e-mail (aucun serveur SMTP n'est configuré, nodemailer ne fait que composer le message), ne mesure pas l'audience et n'est pas indexée (`X-Robots-Tag: noindex`). Elle lit les données de production de l'API, sans les modifier.
+
+Retirer le label ou fermer la PR lance `remove-preview.yml`, qui détruit l'infrastructure de la preview, supprime son état, son image et son environnement GitHub. Ce workflow se lance aussi à la main, avec le nom de la branche. Il refuse le namespace de la production. La suppression de l'environnement GitHub passe par la GitHub App `cartographie-ci`, seule autorisée à administrer le dépôt : son identifiant et sa clé sont dans la variable `CARTOGRAPHIE_CI_APP_CLIENT_ID` et le secret `CARTOGRAPHIE_CI_APP_PRIVATE_KEY`.
 
 ## Lire un plan en local
 

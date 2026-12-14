@@ -52,24 +52,3 @@ variable "CACHE_RESET_TOKEN" {
   type      = string
   sensitive = true
 }
-
-variable "SMTP_PREVIEW_HOST" {
-  type    = string
-  default = ""
-}
-
-variable "SMTP_PREVIEW_PORT" {
-  type    = string
-  default = "1025"
-}
-
-variable "SMTP_PREVIEW_USERNAME" {
-  type    = string
-  default = ""
-}
-
-variable "SMTP_PREVIEW_PASSWORD" {
-  type      = string
-  sensitive = true
-  default   = ""
-}

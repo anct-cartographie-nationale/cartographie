@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
     const assetPrefix = process.env.NEXT_ASSET_PREFIX;
     return [
       ...(assetPrefix ? [{ source: '/:path*', headers: [{ key: 'Link', value: `<${assetPrefix}>; rel=preconnect` }] }] : []),
+      ...(process.env['ROBOTS_NOINDEX'] === 'true'
+        ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]
+        : []),
       {
         source: '/api/:path*',
         headers: [

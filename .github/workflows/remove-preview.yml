@@ -1,0 +1,114 @@
+---
+name: Remove preview
+
+on:
+  workflow_call:
+    inputs:
+      branche:
+        description: 'Branch whose preview to remove'
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      branche:
+        description: 'Branch whose preview to remove'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: remove-preview-${{ inputs.branche }}
+  cancel-in-progress: false
+
+jobs:
+  remove:
+    name: Remove preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BRANCHE: ${{ inputs.branche }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
+      AWS_DEFAULT_REGION: fr-par
+      SCW_ACCESS_KEY: ${{ secrets.SCW_ACCESS_KEY }}
+      SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
+      TF_VAR_WEB_CONTAINER_IMAGE: image-a-supprimer
+      TF_VAR_SCW_PROJECT_ID: ${{ secrets.SCW_DEFAULT_PROJECT_ID }}
+      TF_VAR_TAGS: ${{ vars.TAGS }}
+      TF_VAR_INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
+      TF_VAR_CACHE_RESET_TOKEN: ${{ secrets.CACHE_RESET_TOKEN }}
+      TF_VAR_NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
+      TF_VAR_NEXT_ASSET_PREFIX: ${{ vars.NEXT_ASSET_PREFIX }}
+      TF_VAR_NEXT_PUBLIC_MATOMO_URL: ${{ vars.NEXT_PUBLIC_MATOMO_URL }}
+      TF_VAR_NEXT_PUBLIC_MATOMO_SITE_ID: ${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}
+      TF_VAR_NEXT_PUBLIC_SENTRY_DSN: ${{ vars.NEXT_PUBLIC_SENTRY_DSN }}
+      TF_VAR_NEXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Compute preview namespace
+        id: namespace
+        run: |
+          NAMESPACE=$(.github/scripts/namespace-de-branche.sh "$BRANCHE")
+          case "$NAMESPACE" in
+            ''|main|prod)
+              echo "Suppression refusée pour « $BRANCHE » : son namespace « $NAMESPACE » n'est pas celui d'une preview"
+              exit 1
+              ;;
+          esac
+          echo "namespace=$NAMESPACE" >> "$GITHUB_OUTPUT"
+          echo "TF_VAR_namespace=$NAMESPACE" >> "$GITHUB_ENV"
+
+      - name: Infrastructure
+        uses: ./.github/actions/infrastructure
+        with:
+          namespace: ${{ steps.namespace.outputs.namespace }}
+
+      - name: Destroy infrastructure
+        run: tofu -chdir=infrastructure destroy -input=false -auto-approve -lock-timeout=5m
+
+      - name: Delete infrastructure state
+        env:
+          NAMESPACE: ${{ steps.namespace.outputs.namespace }}
+        run: aws --endpoint-url https://s3.fr-par.scw.cloud s3 rm "s3://cartographie-nationale-terraform-state/cartographie-$NAMESPACE.tfstate"
+
+      - name: Delete container image
+        env:
+          NAMESPACE: ${{ steps.namespace.outputs.namespace }}
+          API: https://api.scaleway.com/registry/v1/regions/fr-par
+        run: |
+          IMAGES=$(curl --fail --silent --show-error -H "X-Auth-Token: $SCW_SECRET_KEY" "$API/images?name=cartographie-$NAMESPACE" | jq -r --arg nom "cartographie-$NAMESPACE" '.images[] | select(.name == $nom) | .id')
+          for IMAGE in $IMAGES; do
+            curl --fail --silent --show-error -X DELETE -H "X-Auth-Token: $SCW_SECRET_KEY" "$API/images/$IMAGE" > /dev/null
+            echo "Image cartographie-$NAMESPACE supprimée"
+          done
+
+      - name: Create GitHub App token
+        id: jeton
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.CARTOGRAPHIE_CI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CARTOGRAPHIE_CI_APP_PRIVATE_KEY }}
+          permission-administration: write
+
+      - name: Delete GitHub environment
+        env:
+          GH_TOKEN: ${{ steps.jeton.outputs.token }}
+          NAMESPACE: ${{ steps.namespace.outputs.namespace }}
+        run: |
+          if ! erreur=$(gh api "repos/$GITHUB_REPOSITORY/environments/$NAMESPACE" 2>&1 > /dev/null); then
+            if [[ "$erreur" == *"HTTP 404"* ]]; then
+              echo "L'environnement « $NAMESPACE » n'existe plus"
+              exit 0
+            fi
+            echo "Lecture de l'environnement « $NAMESPACE » impossible : $erreur"
+            exit 1
+          fi
+          gh api --method DELETE "repos/$GITHUB_REPOSITORY/environments/$NAMESPACE"
+          echo "Environnement « $NAMESPACE » supprimé"

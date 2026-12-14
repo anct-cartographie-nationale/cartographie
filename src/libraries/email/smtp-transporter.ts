@@ -8,4 +8,6 @@ export type SmtpConfig = {
 };
 
 export const smtpTransporter = ({ host, port, user, pass }: SmtpConfig): Transporter =>
-  nodemailer.createTransport({ host, port, secure: port === 465, auth: { user, pass } });
+  host == null
+    ? nodemailer.createTransport({ jsonTransport: true })
+    : nodemailer.createTransport({ host, port, secure: port === 465, auth: { user, pass } });

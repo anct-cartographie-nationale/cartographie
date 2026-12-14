@@ -41,17 +41,29 @@ jobs:
         uses: ./.github/actions/setup
 
       - name: Create env file
+        env:
+          NAMESPACE: ${{ inputs.namespace }}
         run: |
           {
             echo NEXT_PUBLIC_APP_NAME="${{ vars.NEXT_PUBLIC_APP_NAME }}"
-            echo NEXT_ASSET_PREFIX="${{ vars.NEXT_ASSET_PREFIX }}"
             echo INCLUSION_NUMERIQUE_API_TOKEN="${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}"
             echo CACHE_RESET_TOKEN="${{ secrets.CACHE_RESET_TOKEN }}"
-            echo NEXT_PUBLIC_MATOMO_URL="${{ vars.NEXT_PUBLIC_MATOMO_URL }}"
-            echo NEXT_PUBLIC_MATOMO_SITE_ID="${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}"
             echo NEXT_PUBLIC_SENTRY_DSN="${{ vars.NEXT_PUBLIC_SENTRY_DSN }}"
-            echo NEXT_PUBLIC_SENTRY_ENVIRONMENT="${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}"
           } > .env
+          if [ "$NAMESPACE" = main ]; then
+            {
+              echo NEXT_ASSET_PREFIX="${{ vars.NEXT_ASSET_PREFIX }}"
+              echo NEXT_PUBLIC_MATOMO_URL="${{ vars.NEXT_PUBLIC_MATOMO_URL }}"
+              echo NEXT_PUBLIC_MATOMO_SITE_ID="${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}"
+              echo NEXT_PUBLIC_SENTRY_ENVIRONMENT="${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}"
+            } >> .env
+          else
+            {
+              echo NEXT_ASSET_PREFIX="https://cartographie-$NAMESPACE-app-static-assets.s3.fr-par.scw.cloud"
+              echo NEXT_PUBLIC_SENTRY_ENVIRONMENT="$NAMESPACE"
+              echo ROBOTS_NOINDEX=true
+            } >> .env
+          fi
 
       - name: Build
         run: pnpm build
@@ -64,13 +76,21 @@ jobs:
       - name: Build and push image
         id: image
         env:
+          NAMESPACE: ${{ inputs.namespace }}
           SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
         run: |
-          IMAGE="$REGISTRE/cartographie:${GITHUB_SHA::8}"
+          if [ "$NAMESPACE" = main ]; then
+            IMAGE="$REGISTRE/cartographie:${GITHUB_SHA::8}"
+          else
+            IMAGE="$REGISTRE/cartographie-$NAMESPACE:${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          fi
           echo "$SCW_SECRET_KEY" | docker login "$REGISTRE" --username nologin --password-stdin
-          docker build --platform linux/amd64 --build-arg "DBIP_DATE=$(date -u +%Y-%m)" --build-arg BUILDKIT_INLINE_CACHE=1 --cache-from "$REGISTRE/cartographie:latest" --tag "$IMAGE" --tag "$REGISTRE/cartographie:latest" .
+          docker build --platform linux/amd64 --build-arg "DBIP_DATE=$(date -u +%Y-%m)" --build-arg BUILDKIT_INLINE_CACHE=1 --cache-from "$REGISTRE/cartographie:latest" --tag "$IMAGE" .
           docker push "$IMAGE"
-          docker push "$REGISTRE/cartographie:latest"
+          if [ "$NAMESPACE" = main ]; then
+            docker tag "$IMAGE" "$REGISTRE/cartographie:latest"
+            docker push "$REGISTRE/cartographie:latest"
+          fi
           echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
 
       - name: Upload static files artifact
