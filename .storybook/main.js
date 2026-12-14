@@ -5,6 +5,8 @@ import { parseEnv } from 'node:util';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
+const NOM_DE_L_APPLICATION = 'Lieux d’inclusion numérique';
+
 const dotenvVariables = () => {
   const dotenvFile = path.resolve(dirname, '../.env');
   return existsSync(dotenvFile) ? parseEnv(readFileSync(dotenvFile, 'utf8')) : {};
@@ -23,6 +25,7 @@ export default {
   staticDirs: ['../public'],
   viteFinal: (config) => ({
     ...config,
+    define: { ...config.define, 'process.env.NEXT_PUBLIC_APP_NAME': JSON.stringify(NOM_DE_L_APPLICATION) },
     resolve: {
       ...config.resolve,
       alias: {
@@ -33,7 +36,7 @@ export default {
   }),
   env: (config) => ({
     ...config,
-    NEXT_PUBLIC_APP_NAME: 'Lieux d’inclusion numérique',
+    NEXT_PUBLIC_APP_NAME: NOM_DE_L_APPLICATION,
     ...dotenvVariables()
   })
 };
