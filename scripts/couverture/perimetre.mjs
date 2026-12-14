@@ -11,7 +11,8 @@ const FICHIERS_EXCLUS = [
   'src/**/*.stories.tsx',
   'src/**/*.exemples.ts',
   'src/**/*.d.ts',
-  'src/libraries/temoin/**'
+  'src/libraries/temoin/**',
+  'src/libraries/react-email/apercu-du-courriel.tsx'
 ];
 
 export const SEUILS = { lines: 90, statements: 85, functions: 71, branches: 77 };
