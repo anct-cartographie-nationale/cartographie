@@ -30,9 +30,9 @@ export const actionTemoin = <TSaisie, TReponse>(
     recevoir,
     recus$,
     dernier$,
-    action: async (saisie: TSaisie) => {
+    action: (saisie: TSaisie) => {
       recevoir(saisie);
-      return reponse;
+      return Promise.resolve(reponse);
     }
   };
 };

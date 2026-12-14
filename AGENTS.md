@@ -177,7 +177,7 @@ La logique est extraite dans des fonctions pures, et ce sont elles qui sont test
 
 ### Stories
 
-Chaque page d'une feature (`*.page.tsx`) et chaque composant de `src/libraries/ui` a sa story à côté de lui. Voir [l'ADR des stories](./docs/decisions/0013-stories-executees-et-comparees-dans-la-ci.md).
+Chaque page d'une feature (`*.page.tsx`) et chaque composant de `src/libraries/ui` a sa story à côté de lui. Voir [l'ADR des stories](./docs/decisions/0014-stories-executees-et-comparees-dans-la-ci.md).
 
 - Une page s'affiche entièrement dans le navigateur. Ses données lui sont passées en exemple, ses dépendances lui sont fournies par `provide` dans un décorateur, avec des implémentations en mémoire : jamais de `vi.mock`, de `vi.fn`, de `vi.spyOn` ni de `fn()` de Storybook.
 - La carte MapLibre n'est pas rendue dans les pages : ses tuiles viennent du réseau. Les marqueurs et les contrôles s'affichent sur `CarteSansTuiles`, au style en mémoire.

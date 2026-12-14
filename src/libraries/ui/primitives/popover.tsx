@@ -1,7 +1,7 @@
 'use client';
 
 import type { ButtonClass } from '@arckit/daisyui/primitives';
-import * as RadixPopover from '@radix-ui/react-popover';
+import { Content, Portal, Root, Trigger } from '@radix-ui/react-popover';
 import type { ReactNode } from 'react';
 import { cn } from '@/libraries/utils';
 
@@ -27,17 +27,12 @@ export const Popover = ({
   children,
   onClose
 }: PopoverProps) => (
-  <RadixPopover.Root onOpenChange={(open) => open || onClose?.()}>
-    <RadixPopover.Trigger className={cn('btn m-1', color, kind, behavior, scale, modifier, className)}>
-      {trigger}
-    </RadixPopover.Trigger>
-    <RadixPopover.Portal>
-      <RadixPopover.Content
-        aria-label={label}
-        className={cn('dropdown-content bg-base-100 rounded-box z-1 shadow-xl', contentClassName)}
-      >
+  <Root onOpenChange={(open) => open || onClose?.()}>
+    <Trigger className={cn('btn m-1', color, kind, behavior, scale, modifier, className)}>{trigger}</Trigger>
+    <Portal>
+      <Content aria-label={label} className={cn('dropdown-content bg-base-100 rounded-box z-1 shadow-xl', contentClassName)}>
         {children}
-      </RadixPopover.Content>
-    </RadixPopover.Portal>
-  </RadixPopover.Root>
+      </Content>
+    </Portal>
+  </Root>
 );
