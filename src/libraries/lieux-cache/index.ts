@@ -6,7 +6,7 @@ export {
   getSources,
   inMemoryLieuxSource,
   invalidateCache,
-  type LieuxSource,
-  lieuxCacheSource
+  lieuxSource
 } from './lieux-cache';
+export { LIEUX_SOURCE, type LieuxSource } from './lieux-source.key';
 export { nearestLieux } from './nearest-lieux';

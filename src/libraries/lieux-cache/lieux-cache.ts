@@ -1,6 +1,8 @@
 import { inclusionNumeriqueFetchApi, LIEUX_ROUTE, type LieuxRouteResponse } from '@/libraries/inclusion-numerique-api';
+import { inject, provide } from '@/libraries/injection';
 import { sharedAcrossBundles } from '@/libraries/nextjs/shared-across-bundles';
 import { indexLieuxById } from './index-lieux-by-id';
+import { LIEUX_SOURCE, type LieuxSource } from './lieux-source.key';
 import { OpeningHoursCache } from './opening-hours-cache';
 
 type Lieu = LieuxRouteResponse[number];
@@ -106,20 +108,22 @@ export const invalidateCache = (): Promise<void> => {
 
 export const getAllLieux = async (): Promise<LieuxRouteResponse> => (await getStore()).all;
 
-export const getSources = async (): Promise<string[]> =>
-  [...new Set((await getAllLieux()).map((lieu) => lieu.source).filter(Boolean))].sort((a, b) => collator.compare(a, b));
-
 const getLieuById = async (id: string): Promise<Lieu | undefined> => (await getStore()).byId.get(id);
 
 const getOpeningHoursCache = async (): Promise<OpeningHoursCache> => (await getStore()).openingHours;
 
-export type LieuxSource = {
-  getAllLieux: () => Promise<LieuxRouteResponse>;
-  getLieuById: (id: string) => Promise<Lieu | undefined>;
-  getOpeningHoursCache: () => Promise<OpeningHoursCache>;
+provide(LIEUX_SOURCE, { getAllLieux, getLieuById, getOpeningHoursCache });
+
+export const lieuxSource: LieuxSource = {
+  getAllLieux: () => inject(LIEUX_SOURCE).getAllLieux(),
+  getLieuById: (id) => inject(LIEUX_SOURCE).getLieuById(id),
+  getOpeningHoursCache: () => inject(LIEUX_SOURCE).getOpeningHoursCache()
 };
 
-export const lieuxCacheSource: LieuxSource = { getAllLieux, getLieuById, getOpeningHoursCache };
+export const getSources = async (): Promise<string[]> =>
+  [...new Set((await lieuxSource.getAllLieux()).map((lieu) => lieu.source).filter(Boolean))].sort((a, b) =>
+    collator.compare(a, b)
+  );
 
 const sourceOf = (store: LieuxStore): LieuxSource => ({
   getAllLieux: async () => store.all,

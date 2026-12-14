@@ -1,5 +1,5 @@
 import type { FiltersSchema } from '@/libraries/inclusion-numerique-api';
-import { filterLieux, type LieuxSource, lieuxCacheSource } from '@/libraries/lieux-cache';
+import { filterLieux, type LieuxSource, lieuxSource } from '@/libraries/lieux-cache';
 import { isInMapChunk, MAP_CHUNK_OPTIONS, type Position2D } from '@/libraries/map';
 
 export const fetchLieuxForChunkServerFrom =
@@ -17,4 +17,4 @@ export const fetchLieuxForChunkServerFrom =
     }));
   };
 
-export const fetchLieuxForChunkServer = fetchLieuxForChunkServerFrom(lieuxCacheSource);
+export const fetchLieuxForChunkServer = fetchLieuxForChunkServerFrom(lieuxSource);
