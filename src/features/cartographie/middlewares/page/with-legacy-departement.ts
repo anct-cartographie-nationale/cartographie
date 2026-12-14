@@ -4,7 +4,7 @@ import { type Departement, departements, type Region, regionMatchingDepartement,
 import { normalizeLegacyParam } from './normalize-legacy-param';
 
 export const withLegacyDepartement =
-  (paramKey: string = 'departement') =>
+  (paramKey = 'departement') =>
   async <TContext extends { region: Region }>(
     ctx: TContext,
     props: PageProps
@@ -12,7 +12,9 @@ export const withLegacyDepartement =
     const params = await props.params;
     const param = params[paramKey];
 
-    if (param == null) redirect(`/${ctx.region.slug}`);
+    if (param == null) {
+      redirect(`/${ctx.region.slug}`);
+    }
 
     const normalizedParam = normalizeLegacyParam(decodeURIComponent(param));
     const departement = departements.find((d) => normalizeLegacyParam(d.nom) === normalizedParam);
@@ -21,7 +23,7 @@ export const withLegacyDepartement =
   };
 
 export const withLegacyDepartementOnly =
-  (paramKey: string = 'departement') =>
+  (paramKey = 'departement') =>
   async <TContext extends object>(
     _ctx: TContext,
     props: PageProps
@@ -29,12 +31,16 @@ export const withLegacyDepartementOnly =
     const params = await props.params;
     const param = params[paramKey];
 
-    if (param == null) redirect('/');
+    if (param == null) {
+      redirect('/');
+    }
 
     const normalizedParam = normalizeLegacyParam(decodeURIComponent(param));
     const departement = departements.find((d) => normalizeLegacyParam(d.nom) === normalizedParam);
 
-    if (!departement) redirect('/');
+    if (!departement) {
+      redirect('/');
+    }
 
     const region = regions.find(regionMatchingDepartement(departement));
 

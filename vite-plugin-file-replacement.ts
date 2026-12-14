@@ -23,7 +23,9 @@ export const fileReplacement = (suffix: string, srcDir: string): Plugin => ({
   name: 'file-replacement',
   enforce: 'pre',
   resolveId(source, importer) {
-    if (!importer) return null;
+    if (!importer) {
+      return null;
+    }
 
     const { source: resolvedSource, baseDir } = resolveAlias(source, dirname(importer), srcDir);
 

@@ -37,7 +37,9 @@ const ARETE = /^\s*"((?:[^"\\]|\\.)*)" -> "((?:[^"\\]|\\.)*)"/gm;
 const ressourcesAtteintes = (successeurs, libelles, depart) => {
   const parcourir = (aVisiter, vus, atteintes) => {
     const [noeud, ...reste] = aVisiter;
-    if (noeud === undefined) return atteintes;
+    if (noeud === undefined) {
+      return atteintes;
+    }
     const suivants = (successeurs.get(noeud) ?? []).filter((suivant) => !vus.has(suivant) && !suivant.includes('provider['));
     const nouveauxVus = new Set([...vus, ...suivants]);
     const ressources = suivants.filter((suivant) => RESSOURCE.test(libelles.get(suivant) ?? ''));

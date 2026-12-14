@@ -34,7 +34,9 @@ export const fetchMediateursSuggestions = (input: string): Effect<Address[], Err
   tryPromise({
     try: async () => {
       const res = await fetch(`${inject(API_BASE_URL)}/mediateurs/search?q=${encodeURIComponent(input)}`);
-      if (!res.ok) throw new Error(res.statusText);
+      if (!res.ok) {
+        throw new Error(res.statusText);
+      }
       const mediateurs: MediateurSearchResult[] = await res.json();
       return mediateurs.flatMap(lieuToAddress);
     },

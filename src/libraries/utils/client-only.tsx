@@ -11,7 +11,9 @@ export const ClientOnly = ({ children }: ClientOnlyProps) => {
 
   useEffect(() => setHasMounted(true), []);
 
-  if (!hasMounted) return null;
+  if (!hasMounted) {
+    return null;
+  }
 
   return <>{children}</>;
 };

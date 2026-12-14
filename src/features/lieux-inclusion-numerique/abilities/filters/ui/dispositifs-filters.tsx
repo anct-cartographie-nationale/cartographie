@@ -30,8 +30,10 @@ export const DispositifsFilters = () => {
 
   const form = useAppForm({
     defaultValues,
-    onSubmit: async ({ value }) => {
-      if (arraysEqual(defaultValues.dispositifProgrammesNationaux)(value.dispositifProgrammesNationaux)) return;
+    onSubmit: ({ value }) => {
+      if (arraysEqual(defaultValues.dispositifProgrammesNationaux)(value.dispositifProgrammesNationaux)) {
+        return;
+      }
 
       startTransition(async () => {
         await setDispositifProgrammesNationaux(value.dispositifProgrammesNationaux.filter(noEmptyString).join(','));

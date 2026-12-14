@@ -148,11 +148,15 @@ const openState = (openingHours: OpeningHours, date: Date): OpenState => ({
 export const openingState =
   (date: Date) =>
   (horairesOSM?: string): OpeningState | undefined => {
-    if (!horairesOSM) return;
+    if (!horairesOSM) {
+      return;
+    }
 
     try {
       const openingHours = new OpeningHours(horairesOSM);
-      if (openingHours.getUnknown(date)) return commentState(openingHours, date);
+      if (openingHours.getUnknown(date)) {
+        return commentState(openingHours, date);
+      }
       return openingHours.getState(date) ? openState(openingHours, date) : closeState(openingHours, date);
     } catch {
       return;

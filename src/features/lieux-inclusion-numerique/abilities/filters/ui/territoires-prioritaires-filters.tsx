@@ -28,8 +28,10 @@ export const TerritoiresPrioritairesFilters = () => {
 
   const form = useAppForm({
     defaultValues,
-    onSubmit: async ({ value }) => {
-      if (arraysEqual(defaultValues.autresFormationsLabels)(value.autresFormationsLabels)) return;
+    onSubmit: ({ value }) => {
+      if (arraysEqual(defaultValues.autresFormationsLabels)(value.autresFormationsLabels)) {
+        return;
+      }
 
       startTransition(async () => {
         await setAutresFormationsLabels(value.autresFormationsLabels.filter(noEmptyString).join(','));

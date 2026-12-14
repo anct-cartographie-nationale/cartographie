@@ -15,7 +15,9 @@ export const sortieDe = (commande, arguments_, options = {}) => {
     maxBuffer: 256 * 1024 * 1024,
     ...options
   });
-  if (status !== 0) throw new Error(`${commande} ${arguments_.join(' ')} : ${error?.message ?? stderr}`);
+  if (status !== 0) {
+    throw new Error(`${commande} ${arguments_.join(' ')} : ${error?.message ?? stderr}`);
+  }
   return stdout;
 };
 

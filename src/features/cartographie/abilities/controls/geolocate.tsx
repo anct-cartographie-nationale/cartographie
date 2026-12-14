@@ -1,6 +1,7 @@
 'use client';
 
 import { Button } from '@arckit/daisyui/primitives';
+import toast from 'react-hot-toast';
 import { RiCrosshair2Line } from 'react-icons/ri';
 import { autourHref, autourKey } from '@/libraries/inclusion-numerique-api/filters/autour';
 import { useRouter, useSearchParams } from '@/libraries/nextjs/shim';
@@ -12,7 +13,7 @@ export const Geolocate = () => {
 
   const handleGeolocate = () => {
     if (!navigator.geolocation) {
-      alert('La géolocalisation n’est pas supportée par ce navigateur.');
+      toast.error('La géolocalisation n’est pas supportée par ce navigateur.');
       return;
     }
 
@@ -23,8 +24,8 @@ export const Geolocate = () => {
         requestResultsFocus(autourKey({ lat, lng }));
         router.push(autourHref({ lat, lng, geolocalise: '1' }, new URLSearchParams(searchParams)), { scroll: false });
       },
-      (error) => {
-        console.warn('Erreur de géolocalisation :', error.message);
+      () => {
+        toast.error('Impossible de vous géolocaliser.');
       },
       {
         enableHighAccuracy: true,

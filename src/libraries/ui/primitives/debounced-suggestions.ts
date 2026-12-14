@@ -99,7 +99,7 @@ export const debouncedSuggestions = <TItem>(
             set(latestInputRef, input),
             flatMap(() => sleep(delay)),
             flatMap(() => get(latestInputRef)),
-            flatMap((latest) => (latest !== input ? staleSuggestions() : runSearch(input)))
+            flatMap((latest) => (latest === input ? runSearch(input) : staleSuggestions()))
           )
         );
 };

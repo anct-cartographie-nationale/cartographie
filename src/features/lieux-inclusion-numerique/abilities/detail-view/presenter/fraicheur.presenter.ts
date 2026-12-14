@@ -34,9 +34,15 @@ const EXPLICATION_DATE_INCONNUE =
   'Date de dernière mise à jour inconnue. Une mise à jour est recommandée pour que les informations restent fiables sur la cartographie.';
 
 const niveauSelonAge = (ageEnMois: number): NiveauFraicheur => {
-  if (ageEnMois < 6) return 'a-jour';
-  if (ageEnMois < 12) return 'a-surveiller';
-  if (ageEnMois < 18) return 'a-verifier';
+  if (ageEnMois < 6) {
+    return 'a-jour';
+  }
+  if (ageEnMois < 12) {
+    return 'a-surveiller';
+  }
+  if (ageEnMois < 18) {
+    return 'a-verifier';
+  }
   return 'a-actualiser';
 };
 

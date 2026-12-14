@@ -12,7 +12,9 @@ export const CurrentlyOpen = ({ osmOpeningHours }: CurrentlyOpenProps) => {
   const today = new Date();
   const state = openingState(today)(osmOpeningHours);
 
-  if (!state) return;
+  if (!state) {
+    return;
+  }
 
   if (!('isOpen' in state)) {
     return (

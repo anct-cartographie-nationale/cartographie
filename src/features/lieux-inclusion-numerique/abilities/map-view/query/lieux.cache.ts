@@ -7,7 +7,9 @@ export const lieuxCache = new Map<string, Lieu[]>();
 export const ensureCacheLimit = (cache: Map<string, Lieu[]>): void => {
   if (cache.size >= MAX_CACHE_SIZE) {
     const firstKey = cache.keys().next().value;
-    if (firstKey) cache.delete(firstKey);
+    if (firstKey) {
+      cache.delete(firstKey);
+    }
   }
 };
 

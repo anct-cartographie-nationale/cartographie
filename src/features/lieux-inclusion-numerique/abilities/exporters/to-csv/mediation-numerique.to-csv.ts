@@ -75,8 +75,12 @@ const csvLineFrom = (cells: (string | undefined)[]): string => cells.map(toDoubl
 const separator = { object: ' | ', array: '/', field: ', ' };
 
 const formatValue = (value: unknown): string => {
-  if (value == null) return '';
-  if (Array.isArray(value)) return value.map(formatValue).join(separator.array);
+  if (value == null) {
+    return '';
+  }
+  if (Array.isArray(value)) {
+    return value.map(formatValue).join(separator.array);
+  }
   if (typeof value === 'object') {
     return Object.keys(value)
       .filter((key) => (value as Record<string, unknown>)[key] != null)

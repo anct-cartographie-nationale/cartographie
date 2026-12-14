@@ -7,7 +7,9 @@ export const hoveredLieu$ = hoveredLieuSubject$.pipe(distinctUntilChanged());
 export const hoverLieu = (id: string) => hoveredLieuSubject$.next(id);
 
 export const leaveLieu = (id: string) => {
-  if (hoveredLieuSubject$.value === id) hoveredLieuSubject$.next(undefined);
+  if (hoveredLieuSubject$.value === id) {
+    hoveredLieuSubject$.next(undefined);
+  }
 };
 
 export const isLieuHovered$ = (id: string): Observable<boolean> =>

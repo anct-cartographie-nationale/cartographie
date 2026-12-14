@@ -17,11 +17,11 @@ type InclusionNumeriqueApiResponse = {
 };
 
 class ResponseError extends Error {
-  constructor(
-    message: string,
-    public response: Response
-  ) {
+  public readonly response: Response;
+
+  constructor(message: string, response: Response) {
     super(message);
+    this.response = response;
     this.name = 'ResponseError';
   }
 }

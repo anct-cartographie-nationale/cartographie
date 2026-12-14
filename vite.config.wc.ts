@@ -9,7 +9,7 @@ export default defineConfig(({ command }) => {
 
   return {
     plugins: [
-      fileReplacement('.wc', path.resolve(__dirname, './src')),
+      fileReplacement('.wc', path.resolve(import.meta.dirname, './src')),
       react(),
       ...(isDev
         ? []
@@ -25,7 +25,7 @@ export default defineConfig(({ command }) => {
     ...(isDev ? { root: 'src/web-components/demo' } : {}),
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, './src')
+        '@': path.resolve(import.meta.dirname, './src')
       }
     },
     define: {
@@ -43,12 +43,12 @@ export default defineConfig(({ command }) => {
     build: {
       target: 'esnext',
       lib: {
-        entry: path.resolve(__dirname, 'src/web-components/index.ts'),
+        entry: path.resolve(import.meta.dirname, 'src/web-components/index.ts'),
         name: 'CartographieWebComponents',
         formats: ['es', 'umd'],
         fileName: (format) => `cartographie.${format}.js`
       },
-      outDir: path.resolve(__dirname, 'dist-wc'),
+      outDir: path.resolve(import.meta.dirname, 'dist-wc'),
       rolldownOptions: {
         external: [],
         output: {

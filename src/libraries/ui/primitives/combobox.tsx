@@ -65,8 +65,12 @@ export const ComboBox = <TItem, TPayload extends object>({
     items,
     itemToString,
     onSelectedItemChange: (changes) => {
-      if (changes.selectedItem != null) onSelectedItemChange?.(changes.selectedItem);
-      if (!clearOnSelect) return;
+      if (changes.selectedItem != null) {
+        onSelectedItemChange?.(changes.selectedItem);
+      }
+      if (!clearOnSelect) {
+        return;
+      }
       setInputValue('');
       setItems([]);
     },

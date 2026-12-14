@@ -53,12 +53,13 @@ export const PublicCibleFilters = () => {
 
   const form = useAppForm({
     defaultValues,
-    onSubmit: async ({ value }) => {
+    onSubmit: ({ value }) => {
       if (
         arraysEqual(defaultValues.publicsSpecifiquementAdresses)(value.publicsSpecifiquementAdresses) &&
         arraysEqual(defaultValues.priseEnChargeSpecifique)(value.priseEnChargeSpecifique)
-      )
+      ) {
         return;
+      }
 
       startTransition(async () => {
         await Promise.all([

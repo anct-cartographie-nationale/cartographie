@@ -8,20 +8,28 @@ type BreadcrumbItem = { label: string; href?: string };
 type AutourPlace = Pick<Autour, 'adresse' | 'geolocalise'>;
 
 const placeLabel = ({ adresse, geolocalise }: AutourPlace): string => {
-  if (adresse != null) return `de ${adresse}`;
-  return geolocalise != null ? 'de votre position' : 'du centre de la carte';
+  if (adresse != null) {
+    return `de ${adresse}`;
+  }
+  return geolocalise == null ? 'du centre de la carte' : 'de votre position';
 };
 
 export const autourTitle = (totalLieux: number, autour: AutourPlace): string => {
   const place = placeLabel(autour);
 
-  if (totalLieux === 0) return `Aucun lieu trouvé autour ${place}`;
-  if (totalLieux === 1) return `Le lieu le plus proche ${place}`;
+  if (totalLieux === 0) {
+    return `Aucun lieu trouvé autour ${place}`;
+  }
+  if (totalLieux === 1) {
+    return `Le lieu le plus proche ${place}`;
+  }
   return `Les ${totalLieux} lieux les plus proches ${place}`;
 };
 
 export const autourStatus = (autour: AutourPlace, nearest?: Pick<LieuListItem, 'nom' | 'adresse'>): string => {
-  if (!isMapCentreAutour(autour)) return '';
+  if (!isMapCentreAutour(autour)) {
+    return '';
+  }
   return nearest
     ? `Liste triée autour du centre de la carte. Lieu le plus proche : ${nearest.nom}, à ${nearest.adresse.commune}.`
     : 'Aucun lieu trouvé autour du centre de la carte.';

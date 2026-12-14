@@ -4,12 +4,14 @@ import { type Region, regions } from '@/libraries/collectivites';
 import { normalizeLegacyParam } from './normalize-legacy-param';
 
 export const withLegacyRegion =
-  (paramKey: string = 'region') =>
+  (paramKey = 'region') =>
   async <TContext extends object>(_ctx: TContext, props: PageProps): Promise<{ ctx: { region: Region } }> => {
     const params = await props.params;
     const param = params[paramKey];
 
-    if (param == null) redirect('/');
+    if (param == null) {
+      redirect('/');
+    }
 
     const region = regions.find((r) => normalizeLegacyParam(r.nom) === normalizeLegacyParam(decodeURIComponent(param)));
 

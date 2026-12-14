@@ -28,13 +28,17 @@ export const useMapDepartementLocation = (departement: Departement) => {
   useTap(map$, (map) => {
     forgetUserMapCentre();
     setZoom(initialLocation.zoom);
-    if (!map) return;
+    if (!map) {
+      return;
+    }
     map.flyTo({
       center: [initialLocation.longitude, initialLocation.latitude],
       zoom: initialLocation.zoom,
       duration: 400
     });
-    if (!map.isStyleLoaded()) return;
+    if (!map.isStyleLoaded()) {
+      return;
+    }
     highlightDepartement(map, departement.code);
   });
 };

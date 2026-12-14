@@ -4,7 +4,7 @@ import type { Position2D } from './position-2d';
 
 const DEFAULT_MAP_CHUNK_OPTIONS: MapChunkOptions = { verticalStep: 0.1, horizontalStep: 0.1 };
 
-const round = (value: number, precision: number = 1): number => Math.round(value * 10 ** precision) / 10 ** precision;
+const round = (value: number, precision = 1): number => Math.round(value * 10 ** precision) / 10 ** precision;
 
 const ceil = (value: number, step: number): number => Math.ceil(value / step) * step;
 

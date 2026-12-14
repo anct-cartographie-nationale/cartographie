@@ -24,6 +24,13 @@ const territoireHref = (commune: string | undefined, searchParams: URLSearchPara
   return hrefWithSearchParams(path)(withoutAutourParams(searchParams), ['page']);
 };
 
+const natureDeLAdresse = (address: Address): string => {
+  if (address.lieuId) {
+    return 'lieu';
+  }
+  return address.citycode ? 'commune' : 'adresse';
+};
+
 export const SearchAddress = ({ className }: { className?: string }) => {
   const inputId = useId();
   const router = useRouter();
@@ -38,7 +45,7 @@ export const SearchAddress = ({ className }: { className?: string }) => {
         trackEvent({
           category: TrackerCategory.SEARCH,
           action: TrackerAction.SEARCH_SELECT,
-          name: address.lieuId ? 'lieu' : address.citycode ? 'commune' : 'adresse'
+          name: natureDeLAdresse(address)
         });
         if (address.lieuId) {
           if (address.x && address.y && map) {
@@ -83,8 +90,9 @@ export const SearchAddress = ({ className }: { className?: string }) => {
                       const commune = options.selectedItem?.citycode;
                       options.reset();
                       map && removeHighlightDecoupageAdministratif(map);
-                      if (pathname === AUTOUR_PATH)
+                      if (pathname === AUTOUR_PATH) {
                         router.push(territoireHref(commune, new URLSearchParams(searchParams)), { scroll: false });
+                      }
                     }}
                   >
                     <RiCloseCircleFill size={24} />

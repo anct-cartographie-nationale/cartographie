@@ -39,7 +39,9 @@ export const fetchLieuxForChunk: LieuxForChunk = async (
 
   const lieuxCache: Map<string, Lieu[]> = inject(LIEUX_CACHE);
 
-  if (lieuxCache.has(cacheKey)) return lieuxCache.get(cacheKey) ?? [];
+  if (lieuxCache.has(cacheKey)) {
+    return lieuxCache.get(cacheKey) ?? [];
+  }
 
   const response: Response = await fetch(hrefWithSearchParams(`${inject(API_BASE_URL)}/lieux/chunk`)(searchParams, ['page']), {
     signal: AbortSignal.timeout(15_000)

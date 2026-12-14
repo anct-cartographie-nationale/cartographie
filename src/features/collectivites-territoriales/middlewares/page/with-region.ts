@@ -3,12 +3,14 @@ import { notFound } from 'next/navigation';
 import { type Region, regionMatchingSlug, regions } from '@/libraries/collectivites';
 
 export const withRegion =
-  (slugKey: string = 'region') =>
+  (slugKey = 'region') =>
   async <TContext extends object>(_ctx: TContext, props: PageProps): Promise<{ ctx: { region: Region } }> => {
     const params = await props.params;
     const slug = params[slugKey];
 
-    if (slug === undefined) return notFound();
+    if (slug === undefined) {
+      return notFound();
+    }
 
     const region: Region | undefined = regions.find(regionMatchingSlug(slug));
 

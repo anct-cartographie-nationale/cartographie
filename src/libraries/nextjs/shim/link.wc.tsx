@@ -11,7 +11,7 @@ export type LinkProps = {
 } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>;
 
 export const Link = ({ href, scroll: _scroll, children, target, ...props }: LinkProps) => (
-  <TanStackLink {...splitHref(href)} {...(target != null ? { target } : {})} {...props}>
+  <TanStackLink {...splitHref(href)} {...(target == null ? {} : { target })} {...props}>
     {children}
   </TanStackLink>
 );

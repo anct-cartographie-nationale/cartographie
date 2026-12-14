@@ -10,28 +10,33 @@ import {
 
 type ParamsContext = { params: Record<string, string> };
 
+const isOutsideRegion = (departement: Departement, regionSlug: string | undefined): boolean => {
+  const region = regionSlug === undefined ? undefined : regions.find(regionMatchingSlug(regionSlug));
+  return region !== undefined && !regionMatchingDepartement(departement)(region);
+};
+
+const departementOrError = (
+  slug: string | undefined,
+  regionSlug: string | undefined
+): { ctx: { departement: Departement } } | NextResponse => {
+  if (slug === undefined) {
+    return NextResponse.json({ error: 'Departement slug is required' }, { status: 400 });
+  }
+
+  const departement: Departement | undefined = departements.find(departementMatchingSlug(slug));
+
+  if (!departement) {
+    return NextResponse.json({ error: 'Departement not found' }, { status: 404 });
+  }
+
+  if (isOutsideRegion(departement, regionSlug)) {
+    return NextResponse.json({ error: 'Departement not in region' }, { status: 404 });
+  }
+
+  return { ctx: { departement } };
+};
+
 export const withDepartement =
-  (slugKey: string = 'departement', regionSlugKey: string = 'region') =>
-  async <TContext extends ParamsContext>(ctx: TContext): Promise<{ ctx: { departement: Departement } } | NextResponse> => {
-    const slug = ctx.params[slugKey];
-
-    if (slug === undefined) {
-      return NextResponse.json({ error: 'Departement slug is required' }, { status: 400 });
-    }
-
-    const departement: Departement | undefined = departements.find(departementMatchingSlug(slug));
-
-    if (!departement) {
-      return NextResponse.json({ error: 'Departement not found' }, { status: 404 });
-    }
-
-    const regionSlug = ctx.params[regionSlugKey];
-    if (regionSlug !== undefined) {
-      const region = regions.find(regionMatchingSlug(regionSlug));
-      if (region && !regionMatchingDepartement(departement)(region)) {
-        return NextResponse.json({ error: 'Departement not in region' }, { status: 404 });
-      }
-    }
-
-    return { ctx: { departement } };
-  };
+  (slugKey = 'departement', regionSlugKey = 'region') =>
+  <TContext extends ParamsContext>(ctx: TContext): Promise<{ ctx: { departement: Departement } } | NextResponse> =>
+    Promise.resolve(departementOrError(ctx.params[slugKey], ctx.params[regionSlugKey]));

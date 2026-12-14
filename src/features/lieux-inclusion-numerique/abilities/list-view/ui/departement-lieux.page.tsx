@@ -10,7 +10,7 @@ import { useSearchParams } from '@/libraries/nextjs/shim';
 import { Breadcrumbs } from '@/libraries/ui/blocks/breadcrumbs';
 import { NextPageLink, PageLink, PreviousPageLink } from '@/libraries/ui/blocks/pagination-links';
 import { contentId } from '@/libraries/ui/blocks/skip-links/skip-links';
-import SkipLinksPortal from '@/libraries/ui/blocks/skip-links/skip-links-portal';
+import { SkipLinksPortal } from '@/libraries/ui/blocks/skip-links/skip-links-portal';
 import { ExportLieux } from './export-lieux';
 import { LieuxList } from './lieux-list';
 import { useMapDepartementLocation } from './use-map-departement-location';

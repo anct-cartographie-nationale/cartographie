@@ -95,7 +95,7 @@ const routeTree = rootRoute.addChildren([
   lieuRoute
 ]);
 
-export const createAppRouter = (initialRoute: string = '/') => {
+export const createAppRouter = (initialRoute = '/') => {
   const router = createRouter({
     routeTree,
     history: createMemoryHistory({ initialEntries: [initialRoute] })

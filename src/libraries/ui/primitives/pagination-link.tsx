@@ -9,7 +9,9 @@ const parentOf = (element: Element): Element | null => {
 };
 
 const scrollAncestorsToTop = (element: Element | null): void => {
-  if (element == null) return;
+  if (element == null) {
+    return;
+  }
   element.scrollTop = 0;
   scrollAncestorsToTop(parentOf(element));
 };
@@ -21,7 +23,9 @@ export const PaginationLink = (props: { href: string; children: ReactNode; class
     prefetch={false}
     scroll={false}
     onClick={(event) => {
-      if (!opensElsewhere(event)) scrollAncestorsToTop(event.currentTarget);
+      if (!opensElsewhere(event)) {
+        scrollAncestorsToTop(event.currentTarget);
+      }
     }}
     {...props}
   />

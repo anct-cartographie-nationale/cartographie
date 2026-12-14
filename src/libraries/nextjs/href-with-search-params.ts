@@ -1,5 +1,5 @@
 export const hrefWithSearchParams =
-  (href: string = '') =>
+  (href = '') =>
   (searchParams?: URLSearchParams, exclude: string[] = []): string => {
     exclude.map((param) => searchParams?.delete(param));
     const paramsString = searchParams?.toString();

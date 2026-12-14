@@ -40,8 +40,12 @@ export const Page: FC = () => {
     { label: lieu?.adresse.split(', ')[1] ?? lieu?.adresse ?? '' }
   ]);
 
-  if (!region || !departement) return <div>Page non trouvée</div>;
-  if (!lieu) return <div>Chargement...</div>;
+  if (!region || !departement) {
+    return <div>Page non trouvée</div>;
+  }
+  if (!lieu) {
+    return <div>Chargement...</div>;
+  }
 
   const siteUrl = inject(SITE_URL);
   const lieuPath = `/${region.slug}/${departement.slug}/lieux/${encodeURIComponent(id)}`;

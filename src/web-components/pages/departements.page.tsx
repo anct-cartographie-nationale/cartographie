@@ -29,7 +29,7 @@ export const Page: FC = () => {
   const { data: totalLieux = 0 } = useQuery({
     queryKey: ['stats', 'region', regionSlug, searchParams.toString()],
     queryFn: () => fetchRegionTotalLieux(regionSlug, searchParams),
-    enabled: !!region
+    enabled: region !== undefined
   });
 
   const breadcrumbsItems = useBreadcrumbItems([
