@@ -14,7 +14,7 @@ const FICHIERS_EXCLUS = [
   'src/libraries/temoin/**'
 ];
 
-export const SEUILS = { lines: 81, statements: 74, functions: 55, branches: 66 };
+export const SEUILS = { lines: 90, statements: 85, functions: 71, branches: 77 };
 
 export const estDansLePerimetre = (chemin) =>
   FICHIERS_COUVERTS.some((motif) => matchesGlob(chemin, motif)) && !FICHIERS_EXCLUS.some((motif) => matchesGlob(chemin, motif));
