@@ -191,6 +191,15 @@ export const Fiche: Story = {
   }
 };
 
+export const FicheInconnue: Story = {
+  name: 'La fiche d’un lieu inconnu n’est pas trouvée',
+  tags: ['interaction'],
+  args: { routeInitiale: '/centre-val-de-loire/cher/lieux/lieu-inconnu' },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText('Lieu non trouvé')).toBeVisible();
+  }
+};
+
 export const FicheDansUnDepartementInconnu: Story = {
   name: 'La fiche d’un lieu dans un département inconnu n’est pas trouvée',
   tags: ['interaction'],

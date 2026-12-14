@@ -26,7 +26,11 @@ export const Page: FC = () => {
   const region: Region | undefined = (regions as Region[]).find(regionMatchingSlug(regionSlug));
   const departement: Departement | undefined = departements.find(departementMatchingSlug(departementSlug));
 
-  const { data: lieu } = useQuery({
+  const {
+    data: lieu,
+    isLoading,
+    error
+  } = useQuery({
     queryKey: ['lieu', id],
     queryFn: id ? () => api.fetchLieu(id) : skipToken
   });
@@ -44,8 +48,11 @@ export const Page: FC = () => {
   if (!region || !departement) {
     return <div>Page non trouvée</div>;
   }
-  if (!lieu) {
+  if (isLoading) {
     return <div>Chargement...</div>;
+  }
+  if (error || !lieu) {
+    return <div>Lieu non trouvé</div>;
   }
 
   const siteUrl = inject(SITE_URL);
