@@ -43,7 +43,7 @@
   "@r2wc/react-to-web-component": ["^src/web-components/index[.]ts$"],
   "piqure": ["^src/libraries/injection/", "[.]key[.]ts$"],
   "rxjs": [
-    "^src/libraries/(?:map|reactivity)/",
+    "^src/libraries/(?:map|reactivity|temoin)/",
     "[.]stream[.]ts$",
     "^src/features/lieux-inclusion-numerique/abilities/(?:list|map)-view/"
   ],

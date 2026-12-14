@@ -26,7 +26,7 @@ const ENTREES_ADMISES = donnees('entrees');
 
 const CONFINEMENT = donnees('confinement');
 
-const FICHIER_DE_TEST = '[.](?:spec|e2e|steps)[.]tsx?$';
+const FICHIER_DE_TEST = '[.](?:spec|e2e|steps|stories)[.]tsx?$';
 
 const SUPPORT_DE_SPECIFICATION = '[.]cucumber[.]ts$';
 
@@ -83,7 +83,15 @@ const parModule = (table) =>
     ).map(([module, lignes]) => [module, lignes.map(({ cibleAdmise }) => cibleAdmise)])
   );
 
-const OUTILS_DE_TEST = ['vitest', '@cucumber/cucumber', '@arckit/cucumber', 'node:assert'].map(cible);
+const OUTILS_DE_TEST = [
+  'vitest',
+  '@cucumber/cucumber',
+  '@arckit/cucumber',
+  'node:assert',
+  'storybook',
+  '@storybook/nextjs-vite',
+  'libraries/temoin'
+].map(cible);
 
 const exceptions = (nom, table, regle) =>
   Object.entries(table).map(([de, admis]) => ({
