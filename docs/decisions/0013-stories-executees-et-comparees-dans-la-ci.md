@@ -1,0 +1,145 @@
+---
+status: "accepted"
+date: 2026-12-14
+decision-makers:
+  - Marc Gavanier
+---
+
+# Stories exécutées et comparées dans la CI
+
+## Context and Problem Statement
+
+Les composants React n'avaient pas de test : la logique en est extraite et
+testée seule, les parcours le sont de bout en bout
+([ADR-0005](./0005-objets-humbles-et-tests-sans-mock.md)). Ce qui reste dans
+un composant, son affichage, son accessibilité et ses réactions aux gestes,
+n'était vérifié que par ces parcours, qui lisent les vraies données et
+dépendent de la disponibilité de l'API.
+
+La Coop de la médiation numérique, qui partage l'outillage de ce dépôt, exécute
+ses stories dans sa CI, compare leurs captures à celles de sa branche
+principale et joue ses interactions dans les stories. Le dépôt reprend cette
+décision et la durcit sur l'accessibilité.
+
+## Decision Drivers
+
+- Les outils officiels de Storybook et de Vitest, comme la Coop, plutôt qu'un
+  service tiers ou un script maison.
+- Aucune doublure de module ni espion : les tests restent sans mock
+  ([ADR-0005](./0005-objets-humbles-et-tests-sans-mock.md)).
+- Des écrans qui s'affichent sans serveur ni réseau, pour des résultats
+  stables.
+- L'accessibilité vérifiée à chaque changement, pas seulement lors d'un audit.
+
+## Considered Options
+
+- Exécuter les stories comme des tests Vitest, comme la Coop (option retenue)
+- Signaler les défauts d'accessibilité sans bloquer, comme la Coop
+- Rendre la carte dans les stories des pages
+
+## Decision Outcome
+
+Option retenue : « Exécuter les stories comme des tests Vitest, comme la
+Coop », parce que c'est la voie officielle de Storybook, qu'elle réutilise le
+lanceur de tests du dépôt et qu'elle aligne les deux dépôts.
+
+### Une story par page et par composant partagé
+
+Chaque page d'une feature et chaque composant de la librairie d'interface a sa
+story à côté de lui. Une page s'y affiche entièrement dans le navigateur : ce
+qu'elle reçoit du serveur lui est passé en exemple, et ses dépendances, la
+configuration de la carte, les actions et les sources de la recherche, lui sont
+fournies par injection, avec des implémentations en mémoire.
+
+### Une story qui plante ou qui viole une règle d'accessibilité bloque
+
+Chaque story s'affiche dans un vrai navigateur et passe l'analyse d'axe. Une
+erreur ou une violation fait échouer la CI. Une exception se justifie dans la
+story qui la porte.
+
+### Une interaction se teste dans la story
+
+Les stories qui testent un comportement jouent un scénario : filtrer,
+rechercher, envoyer un message, signaler une erreur, exporter, survoler un lieu
+entre la liste et la carte. Les actions injectées sont remplacées par des
+doublures qui affichent ce qu'elles reçoivent, et l'adresse de la page
+s'affiche aussi : le test lit l'écran plutôt que d'espionner un appel. Ces
+stories portent une étiquette ; elles seules entrent dans leur couverture.
+
+### La carte n'est pas rendue dans les pages
+
+La carte de la cartographie charge ses tuiles depuis le réseau : ses captures
+ne seraient ni stables ni indépendantes d'un service tiers. Les pages
+s'affichent sans elle. Les marqueurs et les contrôles de la carte s'affichent
+sur une carte au style en mémoire, sans tuile.
+
+### Un changement d'apparence se signale sans bloquer
+
+Les captures d'une branche sont comparées à celles de la branche principale.
+Un écart est signalé avec l'image de référence, la nouvelle et leur
+différence ; la relecture seule en juge. Les références sont produites à
+chaque fusion et conservées avec le run, pas dans git. L'heure est figée, les
+animations arrêtées, et les indicateurs de chargement animés sont masqués.
+
+### Publiés avec la documentation
+
+Sur la branche principale, le Storybook et le rapport d'exécution des stories
+rejoignent le site de documentation.
+
+### Consequences
+
+- Good, because une story cassée ou inaccessible se voit avant la fusion.
+- Good, because un écran se teste dans un vrai navigateur sans serveur, et le
+  scénario se rejoue pas à pas dans Storybook.
+- Good, because les écrans des deux dépôts se testent de la même façon.
+- Bad, because une doublure peut s'écarter de l'action réelle ; seul son type
+  les tient ensemble.
+- Bad, because les gestes sont simulés dans la page : les parcours complets
+  gardent leurs tests de bout en bout.
+- Bad, because la carte elle-même reste vérifiée par les seuls parcours de bout
+  en bout.
+- Bad, because le Storybook d'une branche se télécharge depuis le run.
+- Bad, because les références expirent avec la rétention des runs : après une
+  longue période sans fusion, la première comparaison ne signale rien.
+- Bad, because une story en échec sur la branche principale empêche de
+  republier la documentation.
+
+### Confirmation
+
+La CI exécute toutes les stories à chaque push, avec l'analyse d'axe en mode
+bloquant, puis joue les interactions et mesure leur couverture.
+
+## Pros and Cons of the Options
+
+### Signaler les défauts d'accessibilité sans bloquer, comme la Coop
+
+Un signalement qui ne bloque pas s'accumule sans être lu. Bloquer oblige à
+corriger le composant ou à justifier l'exception, au moment où le défaut est
+introduit.
+
+### Rendre la carte dans les stories des pages
+
+La carte réelle charge ses tuiles depuis un service tiers : des captures
+instables et une CI qui dépend du réseau.
+
+## More Information
+
+### Où trouver le détail
+
+- [Commandes des stories](../../AGENTS.md)
+- [Configuration de Storybook](../../.storybook/main.js)
+- [Configuration des trois modes](../../vitest.stories.config.ts)
+- [Doublures qui affichent ce qu'elles reçoivent](../../src/libraries/temoin/temoin.tsx)
+- [Jobs de la CI](../../.github/workflows/ci.yml)
+
+### Références
+
+- [ADR-0005 : Objets humbles et tests sans mock](./0005-objets-humbles-et-tests-sans-mock.md)
+- [ADR-0029 de la Coop : Stories exécutées et comparées dans la CI](https://github.com/inclusion-numerique/coop-mediation-numerique/blob/main/docs/decisions/0029-stories-executees-et-comparees-dans-la-ci.md)
+- [Storybook, addon Vitest](https://storybook.js.org/docs/writing-tests/integrations/vitest-addon)
+- [Storybook, tests d'accessibilité](https://storybook.js.org/docs/writing-tests/accessibility-testing)
+- [Vitest, captures d'écran](https://vitest.dev/guide/browser/visual-regression-testing)
+
+### Historique
+
+- 2026-12-14, Marc Gavanier : rédaction initiale de l'ADR.

@@ -65,6 +65,14 @@ Les tests se relancent automatiquement à chaque modification.
 
 Joue avec [Cucumber](https://cucumber.io/) les spécifications exécutables des abilities, écrites en Gherkin dans les fichiers `*.ability.md`, contre des implémentations en mémoire.
 
+### `pnpm storybook`
+
+Lance [Storybook](https://storybook.js.org/) sur [http://localhost:6006](http://localhost:6006) : les pages et les composants dans leurs différents états.
+
+### `pnpm test:stories`
+
+Exécute toutes les stories dans Chromium, avec leurs interactions et l’analyse d’accessibilité. `pnpm test:interactions` n’exécute que les stories qui testent un comportement.
+
 ### `pnpm code:check`
 
 Analyse statiquement le code source et applique les corrections automatiques de style et de syntaxe.
@@ -128,6 +136,7 @@ L’architecture et les conventions de code sont décrites dans [AGENTS.md](./AG
 ### Outils
 
 - [Vitest](https://vitest.dev/) : framework de tests unitaires
+- [Storybook](https://storybook.js.org/) : stories des pages et des composants, exécutées par Vitest dans un navigateur
 - [Biome](https://biomejs.dev/) : analyseur statique et formateur code
 - [Husky](https://typicode.github.io/husky/#/) : exécute des scripts git automatiques
 - [Commitlint](https://github.com/conventional-changelog/commitlint): vérifie que les messages de commits respectent bien la spécification des [Commits Conventionnels](https://www.conventionalcommits.org/fr)

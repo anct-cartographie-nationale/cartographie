@@ -45,6 +45,16 @@ pnpm test:infra           # tests de nginx sur l'image Docker, après pnpm build
 ```
 
 ```bash
+pnpm storybook            # Storybook sur http://localhost:6006
+pnpm build-storybook      # Storybook statique, dans storybook-static/
+pnpm test:stories         # toutes les stories dans Chromium : rendu, interactions et accessibilité
+pnpm test:stories:captures  # les mêmes sans les interactions, avec les captures comparées à captures/
+pnpm test:interactions    # les seules stories étiquetées 'interaction' ; --coverage pour leur couverture
+```
+
+Les stories demandent Chromium : `pnpm exec playwright install chromium`. `--update` refait les captures de référence ; elles ne vont pas dans git.
+
+```bash
 pnpm code:check           # corrige le style avec Biome, et vérifie la configuration de nginx
 pnpm biome:ci             # vérifie le style, sans corriger
 pnpm tsc                  # types
@@ -116,6 +126,7 @@ src/features/<feature>/
 | Flux RxJS | `<nom>.stream.ts` | `lieux.stream.ts` |
 | Clé d'injection | `<nom>.key.ts` | `lieux-cache.key.ts` |
 | Test unitaire | `<nom>.spec.ts` | `filter-lieux.spec.ts` |
+| Story | `<nom>.stories.tsx` | `lieux.page.stories.tsx` |
 | Test de bout en bout | `<nom>.e2e.ts` | `page.e2e.ts` |
 
 Les imports depuis `src/` passent par l'alias `@/`.
@@ -164,6 +175,16 @@ Erreurs dans Sentry, requêtes journalisées par nginx, événements applicatifs
 
 La logique est extraite dans des fonctions pures, et ce sont elles qui sont testées. Jamais de mock ni d'espion : un test donne des valeurs et vérifie le résultat. Les composants React n'ont pas de test unitaire ; les parcours sont testés avec Playwright, à côté des pages.
 
+### Stories
+
+Chaque page d'une feature (`*.page.tsx`) et chaque composant de `src/libraries/ui` a sa story à côté de lui. Voir [l'ADR des stories](./docs/decisions/0013-stories-executees-et-comparees-dans-la-ci.md).
+
+- Une page s'affiche entièrement dans le navigateur. Ses données lui sont passées en exemple, ses dépendances lui sont fournies par `provide` dans un décorateur, avec des implémentations en mémoire : jamais de `vi.mock`, de `vi.fn`, de `vi.spyOn` ni de `fn()` de Storybook.
+- La carte MapLibre n'est pas rendue dans les pages : ses tuiles viennent du réseau. Les marqueurs et les contrôles s'affichent sur `CarteSansTuiles`, au style en mémoire.
+- Une story qui teste un comportement porte l'étiquette `'interaction'` et joue un scénario dans `play`. Une action injectée est remplacée par une doublure de `src/libraries/temoin` (`actionTemoin`, `Recus`, `recus`) qui affiche ce qu'elle reçoit ; le test lit l'écran. Avec `parameters: { adresses: '?…' }`, la story part de cette adresse et affiche l'adresse courante de la page, ce qui permet de lire les filtres appliqués.
+- L'analyse d'axe fait échouer une story en cas de violation. Corriger le composant ; une exception se justifie dans la story, avec `parameters.a11y`.
+- L'heure est figée au 15 juin 2026, 10 h à Paris.
+
 ## Style
 
 - **Aucun commentaire** dans le code ni la configuration, sauf la version à côté d'une empreinte (`# v1.2.3`). Le raisonnement va dans le message de commit ou dans un ADR.
@@ -174,7 +195,7 @@ La logique est extraite dans des fonctions pures, et ce sont elles qui sont test
 ## Documentation
 
 - Un ADR suit le modèle et les règles de [`docs/decisions/README.md`](./docs/decisions/README.md).
-- Le site de documentation rassemble les ADR, les guides de `docs/`, les graphes d'imports et les rapports. `scripts/documentation/collecter.mjs` en génère le contenu ; il lui faut Graphviz (`dot`). Une page dont la source manque est sautée : spécifications (`*.ability.md`), couverture (`coverage/`), Storybook (`storybook-static/`), infrastructure (fichiers `.tf`, avec `tofu` et `terraform-docs`), bundles (`pnpm next analyze --output`).
+- Le site de documentation rassemble les ADR, les guides de `docs/`, les graphes d'imports et les rapports. `scripts/documentation/collecter.mjs` en génère le contenu ; il lui faut Graphviz (`dot`). Une page dont la source manque est sautée : spécifications (`*.ability.md`), couverture (`coverage/`), Storybook (`storybook-static/`), rapport des stories (`rapport-stories/`), infrastructure (fichiers `.tf`, avec `tofu` et `terraform-docs`), bundles (`pnpm next analyze --output`).
 - Un lien interne cassé fait échouer sa construction. `BASE` et `ORIGINE` règlent son adresse ; vides en local.
 - Les guides de `docs/` ne changent pas de chemin : des liens publics pointent vers eux, et la release met à jour la version dans `docs/integration-web-component.md`.
 
@@ -185,6 +206,7 @@ La logique est extraite dans des fonctions pures, et ce sont elles qui sont test
 - Ne jamais contourner les hooks (`--no-verify`). Au commit : Biome, ADR, architecture, secrets. Au push : historique, Biome, architecture, types.
 - Une PR passe toute la CI, puis la file de fusion, qui la fusionne en squash. Son titre devient le message du commit : il suit les Commits Conventionnels.
 - Les noms des jobs de `ci.yml` et `pr-title.yml` sont des checks obligatoires : en renommer un bloque toutes les fusions.
+- Les jobs Stories, Interactions et Storybook exécutent les stories. Sur une branche, Stories compare ses captures aux références de la dernière fusion sur `main` et signale un changement d'apparence sans bloquer ; sur `main`, il refait les références et les garde avec le run. Le rapport des stories et le Storybook sont des artefacts du run, et rejoignent la documentation sur `main`.
 - Une fusion sur `main` lance la release (`release.yml`) : semantic-release publie la version sur npm, puis le site est déployé depuis son tag. La CI publie ensuite la documentation, à part.
 - Renovate propose les montées de dépendances. Une version publiée depuis moins de 15 jours est refusée : ne pas abaisser ce délai.
 
