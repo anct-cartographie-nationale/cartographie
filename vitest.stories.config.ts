@@ -40,6 +40,7 @@ export default defineConfig(({ mode }) => {
         'framer-motion',
         'html-react-parser',
         'maplibre-gl',
+        'mutable-supercluster',
         'next-themes',
         'opening_hours',
         'react-hot-toast',

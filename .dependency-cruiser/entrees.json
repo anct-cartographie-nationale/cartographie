@@ -24,6 +24,7 @@
     "blocks/skip-links/skip-links-portal.tsx",
     "blocks/skip-links/skip-links.tsx",
     "logos/lieu.logo.tsx",
+    "map/carte-sans-tuiles.tsx",
     "map/dropdown-controls.tsx",
     "map/markers/index.ts",
     "pictograms/digital/InternetIcon.tsx",
