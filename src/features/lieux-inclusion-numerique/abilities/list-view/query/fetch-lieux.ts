@@ -6,7 +6,7 @@ import {
   type LieuxRouteResponse
 } from '@/libraries/inclusion-numerique-api';
 import type { Localisation } from '@/libraries/inclusion-numerique-api/transfer/geographic-distance';
-import { filterLieux, type LieuxSource, lieuxCacheSource, nearestLieux } from '@/libraries/lieux-cache';
+import { filterLieux, type LieuxSource, lieuxSource, nearestLieux } from '@/libraries/lieux-cache';
 
 type PaginationParams = {
   page: number;
@@ -53,6 +53,6 @@ export const fetchLieuxAutourFrom =
     );
   };
 
-export const fetchLieux = fetchLieuxFrom(lieuxCacheSource);
+export const fetchLieux = fetchLieuxFrom(lieuxSource);
 
-export const fetchLieuxAutour = fetchLieuxAutourFrom(lieuxCacheSource);
+export const fetchLieuxAutour = fetchLieuxAutourFrom(lieuxSource);

@@ -1,5 +1,5 @@
 import type { Collectivite, FiltersSchema } from '@/libraries/inclusion-numerique-api';
-import { filterLieux, type LieuxSource, lieuxCacheSource } from '@/libraries/lieux-cache';
+import { filterLieux, type LieuxSource, lieuxSource } from '@/libraries/lieux-cache';
 
 export const countLieuxFrom =
   ({ getAllLieux, getOpeningHoursCache }: LieuxSource) =>
@@ -9,4 +9,4 @@ export const countLieuxFrom =
     return filterLieux(allLieux, filters, collectivite, { ohCache, maintenant }).length;
   };
 
-export const countLieux = countLieuxFrom(lieuxCacheSource);
+export const countLieux = countLieuxFrom(lieuxSource);

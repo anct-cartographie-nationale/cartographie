@@ -6,7 +6,7 @@ import {
   type Region
 } from '@/libraries/collectivites';
 import type { FiltersSchema } from '@/libraries/inclusion-numerique-api';
-import { filterLieux, type LieuxSource, lieuxCacheSource } from '@/libraries/lieux-cache';
+import { filterLieux, type LieuxSource, lieuxSource } from '@/libraries/lieux-cache';
 import { aggregateByDepartement } from './aggregate-by-departement';
 
 export type RegionWithCount = Region & { nombreLieux: number };
@@ -38,7 +38,7 @@ export const fetchAllStatsFrom =
     return { regions, departements };
   };
 
-export const fetchAllStats = fetchAllStatsFrom(lieuxCacheSource);
+export const fetchAllStats = fetchAllStatsFrom(lieuxSource);
 
 export const fetchDepartementsStats = async (filters: FiltersSchema, maintenant: Date): Promise<DepartementWithCount[]> =>
   (await fetchAllStats(filters, maintenant)).departements;

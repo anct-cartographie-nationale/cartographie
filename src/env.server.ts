@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const serverEnvSchema = z.object({
-  NODE_ENV: z.enum(['development', 'feature', 'production']).default('development'),
+  NODE_ENV: z.enum(['development', 'feature', 'production', 'test']).default('development'),
   PROTOCOL: z.enum(['http', 'https']).default('https'),
   HOSTNAME: z.string().default('localhost'),
   PORT: z.coerce.number().int().min(1).max(65535).nullish(),

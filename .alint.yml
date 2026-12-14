@@ -327,6 +327,30 @@ rules:
         to: "$1/route.ts"
     require: no_dangling
 
+  - id: chaque-route-a-son-test
+    kind: for_each_file
+    level: error
+    message: "Une route de app a son test à côté d'elle, route.spec.ts, qui appelle son gestionnaire avec une vraie requête"
+    select:
+      - "src/app/**/route.ts"
+      - "!src/app/api/fragilite-numerique/*/route.ts"
+    require:
+      - kind: file_exists
+        paths: "{dir}/{stem}.spec.ts"
+
+  - id: chaque-page-a-son-test
+    kind: for_each_file
+    level: error
+    message: "Une page de app a son test à côté d'elle, page.spec.tsx, pour ses redirections, ses métadonnées et ses données"
+    select:
+      - "src/app/**/page.tsx"
+      - "!src/app/(integration)/integrer/page.tsx"
+      - "!src/app/(legal)/*/page.tsx"
+      - "!src/app/(main)/(with-map)/(regions)/page.tsx"
+    require:
+      - kind: file_exists
+        paths: "{dir}/{stem}.spec.tsx"
+
   - id: au-plus-32-fichiers
     kind: max_files_per_directory
     level: error
@@ -349,12 +373,14 @@ rules:
   - id: fichiers-d-une-route
     kind: file_absent
     level: error
-    message: "Une route de app ne contient que les fichiers de Next et ses parcours de bout en bout"
+    message: "Une route de app ne contient que les fichiers de Next, leurs tests et leurs parcours de bout en bout"
     paths:
       - "src/app/**"
       - "!src/app/_actions/**"
       - "!src/app/**/{page,layout,template,loading,error,not-found,global-error,default}.tsx"
       - "!src/app/**/{route,manifest,robots,sitemap}.ts"
+      - "!src/app/**/route.spec.ts"
+      - "!src/app/**/page.spec.tsx"
       - "!src/app/**/{page,route}.e2e.ts"
       - "!src/app/{favicon.ico,favicon.svg}"
       - "!src/app/(main)/metadata.ts"

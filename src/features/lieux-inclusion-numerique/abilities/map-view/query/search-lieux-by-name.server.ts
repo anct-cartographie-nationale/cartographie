@@ -1,4 +1,4 @@
-import { type LieuxSource, lieuxCacheSource } from '@/libraries/lieux-cache';
+import { type LieuxSource, lieuxSource } from '@/libraries/lieux-cache';
 
 export const searchLieuxByNameFrom =
   ({ getAllLieux }: LieuxSource) =>
@@ -11,4 +11,4 @@ export const searchLieuxByNameFrom =
       .map(({ id, nom, latitude, longitude, adresse }) => ({ id, nom, latitude, longitude, adresse }));
   };
 
-export const searchLieuxByName = searchLieuxByNameFrom(lieuxCacheSource);
+export const searchLieuxByName = searchLieuxByNameFrom(lieuxSource);

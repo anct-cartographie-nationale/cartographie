@@ -1,5 +1,5 @@
 import type { Collectivite, FiltersSchema, LieuxRouteResponse } from '@/libraries/inclusion-numerique-api';
-import { filterLieux, type LieuxSource, lieuxCacheSource } from '@/libraries/lieux-cache';
+import { filterLieux, type LieuxSource, lieuxSource } from '@/libraries/lieux-cache';
 
 export const fetchAllLieuxFrom =
   ({ getAllLieux, getOpeningHoursCache }: LieuxSource) =>
@@ -9,4 +9,4 @@ export const fetchAllLieuxFrom =
     return filterLieux(allLieux, filters, collectivite, { ohCache, maintenant });
   };
 
-export const fetchAllLieux = fetchAllLieuxFrom(lieuxCacheSource);
+export const fetchAllLieux = fetchAllLieuxFrom(lieuxSource);
