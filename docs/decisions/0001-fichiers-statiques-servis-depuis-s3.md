@@ -17,9 +17,17 @@ JavaScript et CSS, dont le nom contient une empreinte du contenu.
 Ces fichiers pèsent plusieurs mégaoctets. Ils peuvent être servis par le
 conteneur lui-même, avec les pages, ou par un stockage séparé.
 
+## Decision Drivers
+
+- Coûter moins cher : le conteneur ne devrait servir que ce qu'il est seul à
+  pouvoir produire, les pages et les API.
+- Charger plus vite : un stockage S3 se place d'ordinaire derrière un réseau de
+  diffusion (CDN), qui sert les fichiers depuis un point proche de la personne.
+
 ## Considered Options
 
 - Servir les fichiers statiques depuis un stockage S3 (option retenue)
+- Servir les fichiers statiques depuis le conteneur
 - Exporter tout le site en statique sur GitHub Pages
 
 ## Decision Outcome
@@ -56,10 +64,20 @@ les origines.
   a changé.
 - Bad, because un défaut de chargement entre origines ne se voit pas en local,
   où tout vient de la même origine.
+- Bad, because les deux raisons du choix viennent de l'usage chez AWS, où un CDN
+  se place devant S3. Chez Scaleway, aucun CDN n'est placé devant le bucket : le
+  gain de coût et de vitesse n'a pas été mesuré.
 - Bad, because le bucket grossit à chaque version : rien n'efface les anciens
   fichiers. Cible à atteindre, ticket à ouvrir.
 
 ## Pros and Cons of the Options
+
+### Servir les fichiers statiques depuis le conteneur
+
+C'est le fonctionnement par défaut de Next.js : rien à configurer, et tout vient
+de la même origine. Mais chaque fichier passe par le conteneur, et un conteneur
+ne connaît que les fichiers de sa propre version : après un déploiement, un
+onglet resté ouvert demanderait des fichiers qui n'existent plus.
 
 ### Exporter tout le site en statique sur GitHub Pages
 
@@ -81,3 +99,4 @@ la demande et n'a pas d'API.
 
 - 2026-12-10, Marc Gavanier : rédaction de l'ADR a posteriori, d'après
   l'historique git.
+- 2026-12-14, Marc Gavanier : ajout des raisons de la décision.

@@ -17,10 +17,19 @@ zone visible comptent.
 Plusieurs composants éloignés les uns des autres dans la page, la carte, ses
 contrôles, la recherche et la liste, partagent cet état.
 
+## Decision Drivers
+
+- Ne pas lier l'état au framework : l'état de React ne vit que dans React, et
+  s'en défaire après coup demande de réécrire les composants qui le tiennent.
+- Gérer la réactivité, pas seulement l'état : combiner des informations, en
+  filtrer, en espacer, annuler une demande devenue inutile.
+- Ne pas imposer de structure au reste du code.
+
 ## Considered Options
 
 - Des flux RxJS (option retenue)
 - Un état impératif, tenu dans les composants
+- Une bibliothèque de store
 
 ## Decision Outcome
 
@@ -63,6 +72,12 @@ Chaque composant garderait sa part de l'état et la mettrait à jour par des
 effets. La vue ne se déduirait plus des données d'entrée, et il faudrait
 synchroniser la carte et la liste à la main.
 
+### Une bibliothèque de store
+
+Un store centralise l'état et en fait une source unique. Mais il ne gère que
+l'état, pas son évolution dans le temps, et la plupart imposent leur structure à
+tout le code qui s'en sert : actions, réducteurs ou fournisseurs.
+
 ## More Information
 
 ### Où trouver le détail
@@ -79,3 +94,4 @@ synchroniser la carte et la liste à la main.
 
 - 2026-12-10, Marc Gavanier : rédaction de l'ADR a posteriori, d'après
   l'historique git.
+- 2026-12-14, Marc Gavanier : ajout des raisons de la décision.

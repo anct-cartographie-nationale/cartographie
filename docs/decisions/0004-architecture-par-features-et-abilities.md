@@ -17,6 +17,15 @@ Le site et le web component assemblent les mêmes features
 ([ADR-0003](./0003-web-component-et-site-depuis-le-meme-code.md)) : elles ne
 peuvent donc dépendre d'aucun des deux.
 
+## Decision Drivers
+
+- Diminuer le couplage entre les parties du code, et augmenter la cohésion de
+  chacune.
+- Rendre des parties du code indépendantes, pour que des personnes et des agents
+  travaillent en parallèle sans se gêner.
+- Montrer le domaine et les intentions plutôt que la technique : l'arborescence
+  dit ce que fait l'application, ce qui aide à s'y retrouver.
+
 ## Considered Options
 
 - Des features découpées en abilities (option retenue)
@@ -55,6 +64,9 @@ déclarée, et jamais une feature.
 - Good, because une feature se lit, se modifie ou se supprime sans toucher aux
   autres.
 - Good, because les mêmes features servent au site et au web component.
+- Good, because deux abilities se modifient en parallèle sans toucher aux mêmes
+  fichiers.
+- Good, because on trouve le code d'un comportement en partant de son nom.
 - Bad, because un besoin commun à deux features demande de remonter du code dans
   une bibliothèque ou dans le code partagé.
 
@@ -82,8 +94,11 @@ vérifiées.
 
 - [ADR-0003 : Le web component et le site sont construits à partir du même code](./0003-web-component-et-site-depuis-le-meme-code.md)
 - [dependency-cruiser](https://github.com/sverweij/dependency-cruiser)
+- [La même architecture dans la Coop de la médiation numérique](https://github.com/inclusion-numerique/coop-mediation-numerique/blob/main/docs/decisions/0004-architecture-par-features-et-abilities.md)
+- [Screaming Architecture, Robert C. Martin](https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html)
 
 ### Historique
 
 - 2026-12-10, Marc Gavanier : rédaction de l'ADR a posteriori, d'après
   l'historique git.
+- 2026-12-14, Marc Gavanier : ajout des raisons de la décision.
