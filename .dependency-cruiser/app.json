@@ -14,6 +14,17 @@
     ],
     "app/(main)/(with-map)/client.layout.tsx": ["app/(main)/(with-map)/layout.tsx"],
     "app/(main)/metadata.ts": ["app/(main)/layout.tsx", "app/(main)/manifest.ts"],
+    "app/api/openapi/contrat.ts": ["app/api/openapi/route.ts"],
+    "app/api/parametres.ts": [
+      "app/api/lieux/autour/route.ts",
+      "app/api/lieux/chunk/route.ts",
+      "app/api/lieux/departement/[code]/route.ts",
+      "app/api/lieux/region/[slug]/route.ts",
+      "app/api/lieux/route.ts",
+      "app/api/lieux/search/route.ts",
+      "app/api/mediateurs/search/route.ts",
+      "app/api/openapi/contrat.ts"
+    ],
     "configuration/app": ["app/(integration)/integrer/page.tsx"],
     "configuration/telemetry": ["instrumentation-client.ts"],
     "content/legal/accessibilite.mdx": ["app/(legal)/accessibilite/page.tsx"],
@@ -70,11 +81,12 @@
       "app/api/[region]/lieux/exporter/route.ts",
       "app/api/lieux/[id]/route.ts",
       "app/api/lieux/autour/route.ts",
-      "app/api/lieux/chunk/route.ts",
       "app/api/lieux/departement/[code]/route.ts",
       "app/api/lieux/exporter/route.ts",
       "app/api/lieux/region/[slug]/route.ts",
       "app/api/lieux/route.ts",
+      "app/api/openapi/contrat.ts",
+      "app/api/parametres.ts",
       "app/api/stats/departements/route.ts",
       "app/api/stats/regions/[slug]/route.ts",
       "app/api/stats/regions/route.ts",
@@ -127,7 +139,8 @@
       "app/layout.tsx"
     ],
     "styles/globals.css": ["app/layout.tsx"],
-    "zod": ["app/api/lieux/chunk/route.ts", "app/api/lieux/search/route.ts", "app/api/mediateurs/search/route.ts"]
+    "zod": ["app/api/openapi/contrat.ts", "app/api/parametres.ts"],
+    "zod-openapi": ["app/api/openapi/contrat.ts"]
   },
   "server-actions": {}
 }

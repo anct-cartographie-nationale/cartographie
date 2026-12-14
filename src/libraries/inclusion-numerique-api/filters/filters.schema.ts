@@ -44,7 +44,9 @@ const commaSeparatedEnumArray = <T extends z.ZodEnum<Readonly<Record<string, str
         .filter(Boolean)
     )
     .pipe(z.array(schema))
-    .catch([]);
+    .default([])
+    .catch([])
+    .meta({ description: `Valeurs séparées par des virgules parmi : ${schema.options.join(', ')}` });
 
 const commaSeparatedStringArray = z
   .string()
@@ -54,17 +56,31 @@ const commaSeparatedStringArray = z
       .map((s) => s.trim())
       .filter(Boolean)
   )
-  .catch([]);
+  .default([])
+  .catch([])
+  .meta({ description: 'Codes des territoires séparés par des virgules' });
 
-const optionalIsoDate = z.string().datetime({ offset: true }).optional().catch(undefined);
+const optionalIsoDate = z
+  .string()
+  .datetime({ offset: true })
+  .optional()
+  .catch(undefined)
+  .meta({ description: 'Date et heure ISO 8601 auxquelles les lieux sont ouverts' });
 
 const optionalBoolean = z
   .enum(['true', 'false'])
   .transform((val) => val === 'true')
   .optional()
-  .catch(undefined);
+  .catch(undefined)
+  .meta({ description: 'Lieux ouverts le samedi ou le dimanche' });
 
-const optionalString = z.string().trim().min(1).optional().catch(undefined);
+const optionalString = z
+  .string()
+  .trim()
+  .min(1)
+  .optional()
+  .catch(undefined)
+  .meta({ description: 'Source de données des lieux' });
 
 export const filtersSchema = z.object({
   services: commaSeparatedEnumArray(servicesEnum),
@@ -74,7 +90,10 @@ export const filtersSchema = z.object({
   prise_rdv: commaSeparatedEnumArray(priseRDVEnum),
   dispositif_programmes_nationaux: commaSeparatedEnumArray(dispositifProgrammesNationauxEnum),
   autres_formations_labels: commaSeparatedEnumArray(autresFormationsLabelsEnum),
-  territoire_type: territoireTypeEnum.optional().catch(undefined),
+  territoire_type: territoireTypeEnum
+    .optional()
+    .catch(undefined)
+    .meta({ description: 'Type des territoires listés dans territoires' }),
   territoires: commaSeparatedStringArray,
   ouvert_actuellement: optionalIsoDate,
   ouvert_le_week_end: optionalBoolean,

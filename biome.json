@@ -12,6 +12,7 @@
       "!package.json",
       "!tsconfig.json",
       "!renovate.json",
+      "!src/app/api/openapi/openapi.json",
       "!**/*.svg",
       "!**/*.md",
       "!**/*.{yml,yaml}"

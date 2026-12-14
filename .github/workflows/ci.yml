@@ -87,6 +87,8 @@ jobs:
         run: pnpm tsc
       - name: ADR
         run: pnpm --silent lint:adr --output github
+      - name: OpenAPI
+        run: pnpm --silent lint:api --format=github-actions
 
   commit-check:
     name: Commit check

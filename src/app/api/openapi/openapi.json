@@ -1,0 +1,3190 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API de la Cartographie nationale des lieux d’inclusion numérique",
+    "version": "1.0.0",
+    "description": "API publique en lecture seule, ouverte en CORS, utilisée par le web component et par les sites qui intègrent la cartographie.",
+    "contact": {
+      "name": "Équipe de la Cartographie nationale",
+      "url": "https://cartographie.societenumerique.gouv.fr",
+      "email": "carto@inclusion-numerique.anct.gouv.fr"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/anct-cartographie-nationale/cartographie/blob/main/LICENSE.md"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://cartographie.societenumerique.gouv.fr/api",
+      "description": "Production"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Carte",
+      "description": "Données des calques de la carte"
+    },
+    {
+      "name": "Export",
+      "description": "Export CSV des lieux"
+    },
+    {
+      "name": "Lieux",
+      "description": "Lieux d’inclusion numérique"
+    },
+    {
+      "name": "Recherche",
+      "description": "Recherche par nom"
+    },
+    {
+      "name": "Statistiques",
+      "description": "Nombre de lieux par territoire"
+    }
+  ],
+  "paths": {
+    "/lieux": {
+      "get": {
+        "operationId": "listerLesLieux",
+        "tags": [
+          "Lieux"
+        ],
+        "summary": "Lieux de toute la France",
+        "description": "Lieux de toute la France. Les lieux sont paginés et filtrables.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "default": 1,
+              "description": "Numéro de la page, à partir de 1",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "description": "Numéro de la page, à partir de 1"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 24,
+              "description": "Nombre de lieux par page",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "description": "Nombre de lieux par page"
+          },
+          {
+            "in": "query",
+            "name": "services",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire"
+          },
+          {
+            "in": "query",
+            "name": "publics_specifiquement_adresses",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants"
+          },
+          {
+            "in": "query",
+            "name": "prise_en_charge_specifique",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle"
+          },
+          {
+            "in": "query",
+            "name": "frais_a_charge",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Gratuit",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Gratuit"
+          },
+          {
+            "in": "query",
+            "name": "prise_rdv",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne"
+          },
+          {
+            "in": "query",
+            "name": "dispositif_programmes_nationaux",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services"
+          },
+          {
+            "in": "query",
+            "name": "autres_formations_labels",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : QPV, ZRR",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : QPV, ZRR"
+          },
+          {
+            "in": "query",
+            "name": "territoire_type",
+            "schema": {
+              "description": "Type des territoires listés dans territoires",
+              "type": "string",
+              "enum": [
+                "regions",
+                "departements",
+                "communes"
+              ]
+            },
+            "description": "Type des territoires listés dans territoires"
+          },
+          {
+            "in": "query",
+            "name": "territoires",
+            "schema": {
+              "description": "Codes des territoires séparés par des virgules",
+              "type": "string"
+            },
+            "description": "Codes des territoires séparés par des virgules"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_actuellement",
+            "schema": {
+              "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_le_week_end",
+            "schema": {
+              "description": "Lieux ouverts le samedi ou le dimanche",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Lieux ouverts le samedi ou le dimanche"
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "description": "Source de données des lieux",
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Source de données des lieux"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Une page de lieux",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDeLieux"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres de recherche invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/lieux/{id}": {
+      "get": {
+        "operationId": "detaillerUnLieu",
+        "tags": [
+          "Lieux"
+        ],
+        "summary": "Détail d’un lieu",
+        "description": "Toutes les informations publiées sur un lieu.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "description": "Identifiant du lieu"
+            },
+            "required": true,
+            "description": "Identifiant du lieu"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Le lieu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LieuDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource introuvable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/lieux/autour": {
+      "get": {
+        "operationId": "listerLesLieuxAutour",
+        "tags": [
+          "Lieux"
+        ],
+        "summary": "Lieux autour d’une position",
+        "description": "Lieux les plus proches d’une position, du plus proche au plus lointain. Les lieux sont paginés et filtrables.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lat",
+            "schema": {
+              "description": "Latitude du point de recherche",
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true,
+            "description": "Latitude du point de recherche"
+          },
+          {
+            "in": "query",
+            "name": "lng",
+            "schema": {
+              "description": "Longitude du point de recherche",
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true,
+            "description": "Longitude du point de recherche"
+          },
+          {
+            "in": "query",
+            "name": "adresse",
+            "schema": {
+              "description": "Adresse cherchée",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "description": "Adresse cherchée"
+          },
+          {
+            "in": "query",
+            "name": "commune",
+            "schema": {
+              "description": "Code INSEE de la commune cherchée",
+              "type": "string",
+              "pattern": "^(\\d{5}|2[AB]\\d{3})$"
+            },
+            "description": "Code INSEE de la commune cherchée"
+          },
+          {
+            "in": "query",
+            "name": "geolocalise",
+            "schema": {
+              "description": "Position issue de la géolocalisation",
+              "type": "string",
+              "const": "1"
+            },
+            "description": "Position issue de la géolocalisation"
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "default": 1,
+              "description": "Numéro de la page, à partir de 1",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "description": "Numéro de la page, à partir de 1"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 10,
+              "description": "Nombre de lieux par page",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "description": "Nombre de lieux par page"
+          },
+          {
+            "in": "query",
+            "name": "services",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire"
+          },
+          {
+            "in": "query",
+            "name": "publics_specifiquement_adresses",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants"
+          },
+          {
+            "in": "query",
+            "name": "prise_en_charge_specifique",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle"
+          },
+          {
+            "in": "query",
+            "name": "frais_a_charge",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Gratuit",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Gratuit"
+          },
+          {
+            "in": "query",
+            "name": "prise_rdv",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne"
+          },
+          {
+            "in": "query",
+            "name": "dispositif_programmes_nationaux",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services"
+          },
+          {
+            "in": "query",
+            "name": "autres_formations_labels",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : QPV, ZRR",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : QPV, ZRR"
+          },
+          {
+            "in": "query",
+            "name": "territoire_type",
+            "schema": {
+              "description": "Type des territoires listés dans territoires",
+              "type": "string",
+              "enum": [
+                "regions",
+                "departements",
+                "communes"
+              ]
+            },
+            "description": "Type des territoires listés dans territoires"
+          },
+          {
+            "in": "query",
+            "name": "territoires",
+            "schema": {
+              "description": "Codes des territoires séparés par des virgules",
+              "type": "string"
+            },
+            "description": "Codes des territoires séparés par des virgules"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_actuellement",
+            "schema": {
+              "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_le_week_end",
+            "schema": {
+              "description": "Lieux ouverts le samedi ou le dimanche",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Lieux ouverts le samedi ou le dimanche"
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "description": "Source de données des lieux",
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Source de données des lieux"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Une page de lieux",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDeLieux"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource introuvable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/lieux/region/{slug}": {
+      "get": {
+        "operationId": "listerLesLieuxDUneRegion",
+        "tags": [
+          "Lieux"
+        ],
+        "summary": "Lieux d’une région",
+        "description": "Lieux d’une région. Les lieux sont paginés et filtrables.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "description": "Slug de la région",
+              "example": "bretagne"
+            },
+            "required": true,
+            "description": "Slug de la région"
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "default": 1,
+              "description": "Numéro de la page, à partir de 1",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "description": "Numéro de la page, à partir de 1"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 24,
+              "description": "Nombre de lieux par page",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "description": "Nombre de lieux par page"
+          },
+          {
+            "in": "query",
+            "name": "services",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire"
+          },
+          {
+            "in": "query",
+            "name": "publics_specifiquement_adresses",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants"
+          },
+          {
+            "in": "query",
+            "name": "prise_en_charge_specifique",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle"
+          },
+          {
+            "in": "query",
+            "name": "frais_a_charge",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Gratuit",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Gratuit"
+          },
+          {
+            "in": "query",
+            "name": "prise_rdv",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne"
+          },
+          {
+            "in": "query",
+            "name": "dispositif_programmes_nationaux",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services"
+          },
+          {
+            "in": "query",
+            "name": "autres_formations_labels",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : QPV, ZRR",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : QPV, ZRR"
+          },
+          {
+            "in": "query",
+            "name": "territoire_type",
+            "schema": {
+              "description": "Type des territoires listés dans territoires",
+              "type": "string",
+              "enum": [
+                "regions",
+                "departements",
+                "communes"
+              ]
+            },
+            "description": "Type des territoires listés dans territoires"
+          },
+          {
+            "in": "query",
+            "name": "territoires",
+            "schema": {
+              "description": "Codes des territoires séparés par des virgules",
+              "type": "string"
+            },
+            "description": "Codes des territoires séparés par des virgules"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_actuellement",
+            "schema": {
+              "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_le_week_end",
+            "schema": {
+              "description": "Lieux ouverts le samedi ou le dimanche",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Lieux ouverts le samedi ou le dimanche"
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "description": "Source de données des lieux",
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Source de données des lieux"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Une page de lieux",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDeLieux"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource introuvable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres de recherche invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/lieux/departement/{code}": {
+      "get": {
+        "operationId": "listerLesLieuxDUnDepartement",
+        "tags": [
+          "Lieux"
+        ],
+        "summary": "Lieux d’un département",
+        "description": "Lieux d’un département. Les lieux sont paginés et filtrables.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "schema": {
+              "type": "string",
+              "description": "Code du département",
+              "example": "29"
+            },
+            "required": true,
+            "description": "Code du département"
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "default": 1,
+              "description": "Numéro de la page, à partir de 1",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "description": "Numéro de la page, à partir de 1"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 10,
+              "description": "Nombre de lieux par page",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "description": "Nombre de lieux par page"
+          },
+          {
+            "in": "query",
+            "name": "services",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire"
+          },
+          {
+            "in": "query",
+            "name": "publics_specifiquement_adresses",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants"
+          },
+          {
+            "in": "query",
+            "name": "prise_en_charge_specifique",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle"
+          },
+          {
+            "in": "query",
+            "name": "frais_a_charge",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Gratuit",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Gratuit"
+          },
+          {
+            "in": "query",
+            "name": "prise_rdv",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne"
+          },
+          {
+            "in": "query",
+            "name": "dispositif_programmes_nationaux",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services"
+          },
+          {
+            "in": "query",
+            "name": "autres_formations_labels",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : QPV, ZRR",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : QPV, ZRR"
+          },
+          {
+            "in": "query",
+            "name": "territoire_type",
+            "schema": {
+              "description": "Type des territoires listés dans territoires",
+              "type": "string",
+              "enum": [
+                "regions",
+                "departements",
+                "communes"
+              ]
+            },
+            "description": "Type des territoires listés dans territoires"
+          },
+          {
+            "in": "query",
+            "name": "territoires",
+            "schema": {
+              "description": "Codes des territoires séparés par des virgules",
+              "type": "string"
+            },
+            "description": "Codes des territoires séparés par des virgules"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_actuellement",
+            "schema": {
+              "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_le_week_end",
+            "schema": {
+              "description": "Lieux ouverts le samedi ou le dimanche",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Lieux ouverts le samedi ou le dimanche"
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "description": "Source de données des lieux",
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Source de données des lieux"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Une page de lieux",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDeLieux"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource introuvable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres de recherche invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/lieux/chunk": {
+      "get": {
+        "operationId": "listerLesLieuxDUnMorceauDeCarte",
+        "tags": [
+          "Carte"
+        ],
+        "summary": "Positions des lieux d’un morceau de carte",
+        "description": "Positions des lieux du morceau de carte qui contient le point donné. Les filtres réduisent les lieux pris en compte.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "latitude",
+            "schema": {
+              "type": "number",
+              "description": "Latitude d’un point du morceau de carte",
+              "example": 42.1337
+            },
+            "required": true,
+            "description": "Latitude d’un point du morceau de carte"
+          },
+          {
+            "in": "query",
+            "name": "longitude",
+            "schema": {
+              "type": "number",
+              "description": "Longitude d’un point du morceau de carte",
+              "example": 0.07
+            },
+            "required": true,
+            "description": "Longitude d’un point du morceau de carte"
+          },
+          {
+            "in": "query",
+            "name": "services",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire"
+          },
+          {
+            "in": "query",
+            "name": "publics_specifiquement_adresses",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants"
+          },
+          {
+            "in": "query",
+            "name": "prise_en_charge_specifique",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle"
+          },
+          {
+            "in": "query",
+            "name": "frais_a_charge",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Gratuit",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Gratuit"
+          },
+          {
+            "in": "query",
+            "name": "prise_rdv",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne"
+          },
+          {
+            "in": "query",
+            "name": "dispositif_programmes_nationaux",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services"
+          },
+          {
+            "in": "query",
+            "name": "autres_formations_labels",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : QPV, ZRR",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : QPV, ZRR"
+          },
+          {
+            "in": "query",
+            "name": "territoire_type",
+            "schema": {
+              "description": "Type des territoires listés dans territoires",
+              "type": "string",
+              "enum": [
+                "regions",
+                "departements",
+                "communes"
+              ]
+            },
+            "description": "Type des territoires listés dans territoires"
+          },
+          {
+            "in": "query",
+            "name": "territoires",
+            "schema": {
+              "description": "Codes des territoires séparés par des virgules",
+              "type": "string"
+            },
+            "description": "Codes des territoires séparés par des virgules"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_actuellement",
+            "schema": {
+              "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_le_week_end",
+            "schema": {
+              "description": "Lieux ouverts le samedi ou le dimanche",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Lieux ouverts le samedi ou le dimanche"
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "description": "Source de données des lieux",
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Source de données des lieux"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Positions des lieux du morceau",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "nom": {
+                        "type": "string"
+                      },
+                      "latitude": {
+                        "type": "number"
+                      },
+                      "longitude": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "nom"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres de recherche invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/lieux/search": {
+      "get": {
+        "operationId": "rechercherDesLieux",
+        "tags": [
+          "Recherche"
+        ],
+        "summary": "Recherche de lieux par nom",
+        "description": "Dix premiers lieux dont le nom contient le texte cherché, sans tenir compte de la casse.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Texte cherché dans le nom"
+            },
+            "required": true,
+            "description": "Texte cherché dans le nom"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lieux trouvés",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "nom": {
+                        "type": "string"
+                      },
+                      "latitude": {
+                        "type": "number"
+                      },
+                      "longitude": {
+                        "type": "number"
+                      },
+                      "adresse": {
+                        "type": "object",
+                        "properties": {
+                          "numero_voie": {
+                            "type": "string"
+                          },
+                          "repetition": {
+                            "type": "string"
+                          },
+                          "nom_voie": {
+                            "type": "string"
+                          },
+                          "commune": {
+                            "type": "string"
+                          },
+                          "code_postal": {
+                            "type": "string"
+                          },
+                          "code_insee": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "numero_voie",
+                          "repetition",
+                          "nom_voie",
+                          "commune",
+                          "code_postal",
+                          "code_insee"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "nom",
+                      "adresse"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres de recherche invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/lieux/exporter": {
+      "get": {
+        "operationId": "exporterLesLieux",
+        "tags": [
+          "Export"
+        ],
+        "summary": "Export des lieux de toute la France",
+        "description": "Lieux de toute la France au format CSV. Les filtres réduisent les lieux pris en compte.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "services",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire"
+          },
+          {
+            "in": "query",
+            "name": "publics_specifiquement_adresses",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants"
+          },
+          {
+            "in": "query",
+            "name": "prise_en_charge_specifique",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle"
+          },
+          {
+            "in": "query",
+            "name": "frais_a_charge",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Gratuit",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Gratuit"
+          },
+          {
+            "in": "query",
+            "name": "prise_rdv",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne"
+          },
+          {
+            "in": "query",
+            "name": "dispositif_programmes_nationaux",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services"
+          },
+          {
+            "in": "query",
+            "name": "autres_formations_labels",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : QPV, ZRR",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : QPV, ZRR"
+          },
+          {
+            "in": "query",
+            "name": "territoire_type",
+            "schema": {
+              "description": "Type des territoires listés dans territoires",
+              "type": "string",
+              "enum": [
+                "regions",
+                "departements",
+                "communes"
+              ]
+            },
+            "description": "Type des territoires listés dans territoires"
+          },
+          {
+            "in": "query",
+            "name": "territoires",
+            "schema": {
+              "description": "Codes des territoires séparés par des virgules",
+              "type": "string"
+            },
+            "description": "Codes des territoires séparés par des virgules"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_actuellement",
+            "schema": {
+              "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_le_week_end",
+            "schema": {
+              "description": "Lieux ouverts le samedi ou le dimanche",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Lieux ouverts le samedi ou le dimanche"
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "description": "Source de données des lieux",
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Source de données des lieux"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lieux au format CSV du schéma de données des lieux de médiation numérique",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres de recherche invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/{region}/lieux/exporter": {
+      "get": {
+        "operationId": "exporterLesLieuxDUneRegion",
+        "tags": [
+          "Export"
+        ],
+        "summary": "Export des lieux d’une région",
+        "description": "Lieux d’une région au format CSV. Les filtres réduisent les lieux pris en compte.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "region",
+            "schema": {
+              "type": "string",
+              "description": "Slug de la région",
+              "example": "bretagne"
+            },
+            "required": true,
+            "description": "Slug de la région"
+          },
+          {
+            "in": "query",
+            "name": "services",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire"
+          },
+          {
+            "in": "query",
+            "name": "publics_specifiquement_adresses",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants"
+          },
+          {
+            "in": "query",
+            "name": "prise_en_charge_specifique",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle"
+          },
+          {
+            "in": "query",
+            "name": "frais_a_charge",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Gratuit",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Gratuit"
+          },
+          {
+            "in": "query",
+            "name": "prise_rdv",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne"
+          },
+          {
+            "in": "query",
+            "name": "dispositif_programmes_nationaux",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services"
+          },
+          {
+            "in": "query",
+            "name": "autres_formations_labels",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : QPV, ZRR",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : QPV, ZRR"
+          },
+          {
+            "in": "query",
+            "name": "territoire_type",
+            "schema": {
+              "description": "Type des territoires listés dans territoires",
+              "type": "string",
+              "enum": [
+                "regions",
+                "departements",
+                "communes"
+              ]
+            },
+            "description": "Type des territoires listés dans territoires"
+          },
+          {
+            "in": "query",
+            "name": "territoires",
+            "schema": {
+              "description": "Codes des territoires séparés par des virgules",
+              "type": "string"
+            },
+            "description": "Codes des territoires séparés par des virgules"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_actuellement",
+            "schema": {
+              "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_le_week_end",
+            "schema": {
+              "description": "Lieux ouverts le samedi ou le dimanche",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Lieux ouverts le samedi ou le dimanche"
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "description": "Source de données des lieux",
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Source de données des lieux"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lieux au format CSV du schéma de données des lieux de médiation numérique",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource introuvable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres de recherche invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/{region}/{departement}/lieux/exporter": {
+      "get": {
+        "operationId": "exporterLesLieuxDUnDepartement",
+        "tags": [
+          "Export"
+        ],
+        "summary": "Export des lieux d’un département",
+        "description": "Lieux d’un département au format CSV. Les filtres réduisent les lieux pris en compte.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "region",
+            "schema": {
+              "type": "string",
+              "description": "Slug de la région",
+              "example": "bretagne"
+            },
+            "required": true,
+            "description": "Slug de la région"
+          },
+          {
+            "in": "path",
+            "name": "departement",
+            "schema": {
+              "type": "string",
+              "description": "Slug du département",
+              "example": "finistere"
+            },
+            "required": true,
+            "description": "Slug du département"
+          },
+          {
+            "in": "query",
+            "name": "services",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire"
+          },
+          {
+            "in": "query",
+            "name": "publics_specifiquement_adresses",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants"
+          },
+          {
+            "in": "query",
+            "name": "prise_en_charge_specifique",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle"
+          },
+          {
+            "in": "query",
+            "name": "frais_a_charge",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Gratuit",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Gratuit"
+          },
+          {
+            "in": "query",
+            "name": "prise_rdv",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne"
+          },
+          {
+            "in": "query",
+            "name": "dispositif_programmes_nationaux",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services"
+          },
+          {
+            "in": "query",
+            "name": "autres_formations_labels",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : QPV, ZRR",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : QPV, ZRR"
+          },
+          {
+            "in": "query",
+            "name": "territoire_type",
+            "schema": {
+              "description": "Type des territoires listés dans territoires",
+              "type": "string",
+              "enum": [
+                "regions",
+                "departements",
+                "communes"
+              ]
+            },
+            "description": "Type des territoires listés dans territoires"
+          },
+          {
+            "in": "query",
+            "name": "territoires",
+            "schema": {
+              "description": "Codes des territoires séparés par des virgules",
+              "type": "string"
+            },
+            "description": "Codes des territoires séparés par des virgules"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_actuellement",
+            "schema": {
+              "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_le_week_end",
+            "schema": {
+              "description": "Lieux ouverts le samedi ou le dimanche",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Lieux ouverts le samedi ou le dimanche"
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "description": "Source de données des lieux",
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Source de données des lieux"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lieux au format CSV du schéma de données des lieux de médiation numérique",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource introuvable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres de recherche invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/stats": {
+      "get": {
+        "operationId": "compterLesLieuxParTerritoire",
+        "tags": [
+          "Statistiques"
+        ],
+        "summary": "Nombre de lieux par région et par département",
+        "description": "Toutes les régions et tous les départements, avec leur nombre de lieux. Les filtres réduisent les lieux pris en compte.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "services",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire"
+          },
+          {
+            "in": "query",
+            "name": "publics_specifiquement_adresses",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants"
+          },
+          {
+            "in": "query",
+            "name": "prise_en_charge_specifique",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle"
+          },
+          {
+            "in": "query",
+            "name": "frais_a_charge",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Gratuit",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Gratuit"
+          },
+          {
+            "in": "query",
+            "name": "prise_rdv",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne"
+          },
+          {
+            "in": "query",
+            "name": "dispositif_programmes_nationaux",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services"
+          },
+          {
+            "in": "query",
+            "name": "autres_formations_labels",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : QPV, ZRR",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : QPV, ZRR"
+          },
+          {
+            "in": "query",
+            "name": "territoire_type",
+            "schema": {
+              "description": "Type des territoires listés dans territoires",
+              "type": "string",
+              "enum": [
+                "regions",
+                "departements",
+                "communes"
+              ]
+            },
+            "description": "Type des territoires listés dans territoires"
+          },
+          {
+            "in": "query",
+            "name": "territoires",
+            "schema": {
+              "description": "Codes des territoires séparés par des virgules",
+              "type": "string"
+            },
+            "description": "Codes des territoires séparés par des virgules"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_actuellement",
+            "schema": {
+              "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_le_week_end",
+            "schema": {
+              "description": "Lieux ouverts le samedi ou le dimanche",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Lieux ouverts le samedi ou le dimanche"
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "description": "Source de données des lieux",
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Source de données des lieux"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Régions et départements avec leur nombre de lieux",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "regions": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Region"
+                      }
+                    },
+                    "departements": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Departement"
+                      }
+                    }
+                  },
+                  "required": [
+                    "regions",
+                    "departements"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres de recherche invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/stats/total": {
+      "get": {
+        "operationId": "compterLesLieux",
+        "tags": [
+          "Statistiques"
+        ],
+        "summary": "Nombre de lieux en France",
+        "description": "Nombre de lieux de toute la France. Les filtres réduisent les lieux pris en compte.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "services",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire"
+          },
+          {
+            "in": "query",
+            "name": "publics_specifiquement_adresses",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants"
+          },
+          {
+            "in": "query",
+            "name": "prise_en_charge_specifique",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle"
+          },
+          {
+            "in": "query",
+            "name": "frais_a_charge",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Gratuit",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Gratuit"
+          },
+          {
+            "in": "query",
+            "name": "prise_rdv",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne"
+          },
+          {
+            "in": "query",
+            "name": "dispositif_programmes_nationaux",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services"
+          },
+          {
+            "in": "query",
+            "name": "autres_formations_labels",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : QPV, ZRR",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : QPV, ZRR"
+          },
+          {
+            "in": "query",
+            "name": "territoire_type",
+            "schema": {
+              "description": "Type des territoires listés dans territoires",
+              "type": "string",
+              "enum": [
+                "regions",
+                "departements",
+                "communes"
+              ]
+            },
+            "description": "Type des territoires listés dans territoires"
+          },
+          {
+            "in": "query",
+            "name": "territoires",
+            "schema": {
+              "description": "Codes des territoires séparés par des virgules",
+              "type": "string"
+            },
+            "description": "Codes des territoires séparés par des virgules"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_actuellement",
+            "schema": {
+              "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_le_week_end",
+            "schema": {
+              "description": "Lieux ouverts le samedi ou le dimanche",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Lieux ouverts le samedi ou le dimanche"
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "description": "Source de données des lieux",
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Source de données des lieux"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Le nombre de lieux",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TotalLieux"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres de recherche invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/stats/regions": {
+      "get": {
+        "operationId": "compterLesLieuxParRegion",
+        "tags": [
+          "Statistiques"
+        ],
+        "summary": "Nombre de lieux par région",
+        "description": "Toutes les régions, avec leur nombre de lieux. Les filtres réduisent les lieux pris en compte.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "services",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire"
+          },
+          {
+            "in": "query",
+            "name": "publics_specifiquement_adresses",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants"
+          },
+          {
+            "in": "query",
+            "name": "prise_en_charge_specifique",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle"
+          },
+          {
+            "in": "query",
+            "name": "frais_a_charge",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Gratuit",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Gratuit"
+          },
+          {
+            "in": "query",
+            "name": "prise_rdv",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne"
+          },
+          {
+            "in": "query",
+            "name": "dispositif_programmes_nationaux",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services"
+          },
+          {
+            "in": "query",
+            "name": "autres_formations_labels",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : QPV, ZRR",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : QPV, ZRR"
+          },
+          {
+            "in": "query",
+            "name": "territoire_type",
+            "schema": {
+              "description": "Type des territoires listés dans territoires",
+              "type": "string",
+              "enum": [
+                "regions",
+                "departements",
+                "communes"
+              ]
+            },
+            "description": "Type des territoires listés dans territoires"
+          },
+          {
+            "in": "query",
+            "name": "territoires",
+            "schema": {
+              "description": "Codes des territoires séparés par des virgules",
+              "type": "string"
+            },
+            "description": "Codes des territoires séparés par des virgules"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_actuellement",
+            "schema": {
+              "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_le_week_end",
+            "schema": {
+              "description": "Lieux ouverts le samedi ou le dimanche",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Lieux ouverts le samedi ou le dimanche"
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "description": "Source de données des lieux",
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Source de données des lieux"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Régions avec leur nombre de lieux",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Region"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres de recherche invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/stats/regions/{slug}": {
+      "get": {
+        "operationId": "compterLesLieuxDUneRegion",
+        "tags": [
+          "Statistiques"
+        ],
+        "summary": "Nombre de lieux d’une région",
+        "description": "Nombre de lieux d’une région. Les filtres réduisent les lieux pris en compte.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "description": "Slug de la région",
+              "example": "bretagne"
+            },
+            "required": true,
+            "description": "Slug de la région"
+          },
+          {
+            "in": "query",
+            "name": "services",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire"
+          },
+          {
+            "in": "query",
+            "name": "publics_specifiquement_adresses",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants"
+          },
+          {
+            "in": "query",
+            "name": "prise_en_charge_specifique",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle"
+          },
+          {
+            "in": "query",
+            "name": "frais_a_charge",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Gratuit",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Gratuit"
+          },
+          {
+            "in": "query",
+            "name": "prise_rdv",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne"
+          },
+          {
+            "in": "query",
+            "name": "dispositif_programmes_nationaux",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services"
+          },
+          {
+            "in": "query",
+            "name": "autres_formations_labels",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : QPV, ZRR",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : QPV, ZRR"
+          },
+          {
+            "in": "query",
+            "name": "territoire_type",
+            "schema": {
+              "description": "Type des territoires listés dans territoires",
+              "type": "string",
+              "enum": [
+                "regions",
+                "departements",
+                "communes"
+              ]
+            },
+            "description": "Type des territoires listés dans territoires"
+          },
+          {
+            "in": "query",
+            "name": "territoires",
+            "schema": {
+              "description": "Codes des territoires séparés par des virgules",
+              "type": "string"
+            },
+            "description": "Codes des territoires séparés par des virgules"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_actuellement",
+            "schema": {
+              "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_le_week_end",
+            "schema": {
+              "description": "Lieux ouverts le samedi ou le dimanche",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Lieux ouverts le samedi ou le dimanche"
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "description": "Source de données des lieux",
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Source de données des lieux"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Le nombre de lieux de la région",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TotalLieux"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource introuvable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres de recherche invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/stats/departements": {
+      "get": {
+        "operationId": "compterLesLieuxParDepartement",
+        "tags": [
+          "Statistiques"
+        ],
+        "summary": "Nombre de lieux par département",
+        "description": "Tous les départements, avec leur nombre de lieux. Les filtres réduisent les lieux pris en compte.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "services",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Maîtrise des outils numériques du quotidien, Utilisation sécurisée du numérique, Parentalité et éducation avec le numérique, Loisirs et créations numériques, Compréhension du monde numérique, Aide aux démarches administratives, Insertion professionnelle via le numérique, Accès internet et matériel informatique, Acquisition de matériel informatique à prix solidaire"
+          },
+          {
+            "in": "query",
+            "name": "publics_specifiquement_adresses",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Jeunes, Seniors, Étudiants, Familles et/ou enfants"
+          },
+          {
+            "in": "query",
+            "name": "prise_en_charge_specifique",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Surdité, Handicaps moteurs, Handicaps mentaux, Illettrisme, Langues étrangères, Déficience visuelle"
+          },
+          {
+            "in": "query",
+            "name": "frais_a_charge",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Gratuit",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Gratuit"
+          },
+          {
+            "in": "query",
+            "name": "prise_rdv",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Prise de RDV en ligne"
+          },
+          {
+            "in": "query",
+            "name": "dispositif_programmes_nationaux",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : Conseillers numériques, France Services"
+          },
+          {
+            "in": "query",
+            "name": "autres_formations_labels",
+            "schema": {
+              "description": "Valeurs séparées par des virgules parmi : QPV, ZRR",
+              "type": "string"
+            },
+            "description": "Valeurs séparées par des virgules parmi : QPV, ZRR"
+          },
+          {
+            "in": "query",
+            "name": "territoire_type",
+            "schema": {
+              "description": "Type des territoires listés dans territoires",
+              "type": "string",
+              "enum": [
+                "regions",
+                "departements",
+                "communes"
+              ]
+            },
+            "description": "Type des territoires listés dans territoires"
+          },
+          {
+            "in": "query",
+            "name": "territoires",
+            "schema": {
+              "description": "Codes des territoires séparés par des virgules",
+              "type": "string"
+            },
+            "description": "Codes des territoires séparés par des virgules"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_actuellement",
+            "schema": {
+              "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "description": "Date et heure ISO 8601 auxquelles les lieux sont ouverts"
+          },
+          {
+            "in": "query",
+            "name": "ouvert_le_week_end",
+            "schema": {
+              "description": "Lieux ouverts le samedi ou le dimanche",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Lieux ouverts le samedi ou le dimanche"
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "description": "Source de données des lieux",
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Source de données des lieux"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Départements avec leur nombre de lieux",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Departement"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres de recherche invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/sources": {
+      "get": {
+        "operationId": "listerLesSources",
+        "tags": [
+          "Lieux"
+        ],
+        "summary": "Sources de données des lieux",
+        "description": "Sources de données dont proviennent les lieux, utilisables dans le filtre source.",
+        "responses": {
+          "200": {
+            "description": "Les sources",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "sources"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/mediateurs/search": {
+      "get": {
+        "operationId": "rechercherDesMediateurs",
+        "tags": [
+          "Recherche"
+        ],
+        "summary": "Recherche de médiateurs numériques par nom",
+        "description": "Médiateurs numériques dont le nom contient le texte cherché, avec les lieux où ils interviennent.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Texte cherché dans le nom"
+            },
+            "required": true,
+            "description": "Texte cherché dans le nom"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Médiateurs trouvés",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "prenom": {
+                        "type": "string"
+                      },
+                      "nom": {
+                        "type": "string"
+                      },
+                      "lieux": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "nom": {
+                              "type": "string"
+                            },
+                            "pivot": {
+                              "type": "string"
+                            },
+                            "adresse": {
+                              "type": "string"
+                            },
+                            "commune": {
+                              "type": "string"
+                            },
+                            "latitude": {
+                              "type": "number"
+                            },
+                            "longitude": {
+                              "type": "number"
+                            },
+                            "code_insee": {
+                              "type": "string"
+                            },
+                            "code_postal": {
+                              "type": "string"
+                            },
+                            "complement_adresse": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "nom",
+                            "pivot",
+                            "adresse",
+                            "commune",
+                            "code_insee",
+                            "code_postal"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "prenom",
+                      "nom",
+                      "lieux"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres de recherche invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    },
+    "/fragilite-numerique/{maille}/{z}/{x}/{y}": {
+      "get": {
+        "operationId": "tuileDeFragiliteNumerique",
+        "tags": [
+          "Carte"
+        ],
+        "summary": "Tuile de l’indice de fragilité numérique",
+        "description": "Tuile vectorielle de l’indice de fragilité numérique, relayée depuis fragilite-numerique.fr.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "maille",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "department",
+                "epci",
+                "city"
+              ],
+              "description": "Maille géographique"
+            },
+            "required": true,
+            "description": "Maille géographique"
+          },
+          {
+            "in": "path",
+            "name": "z",
+            "schema": {
+              "type": "string",
+              "description": "Niveau de zoom"
+            },
+            "required": true,
+            "description": "Niveau de zoom"
+          },
+          {
+            "in": "path",
+            "name": "x",
+            "schema": {
+              "type": "string",
+              "description": "Colonne de la tuile"
+            },
+            "required": true,
+            "description": "Colonne de la tuile"
+          },
+          {
+            "in": "path",
+            "name": "y",
+            "schema": {
+              "type": "string",
+              "description": "Ligne de la tuile"
+            },
+            "required": true,
+            "description": "Ligne de la tuile"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tuile au format Mapbox Vector Tile",
+            "content": {
+              "application/vnd.mapbox-vector-tile": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne du serveur"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PageDeLieux": {
+        "type": "object",
+        "properties": {
+          "lieux": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LieuListItem"
+            }
+          },
+          "totalLieux": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "lieux",
+          "totalLieux"
+        ],
+        "additionalProperties": false
+      },
+      "LieuListItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "departement": {
+            "type": "string"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "adresse": {
+            "type": "object",
+            "properties": {
+              "numero_voie": {
+                "type": "string"
+              },
+              "repetition": {
+                "type": "string"
+              },
+              "nom_voie": {
+                "type": "string"
+              },
+              "commune": {
+                "type": "string"
+              },
+              "code_postal": {
+                "type": "string"
+              },
+              "code_insee": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "numero_voie",
+              "repetition",
+              "nom_voie",
+              "commune",
+              "code_postal",
+              "code_insee"
+            ],
+            "additionalProperties": false
+          },
+          "telephone": {
+            "type": "string"
+          },
+          "distance": {
+            "type": "string"
+          },
+          "horaires": {
+            "type": "string"
+          },
+          "isByAppointment": {
+            "type": "boolean"
+          },
+          "isFranceServices": {
+            "type": "boolean"
+          },
+          "isConum": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "region",
+          "departement",
+          "nom",
+          "adresse"
+        ],
+        "additionalProperties": false
+      },
+      "Erreur": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "LieuDetails": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "osmOpeningHours": {
+            "type": "string"
+          },
+          "isFranceServices": {
+            "type": "boolean"
+          },
+          "isConum": {
+            "type": "boolean"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "adresse": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "departement": {
+            "type": "string"
+          },
+          "siteInternet": {
+            "type": "string"
+          },
+          "accessibilite": {
+            "type": "string"
+          },
+          "telephone": {
+            "type": "string"
+          },
+          "courriel": {
+            "type": "string"
+          },
+          "priseRDV": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source": {
+            "type": "string"
+          },
+          "dateMaj": {
+            "type": "string"
+          },
+          "services": {
+            "type": "object",
+            "properties": {
+              "competences": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cultureNumerique": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "materielInformatique": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "competences",
+              "cultureNumerique",
+              "materielInformatique"
+            ],
+            "additionalProperties": false
+          },
+          "typesAccompagnement": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "publicsSpecifiques": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prisesEnChargeSpecifiques": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fraisACharge": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "modalitesAcces": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mediateurs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "nom": {
+                  "type": "string"
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "email": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "nom"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "nom",
+          "adresse",
+          "region",
+          "departement",
+          "labels",
+          "source",
+          "dateMaj",
+          "services",
+          "typesAccompagnement",
+          "publicsSpecifiques",
+          "prisesEnChargeSpecifiques",
+          "fraisACharge",
+          "modalitesAcces",
+          "mediateurs"
+        ],
+        "additionalProperties": false
+      },
+      "Region": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "zoom": {
+            "type": "number"
+          },
+          "localisation": {
+            "type": "object",
+            "properties": {
+              "latitude": {
+                "type": "number"
+              },
+              "longitude": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "latitude",
+              "longitude"
+            ],
+            "additionalProperties": false
+          },
+          "departements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "nombreLieux": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "code",
+          "nom",
+          "slug",
+          "zoom",
+          "localisation",
+          "departements",
+          "nombreLieux"
+        ],
+        "additionalProperties": false
+      },
+      "Departement": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "zoom": {
+            "type": "number"
+          },
+          "localisation": {
+            "type": "object",
+            "properties": {
+              "latitude": {
+                "type": "number"
+              },
+              "longitude": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "latitude",
+              "longitude"
+            ],
+            "additionalProperties": false
+          },
+          "nombreLieux": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "code",
+          "nom",
+          "slug",
+          "zoom",
+          "localisation",
+          "nombreLieux"
+        ],
+        "additionalProperties": false
+      },
+      "TotalLieux": {
+        "type": "object",
+        "properties": {
+          "totalLieux": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "totalLieux"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -16,6 +16,7 @@ minimumReleaseAgeExclude:
   - cross-spawn@7.1.2
 
 allowBuilds:
+  '@scarf/scarf': false
   '@sentry/cli': true
   cpu-features: true
   esbuild: true
