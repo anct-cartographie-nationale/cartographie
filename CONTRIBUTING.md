@@ -137,7 +137,7 @@ L’architecture et les conventions de code sont décrites dans [AGENTS.md](./AG
   - [Titre de PR](./.github/workflows/pr-title.yml): Vérifie que le titre d’une PR suit les Commits Conventionnels, puisqu’il devient le message du commit de fusion
   - [Publication et déploiement](./.github/workflows/release.yml): Exécuté à chaque fusion dans la branche `main`, une seule exécution à la fois
     1. `semantic-release` déduit la version des commits, met à jour `package.json`, le changelog et la documentation, publie le web component sur npm, puis pousse le commit et le tag de la version
-    2. L’application est construite depuis ce tag, ou depuis le commit fusionné s’il n’y a pas de nouvelle version, puis déployée sur Scaleway avec OpenTofu
+    2. L’application est construite depuis ce tag, ou depuis le commit fusionné s’il n’y a pas de nouvelle version, puis déployée sur Scaleway avec OpenTofu. Si le plan change l’infrastructure, et pas seulement l’image, le déploiement attend une approbation dans l’environnement GitHub `infrastructure-approval`
 - L’étape de publication utilise une GitHub App, seule autorisée à pousser sur `main`. Le commit de la version est créé par l’API de GitHub, avec [ghcommit](https://github.com/planetscale/ghcommit) : GitHub le signe au nom de l’App. Son identifiant (variable `RELEASE_APP_CLIENT_ID`) et sa clé (secret `RELEASE_APP_PRIVATE_KEY`) sont dans l’environnement GitHub `release`, réservé à la branche `main`
 
 ### Dépendances

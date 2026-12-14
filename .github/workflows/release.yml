@@ -111,111 +111,56 @@ jobs:
         id: version
         run: echo "version=$(git tag --points-at HEAD --list 'v*' | head -1)" >> "$GITHUB_OUTPUT"
 
-  deploy:
-    name: Build and Deploy
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    needs: [release-and-publish]
-
-    steps:
       - name: Wait for the version on npm
-        if: needs.release-and-publish.outputs.version != ''
+        if: steps.version.outputs.version != ''
         timeout-minutes: 15
         env:
-          VERSION: ${{ needs.release-and-publish.outputs.version }}
+          VERSION: ${{ steps.version.outputs.version }}
         run: until npm view --prefer-online "@gouvfr-anct/cartographie-nationale@${VERSION#v}" version 2>/dev/null | grep -q .; do sleep 15; done
 
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ needs.release-and-publish.outputs.version || github.sha }}
-          persist-credentials: false
+  build-production:
+    name: Build production
+    needs: [release-and-publish]
+    uses: ./.github/workflows/build.reusable.yml
+    with:
+      namespace: main
+      ref: ${{ needs.release-and-publish.outputs.version || github.sha }}
+    secrets: inherit
 
-      - name: Infrastructure
-        uses: ./.github/actions/infrastructure
-        with:
-          namespace: main
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
+  plan-production:
+    name: Plan production
+    needs: [release-and-publish]
+    uses: ./.github/workflows/infrastructure-plan.reusable.yml
+    with:
+      namespace: main
+      ref: ${{ needs.release-and-publish.outputs.version || github.sha }}
+    secrets: inherit
 
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: '.node-version'
+  approve-production:
+    name: Approve production infrastructure
+    needs: [plan-production]
+    if: needs.plan-production.outputs.changes == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: infrastructure-approval
+    steps:
+      - name: Infrastructure plan approved
+        run: echo "Plan de l'infrastructure de production approuvé"
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
-
-      - name: 'Create env file'
-        run: |
-          touch .env
-          echo HOSTNAME="${{ vars.HOSTNAME }}" >> .env
-          echo NEXT_PUBLIC_APP_NAME="${{ vars.NEXT_PUBLIC_APP_NAME }}" >> .env
-          echo NEXT_ASSET_PREFIX="${{ vars.NEXT_ASSET_PREFIX }}" >> .env
-          echo NEXT_PUBLIC_BASE_PATH="${{ vars.NEXT_PUBLIC_BASE_PATH }}" >> .env
-          echo INCLUSION_NUMERIQUE_API_TOKEN="${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}" >> .env
-          echo CACHE_RESET_TOKEN="${{ secrets.CACHE_RESET_TOKEN }}" >> .env
-          echo NEXT_PUBLIC_MATOMO_URL="${{ vars.NEXT_PUBLIC_MATOMO_URL }}" >> .env
-          echo NEXT_PUBLIC_MATOMO_SITE_ID="${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}" >> .env
-          echo NEXT_PUBLIC_SENTRY_DSN="${{ vars.NEXT_PUBLIC_SENTRY_DSN }}" >> .env
-          echo NEXT_PUBLIC_SENTRY_ENVIRONMENT="${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}" >> .env
-
-      - name: Build
-        run: pnpm build
-        env:
-          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
-          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
-          SENTRY_URL: ${{ vars.SENTRY_URL }}
-
-      - name: Build and push image
-        id: image
-        env:
-          REGISTRE: rg.fr-par.scw.cloud/cartographie-prod-app-image-registry-namespace
-          SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
-        run: |
-          IMAGE="$REGISTRE/cartographie:${GITHUB_SHA::8}"
-          echo "$SCW_SECRET_KEY" | docker login "$REGISTRE" --username nologin --password-stdin
-          docker build --platform linux/amd64 --build-arg "DBIP_DATE=$(date -u +%Y-%m)" --build-arg BUILDKIT_INLINE_CACHE=1 --cache-from "$REGISTRE/cartographie:latest" --tag "$IMAGE" --tag "$REGISTRE/cartographie:latest" .
-          docker push "$IMAGE"
-          docker push "$REGISTRE/cartographie:latest"
-          echo "tag=${GITHUB_SHA::8}" >> "$GITHUB_OUTPUT"
-
-      - name: Upload static files
-        run: aws --endpoint-url https://s3.fr-par.scw.cloud s3 sync .next/static s3://cartographie-prod-app-static-assets/_next/static --acl public-read --cache-control "public, max-age=31536000, immutable"
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
-          AWS_DEFAULT_REGION: fr-par
-
-      - name: Plan infrastructure
-        run: .github/scripts/infrastructure-plan.sh -lock-timeout=5m
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
-          SCW_ACCESS_KEY: ${{ secrets.SCW_ACCESS_KEY }}
-          SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
-          TF_VAR_namespace: main
-          TF_VAR_WEB_CONTAINER_IMAGE: rg.fr-par.scw.cloud/cartographie-prod-app-image-registry-namespace/cartographie:${{ steps.image.outputs.tag }}
-          TF_VAR_SCW_PROJECT_ID: ${{ secrets.SCW_DEFAULT_PROJECT_ID }}
-          TF_VAR_TAGS: ${{ vars.TAGS }}
-          TF_VAR_INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
-          TF_VAR_CACHE_RESET_TOKEN: ${{ secrets.CACHE_RESET_TOKEN }}
-          TF_VAR_NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
-          TF_VAR_NEXT_ASSET_PREFIX: ${{ vars.NEXT_ASSET_PREFIX }}
-          TF_VAR_NEXT_PUBLIC_MATOMO_URL: ${{ vars.NEXT_PUBLIC_MATOMO_URL }}
-          TF_VAR_NEXT_PUBLIC_MATOMO_SITE_ID: ${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}
-          TF_VAR_NEXT_PUBLIC_SENTRY_DSN: ${{ vars.NEXT_PUBLIC_SENTRY_DSN }}
-          TF_VAR_NEXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}
-
-      - name: Deploy infrastructure
-        run: tofu -chdir=infrastructure apply -input=false -lock-timeout=5m plan.tfplan
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
-          SCW_ACCESS_KEY: ${{ secrets.SCW_ACCESS_KEY }}
-          SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
+  deploy-production:
+    name: Deploy production
+    needs: [release-and-publish, build-production, plan-production, approve-production]
+    if: >-
+      !cancelled()
+      && needs.build-production.result == 'success'
+      && needs.plan-production.result == 'success'
+      && contains(fromJSON('["success", "skipped"]'), needs.approve-production.result)
+    uses: ./.github/workflows/deploy.reusable.yml
+    with:
+      namespace: main
+      ref: ${{ needs.release-and-publish.outputs.version || github.sha }}
+      image: ${{ needs.build-production.outputs.image }}
+    permissions:
+      contents: read
+      deployments: write
+    secrets: inherit

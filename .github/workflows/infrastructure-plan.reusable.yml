@@ -1,0 +1,62 @@
+---
+name: Infrastructure plan
+
+on:
+  workflow_call:
+    inputs:
+      namespace:
+        description: 'Environment to plan: main for production'
+        type: string
+        required: true
+      ref:
+        description: 'Git reference whose infrastructure to plan'
+        type: string
+        required: true
+    outputs:
+      changes:
+        description: 'Whether the infrastructure changes, the deployed image aside'
+        value: ${{ jobs.plan.outputs.changes }}
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changes: ${{ steps.plan.outputs.changes }}
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
+      SCW_ACCESS_KEY: ${{ secrets.SCW_ACCESS_KEY }}
+      SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
+      TF_VAR_namespace: ${{ inputs.namespace }}
+      TF_VAR_SCW_PROJECT_ID: ${{ secrets.SCW_DEFAULT_PROJECT_ID }}
+      TF_VAR_TAGS: ${{ vars.TAGS }}
+      TF_VAR_INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
+      TF_VAR_CACHE_RESET_TOKEN: ${{ secrets.CACHE_RESET_TOKEN }}
+      TF_VAR_NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
+      TF_VAR_NEXT_ASSET_PREFIX: ${{ vars.NEXT_ASSET_PREFIX }}
+      TF_VAR_NEXT_PUBLIC_MATOMO_URL: ${{ vars.NEXT_PUBLIC_MATOMO_URL }}
+      TF_VAR_NEXT_PUBLIC_MATOMO_SITE_ID: ${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}
+      TF_VAR_NEXT_PUBLIC_SENTRY_DSN: ${{ vars.NEXT_PUBLIC_SENTRY_DSN }}
+      TF_VAR_NEXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - name: Infrastructure
+        uses: ./.github/actions/infrastructure
+        with:
+          namespace: ${{ inputs.namespace }}
+      - name: Format
+        run: tofu -chdir=infrastructure fmt -check -diff
+      - name: Plan against the deployed image
+        id: plan
+        run: |
+          IMAGE=$(tofu -chdir=infrastructure output -json | jq -r '.web_container_image.value // "image-a-deployer"')
+          TF_VAR_WEB_CONTAINER_IMAGE="$IMAGE" .github/scripts/infrastructure-plan.sh -lock=false

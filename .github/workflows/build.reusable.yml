@@ -1,0 +1,82 @@
+---
+name: Build
+
+on:
+  workflow_call:
+    inputs:
+      namespace:
+        description: 'Environment to build for: main for production'
+        type: string
+        required: true
+      ref:
+        description: 'Git reference to build'
+        type: string
+        required: true
+    outputs:
+      image:
+        description: 'Pushed container image'
+        value: ${{ jobs.build.outputs.image }}
+
+permissions:
+  contents: read
+
+env:
+  REGISTRE: rg.fr-par.scw.cloud/cartographie-prod-app-image-registry-namespace
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      image: ${{ steps.image.outputs.image }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Create env file
+        run: |
+          {
+            echo NEXT_PUBLIC_APP_NAME="${{ vars.NEXT_PUBLIC_APP_NAME }}"
+            echo NEXT_ASSET_PREFIX="${{ vars.NEXT_ASSET_PREFIX }}"
+            echo INCLUSION_NUMERIQUE_API_TOKEN="${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}"
+            echo CACHE_RESET_TOKEN="${{ secrets.CACHE_RESET_TOKEN }}"
+            echo NEXT_PUBLIC_MATOMO_URL="${{ vars.NEXT_PUBLIC_MATOMO_URL }}"
+            echo NEXT_PUBLIC_MATOMO_SITE_ID="${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}"
+            echo NEXT_PUBLIC_SENTRY_DSN="${{ vars.NEXT_PUBLIC_SENTRY_DSN }}"
+            echo NEXT_PUBLIC_SENTRY_ENVIRONMENT="${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}"
+          } > .env
+
+      - name: Build
+        run: pnpm build
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+          SENTRY_URL: ${{ vars.SENTRY_URL }}
+
+      - name: Build and push image
+        id: image
+        env:
+          SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
+        run: |
+          IMAGE="$REGISTRE/cartographie:${GITHUB_SHA::8}"
+          echo "$SCW_SECRET_KEY" | docker login "$REGISTRE" --username nologin --password-stdin
+          docker build --platform linux/amd64 --build-arg "DBIP_DATE=$(date -u +%Y-%m)" --build-arg BUILDKIT_INLINE_CACHE=1 --cache-from "$REGISTRE/cartographie:latest" --tag "$IMAGE" --tag "$REGISTRE/cartographie:latest" .
+          docker push "$IMAGE"
+          docker push "$REGISTRE/cartographie:latest"
+          echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
+
+      - name: Upload static files artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: static-${{ inputs.namespace }}
+          path: .next/static
+          if-no-files-found: error
+          retention-days: 7

@@ -48,12 +48,11 @@ L'état est dans le bucket `cartographie-nationale-terraform-state`, sous la cl�
 
 ## Déploiement
 
-À chaque fusion dans `main`, le job `Build and Deploy` de `release.yml` :
+À chaque fusion dans `main`, `release.yml` publie la version sur npm et attend qu'elle y soit disponible, puis enchaîne trois workflows réutilisables, depuis le tag de la version :
 
-1. attend que la version soit disponible sur npm et se place sur son tag ;
-2. construit l'application, puis l'image, et pousse celle-ci dans le registre ;
-3. envoie les fichiers statiques dans le bucket, **avant** le conteneur : une nouvelle page ne doit jamais demander un fichier absent ;
-4. planifie, refuse un plan dangereux, puis applique le plan lu.
+1. `build.reusable.yml` construit l'application, puis l'image, et pousse celle-ci dans le registre ;
+2. `infrastructure-plan.reusable.yml` planifie avec l'image déjà déployée : le plan ne montre que les changements d'infrastructure. S'il en contient, le déploiement attend une approbation dans l'environnement GitHub `infrastructure-approval` ;
+3. `deploy.reusable.yml` envoie les fichiers statiques dans le bucket, **avant** le conteneur : une nouvelle page ne doit jamais demander un fichier absent. Il planifie ensuite avec la nouvelle image, refuse un plan dangereux, applique le plan lu, puis attend que le conteneur réponde.
 
 Sur une branche qui touche `infrastructure/`, le job `Infrastructure plan` de `ci.yml` publie le plan dans le résumé du run. Il ne prend pas le verrou, pour ne pas bloquer un déploiement.
 

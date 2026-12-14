@@ -43,3 +43,6 @@ if [ -n "$refus" ]; then
   echo "$refus"
   exit 1
 fi
+
+modifications=$(tofu -chdir=infrastructure show -json "$plan" | jq '[.resource_changes[]? | select(.change.actions != ["no-op"])] | length')
+echo "changes=$([ "$modifications" -gt 0 ] && echo true || echo false)" >> "${GITHUB_OUTPUT:-/dev/null}"
