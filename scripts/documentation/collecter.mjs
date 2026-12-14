@@ -162,6 +162,12 @@ const RAPPORTS = [
     dossier: 'storybook',
     description: 'Les composants de l’interface et leurs états',
     source: 'storybook-static'
+  },
+  {
+    nom: 'Stories',
+    dossier: 'stories',
+    description: 'Exécution des stories : rendu, accessibilité et captures',
+    source: 'rapport-stories'
   }
 ];
 
