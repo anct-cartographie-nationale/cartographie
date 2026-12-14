@@ -62,7 +62,7 @@ export const LieuCard = ({
           )}
           <div className='flex gap-2 items-center'>
             <RiMapPin2Line aria-hidden={true} />
-            {adresse.nom_voie}
+            {adresse.numero_voie}
             {adresse.repetition} {adresse.nom_voie}, {adresse.code_postal} {adresse.commune}
           </div>
         </div>
