@@ -19,15 +19,15 @@
     "integration/abilities/generate-embed/ui"
   ],
   "configuration/telemetry": ["brand/abilities/layout", "cartographie/abilities/search"],
-    "cartographie/abilities/search",
   "date-fns": ["lieux-inclusion-numerique/abilities/detail-view/presenter"],
-  "date-fns-tz": [,
-  "effect": [,
-  "effect": ["integration/abilities/generate-embed/implementations", "integration/abilities/generate-embed/ui"],
-    "integration/abilities/generate-embed/implementations",
-    "integration/abilities/generate-embed/ui",
+  "date-fns-tz": [
     "lieux-inclusion-numerique/abilities/detail-view/presenter",
-    "lieux-inclusion-numerique/abilities/list-view/presenter",
+    "lieux-inclusion-numerique/abilities/list-view/presenter"
+  ],
+  "effect": [
+    "cartographie/abilities/search",
+    "integration/abilities/generate-embed/implementations",
+    "integration/abilities/generate-embed/ui"
   ],
   "features/lieux-inclusion-numerique/abilities/map-view/query/lieu.ts": ["lieux-inclusion-numerique/injection"],
   "framer-motion": ["lieux-inclusion-numerique/abilities/detail-view/ui"],

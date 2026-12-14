@@ -72,6 +72,7 @@ export const centreValDeLoire: Region = {
 
 export const cher: Departement = {
   code: '18',
+  fuseauHoraire: 'Europe/Paris',
   nom: 'Cher',
   slug: 'cher',
   zoom: 9.3,

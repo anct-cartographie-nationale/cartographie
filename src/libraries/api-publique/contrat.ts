@@ -58,6 +58,9 @@ const lieuDetails = z
     id: z.string(),
     nom: z.string(),
     osmOpeningHours: z.string().exactOptional(),
+    fuseauHoraire: z
+      .string()
+      .meta({ description: 'Fuseau horaire IANA du lieu, dans lequel s’entendent ses horaires', example: 'Europe/Paris' }),
     isFranceServices: z.boolean().exactOptional(),
     isConum: z.boolean().exactOptional(),
     latitude: z.number().exactOptional(),
