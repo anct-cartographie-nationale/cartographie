@@ -30,16 +30,24 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'lcovonly', 'json-summary', 'json'],
-      include: ['src/libraries/**/*.ts', 'src/features/**/*.ts', 'src/app/**/route.ts', 'src/app/**/page.tsx'],
+      include: [
+        'src/libraries/**/*.ts',
+        'src/features/**/*.ts',
+        'src/web-components/**/*.ts',
+        'src/app/**/route.ts',
+        'src/app/**/page.tsx'
+      ],
       exclude: [
         '**/*.spec.ts',
         '**/*.spec.tsx',
+        '**/*.e2e.ts',
         '**/fixtures/**',
         '**/*.steps.ts',
         '**/*.cucumber.ts',
         '**/*.exemples.ts',
         '**/*.d.ts',
-        '**/index.ts'
+        '**/index.ts',
+        'src/web-components/demo/**'
       ]
     }
   }

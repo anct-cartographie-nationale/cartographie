@@ -4,13 +4,15 @@ import { useSearch } from '@tanstack/react-router';
 import { type FC, useMemo } from 'react';
 import { autourBreadcrumbs, LieuxAutourPage, withNearestCommune } from '@/features/lieux-inclusion-numerique';
 import { autourSchema, withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
+import { inject } from '@/libraries/injection';
 import { useFilteredSearchParams } from '@/shared/hooks';
-import { fetchLieuxAutour } from '../api';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
+import { CARTOGRAPHIE_API } from '../injection';
 
 const PAGE_SIZE = 10;
 
 export const Page: FC = () => {
+  const api = inject(CARTOGRAPHIE_API);
   const search = useSearch({ from: '/with-map/autour' });
   const baseSearchParams = useMemo(() => new URLSearchParams(search as Record<string, string>), [search]);
   const searchParams = useFilteredSearchParams(baseSearchParams);
@@ -19,7 +21,7 @@ export const Page: FC = () => {
 
   const { data } = useQuery({
     queryKey: ['lieux', 'autour', currentPage, searchParams.toString()],
-    queryFn: autour ? () => fetchLieuxAutour(currentPage, PAGE_SIZE, searchParams) : skipToken
+    queryFn: autour ? () => api.fetchLieuxAutour(currentPage, PAGE_SIZE, searchParams) : skipToken
   });
 
   const filters = withoutAutourParams(searchParams);

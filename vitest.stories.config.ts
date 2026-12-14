@@ -11,17 +11,24 @@ export default defineConfig(({ mode }) => {
   const captures = mode === 'captures';
   const interactions = mode === 'interactions';
 
-  return {
+  const nom = captures || interactions ? mode : 'stories';
+
+  const projet = (configDir: string, suffixe: string) => ({
+    extends: true,
     plugins: [
       storybookTest({
-        configDir: depuisIci('./.storybook'),
+        configDir: depuisIci(configDir),
         ...(interactions ? { tags: { include: ['interaction'] } } : {}),
         ...(captures ? { tags: { exclude: ['interaction'] } } : {})
       })
     ],
+    test: { name: `${nom}${suffixe}` }
+  });
+
+  return {
     server: { fs: { allow: [depuisIci('.')] } },
     optimizeDeps: {
-      entries: ['src/**/*.stories.tsx', '.storybook/*.{ts,tsx}'],
+      entries: ['src/**/*.stories.tsx', '.storybook/*.{ts,tsx}', '.storybook-wc/*.{ts,tsx}'],
       include: [
         '@arckit/daisyui/blocks',
         '@arckit/daisyui/blocks-client',
@@ -30,8 +37,12 @@ export default defineConfig(({ mode }) => {
         '@arckit/form',
         '@arckit/nextjs/client',
         '@arckit/resultset',
+        '@r2wc/react-to-web-component',
         '@radix-ui/react-popover',
         '@radix-ui/react-tooltip',
+        '@tanstack/react-query',
+        '@tanstack/react-router',
+        '@tanstack/router-zod-adapter',
         'carte-facile',
         'downshift',
         'effect',
@@ -49,7 +60,7 @@ export default defineConfig(({ mode }) => {
       ]
     },
     test: {
-      name: captures || interactions ? mode : 'stories',
+      projects: [projet('./.storybook', ''), projet('./.storybook-wc', '-web-component')],
       maxWorkers: '100%',
       isolate: !interactions,
       setupFiles: [
@@ -83,7 +94,17 @@ export default defineConfig(({ mode }) => {
       coverage: {
         provider: 'v8',
         include: ['src/**/*.{ts,tsx}'],
-        exclude: ['src/**/*.stories.tsx', 'src/**/*.spec.ts', 'src/**/*.d.ts', 'src/libraries/temoin/**', '.storybook/**'],
+        exclude: [
+          'src/**/*.stories.tsx',
+          'src/**/*.spec.ts',
+          'src/**/*.e2e.ts',
+          'src/**/*.d.ts',
+          'src/libraries/temoin/**',
+          'src/web-components/doublures.tsx',
+          'src/web-components/demo/**',
+          '.storybook/**',
+          '.storybook-wc/**'
+        ],
         excludeAfterRemap: true,
         reporter: ['lcov', 'json', 'text-summary'],
         reportsDirectory: depuisIci('./coverage-interactions')

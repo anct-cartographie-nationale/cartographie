@@ -13,7 +13,7 @@ const dotenvVariables = () => {
 };
 
 export default {
-  stories: ['../src/**/*.stories.tsx'],
+  stories: ['../src/!(web-components)/**/*.stories.tsx'],
   core: { disableTelemetry: true },
   addons: ['@storybook/addon-a11y', '@storybook/addon-vitest'],
   framework: {

@@ -11,14 +11,17 @@ import {
   regionMatchingSlug,
   regions
 } from '@/libraries/collectivites';
+import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { useFilteredSearchParams } from '@/shared/hooks';
-import { buildExportUrl, fetchDepartementLieux } from '../api';
+import { buildExportUrl } from '../api';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
+import { CARTOGRAPHIE_API } from '../injection';
 
 const PAGE_SIZE = 10;
 
 export const Page: FC = () => {
+  const api = inject(CARTOGRAPHIE_API);
   const { region: regionSlug, departement: departementSlug } = useParams({ from: '/with-map/$region/$departement' });
   const search = useSearch({ from: '/with-map/$region/$departement' });
   const baseSearchParams = useMemo(() => new URLSearchParams(search), [search]);
@@ -30,7 +33,7 @@ export const Page: FC = () => {
 
   const { data } = useQuery({
     queryKey: ['lieux', 'departement', departement?.code, currentPage, searchParams.toString()],
-    queryFn: departement ? () => fetchDepartementLieux(departement.code, currentPage, PAGE_SIZE, searchParams) : skipToken
+    queryFn: departement ? () => api.fetchDepartementLieux(departement.code, currentPage, PAGE_SIZE, searchParams) : skipToken
   });
 
   const breadcrumbsItems = useBreadcrumbItems([

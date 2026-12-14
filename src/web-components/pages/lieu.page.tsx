@@ -13,10 +13,11 @@ import {
 import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { SITE_URL } from '@/shared/injection/keys/site-url.key';
-import { fetchLieu } from '../api';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
+import { CARTOGRAPHIE_API } from '../injection';
 
 export const Page: FC = () => {
+  const api = inject(CARTOGRAPHIE_API);
   const { region: regionSlug, departement: departementSlug, id } = useParams({ from: '/$region/$departement/lieux/$id' });
   const search: Record<string, string> = useSearch({ from: '/$region/$departement/lieux/$id' });
 
@@ -27,7 +28,7 @@ export const Page: FC = () => {
 
   const { data: lieu } = useQuery({
     queryKey: ['lieu', id],
-    queryFn: id ? () => fetchLieu(id) : skipToken
+    queryFn: id ? () => api.fetchLieu(id) : skipToken
   });
 
   const breadcrumbsItems = useBreadcrumbItems([

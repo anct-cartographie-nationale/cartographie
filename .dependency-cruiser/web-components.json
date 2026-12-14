@@ -17,11 +17,13 @@
   "features/lieux-inclusion-numerique/injection/index.ts": ["web-components/app.tsx"],
   "libraries/inclusion-numerique-api": [
     "web-components/api/stats.ts",
+    "web-components/doublures.tsx",
     "web-components/layouts/with-map.layout.tsx",
     "web-components/pages/autour.page.tsx"
   ],
   "libraries/map": ["web-components/app.tsx", "web-components/components/load-stream-sync.tsx"],
   "libraries/utils": ["web-components/layouts/with-map.layout.tsx"],
+  "piqure": ["web-components/injection/carte.key.ts", "web-components/injection/cartographie-api.key.ts"],
   "react-map-gl": ["web-components/layout.tsx", "web-components/layouts/with-map.layout.tsx"],
   "shared/hooks": [
     "web-components/layouts/with-map.layout.tsx",
