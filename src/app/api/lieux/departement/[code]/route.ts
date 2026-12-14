@@ -13,7 +13,8 @@ export const GET = routeBuilder()
   .use(
     withFetch(
       'lieuxData',
-      ({ departement, searchParams: { page, limit, ...filters } }) => fetchLieux(departement)(filters, { page, limit }),
+      ({ departement, searchParams: { page, limit, ...filters } }) =>
+        fetchLieux(departement)(filters, { page, limit }, new Date()),
       {
         cache: {
           cacheKey: ({ departement, searchParams }) => ['lieux', 'departement', departement.code, searchParams],

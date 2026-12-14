@@ -19,9 +19,9 @@ export type AllStats = { regions: RegionWithCount[]; departements: DepartementWi
 
 export const fetchAllStatsFrom =
   ({ getAllLieux, getOpeningHoursCache }: LieuxSource) =>
-  async (filters: FiltersSchema): Promise<AllStats> => {
+  async (filters: FiltersSchema, maintenant: Date): Promise<AllStats> => {
     const [allLieux, ohCache] = await Promise.all([getAllLieux(), getOpeningHoursCache()]);
-    const filtered = filterLieux(allLieux, filters, undefined, ohCache);
+    const filtered = filterLieux(allLieux, filters, undefined, { ohCache, maintenant });
     const codeInsees = filtered.map((lieu) => lieu.adresse.code_insee).filter(Boolean);
     const countsByDept = aggregateByDepartement(codeInsees);
 
@@ -40,8 +40,8 @@ export const fetchAllStatsFrom =
 
 export const fetchAllStats = fetchAllStatsFrom(lieuxCacheSource);
 
-export const fetchDepartementsStats = async (filters: FiltersSchema): Promise<DepartementWithCount[]> =>
-  (await fetchAllStats(filters)).departements;
+export const fetchDepartementsStats = async (filters: FiltersSchema, maintenant: Date): Promise<DepartementWithCount[]> =>
+  (await fetchAllStats(filters, maintenant)).departements;
 
-export const fetchRegionsStats = async (filters: FiltersSchema): Promise<RegionWithCount[]> =>
-  (await fetchAllStats(filters)).regions;
+export const fetchRegionsStats = async (filters: FiltersSchema, maintenant: Date): Promise<RegionWithCount[]> =>
+  (await fetchAllStats(filters, maintenant)).regions;

@@ -8,7 +8,7 @@ import { provide } from '@/libraries/injection';
 import { setBoundingBox, setZoom } from '@/libraries/map';
 import { hoverLieu, leaveLieu } from '@/libraries/map/streams/hovered-lieu.stream';
 import { LIEUX_CACHE, LIEUX_FOR_CHUNK } from '../../injection';
-import { filtresDuTableau, lieuxReferences, liste } from '../../lieux-inclusion-numerique.cucumber';
+import { filtresDuTableau, lieuxReferences, liste, maintenant } from '../../lieux-inclusion-numerique.cucumber';
 import { fetchLieuxForChunkServerFrom } from './query/fetch-lieux-for-chunk.server';
 import type { Lieu } from './query/lieu';
 import { lieuxWithHighlight$ } from './query/lieux.stream';
@@ -42,9 +42,9 @@ const presentation = (supercluster: Supercluster<Lieu, ClusterProperties>, eleme
         .join(', ');
 
 const chargerLaZone = async (latitude: number, longitude: number, filtres?: DataTable) => {
-  etat.zone = (await fetchLieuxForChunkServerFrom(lieuxReferences())([longitude, latitude], filtresDuTableau(filtres))).map(
-    enTexte
-  );
+  etat.zone = (
+    await fetchLieuxForChunkServerFrom(lieuxReferences())([longitude, latitude], filtresDuTableau(filtres), maintenant())
+  ).map(enTexte);
 };
 
 After(() => {
@@ -75,7 +75,7 @@ When(
     const lieux = lieuxReferences();
     provide(LIEUX_CACHE, new Map());
     provide(LIEUX_FOR_CHUNK, (position, filtres) =>
-      fetchLieuxForChunkServerFrom(lieux)(position, filtersSchema.parse(Object.fromEntries(filtres)))
+      fetchLieuxForChunkServerFrom(lieux)(position, filtersSchema.parse(Object.fromEntries(filtres)), maintenant())
     );
     setZoom(zoom);
     setBoundingBox([longitudeOuest, latitudeSud, longitudeEst, latitudeNord]);

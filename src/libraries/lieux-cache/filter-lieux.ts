@@ -1,5 +1,7 @@
+import { endOfDay, nextSaturday, nextSunday, startOfDay } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import type { Region } from '@/libraries/collectivites';
-import { regions } from '@/libraries/collectivites';
+import { fuseauHoraireDuCodeInsee, regions } from '@/libraries/collectivites';
 import type { Collectivite, FiltersSchema, LieuxRouteResponse } from '@/libraries/inclusion-numerique-api';
 import type { OpeningHoursCache } from './opening-hours-cache';
 
@@ -28,41 +30,48 @@ const TERRITOIRE_MATCHERS: Record<NonNullable<FiltersSchema['territoire_type']>,
 const containsAny = (accessor: (lieu: Lieu) => string[] | undefined, values: string[]): LieuPredicate | undefined =>
   values.length > 0 ? (lieu) => accessor(lieu)?.some((v) => values.includes(v)) ?? false : undefined;
 
-const isOpenAt =
-  (date: Date, ohCache: OpeningHoursCache): LieuPredicate =>
-  (lieu) => {
-    const oh = ohCache.get(lieu.id);
-    if (!oh) {
-      return false;
-    }
+type Horaires = {
+  ohCache: OpeningHoursCache;
+  maintenant: Date;
+};
+
+const fuseauHoraireDuLieu = (lieu: Lieu): string => fuseauHoraireDuCodeInsee(codeInseeOf(lieu));
+
+const parFuseauHoraire = <T>(calcul: (fuseauHoraire: string) => T): ((lieu: Lieu) => T) => {
+  const valeurs = new Map<string, T>();
+  return (lieu) => {
+    const fuseauHoraire = fuseauHoraireDuLieu(lieu);
+    const valeur = valeurs.get(fuseauHoraire) ?? calcul(fuseauHoraire);
+    valeurs.set(fuseauHoraire, valeur);
+    return valeur;
+  };
+};
+
+const journee = (jour: Date): [Date, Date] => [startOfDay(jour), endOfDay(jour)];
+
+const weekEndQuiVient =
+  (maintenant: Date) =>
+  (fuseauHoraire: string): [Date, Date][] => {
+    const heureDuLieu = toZonedTime(maintenant, fuseauHoraire);
+    return [journee(nextSaturday(heureDuLieu)), journee(nextSunday(heureDuLieu))];
+  };
+
+const isOpenAt = (instant: Date, ohCache: OpeningHoursCache): LieuPredicate => {
+  const heureDuLieu = parFuseauHoraire((fuseauHoraire) => toZonedTime(instant, fuseauHoraire));
+  return (lieu) => {
     try {
-      return oh.getState(date);
+      return ohCache.get(lieu.id)?.getState(heureDuLieu(lieu)) ?? false;
     } catch {
       return false;
     }
   };
+};
 
-const isOpenOnWeekend = (ohCache: OpeningHoursCache): LieuPredicate => {
-  const now = new Date();
-
-  const saturdayStart = new Date(now);
-  saturdayStart.setDate(saturdayStart.getDate() + ((6 - now.getDay() + 7) % 7 || 7));
-  saturdayStart.setHours(0, 0, 0, 0);
-  const saturdayEnd = new Date(saturdayStart);
-  saturdayEnd.setHours(23, 59, 59, 999);
-
-  const sundayStart = new Date(now);
-  sundayStart.setDate(sundayStart.getDate() + ((7 - now.getDay()) % 7 || 7));
-  sundayStart.setHours(0, 0, 0, 0);
-  const sundayEnd = new Date(sundayStart);
-  sundayEnd.setHours(23, 59, 59, 999);
-
+const isOpenOnWeekend = (maintenant: Date, ohCache: OpeningHoursCache): LieuPredicate => {
+  const weekEndDuLieu = parFuseauHoraire(weekEndQuiVient(maintenant));
   return (lieu) => {
     const oh = ohCache.get(lieu.id);
-    if (!oh) {
-      return false;
-    }
-    return oh.getOpenIntervals(saturdayStart, saturdayEnd).length > 0 || oh.getOpenIntervals(sundayStart, sundayEnd).length > 0;
+    return oh != null && weekEndDuLieu(lieu).some(([debut, fin]) => oh.getOpenIntervals(debut, fin).length > 0);
   };
 };
 
@@ -82,22 +91,22 @@ const toFastPredicates = (filters: FiltersSchema, collectivite?: Collectivite): 
     filters.source == null ? undefined : (lieu: Lieu) => lieu.source === filters.source
   ].filter((p): p is LieuPredicate => p != null);
 
-const toOHPredicates = (filters: FiltersSchema, ohCache?: OpeningHoursCache): LieuPredicate[] =>
+const toOHPredicates = (filters: FiltersSchema, horaires?: Horaires): LieuPredicate[] =>
   [
-    filters.ouvert_actuellement != null && ohCache != null
-      ? isOpenAt(new Date(filters.ouvert_actuellement), ohCache)
+    filters.ouvert_actuellement != null && horaires != null
+      ? isOpenAt(new Date(filters.ouvert_actuellement), horaires.ohCache)
       : undefined,
-    filters.ouvert_le_week_end === true && ohCache != null ? isOpenOnWeekend(ohCache) : undefined
+    filters.ouvert_le_week_end === true && horaires != null ? isOpenOnWeekend(horaires.maintenant, horaires.ohCache) : undefined
   ].filter((p): p is LieuPredicate => p != null);
 
 export const filterLieux = (
   lieux: LieuxRouteResponse,
   filters: FiltersSchema,
   collectivite?: Collectivite,
-  ohCache?: OpeningHoursCache
+  horaires?: Horaires
 ): LieuxRouteResponse => {
   const fastPredicates = toFastPredicates(filters, collectivite);
-  const ohPredicates = toOHPredicates(filters, ohCache);
+  const ohPredicates = toOHPredicates(filters, horaires);
 
   const afterFast = fastPredicates.length > 0 ? lieux.filter((lieu) => fastPredicates.every((p) => p(lieu))) : lieux;
 

@@ -31,6 +31,7 @@ describe('to lieu details', () => {
       nom: 'Lieu 1',
       adresse: '123 Rue Principale, 75001 Paris',
       departement: '75',
+      fuseauHoraire: 'Europe/Paris',
       region: 'Île-de-France',
       source: 'Coop',
       isFranceServices: false,
@@ -152,6 +153,7 @@ describe('to lieu details', () => {
       adresse: '123 Rue Principale, 75001 Paris',
       region: 'Île-de-France',
       departement: '75',
+      fuseauHoraire: 'Europe/Paris',
       siteInternet: 'https://maisondelamarianne.fr/france-services-valdoie/',
       accessibilite: 'https://www.accessibilite.gouv.fr',
       telephone: '06 12 82 36 57',
@@ -270,6 +272,7 @@ describe('to lieu details', () => {
       nom: 'Lieu 1',
       adresse: '123 Rue Principale, 75001 Paris',
       departement: '75',
+      fuseauHoraire: 'Europe/Paris',
       region: 'Île-de-France',
       isFranceServices: false,
       isConum: false,
@@ -311,6 +314,28 @@ describe('to lieu details', () => {
     });
 
     expect(services).toEqual({ competences: [], cultureNumerique: [], materielInformatique: [] });
+  });
+
+  it('should give the time zone of La Reunion to a lieu of Saint-Denis', () => {
+    const { fuseauHoraire } = toLieuDetails({
+      id: '1',
+      nom: 'Lieu 1',
+      adresse: {
+        numero_voie: '2',
+        repetition: '',
+        nom_voie: 'Rue de Paris',
+        commune: 'Saint-Denis',
+        code_postal: '97400',
+        code_insee: '97411'
+      },
+      departement: 'la-reunion',
+      region: 'la-reunion',
+      date_maj: '2025-09-15T08:23:00Z',
+      pivot: '43497452600012',
+      source: 'Coop'
+    });
+
+    expect(fuseauHoraire).toBe('Indian/Reunion');
   });
 
   it('should have no label for a mediateur without any', () => {

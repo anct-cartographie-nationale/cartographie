@@ -1,7 +1,5 @@
 import { existsSync, globSync } from 'node:fs';
 
-process.env.TZ = 'UTC';
-
 const codePurTeste = globSync(['src/**/domain/**/*.ts', 'src/**/presenter/**/*.ts', 'src/libraries/**/*.ts'])
   .filter((fichier) => !fichier.endsWith('.spec.ts'))
   .filter((fichier) => existsSync(fichier.replace(/\.ts$/, '.spec.ts')))

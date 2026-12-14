@@ -32,7 +32,7 @@ export const LieuCard = ({
           <h2 className={cn('card-title text-primary', size === 'lg' && 'text-xl')}>{nom}</h2>
           {(horaires || isByAppointment) && (
             <div className={cn('flex gap-2', size === 'md' && 'mt-2', size === 'lg' && 'mt-3')}>
-              {horaires && <OpenBadge horaires={horaires} />}
+              {horaires && <OpenBadge horaires={horaires} codeInsee={adresse.code_insee} />}
               {isByAppointment && (
                 <Badge color='badge-info' scale='badge-sm' className='font-bold uppercase'>
                   Sur rendez-vous

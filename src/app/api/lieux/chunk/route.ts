@@ -7,7 +7,8 @@ export const GET = routeBuilder()
   .use(
     withFetch(
       'lieux',
-      ({ searchParams: { latitude, longitude, ...filters } }) => fetchLieuxForChunkServer([longitude, latitude], filters),
+      ({ searchParams: { latitude, longitude, ...filters } }) =>
+        fetchLieuxForChunkServer([longitude, latitude], filters, new Date()),
       { cache: { cacheKey: ({ searchParams }) => ['chunk', searchParams], revalidate: false, tags: ['lieux'] } }
     )
   )

@@ -39,13 +39,17 @@ export default pageBuilder()
   )
   .use(withPagination((value) => pageSchema.parse(value)))
   .use(
-    withFetch('lieuxData', ({ region, searchParams, page }) => fetchLieux(region)(searchParams, { page, limit: PAGE_SIZE }), {
-      cache: {
-        cacheKey: ({ region, searchParams, page }) => ['lieuxData', 'region', region.code, searchParams, page, PAGE_SIZE],
-        revalidate: false,
-        tags: ['lieux']
+    withFetch(
+      'lieuxData',
+      ({ region, searchParams, page }) => fetchLieux(region)(searchParams, { page, limit: PAGE_SIZE }, new Date()),
+      {
+        cache: {
+          cacheKey: ({ region, searchParams, page }) => ['lieuxData', 'region', region.code, searchParams, page, PAGE_SIZE],
+          revalidate: false,
+          tags: ['lieux']
+        }
       }
-    })
+    )
   )
   .render(async ({ region, lieuxData, urlSearchParams }) => (
     <LieuxPage

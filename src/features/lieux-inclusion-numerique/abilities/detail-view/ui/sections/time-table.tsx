@@ -9,10 +9,12 @@ import {
 type TimeTableProps = {
   osmOpeningHours: string;
   daysOfWeek: Record<string, WeekDay>;
+  maintenant: Date;
+  fuseauHoraire: string;
 };
 
-export const TimeTable = ({ osmOpeningHours, daysOfWeek }: TimeTableProps) => {
-  const weekOpeningHours: WeekOpeingHours | undefined = parseWeekOsmOpeningHours(new Date())(osmOpeningHours);
+export const TimeTable = ({ osmOpeningHours, daysOfWeek, maintenant, fuseauHoraire }: TimeTableProps) => {
+  const weekOpeningHours: WeekOpeingHours | undefined = parseWeekOsmOpeningHours(maintenant, fuseauHoraire)(osmOpeningHours);
   const comment: string | undefined = getComment(osmOpeningHours);
 
   return (

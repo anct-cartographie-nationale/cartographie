@@ -4,9 +4,9 @@ import { filterLieux, type LieuxSource, lieuxCacheSource } from '@/libraries/lie
 export const fetchAllLieuxFrom =
   ({ getAllLieux, getOpeningHoursCache }: LieuxSource) =>
   (collectivite?: Collectivite) =>
-  async (filters: FiltersSchema): Promise<LieuxRouteResponse> => {
+  async (filters: FiltersSchema, maintenant: Date): Promise<LieuxRouteResponse> => {
     const [allLieux, ohCache] = await Promise.all([getAllLieux(), getOpeningHoursCache()]);
-    return filterLieux(allLieux, filters, collectivite, ohCache);
+    return filterLieux(allLieux, filters, collectivite, { ohCache, maintenant });
   };
 
 export const fetchAllLieux = fetchAllLieuxFrom(lieuxCacheSource);

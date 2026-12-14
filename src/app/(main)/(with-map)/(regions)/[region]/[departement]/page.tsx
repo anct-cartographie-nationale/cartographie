@@ -52,7 +52,7 @@ export default pageBuilder()
   .use(
     withFetch(
       'lieuxData',
-      ({ departement, searchParams, page }) => fetchLieux(departement)(searchParams, { page, limit: PAGE_SIZE }),
+      ({ departement, searchParams, page }) => fetchLieux(departement)(searchParams, { page, limit: PAGE_SIZE }, new Date()),
       {
         cache: {
           cacheKey: ({ departement, searchParams, page }) => [

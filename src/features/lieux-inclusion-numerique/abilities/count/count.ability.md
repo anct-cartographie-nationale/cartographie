@@ -65,6 +65,10 @@
 
 ## Règle: Le filtre « ouvert actuellement » ne retient que les lieux ouverts à l'heure demandée
 
+> Les horaires d'un lieu sont écrits à son heure locale : l'heure demandée
+> s'entend à l'heure du lieu, celle de Paris en métropole, celle de La Réunion,
+> des Antilles ou de la Guyane outre-mer.
+
 ### Scénario: Un lundi à 10 h, seul le lieu ouvert le matin est compté
 
 * Étant donné les lieux :
@@ -73,5 +77,39 @@
   | France Services Bourg   | 01053      | Mo-Fr 14:00-18:00 |
   | Tiers-lieu de Marseille | 13055      |                   |
 * Quand je compte les lieux avec les filtres :
-  | ouvert_actuellement | 2026-12-14T10:00:00Z |
+  | ouvert_actuellement | 2026-12-14T10:00:00+01:00 |
+* Alors 1 lieu est compté
+
+### Scénario: À 9 h 15 à La Réunion, 6 h 15 à Paris, seul le lieu de La Réunion est compté
+
+* Étant donné les lieux :
+  | nom                           | code INSEE | horaires          |
+  | Médiathèque de Saint-Denis    | 97411      | Mo-Fr 08:30-12:00 |
+  | Médiathèque de Lyon           | 69123      | Mo-Fr 08:30-12:00 |
+* Quand je compte les lieux avec les filtres :
+  | ouvert_actuellement | 2026-12-15T09:15:00+04:00 |
+* Alors 1 lieu est compté
+
+### Scénario: À 17 h 15 aux Antilles, 22 h 15 à Paris, les lieux de Guadeloupe et de Martinique sont comptés
+
+* Étant donné les lieux :
+  | nom                           | code INSEE | horaires          |
+  | France Services Basse-Terre   | 97105      | Mo-Fr 14:00-18:00 |
+  | Médiathèque de Fort-de-France | 97209      | Mo-Fr 14:00-18:00 |
+  | Médiathèque de Lyon           | 69123      | Mo-Fr 14:00-18:00 |
+* Quand je compte les lieux avec les filtres :
+  | ouvert_actuellement | 2026-12-15T17:15:00-04:00 |
+* Alors 2 lieux sont comptés
+
+## Règle: Le filtre « ouvert le week-end » retient les lieux ouverts le samedi ou le dimanche qui viennent, à l'heure du lieu
+
+### Scénario: Un samedi à 3 h à Paris, il est encore vendredi en Guadeloupe
+
+* Étant donné les lieux :
+  | nom                         | code INSEE | horaires                |
+  | France Services Basse-Terre | 97105      | 2026 Dec 19 09:00-12:00 |
+  | Médiathèque de Lyon         | 69123      | 2026 Dec 19 09:00-12:00 |
+* Et nous sommes le "2026-12-19T03:00:00+01:00"
+* Quand je compte les lieux avec les filtres :
+  | ouvert_le_week_end | true |
 * Alors 1 lieu est compté

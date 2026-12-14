@@ -15,6 +15,7 @@ type InformationsGeneralesProps = {
   nom: string;
   dateMaj: string;
   source: string;
+  fuseauHoraire: string;
   osmOpeningHours?: string;
   isFranceServices?: boolean;
   isConum?: boolean;
@@ -24,12 +25,14 @@ export const InformationsGenerales = ({
   nom,
   dateMaj,
   source,
+  fuseauHoraire,
   osmOpeningHours,
   isFranceServices = false,
   isConum = false
 }: InformationsGeneralesProps) => {
   const [openHoursIsVisible, setOpenHoursIsVisible] = useState(false);
-  const fraicheur = fraicheurDuLieu(dateMaj, new Date());
+  const maintenant = new Date();
+  const fraicheur = fraicheurDuLieu(dateMaj, maintenant);
 
   return (
     <>
@@ -47,7 +50,7 @@ export const InformationsGenerales = ({
       {osmOpeningHours && (
         <>
           <div className='flex sm:flex-row flex-col gap-4 justify-between items-center mt-2'>
-            <CurrentlyOpen osmOpeningHours={osmOpeningHours} />
+            <CurrentlyOpen osmOpeningHours={osmOpeningHours} maintenant={maintenant} fuseauHoraire={fuseauHoraire} />
             <Button kind='btn-ghost' type='button' onClick={() => setOpenHoursIsVisible(!openHoursIsVisible)}>
               {openHoursIsVisible ? (
                 <>
@@ -72,6 +75,8 @@ export const InformationsGenerales = ({
                 <span className='text-neutral'>Horaires d’ouverture du lieu</span>
                 <TimeTable
                   osmOpeningHours={osmOpeningHours}
+                  maintenant={maintenant}
+                  fuseauHoraire={fuseauHoraire}
                   daysOfWeek={{
                     'Lun.': WeekDay.Monday,
                     'Mar.': WeekDay.Tuesday,

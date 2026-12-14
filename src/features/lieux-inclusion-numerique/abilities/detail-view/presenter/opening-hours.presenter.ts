@@ -1,3 +1,5 @@
+import { endOfDay, format, isSameDay, set, setDay, startOfDay } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import OpeningHours from 'opening_hours';
 
 type Digit = `${0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9}`;
@@ -20,35 +22,21 @@ export type WeekOpeingHours = {
   [day in WeekDay]: { start: Time; end: Time; startAM: boolean }[];
 };
 
-const MINUTE_TO_MILLISECONDS: number = 60 * 1000;
-const HOUR_TO_MILLISECONDS: number = 60 * MINUTE_TO_MILLISECONDS;
-const DAY_TO_MILLISECONDS: number = 24 * HOUR_TO_MILLISECONDS;
+const heureDuLieu = (maintenant: Date, fuseauHoraire: string): Date => toZonedTime(maintenant, fuseauHoraire);
 
-export const dayOfTheWeek = (date: Date, weekDay: WeekDay): Date =>
-  new Date(date.getTime() + ((weekDay === 0 ? 7 : weekDay) - date.getDay()) * DAY_TO_MILLISECONDS);
+export const dayOfTheWeek = (date: Date, weekDay: WeekDay): Date => setDay(date, weekDay, { weekStartsOn: WeekDay.Monday });
 
-const timeToMilliseconds = (time: Time): number =>
-  Number(time.slice(0, 2)) * HOUR_TO_MILLISECONDS + Number(time.slice(3, 5)) * MINUTE_TO_MILLISECONDS;
-
-const firstTimeOfTheDay = (date: Date): Date => {
-  const dateWithoutTime = new Date(date);
-  dateWithoutTime.setHours(0, 0, 0, 0);
-  return dateWithoutTime;
-};
-
-const lastTimeOfTheDay = (date: Date): Date => {
-  const dateWithoutTime = new Date(date);
-  dateWithoutTime.setHours(23, 59, 59, 999);
-  return dateWithoutTime;
-};
+const timeParts = (time: Time): { hours: number; minutes: number } => ({
+  hours: Number(time.slice(0, 2)),
+  minutes: Number(time.slice(3, 5))
+});
 
 export const dateTimeFor =
   (date: Date) =>
   (weekDay: WeekDay, time: Time): Date =>
-    new Date(dayOfTheWeek(firstTimeOfTheDay(date), weekDay).getTime() + timeToMilliseconds(time));
+    set(dayOfTheWeek(startOfDay(date), weekDay), timeParts(time));
 
-const formatHour = (date: Date): Time =>
-  `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}` as Time;
+const formatHour = (date: Date): Time => format(date, 'HH:mm') as Time;
 
 const appendTimeTableInterval = (
   timeTableOpeningHours: WeekOpeingHours,
@@ -82,12 +70,13 @@ const initialTimeTableOpeningHours: WeekOpeingHours = {
 };
 
 export const parseWeekOsmOpeningHours =
-  (date: Date) =>
+  (maintenant: Date, fuseauHoraire: string) =>
   (horairesOSM?: string): WeekOpeingHours | undefined => {
+    const date = heureDuLieu(maintenant, fuseauHoraire);
     try {
       return horairesOSM
         ? new OpeningHours(horairesOSM, null)
-            .getOpenIntervals(firstTimeOfTheDay(firstDayOfTheWeek(date)), lastTimeOfTheDay(lastDayOfTheWeek(date)))
+            .getOpenIntervals(startOfDay(firstDayOfTheWeek(date)), endOfDay(lastDayOfTheWeek(date)))
             .reduce(
               (
                 timeTableOpeningHours: WeekOpeingHours,
@@ -104,13 +93,14 @@ export const parseWeekOsmOpeningHours =
 
 type OpenState = {
   isOpen: true;
-  time: Date | undefined;
+  time: Time | undefined;
 };
 
 type CloseState = {
   isOpen: false;
-  day: number;
-  time: Date | undefined;
+  today: boolean;
+  day: WeekDay;
+  time: Time | undefined;
   comment?: string;
 };
 
@@ -120,60 +110,63 @@ type CommentState = {
 
 export type OpeningState = OpenState | CloseState | CommentState;
 
-const nextOpeningDay = (openingHours: OpeningHours, date: Date) =>
-  ((nextChange?: Date): number =>
-    date.toDateString() === nextChange?.toDateString()
-      ? date.getDay()
-      : ((nextChange?.getDay() as WeekDay | undefined) ?? WeekDay.Sunday))(openingHours.getNextChange(date));
+const formatOptionalHour = (date?: Date): Time | undefined => (date ? formatHour(date) : undefined);
 
 const commentState = (openingHours: OpeningHours, date?: Date): CommentState | undefined => {
   const comment = date && openingHours.getUnknown(date) ? openingHours.getComment(date) : undefined;
   return comment ? { comment } : undefined;
 };
 
-const closeState = (openingHours: OpeningHours, date: Date): CloseState => ({
+const closeState = (openingHours: OpeningHours, date: Date, nextChange?: Date): CloseState => ({
   isOpen: false,
-  day: nextOpeningDay(openingHours, date),
-  time: openingHours.getNextChange(date),
-  ...commentState(openingHours, openingHours.getNextChange(date))
+  today: nextChange != null && isSameDay(date, nextChange),
+  day: (nextChange?.getDay() as WeekDay | undefined) ?? WeekDay.Sunday,
+  time: formatOptionalHour(nextChange),
+  ...commentState(openingHours, nextChange)
 });
 
 const openState = (openingHours: OpeningHours, date: Date): OpenState => ({
   isOpen: true,
-  time: openingHours.getNextChange(date)
+  time: formatOptionalHour(openingHours.getNextChange(date))
 });
 
+const stateAt = (openingHours: OpeningHours, date: Date): OpeningState | undefined => {
+  if (openingHours.getUnknown(date)) {
+    return commentState(openingHours, date);
+  }
+  return openingHours.getState(date)
+    ? openState(openingHours, date)
+    : closeState(openingHours, date, openingHours.getNextChange(date));
+};
+
 export const openingState =
-  (date: Date) =>
+  (maintenant: Date, fuseauHoraire: string) =>
   (horairesOSM?: string): OpeningState | undefined => {
     if (!horairesOSM) {
       return;
     }
 
     try {
-      const openingHours = new OpeningHours(horairesOSM);
-      if (openingHours.getUnknown(date)) {
-        return commentState(openingHours, date);
-      }
-      return openingHours.getState(date) ? openState(openingHours, date) : closeState(openingHours, date);
+      return stateAt(new OpeningHours(horairesOSM), heureDuLieu(maintenant, fuseauHoraire));
     } catch {
       return;
     }
   };
 
 export const isOpenNow =
-  (date: Date) =>
+  (maintenant: Date, fuseauHoraire: string) =>
   (horairesOSM: string): boolean => {
     try {
-      return new OpeningHours(horairesOSM).getState(date);
+      return new OpeningHours(horairesOSM).getState(heureDuLieu(maintenant, fuseauHoraire));
     } catch {
       return false;
     }
   };
 
 export const isOpenOn =
-  (date: Date) =>
+  (maintenant: Date, fuseauHoraire: string) =>
   (horairesOSM: string, day: WeekDay, start: Time = '00:00', end: Time = '23:59'): boolean => {
+    const date = heureDuLieu(maintenant, fuseauHoraire);
     try {
       return (
         new OpeningHours(horairesOSM).getOpenIntervals(dateTimeFor(date)(day, start), dateTimeFor(date)(day, end)).length > 0

@@ -4,7 +4,9 @@ import { inMemoryLieuxSource, type LieuxSource } from '@/libraries/lieux-cache';
 
 type Lieu = LieuxRouteResponse[number];
 
-const etat: { lieux: LieuxRouteResponse } = { lieux: [] };
+const MAINTENANT_PAR_DEFAUT = '2026-12-14T10:00:00Z';
+
+const etat: { lieux: LieuxRouteResponse; maintenant: Date } = { lieux: [], maintenant: new Date(MAINTENANT_PAR_DEFAUT) };
 
 export const liste = (valeur: string | undefined): string[] =>
   (valeur ?? '')
@@ -46,10 +48,17 @@ const lieuDuTableau = (ligne: Record<string, string>, index: number): Lieu => ({
 
 export const lieuxReferences = (): LieuxSource => inMemoryLieuxSource(etat.lieux);
 
+export const maintenant = (): Date => etat.maintenant;
+
 export const filtresDuTableau = (filtres?: DataTable): FiltersSchema => filtersSchema.parse(filtres?.rowsHash() ?? {});
 
 Before(() => {
   etat.lieux = [];
+  etat.maintenant = new Date(MAINTENANT_PAR_DEFAUT);
+});
+
+Given('nous sommes le {string}', (instant: string) => {
+  etat.maintenant = new Date(instant);
 });
 
 Given('les lieux :', (lieux: DataTable) => {

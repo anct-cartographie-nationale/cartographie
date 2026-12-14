@@ -2916,6 +2916,11 @@
           "osmOpeningHours": {
             "type": "string"
           },
+          "fuseauHoraire": {
+            "type": "string",
+            "description": "Fuseau horaire IANA du lieu, dans lequel s’entendent ses horaires",
+            "example": "Europe/Paris"
+          },
           "isFranceServices": {
             "type": "boolean"
           },
@@ -3054,6 +3059,7 @@
         "required": [
           "id",
           "nom",
+          "fuseauHoraire",
           "adresse",
           "region",
           "departement",

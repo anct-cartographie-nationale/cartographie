@@ -15,6 +15,7 @@ const finistere: Departement = {
   code: '29',
   nom: 'Finistère',
   slug: 'finistere',
+  fuseauHoraire: 'Europe/Paris',
   zoom: 9.3,
   localisation: { latitude: 48.26, longitude: -4.06 }
 };
@@ -94,6 +95,7 @@ describe('territoire', () => {
       code: '56',
       nom: 'Morbihan',
       slug: 'morbihan',
+      fuseauHoraire: 'Europe/Paris',
       zoom: 9,
       localisation: { latitude: 47.8, longitude: -2.8 }
     };
@@ -112,6 +114,7 @@ describe('territoire', () => {
       code: '974',
       nom: 'La Réunion',
       slug: 'la-reunion',
+      fuseauHoraire: 'Indian/Reunion',
       zoom: 10,
       localisation: { latitude: -21.1, longitude: 55.5 }
     };

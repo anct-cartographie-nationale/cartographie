@@ -9,7 +9,7 @@ export const GET = routeBuilder()
     withSearchParams((raw) => filtersSchema.parse(raw))
   )
   .use(
-    withFetch('totalLieux', ({ region, searchParams }) => countLieux(region)(searchParams), {
+    withFetch('totalLieux', ({ region, searchParams }) => countLieux(region)(searchParams, new Date()), {
       cache: {
         cacheKey: ({ region, searchParams }) => ['region', region.code, searchParams],
         revalidate: false,

@@ -12,7 +12,7 @@ export const GET = routeBuilder()
   .use(withMap('query', ({ searchParams }) => listeLocale.parse(searchParams)))
   .use(
     withFetch('lieuxData', ({ autour: { lat, lng }, query: { page, limit, ...filters } }) =>
-      fetchLieuxAutour({ latitude: lat, longitude: lng })(filters, { page, limit })
+      fetchLieuxAutour({ latitude: lat, longitude: lng })(filters, { page, limit }, new Date())
     )
   )
   .handle(async ({ autour, lieuxData: { items, totalItems } }) =>

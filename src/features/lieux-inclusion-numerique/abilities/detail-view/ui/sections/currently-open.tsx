@@ -6,11 +6,12 @@ const days = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'sa
 
 type CurrentlyOpenProps = {
   osmOpeningHours?: string;
+  maintenant: Date;
+  fuseauHoraire: string;
 };
 
-export const CurrentlyOpen = ({ osmOpeningHours }: CurrentlyOpenProps) => {
-  const today = new Date();
-  const state = openingState(today)(osmOpeningHours);
+export const CurrentlyOpen = ({ osmOpeningHours, maintenant, fuseauHoraire }: CurrentlyOpenProps) => {
+  const state = openingState(maintenant, fuseauHoraire)(osmOpeningHours);
 
   if (!state) {
     return;
@@ -33,11 +34,7 @@ export const CurrentlyOpen = ({ osmOpeningHours }: CurrentlyOpenProps) => {
             <RiCheckboxCircleFill size={16} aria-hidden={true} />
             Ouvert
           </Badge>
-          {state.time && (
-            <span className='font-semibold'>
-              Ferme à {state.time.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
-            </span>
-          )}
+          {state.time && <span className='font-semibold'>Ferme à {state.time}</span>}
         </>
       ) : (
         <>
@@ -47,8 +44,7 @@ export const CurrentlyOpen = ({ osmOpeningHours }: CurrentlyOpenProps) => {
           </Badge>
           {state.time && (
             <span className='font-semibold'>
-              Ouvre {today.getDay() === state.day ? 'aujourd’hui' : days[state.day]} à{' '}
-              {state.time.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
+              Ouvre {state.today ? 'aujourd’hui' : days[state.day]} à {state.time}
               {state.comment && ` (${state.comment})`}
             </span>
           )}

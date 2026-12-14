@@ -3,13 +3,13 @@ import { assertMatchesDataTable } from '@arckit/cucumber';
 import { type DataTable, Then, When } from '@cucumber/cucumber';
 import { regions } from '@/libraries/collectivites';
 import type { Collectivite, LieuxRouteResponse } from '@/libraries/inclusion-numerique-api';
-import { filtresDuTableau, lieuxReferences, liste } from '../../lieux-inclusion-numerique.cucumber';
+import { filtresDuTableau, lieuxReferences, liste, maintenant } from '../../lieux-inclusion-numerique.cucumber';
 import { fetchAllLieuxFrom } from './query';
 
 const etat: { exportes: LieuxRouteResponse } = { exportes: [] };
 
 const exporter = async (collectivite?: Collectivite, filtres?: DataTable) => {
-  etat.exportes = await fetchAllLieuxFrom(lieuxReferences())(collectivite)(filtresDuTableau(filtres));
+  etat.exportes = await fetchAllLieuxFrom(lieuxReferences())(collectivite)(filtresDuTableau(filtres), maintenant());
 };
 
 When("j'exporte les lieux", async () => {

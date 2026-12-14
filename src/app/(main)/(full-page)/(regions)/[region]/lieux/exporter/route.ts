@@ -17,7 +17,7 @@ export const GET = routeBuilder()
     withRegion(),
     withSearchParams((raw) => filtersSchema.parse(raw))
   )
-  .use(withFetch('lieux', ({ region, searchParams }) => fetchAllLieux(region)(searchParams)))
+  .use(withFetch('lieux', ({ region, searchParams }) => fetchAllLieux(region)(searchParams, new Date())))
   .handle(
     withErrorHandler(
       ERROR_MESSAGE_MAP,

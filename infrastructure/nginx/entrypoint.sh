@@ -3,7 +3,7 @@
 export HOSTNAME="${HOSTNAME:-0.0.0.0}"
 export PORT=3000
 
-TZ=Europe/Paris node server.js &
+node server.js &
 NODE_PID=$!
 
 nginx -g 'daemon off;' &

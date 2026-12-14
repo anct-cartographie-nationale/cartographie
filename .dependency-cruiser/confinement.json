@@ -57,7 +57,7 @@
   "opening_hours": [
     "^src/libraries/lieux-cache/",
     "^src/features/lieux-inclusion-numerique/abilities/detail-view/presenter/",
-    "^src/features/lieux-inclusion-numerique/abilities/list-view/ui/open-badge[.]tsx$"
+    "^src/features/lieux-inclusion-numerique/abilities/list-view/presenter/open-badge[.]presenter[.]ts$"
   ],
   "qrcode": ["^src/features/integration/abilities/generate-embed/ui/"],
   "framer-motion": ["^src/features/lieux-inclusion-numerique/abilities/detail-view/ui/sections/informations-generales[.]tsx$"],

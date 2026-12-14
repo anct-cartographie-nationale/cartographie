@@ -2,6 +2,7 @@ export type Departement = {
   code: string;
   nom: string;
   slug: string;
+  fuseauHoraire: string;
   zoom: number;
   localisation: {
     latitude: number;
