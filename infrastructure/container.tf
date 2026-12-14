@@ -1,5 +1,5 @@
 locals {
-  environnement_web = {
+  environnement_web = merge(local.smtp_environnement, {
     HOSTNAME                       = "0.0.0.0"
     NEXT_PUBLIC_APP_NAME           = var.NEXT_PUBLIC_APP_NAME
     NEXT_ASSET_PREFIX              = local.asset_prefix
@@ -7,18 +7,14 @@ locals {
     NEXT_PUBLIC_MATOMO_SITE_ID     = var.NEXT_PUBLIC_MATOMO_SITE_ID
     NEXT_PUBLIC_SENTRY_DSN         = var.NEXT_PUBLIC_SENTRY_DSN
     NEXT_PUBLIC_SENTRY_ENVIRONMENT = local.is_main ? var.NEXT_PUBLIC_SENTRY_ENVIRONMENT : var.namespace
-    SMTP_HOST                      = nonsensitive(local.smtp.host)
-    SMTP_PORT                      = nonsensitive(local.smtp.port)
-    SMTP_USER                      = nonsensitive(local.smtp.user)
     CONTACT_EMAIL_TO               = "carto@inclusion-numerique.anct.gouv.fr"
     CONTACT_EMAIL_FROM             = "noreply@coop-numerique.anct.gouv.fr"
-  }
+  })
 
-  secrets_web = {
-    SMTP_PASS                     = local.smtp.password
+  secrets_web = merge(local.smtp_secrets, {
     INCLUSION_NUMERIQUE_API_TOKEN = var.INCLUSION_NUMERIQUE_API_TOKEN
     CACHE_RESET_TOKEN             = var.CACHE_RESET_TOKEN
-  }
+  })
 }
 
 data "scaleway_secret_version" "smtp_password" {

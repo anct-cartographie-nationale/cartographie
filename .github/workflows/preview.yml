@@ -1,0 +1,81 @@
+---
+name: Preview
+
+on:
+  pull_request:
+    types:
+      - labeled
+      - unlabeled
+      - synchronize
+      - reopened
+      - closed
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  namespace:
+    name: Preview namespace
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      namespace: ${{ steps.namespace.outputs.namespace }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Compute preview namespace
+        id: namespace
+        env:
+          BRANCHE: ${{ github.head_ref }}
+        run: |
+          NAMESPACE=$(.github/scripts/namespace-de-branche.sh "$BRANCHE")
+          if [ "$NAMESPACE" = main ]; then
+            echo "Pas de preview pour main"
+            exit 1
+          fi
+          echo "namespace=$NAMESPACE" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build preview
+    needs: namespace
+    if: >-
+      github.event.action != 'closed' &&
+      contains(github.event.pull_request.labels.*.name, 'preview') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'preview')
+    uses: ./.github/workflows/build.reusable.yml
+    with:
+      namespace: ${{ needs.namespace.outputs.namespace }}
+      ref: ${{ github.event.pull_request.head.sha }}
+    secrets: inherit
+
+  deploy:
+    name: Deploy preview
+    needs: [namespace, build]
+    uses: ./.github/workflows/deploy.reusable.yml
+    with:
+      namespace: ${{ needs.namespace.outputs.namespace }}
+      ref: ${{ github.event.pull_request.head.sha }}
+      image: ${{ needs.build.outputs.image }}
+    permissions:
+      contents: read
+      deployments: write
+    secrets: inherit
+
+  destroy:
+    name: Destroy preview
+    if: >-
+      (github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'preview')) ||
+      (github.event.action == 'unlabeled' && github.event.label.name == 'preview')
+    needs: namespace
+    uses: ./.github/workflows/remove-preview.yml
+    with:
+      branche: ${{ github.head_ref }}
+    secrets: inherit

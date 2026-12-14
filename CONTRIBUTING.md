@@ -134,6 +134,7 @@ L’architecture et les conventions de code sont décrites dans [AGENTS.md](./AG
   - `CACHE_RESET_TOKEN`: Token Bearer pour l’endpoint `POST /api/cache/reset`, permet de déclencher le rechargement du cache des lieux en mémoire après une mise à jour des données
 - Workflows:
   - [CI](./.github/workflows/ci.yml): Exécuté à chaque push sur une branche avec préfixe conventionnel, sur `main` et dans la file de fusion. Vérifie la qualité avant fusion dans la branche `main`. Si la branche touche `infrastructure/`, publie le plan OpenTofu dans le résumé du run. Sur `main`, mesure aussi la couverture des tests et publie la [documentation](https://anct-cartographie-nationale.github.io/cartographie/) sur GitHub Pages, sans effet sur le déploiement
+  - [Preview](./.github/workflows/preview.yml): Déploie la branche d’une PR qui porte le label `preview` dans un environnement à part, et le détruit quand le label est retiré ou la PR fermée
   - [Titre de PR](./.github/workflows/pr-title.yml): Vérifie que le titre d’une PR suit les Commits Conventionnels, puisqu’il devient le message du commit de fusion
   - [Publication et déploiement](./.github/workflows/release.yml): Exécuté à chaque fusion dans la branche `main`, une seule exécution à la fois
     1. `semantic-release` déduit la version des commits, met à jour `package.json`, le changelog et la documentation, publie le web component sur npm, puis pousse le commit et le tag de la version

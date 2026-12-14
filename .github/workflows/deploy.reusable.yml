@@ -71,6 +71,10 @@ jobs:
           name: static-${{ inputs.namespace }}
           path: .next/static
 
+      - name: Create the static files bucket of a preview
+        if: inputs.namespace != 'main'
+        run: tofu -chdir=infrastructure apply -input=false -auto-approve -lock-timeout=5m -target=scaleway_object_bucket_acl.assets
+
       - name: Upload static files
         run: |
           BUCKET=$(tofu -chdir=infrastructure output -raw assets_bucket)
