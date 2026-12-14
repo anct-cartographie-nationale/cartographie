@@ -288,9 +288,6 @@ rules:
     message: "Un courriel a sa story à côté de lui, qui le montre tel qu'il sera reçu"
     select:
       - "src/features/**/*.email.tsx"
-      - "!src/features/contact/abilities/report-lieu-error/implementations/lieu-error-report.email.tsx"
-      - "!src/features/contact/abilities/send-message/implementations/contact-message.email.tsx"
-      - "!src/features/integration/abilities/generate-embed/implementations/integration-request.email.tsx"
     require:
       - kind: file_exists
         paths: "{dir}/{stem}.stories.tsx"
