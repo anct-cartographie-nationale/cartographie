@@ -25,7 +25,7 @@ data "scaleway_secret_version" "smtp_password" {
 }
 
 resource "scaleway_container_namespace" "web" {
-  name        = "${local.prefix}-app-container-namespace"
+  name        = local.container_namespace_name
   description = "Cartographie serverless container namespace"
   tags        = local.tags
 
