@@ -368,7 +368,9 @@
         ".commitlintrc.mjs",
         "**/*.stories.tsx",
         ".storybook/main.js",
-        ".storybook/preview.tsx"
+        ".storybook/preview.tsx",
+        ".storybook-wc/main.ts",
+        ".storybook-wc/preview.tsx"
       ],
       "linter": {
         "rules": {
@@ -389,7 +391,8 @@
         "vite-plugin-file-replacement.ts",
         "src/**/*.steps.ts",
         "src/web-components/api/stats.spec.ts",
-        ".storybook/**"
+        ".storybook/**",
+        ".storybook-wc/**"
       ],
       "linter": {
         "rules": {

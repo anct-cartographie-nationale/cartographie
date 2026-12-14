@@ -17,6 +17,7 @@
   "features/lieux-inclusion-numerique/injection/index.ts": ["web-components/app.tsx"],
   "libraries/inclusion-numerique-api": [
     "web-components/api/stats.ts",
+    "web-components/doublures.tsx",
     "web-components/layouts/with-map.layout.tsx",
     "web-components/pages/autour.page.tsx"
   ],

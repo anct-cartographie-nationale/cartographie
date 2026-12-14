@@ -16,7 +16,7 @@ export default defineConfig(({ command }) => {
         : [
             dts({
               include: ['src/web-components/**/*', 'src/@types/**/*'],
-              exclude: ['**/*.spec.*', '**/*.test.*'],
+              exclude: ['**/*.spec.*', '**/*.test.*', '**/*.e2e.*', '**/*.stories.*', 'src/web-components/doublures.tsx'],
               entryRoot: 'src',
               outDirs: 'dist-wc'
             })

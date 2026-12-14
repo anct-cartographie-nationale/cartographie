@@ -144,6 +144,7 @@
     "@storybook/addon-a11y": "10.6.8",
     "@storybook/addon-vitest": "10.6.8",
     "@storybook/nextjs-vite": "10.6.8",
+    "@storybook/react-vite": "10.6.8",
     "@size-limit/file": "14.3.0",
     "@stoplight/spectral-cli": "6.17.1",
     "@stryker-mutator/core": "10.1.1",

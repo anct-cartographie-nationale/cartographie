@@ -80,7 +80,7 @@ pnpm docs:collect         # seulement son contenu
   - `(integration)/` : générateur de code d'intégration ; `(legal)/` : pages légales, en MDX
   - `api/` : API du site, que le web component appelle aussi ; `_actions/` : server actions
   - `cartographie/` : redirections des anciennes adresses
-- `src/web-components/` : points d'entrée du web component, avec son routeur TanStack ; `index.ts` déclare la balise, `demo/` contient la page de démonstration
+- `src/web-components/` : points d'entrée du web component, avec son routeur TanStack ; `index.ts` déclare la balise et lui fournit l'API HTTP et la carte, `configuration.ts` lit les attributs de la balise, `injection/` contient ses clés propres, `demo/` contient la page de démonstration
 - `src/features/` : capacités métier, découpées en `abilities/`
 - `src/shared/` : code partagé entre features, propre à la cartographie (clés d'injection, hooks, interface)
 - `src/libraries/` : bibliothèques techniques, sans feature
@@ -155,7 +155,7 @@ provide(API_BASE_URL, '/api');
 const baseUrl = inject(API_BASE_URL);
 ```
 
-Les clés partagées sont dans `src/shared/injection/keys/`, celles d'une feature dans son dossier `injection/`. Le site fournit les valeurs dans `ConfigProvider`, le web component dans `src/web-components/app.tsx`, depuis les attributs de sa balise. Une clé ajoutée se fournit des deux côtés.
+Les clés partagées sont dans `src/shared/injection/keys/`, celles d'une feature dans son dossier `injection/`. Le site fournit les valeurs dans `ConfigProvider`, le web component dans `src/web-components/app.tsx`, depuis les attributs de sa balise. Une clé ajoutée se fournit des deux côtés, sauf les clés propres au web component, dans `src/web-components/injection/`.
 
 ### Carte réactive
 
@@ -184,6 +184,7 @@ Chaque page d'une feature (`*.page.tsx`) et chaque composant de `src/libraries/u
 - Une story qui teste un comportement porte l'étiquette `'interaction'` et joue un scénario dans `play`. Une action injectée est remplacée par une doublure de `src/libraries/temoin` (`actionTemoin`, `Recus`, `recus`) qui affiche ce qu'elle reçoit ; le test lit l'écran. Avec `parameters: { adresses: '?…' }`, la story part de cette adresse et affiche l'adresse courante de la page, ce qui permet de lire les filtres appliqués.
 - L'analyse d'axe fait échouer une story en cas de violation. Corriger le composant ; une exception se justifie dans la story, avec `parameters.a11y`.
 - L'heure est figée au 15 juin 2026, 10 h à Paris.
+- Les stories de `src/web-components` s'exécutent avec `.storybook-wc` : Storybook pour React et Vite, sans Next.js, avec la substitution des fichiers `.wc` du build du web component. Elles rendent l'application et la balise ; l'API et la carte leur sont fournies par injection, avec les doublures de `src/web-components/doublures.tsx`, qui affichent les appels reçus.
 
 ## Style
 
