@@ -334,6 +334,7 @@
         "infrastructure/nginx/nginx.spec.ts",
         "docs/astro.config.mjs",
         "scripts/documentation/markdown.mjs",
+        "scripts/couverture/collecter.mjs",
         "*.config.{ts,mjs,js,cjs}"
       ],
       "linter": {

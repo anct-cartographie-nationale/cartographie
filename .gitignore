@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/coverage-cucumber
+/junit
 /playwright-report
 /test-results
 

@@ -39,6 +39,7 @@ pnpm build:wc             # construction du web component, dans dist-wc/
 pnpm test -- --run        # tests unitaires, une fois (sans --run : en continu)
 pnpm test -- --run <f>    # un seul fichier
 pnpm test:coverage        # tests unitaires avec leur couverture, dans coverage/
+pnpm test:cucumber        # spécifications exécutables des abilities (*.ability.md), en mémoire
 pnpm test:e2e             # tests Playwright : le site sur le port 3000, le web component sur le 5173
 pnpm test:infra           # tests de nginx sur l'image Docker, après pnpm build
 ```

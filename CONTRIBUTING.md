@@ -61,6 +61,10 @@ Construit l’application pour la production dans le dossier `.next`.
 Lance le framework de tests [Vitest](https://vitest.dev/).\
 Les tests se relancent automatiquement à chaque modification.
 
+### `pnpm test:cucumber`
+
+Joue avec [Cucumber](https://cucumber.io/) les spécifications exécutables des abilities, écrites en Gherkin dans les fichiers `*.ability.md`, contre des implémentations en mémoire.
+
 ### `pnpm code:check`
 
 Analyse statiquement le code source et applique les corrections automatiques de style et de syntaxe.
