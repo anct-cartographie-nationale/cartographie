@@ -1,7 +1,7 @@
 import assert from 'node:assert';
 import { After, type DataTable, Then, When } from '@cucumber/cucumber';
 import Supercluster from 'mutable-supercluster';
-import { debounceTime, firstValueFrom } from 'rxjs';
+import { debounceTime, firstValueFrom, type OperatorFunction, take } from 'rxjs';
 import type { ClusterFeature, ClusterProperties, PointFeature } from 'supercluster';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
 import { provide } from '@/libraries/injection';
@@ -15,6 +15,8 @@ import { lieuxWithHighlight$ } from './query/lieux.stream';
 import { searchLieuxByNameFrom } from './query/search-lieux-by-name.server';
 
 type Element = PointFeature<Lieu> | ClusterFeature<ClusterProperties>;
+
+type LieuxEnEvidence = { features: Element[]; highlightedClusterId: number | undefined };
 
 const etat: {
   zone: Record<string, string>[];
@@ -69,6 +71,22 @@ When('je survole le lieu {string} dans la liste', (id: string) => {
   hoverLieu(id);
 });
 
+const regarderLaCarte = async (
+  zoom: number,
+  [latitudeSud, longitudeOuest, latitudeNord, longitudeEst]: [number, number, number, number],
+  affichage: OperatorFunction<LieuxEnEvidence, LieuxEnEvidence>
+) => {
+  setZoom(zoom);
+  setBoundingBox([longitudeOuest, latitudeSud, longitudeEst, latitudeNord]);
+  const supercluster = new Supercluster<Lieu, ClusterProperties>({ radius: 50, maxZoom: 16, getId: (lieu: Lieu) => lieu.id });
+  const { features, highlightedClusterId } = await firstValueFrom(lieuxWithHighlight$(supercluster).pipe(affichage));
+  etat.presentation = presentation(supercluster, features);
+  etat.miseEnEvidence =
+    highlightedClusterId == null
+      ? undefined
+      : nomsTries(supercluster.getLeaves(highlightedClusterId, Number.POSITIVE_INFINITY));
+};
+
 When(
   'je regarde la carte au zoom {int} entre les positions {float}, {float} et {float}, {float}',
   async (zoom: number, latitudeSud: number, longitudeOuest: number, latitudeNord: number, longitudeEst: number) => {
@@ -77,15 +95,14 @@ When(
     provide(LIEUX_FOR_CHUNK, (position, filtres) =>
       fetchLieuxForChunkServerFrom(lieux)(position, filtersSchema.parse(Object.fromEntries(filtres)), maintenant())
     );
-    setZoom(zoom);
-    setBoundingBox([longitudeOuest, latitudeSud, longitudeEst, latitudeNord]);
-    const supercluster = new Supercluster<Lieu, ClusterProperties>({ radius: 50, maxZoom: 16, getId: (lieu: Lieu) => lieu.id });
-    const { features, highlightedClusterId } = await firstValueFrom(lieuxWithHighlight$(supercluster).pipe(debounceTime(10)));
-    etat.presentation = presentation(supercluster, features);
-    etat.miseEnEvidence =
-      highlightedClusterId == null
-        ? undefined
-        : nomsTries(supercluster.getLeaves(highlightedClusterId, Number.POSITIVE_INFINITY));
+    await regarderLaCarte(zoom, [latitudeSud, longitudeOuest, latitudeNord, longitudeEst], debounceTime(10));
+  }
+);
+
+When(
+  'je reviens sur la carte au zoom {int} entre les positions {float}, {float} et {float}, {float}',
+  async (zoom: number, latitudeSud: number, longitudeOuest: number, latitudeNord: number, longitudeEst: number) => {
+    await regarderLaCarte(zoom, [latitudeSud, longitudeOuest, latitudeNord, longitudeEst], take(1));
   }
 );
 
