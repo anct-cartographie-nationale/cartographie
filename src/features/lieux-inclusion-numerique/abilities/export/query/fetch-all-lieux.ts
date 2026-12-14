@@ -1,9 +1,12 @@
 import type { Collectivite, FiltersSchema, LieuxRouteResponse } from '@/libraries/inclusion-numerique-api';
-import { filterLieux, getAllLieux, getOpeningHoursCache } from '@/libraries/lieux-cache';
+import { filterLieux, type LieuxSource, lieuxCacheSource } from '@/libraries/lieux-cache';
 
-export const fetchAllLieux =
+export const fetchAllLieuxFrom =
+  ({ getAllLieux, getOpeningHoursCache }: LieuxSource) =>
   (collectivite?: Collectivite) =>
   async (filters: FiltersSchema): Promise<LieuxRouteResponse> => {
     const [allLieux, ohCache] = await Promise.all([getAllLieux(), getOpeningHoursCache()]);
     return filterLieux(allLieux, filters, collectivite, ohCache);
   };
+
+export const fetchAllLieux = fetchAllLieuxFrom(lieuxCacheSource);

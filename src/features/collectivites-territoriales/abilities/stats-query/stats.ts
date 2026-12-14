@@ -6,7 +6,7 @@ import {
   type Region
 } from '@/libraries/collectivites';
 import type { FiltersSchema } from '@/libraries/inclusion-numerique-api';
-import { filterLieux, getAllLieux, getOpeningHoursCache } from '@/libraries/lieux-cache';
+import { filterLieux, type LieuxSource, lieuxCacheSource } from '@/libraries/lieux-cache';
 import { aggregateByDepartement } from './aggregate-by-departement';
 
 export type RegionWithCount = Region & { nombreLieux: number };
@@ -17,24 +17,28 @@ const toRegionTotalCount = (departementsAvecTotaux: DepartementWithCount[]) => (
 
 export type AllStats = { regions: RegionWithCount[]; departements: DepartementWithCount[] };
 
-export const fetchAllStats = async (filters: FiltersSchema): Promise<AllStats> => {
-  const [allLieux, ohCache] = await Promise.all([getAllLieux(), getOpeningHoursCache()]);
-  const filtered = filterLieux(allLieux, filters, undefined, ohCache);
-  const codeInsees = filtered.map((lieu) => lieu.adresse.code_insee).filter(Boolean);
-  const countsByDept = aggregateByDepartement(codeInsees);
+export const fetchAllStatsFrom =
+  ({ getAllLieux, getOpeningHoursCache }: LieuxSource) =>
+  async (filters: FiltersSchema): Promise<AllStats> => {
+    const [allLieux, ohCache] = await Promise.all([getAllLieux(), getOpeningHoursCache()]);
+    const filtered = filterLieux(allLieux, filters, undefined, ohCache);
+    const codeInsees = filtered.map((lieu) => lieu.adresse.code_insee).filter(Boolean);
+    const countsByDept = aggregateByDepartement(codeInsees);
 
-  const departements = filterDepartementsByTerritoire(filters).map((dept) => ({
-    ...dept,
-    nombreLieux: countsByDept.get(dept.code) ?? 0
-  }));
+    const departements = filterDepartementsByTerritoire(filters).map((dept) => ({
+      ...dept,
+      nombreLieux: countsByDept.get(dept.code) ?? 0
+    }));
 
-  const regions = filterRegionsByTerritoire(filters).map((region) => ({
-    ...region,
-    nombreLieux: region.departements.reduce(toRegionTotalCount(departements), 0)
-  }));
+    const regions = filterRegionsByTerritoire(filters).map((region) => ({
+      ...region,
+      nombreLieux: region.departements.reduce(toRegionTotalCount(departements), 0)
+    }));
 
-  return { regions, departements };
-};
+    return { regions, departements };
+  };
+
+export const fetchAllStats = fetchAllStatsFrom(lieuxCacheSource);
 
 export const fetchDepartementsStats = async (filters: FiltersSchema): Promise<DepartementWithCount[]> =>
   (await fetchAllStats(filters)).departements;

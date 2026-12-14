@@ -1,9 +1,12 @@
 import type { Collectivite, FiltersSchema } from '@/libraries/inclusion-numerique-api';
-import { filterLieux, getAllLieux, getOpeningHoursCache } from '@/libraries/lieux-cache';
+import { filterLieux, type LieuxSource, lieuxCacheSource } from '@/libraries/lieux-cache';
 
-export const countLieux =
+export const countLieuxFrom =
+  ({ getAllLieux, getOpeningHoursCache }: LieuxSource) =>
   (collectivite?: Collectivite) =>
   async (filters: FiltersSchema): Promise<number> => {
     const [allLieux, ohCache] = await Promise.all([getAllLieux(), getOpeningHoursCache()]);
     return filterLieux(allLieux, filters, collectivite, ohCache).length;
   };
+
+export const countLieux = countLieuxFrom(lieuxCacheSource);

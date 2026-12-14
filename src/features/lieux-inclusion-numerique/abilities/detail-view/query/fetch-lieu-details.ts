@@ -1,4 +1,9 @@
 import { cache } from 'react';
-import { getLieuById } from '@/libraries/lieux-cache';
+import { type LieuxSource, lieuxCacheSource } from '@/libraries/lieux-cache';
 
-export const fetchLieuDetails = cache(async (id: string) => getLieuById(decodeURIComponent(id)));
+export const fetchLieuDetailsFrom =
+  ({ getLieuById }: LieuxSource) =>
+  async (id: string) =>
+    getLieuById(decodeURIComponent(id));
+
+export const fetchLieuDetails = cache(fetchLieuDetailsFrom(lieuxCacheSource));
