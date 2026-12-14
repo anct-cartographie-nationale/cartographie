@@ -6,10 +6,17 @@ import { estDansLePerimetre, SEUILS } from './perimetre.mjs';
 
 const RAPPORT = 'coverage-total';
 
+const DOSSIER_DES_SOURCES = '/src/';
+
+const cheminDansLeDepot = (chemin) =>
+  chemin.includes(DOSSIER_DES_SOURCES)
+    ? chemin.slice(chemin.indexOf(DOSSIER_DES_SOURCES) + 1)
+    : relative(process.cwd(), chemin);
+
 const depuisLaRacine = (couvertures) =>
   Object.fromEntries(
     Object.values(couvertures).map((couverture) => {
-      const chemin = relative(process.cwd(), couverture.path);
+      const chemin = cheminDansLeDepot(couverture.path);
       return [chemin, { ...couverture, path: chemin }];
     })
   );
