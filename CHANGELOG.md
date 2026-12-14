@@ -1,3 +1,10 @@
+## [6.36.5](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.4...v6.36.5) (2026-12-14)
+
+
+### Bug Fixes
+
+* **ci:** verifier le conteneur deploye a sa vraie adresse ([#291](https://github.com/anct-cartographie-nationale/cartographie/issues/291)) ([86ad64a](https://github.com/anct-cartographie-nationale/cartographie/commit/86ad64a7076c38c4e129a72c5b4562bfbbfd949c))
+
 ## [6.36.4](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.3...v6.36.4) (2026-12-14)
 
 
