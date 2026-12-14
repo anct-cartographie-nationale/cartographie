@@ -8,7 +8,14 @@ import {
 
 type Send = (request: IntegrationRequest) => Promise<void>;
 
-type ThrottleState = Map<string, { entry: ThrottleEntry; timer?: ReturnType<typeof setTimeout> }>;
+type Cancel = () => void;
+
+export type Scheduler = {
+  now: () => number;
+  schedule: (task: () => Promise<void>, delay: number) => Cancel;
+};
+
+export type ThrottleState = Map<string, { entry: ThrottleEntry; cancel?: Cancel }>;
 
 const STATE_KEY = Symbol.for('cartographie.integration-request-throttle');
 
@@ -18,38 +25,44 @@ const globalState = (): ThrottleState => {
   return holder[STATE_KEY];
 };
 
+const timerScheduler: Scheduler = {
+  now: () => Date.now(),
+  schedule: (task, delay) => {
+    const timer = setTimeout(task, delay);
+    timer.unref?.();
+    return () => clearTimeout(timer);
+  }
+};
+
 export const throttledIntegrationRequest =
-  (send: Send, state: ThrottleState = globalState()) =>
+  (send: Send, state: ThrottleState = globalState(), scheduler: Scheduler = timerScheduler) =>
   async (request: IntegrationRequest): Promise<void> => {
     const key = throttleKey(request);
     const current = state.get(key);
-    const decision = receiveRequest(current?.entry, request, Date.now());
+    const decision = receiveRequest(current?.entry, request, scheduler.now());
 
     if (decision.dispatch === 'now') {
-      if (current?.timer) {
-        clearTimeout(current.timer);
-      }
+      current?.cancel?.();
       state.set(key, { entry: decision.entry });
       await send(request);
       return;
     }
 
     if (decision.dispatch === 'later') {
-      const timer = setTimeout(async () => {
+      const cancel = scheduler.schedule(async () => {
         const scheduled = state.get(key);
         if (scheduled == null) {
           return;
         }
-        const { entry, request: pending } = flushPending(scheduled.entry, Date.now());
+        const { entry, request: pending } = flushPending(scheduled.entry, scheduler.now());
         state.set(key, { entry });
         if (pending) {
           await send(pending);
         }
-      }, decision.at - Date.now());
-      timer.unref?.();
-      state.set(key, { entry: decision.entry, timer });
+      }, decision.at - scheduler.now());
+      state.set(key, { entry: decision.entry, cancel });
       return;
     }
 
-    state.set(key, { entry: decision.entry, ...(current?.timer ? { timer: current.timer } : {}) });
+    state.set(key, { entry: decision.entry, ...(current?.cancel ? { cancel: current.cancel } : {}) });
   };
