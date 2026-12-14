@@ -65,6 +65,10 @@ Les tests se relancent automatiquement à chaque modification.
 
 Lance les tests de mutation de [Stryker](https://stryker-mutator.io/) sur le code pur testé : `domain/`, `presenter/` et `src/libraries`. Le score doit rester au-dessus du seuil de `stryker.config.mjs`. Avec `MUTATION_FICHIERS` (une liste de fichiers, un par ligne), seuls ces fichiers sont mutés.
 
+### `pnpm coverage:merge`
+
+Réunit la couverture des tests unitaires, des spécifications Cucumber et des interactions des stories (leurs fichiers `coverage-final.json`) dans `coverage-total/`, sur le périmètre de `scripts/couverture/perimetre.mjs`, et échoue sous les seuils qui y sont fixés. La CI publie ce rapport et son badge avec la documentation.
+
 ### `pnpm test:cucumber`
 
 Joue avec [Cucumber](https://cucumber.io/) les spécifications exécutables des abilities, écrites en Gherkin dans les fichiers `*.ability.md`, contre des implémentations en mémoire.
