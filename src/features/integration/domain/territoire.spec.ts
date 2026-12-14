@@ -132,4 +132,26 @@ describe('territoire', () => {
 
     expect(territoireFromEpci(epci, [reunion], [reunionRegion]).path).toBe('/la-reunion/la-reunion');
   });
+
+  it('should fall back to root path when the commune departement is unknown', () => {
+    const brest = {
+      code: '29019',
+      nom: 'Brest',
+      codeDepartement: '29',
+      localisation: { latitude: 48.39, longitude: -4.49 }
+    };
+
+    expect(territoireFromCommune(brest, [], regions).path).toBe('/');
+  });
+
+  it('should fall back to root path when the EPCI has no commune', () => {
+    const epci = {
+      code: 'EPCI____0000000000000003',
+      nom: 'EPCI sans commune',
+      localisation: { latitude: 48, longitude: -3 },
+      communes: []
+    };
+
+    expect(territoireFromEpci(epci, departements, regions).path).toBe('/');
+  });
 });

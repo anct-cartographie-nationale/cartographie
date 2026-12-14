@@ -307,4 +307,50 @@ describe('horaires presenter', (): void => {
 
     expect(comment).toStrictEqual('Opening hours are available under reservation only');
   });
+
+  it('should get undefined state without opening hours', (): void => {
+    const status: OpeningState | undefined = openingState(new Date('2022-07-22T09:00:00.000Z'))(undefined);
+
+    expect(status).toBeUndefined();
+  });
+
+  it('should get closed state without next opening when always closed', (): void => {
+    const status: OpeningState | undefined = openingState(new Date('2022-07-22T09:00:00.000Z'))('off');
+
+    expect(status).toStrictEqual({
+      isOpen: false,
+      day: WeekDay.Sunday,
+      time: undefined
+    });
+  });
+
+  it('should not be open now when opening hours are not formatted properly', (): void => {
+    const isOpenResult: boolean = isOpenNow(new Date('2022-07-22T09:00:00.000Z'))('Mo-AM 09:00-12:00');
+
+    expect(isOpenResult).toBe(false);
+  });
+
+  it('should not be open on a day when opening hours are not formatted properly', (): void => {
+    const isOpenResult: boolean = isOpenOn(new Date('2023-03-07T17:02:08.686Z'))('Mo-AM 09:00-12:00', WeekDay.Monday);
+
+    expect(isOpenResult).toBe(false);
+  });
+
+  it('should not get any comment without opening hours', () => {
+    const comment: string | undefined = getComment('');
+
+    expect(comment).toBeUndefined();
+  });
+
+  it('should not get any comment when opening hours are not formatted properly', () => {
+    const comment: string | undefined = getComment('Mo-AM 09:00-12:00');
+
+    expect(comment).toBeUndefined();
+  });
+
+  it('should not get time table opening hours without osm opening hours', (): void => {
+    const timeTableOpeningHours = parseWeekOsmOpeningHours(new Date('2022-07-22T09:00:00.000Z'))(undefined);
+
+    expect(timeTableOpeningHours).toBeUndefined();
+  });
 });
