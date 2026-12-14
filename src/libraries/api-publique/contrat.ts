@@ -1,9 +1,9 @@
 import { z } from 'zod';
 import { createDocument, type ZodOpenApiOperationObject, type ZodOpenApiResponsesObject } from 'zod-openapi';
-import { listeAutour, listeLocale, listeNationale, morceauDeCarte, rechercheParNom } from '@/app/api/parametres';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api/filters/filters.schema';
 import type { MediateursRouteResponse } from '@/libraries/inclusion-numerique-api/routes/mediateurs';
 import type { LieuDetails, LieuListItem } from '@/libraries/inclusion-numerique-api/types';
+import { listeAutour, listeLocale, listeNationale, morceauDeCarte, rechercheParNom } from './parametres';
 
 const localisation = z.object({ latitude: z.number(), longitude: z.number() });
 

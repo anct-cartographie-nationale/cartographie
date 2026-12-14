@@ -1,7 +1,7 @@
 import { routeBuilder, withFetch, withSearchParams } from '@arckit/nextjs/route';
-import { listeNationale } from '@/app/api/parametres';
 import { appendCollectivites } from '@/features/collectivites-territoriales';
 import { fetchLieux } from '@/features/lieux-inclusion-numerique/abilities/list-view/query/fetch-lieux';
+import { listeNationale } from '@/libraries/api-publique';
 import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer/to-lieu-list-item';
 
 export const GET = routeBuilder()

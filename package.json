@@ -58,7 +58,7 @@
     "docs:build": "pnpm --silent docs:collect && astro build --root docs/site --config ../astro.config.mjs && cp -r docs/site/annexes docs/site/dist/annexes",
     "docs:dev": "pnpm --silent docs:collect && astro dev --root docs/site --config ../astro.config.mjs --port 4321",
     "lint:adr": "bash ./scripts/lint-adr.sh && markdownlint-cli2 \"docs/decisions/*.md\"",
-    "lint:api": "spectral lint src/app/api/openapi/openapi.json --fail-severity=hint",
+    "lint:api": "spectral lint src/libraries/api-publique/openapi.json --fail-severity=hint",
     "lint:knip": "knip",
     "lint:architecture": "pnpm --silent lint:imports && pnpm --silent lint:imports:wc && pnpm --silent lint:structure",
     "lint:structure": "alint check --no-spawn",
@@ -69,7 +69,7 @@
     "doc:architecture": "depcruise src --include-only \"^src\" --output-type dot | dot -T svg > docs/architecture.svg",
     "lint:commit": "commitlint --from origin/main",
     "lint:historique": "test -z \"$(git rev-list --merges origin/main..HEAD)\" || (echo 'La branche contient des commits de fusion : la rebaser sur main' && exit 1)",
-    "api:contrat": "vitest run src/app/api/openapi --update",
+    "api:contrat": "vitest run src/libraries/api-publique --update",
     "tsc": "next typegen && tsc --noEmit",
     "prepare": "husky"
   },

@@ -1,6 +1,6 @@
 import { routeBuilder, withFetch, withSearchParams } from '@arckit/nextjs/route';
-import { rechercheParNom } from '@/app/api/parametres';
 import { searchLieuxByName } from '@/features/lieux-inclusion-numerique/abilities/map-view/query/search-lieux-by-name.server';
+import { rechercheParNom } from '@/libraries/api-publique';
 
 export const GET = routeBuilder()
   .use(withSearchParams((raw) => rechercheParNom.parse(raw)))

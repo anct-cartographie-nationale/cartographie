@@ -1,6 +1,6 @@
 import { routeBuilder, withFetch, withSearchParams } from '@arckit/nextjs/route';
-import { rechercheParNom } from '@/app/api/parametres';
 import { searchMediateursByName } from '@/features/lieux-inclusion-numerique/abilities/mediateurs-search/query/search-mediateurs-by-name';
+import { rechercheParNom } from '@/libraries/api-publique';
 
 const SIX_HOURS = 6 * 60 * 60;
 

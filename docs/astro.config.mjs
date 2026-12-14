@@ -20,7 +20,7 @@ export default defineConfig({
         'Décisions, guides d’intégration, architecture et rapports de la Cartographie nationale des lieux d’inclusion numérique',
       customCss: ['../documentation.css'],
       plugins: [
-        starlightOpenAPI([{ base: 'api', label: 'API publique', schema: '../../src/app/api/openapi/openapi.json' }]),
+        starlightOpenAPI([{ base: 'api', label: 'API publique', schema: '../../src/libraries/api-publique/openapi.json' }]),
         starlightLinksValidator({ exclude: ({ link }) => ['/annexes/', '/api/'].some((genere) => link.includes(genere)) })
       ],
       defaultLocale: 'root',

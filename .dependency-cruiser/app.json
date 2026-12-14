@@ -14,17 +14,6 @@
     ],
     "app/(main)/(with-map)/client.layout.tsx": ["app/(main)/(with-map)/layout.tsx"],
     "app/(main)/metadata.ts": ["app/(main)/layout.tsx", "app/(main)/manifest.ts"],
-    "app/api/openapi/contrat.ts": ["app/api/openapi/route.ts"],
-    "app/api/parametres.ts": [
-      "app/api/lieux/autour/route.ts",
-      "app/api/lieux/chunk/route.ts",
-      "app/api/lieux/departement/[code]/route.ts",
-      "app/api/lieux/region/[slug]/route.ts",
-      "app/api/lieux/route.ts",
-      "app/api/lieux/search/route.ts",
-      "app/api/mediateurs/search/route.ts",
-      "app/api/openapi/contrat.ts"
-    ],
     "configuration/app": ["app/(integration)/integrer/page.tsx"],
     "configuration/telemetry": ["instrumentation-client.ts"],
     "content/legal/accessibilite.mdx": ["app/(legal)/accessibilite/page.tsx"],
@@ -52,6 +41,16 @@
       "app/(main)/(with-map)/(regions)/page.tsx",
       "app/api/stats/regions/[slug]/route.ts",
       "app/api/stats/total/route.ts"
+    ],
+    "libraries/api-publique": [
+      "app/api/lieux/autour/route.ts",
+      "app/api/lieux/chunk/route.ts",
+      "app/api/lieux/departement/[code]/route.ts",
+      "app/api/lieux/region/[slug]/route.ts",
+      "app/api/lieux/route.ts",
+      "app/api/lieux/search/route.ts",
+      "app/api/mediateurs/search/route.ts",
+      "app/api/openapi/route.ts"
     ],
     "libraries/collectivites": [
       "app/(main)/(full-page)/(regions)/[region]/[departement]/lieux/page.tsx",
@@ -85,8 +84,6 @@
       "app/api/lieux/exporter/route.ts",
       "app/api/lieux/region/[slug]/route.ts",
       "app/api/lieux/route.ts",
-      "app/api/openapi/contrat.ts",
-      "app/api/parametres.ts",
       "app/api/stats/departements/route.ts",
       "app/api/stats/regions/[slug]/route.ts",
       "app/api/stats/regions/route.ts",
@@ -138,9 +135,7 @@
       "app/(main)/layout.tsx",
       "app/layout.tsx"
     ],
-    "styles/globals.css": ["app/layout.tsx"],
-    "zod": ["app/api/openapi/contrat.ts", "app/api/parametres.ts"],
-    "zod-openapi": ["app/api/openapi/contrat.ts"]
+    "styles/globals.css": ["app/layout.tsx"]
   },
   "server-actions": {}
 }
