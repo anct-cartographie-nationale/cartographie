@@ -312,4 +312,27 @@ describe('to lieu details', () => {
 
     expect(services).toEqual({ competences: [], cultureNumerique: [], materielInformatique: [] });
   });
+
+  it('should have no label for a mediateur without any', () => {
+    const { mediateurs } = toLieuDetails({
+      id: '1',
+      nom: 'Lieu 1',
+      adresse: {
+        numero_voie: '123',
+        repetition: '',
+        nom_voie: 'Rue Principale',
+        commune: 'Paris',
+        code_postal: '75001',
+        code_insee: '75000'
+      },
+      departement: '75',
+      region: 'Île-de-France',
+      date_maj: '2025-09-15T08:23:00Z',
+      pivot: '43497452600012',
+      source: 'Coop',
+      mediateurs: [{ prenom: 'Omar', nom: 'Gharbi' }]
+    });
+
+    expect(mediateurs).toStrictEqual([{ nom: 'Omar Gharbi', labels: [] }]);
+  });
 });

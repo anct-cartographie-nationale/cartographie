@@ -4,7 +4,8 @@
     "^src/configuration/app/version[.]ts$": ["^package[.]json$"]
   },
   "racine-du-depot-admise": {
-    "^vite[.]config[.]wc[.]ts$": ["^vite-plugin-file-replacement[.]ts$"]
+    "^vite[.]config[.]wc[.]ts$": ["^vite-plugin-file-replacement[.]ts$"],
+    "^vitest[.]domaine[.]config[.]mjs$": ["^vitest[.]config[.]mjs$"]
   },
   "racine-d-une-feature-admise": {
     "features/lieux-inclusion-numerique/injection/lieux-cache.key.ts": [

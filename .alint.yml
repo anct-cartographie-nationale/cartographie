@@ -104,6 +104,7 @@ rules:
       - "!src/features/*/middlewares/*/{index,with-*}.ts"
       - "!src/features/*/middlewares/*/with-*.spec.ts"
       - "!src/features/cartographie/middlewares/page/normalize-legacy-param.ts"
+      - "!src/features/cartographie/middlewares/page/normalize-legacy-param.spec.ts"
 
   - id: fixtures
     kind: dir_only_contains
@@ -139,7 +140,6 @@ rules:
       - "src/features/**/domain/**/*.ts"
       - "!src/features/**/domain/**/*.spec.ts"
       - "!src/features/**/domain/**/{index,ports}.ts"
-      - "!src/features/contact/abilities/send-message/domain/contact-form.schema.ts"
       - "!src/features/contact/abilities/send-message/domain/send-contact-message.ts"
       - "!src/features/integration/domain/territoire-source.ts"
     require:

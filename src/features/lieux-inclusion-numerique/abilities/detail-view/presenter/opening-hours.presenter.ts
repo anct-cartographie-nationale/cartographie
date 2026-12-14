@@ -27,10 +27,8 @@ const DAY_TO_MILLISECONDS: number = 24 * HOUR_TO_MILLISECONDS;
 export const dayOfTheWeek = (date: Date, weekDay: WeekDay): Date =>
   new Date(date.getTime() + ((weekDay === 0 ? 7 : weekDay) - date.getDay()) * DAY_TO_MILLISECONDS);
 
-const timeToMilliseconds = (time: Time): number => {
-  const [hours, minutes]: number[] = time.split(':').map(Number);
-  return (hours ?? 0) * HOUR_TO_MILLISECONDS + (minutes ?? 0) * MINUTE_TO_MILLISECONDS;
-};
+const timeToMilliseconds = (time: Time): number =>
+  Number(time.slice(0, 2)) * HOUR_TO_MILLISECONDS + Number(time.slice(3, 5)) * MINUTE_TO_MILLISECONDS;
 
 const firstTimeOfTheDay = (date: Date): Date => {
   const dateWithoutTime = new Date(date);

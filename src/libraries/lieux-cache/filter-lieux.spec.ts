@@ -423,4 +423,30 @@ describe('filterLieux', () => {
       expect(result[0]?.id).toBe('1');
     });
   });
+
+  describe('autres filtres par valeurs', () => {
+    it('should keep the lieux with the requested prise en charge specifique', () => {
+      const lieux = [lieu({ id: '1', prise_en_charge_specifique: ['Surdité'] }), lieu({ id: '2' })];
+
+      expect(filterLieux(lieux, { ...emptyFilters, prise_en_charge_specifique: ['Surdité'] })).toStrictEqual([lieux[0]]);
+    });
+
+    it('should keep the lieux with the requested frais a charge', () => {
+      const lieux = [lieu({ id: '1', frais_a_charge: ['Gratuit'] }), lieu({ id: '2', frais_a_charge: ['Payant'] })];
+
+      expect(filterLieux(lieux, { ...emptyFilters, frais_a_charge: ['Gratuit'] })).toStrictEqual([lieux[0]]);
+    });
+
+    it('should keep the lieux with the requested autres formations labels', () => {
+      const lieux = [lieu({ id: '1', autres_formations_labels: ['QPV'] }), lieu({ id: '2' })];
+
+      expect(filterLieux(lieux, { ...emptyFilters, autres_formations_labels: ['QPV'] })).toStrictEqual([lieux[0]]);
+    });
+
+    it('should keep no lieu for an unknown region', () => {
+      const lieux = [lieu({ id: '1' })];
+
+      expect(filterLieux(lieux, { ...emptyFilters, territoire_type: 'regions', territoires: ['99'] })).toStrictEqual([]);
+    });
+  });
 });

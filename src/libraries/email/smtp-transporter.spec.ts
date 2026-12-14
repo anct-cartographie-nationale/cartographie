@@ -9,4 +9,14 @@ describe('smtpTransporter', () => {
 
     expect(sent.envelope).toStrictEqual({ from: 'noreply@example.fr', to: ['carto@example.fr'] });
   });
+  it('should use an implicit TLS connection on port 465', () => {
+    const transporter = smtpTransporter({ host: 'smtp.example.fr', port: 465, user: 'carto', pass: 'secret' });
+
+    expect(transporter.options).toStrictEqual({
+      host: 'smtp.example.fr',
+      port: 465,
+      secure: true,
+      auth: { user: 'carto', pass: 'secret' }
+    });
+  });
 });

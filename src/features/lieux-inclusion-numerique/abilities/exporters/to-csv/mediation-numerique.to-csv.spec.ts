@@ -11,7 +11,7 @@ import {
   Typologie
 } from '@gouvfr-anct/lieux-de-mediation-numerique';
 import { describe, expect, it } from 'vitest';
-import { mediationNumeriqueToCsv } from './mediation-numerique.to-csv';
+import { mediationNumeriqueToCsv, mediationNumeriqueToCsvLines } from './mediation-numerique.to-csv';
 
 describe('output', (): void => {
   it('should convert empty schema de la médiation numérique data to CSV with headers only', (): void => {
@@ -336,5 +336,53 @@ describe('output', (): void => {
     const csv: string = mediationNumeriqueToCsv(Array.from({ length: 30_000 }, () => lieu));
 
     expect(csv.split('\n')).toHaveLength(30_001);
+  });
+
+  it('should stream the headers line alone when there is no lieu', (): void => {
+    expect([...mediationNumeriqueToCsvLines([])]).toStrictEqual([
+      '"id","pivot","nom","commune","code_postal","code_insee","adresse","complement_adresse","latitude","longitude","typologie","telephone","courriels","site_web","horaires","presentation_resume","presentation_detail","source","itinerance","date_maj","services","publics_specifiquement_adresses","prise_en_charge_specifique","frais_a_charge","dispositif_programmes_nationaux","formations_labels","autres_formations_labels","modalites_acces","modalites_accompagnement","fiche_acces_libre","prise_rdv"\n'
+    ]);
+  });
+
+  it('should stream one line per lieu after the headers line', (): void => {
+    const lines: string[] = [
+      ...mediationNumeriqueToCsvLines([
+        {
+          id: 'structure-1',
+          pivot: '43493312300029',
+          nom: 'Anonymal',
+          commune: 'Reims',
+          code_postal: '51100',
+          adresse: '12 BIS RUE DE LECLERCQ',
+          date_maj: '2022-06-02',
+          source: 'Hubik',
+          services: Service.AideAuxDemarchesAdministratives
+        }
+      ])
+    ];
+
+    expect(lines[1]).toBe(
+      '"structure-1","43493312300029","Anonymal","Reims","51100",,"12 BIS RUE DE LECLERCQ",,,,,,,,,,,"Hubik",,"2022-06-02","Aide aux démarches administratives",,,,,,,,,,\n'
+    );
+  });
+
+  it('should separate the objects of an extra field list and leave missing values empty', (): void => {
+    const csv: string = mediationNumeriqueToCsv([
+      {
+        adresse: '51 rue de la république',
+        code_postal: '75013',
+        commune: 'Paris',
+        date_maj: '2022-11-07',
+        id: 'structure-2',
+        nom: 'Médiation république',
+        pivot: '43497452600012',
+        extraField: [{ nom: 'John Doe', labels: ['Label1', null] }, { nom: 'Jane Smith' }]
+      } as SchemaLieuMediationNumerique
+    ]);
+
+    expect(csv).toBe(
+      '"id","pivot","nom","commune","code_postal","code_insee","adresse","complement_adresse","latitude","longitude","typologie","telephone","courriels","site_web","horaires","presentation_resume","presentation_detail","source","itinerance","date_maj","services","publics_specifiquement_adresses","prise_en_charge_specifique","frais_a_charge","dispositif_programmes_nationaux","formations_labels","autres_formations_labels","modalites_acces","modalites_accompagnement","fiche_acces_libre","prise_rdv","extraField"\n' +
+        '"structure-2","43497452600012","Médiation république","Paris","75013",,"51 rue de la république",,,,,,,,,,,,,"2022-11-07",,,,,,,,,,,,"nom : John Doe, labels : Label1/ | nom : Jane Smith"'
+    );
   });
 });

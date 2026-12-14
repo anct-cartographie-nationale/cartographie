@@ -1,6 +1,6 @@
 import { fail, promise, runPromise, succeed } from 'effect/Effect';
 import { describe, expect, it } from 'vitest';
-import { debouncedSuggestions, searchAcross } from './debounced-suggestions';
+import { debouncedSuggestions, foundEverywhere, loadingSuggestions, searchAcross } from './debounced-suggestions';
 
 const echo = (input: string) => succeed({ items: [input.toUpperCase()], unavailable: [] });
 
@@ -102,5 +102,17 @@ describe('searchAcross', () => {
     const search = searchAcross([failing('lieux'), failing('adresses')]);
 
     await expect(runPromise(search('bre'))).rejects.toThrow('Recherche indisponible : lieux, adresses');
+  });
+});
+
+describe('foundEverywhere', () => {
+  it('should find the items without any unavailable source', () => {
+    expect(foundEverywhere(['Médiathèque'])).toStrictEqual({ items: ['Médiathèque'], unavailable: [] });
+  });
+});
+
+describe('loadingSuggestions', () => {
+  it('should only mark the suggestions as loading', () => {
+    expect(loadingSuggestions()).toStrictEqual({ isLoading: true });
   });
 });

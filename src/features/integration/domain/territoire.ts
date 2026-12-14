@@ -45,7 +45,7 @@ export type Epci = {
 const COMMUNE_ZOOM = 13;
 const EPCI_ZOOM = 11;
 
-const regionPath = (region: Region | undefined): string => (region ? `/${region.slug}` : '/');
+const regionPath = (region: Region): string => `/${region.slug}`;
 
 const departementPath = (departement: Departement | undefined, regions: Region[]): string => {
   if (!departement) {
