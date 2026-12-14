@@ -1,0 +1,91 @@
+---
+name: Deploy
+
+on:
+  workflow_call:
+    inputs:
+      namespace:
+        description: 'Environment to deploy: main for production'
+        type: string
+        required: true
+      ref:
+        description: 'Git reference whose infrastructure to apply'
+        type: string
+        required: true
+      image:
+        description: 'Container image to deploy'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.namespace }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      deployments: write
+    environment:
+      name: ${{ inputs.namespace }}
+      url: ${{ steps.verification.outputs.url }}
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
+      AWS_DEFAULT_REGION: fr-par
+      SCW_ACCESS_KEY: ${{ secrets.SCW_ACCESS_KEY }}
+      SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
+      TF_VAR_namespace: ${{ inputs.namespace }}
+      TF_VAR_WEB_CONTAINER_IMAGE: ${{ inputs.image }}
+      TF_VAR_SCW_PROJECT_ID: ${{ secrets.SCW_DEFAULT_PROJECT_ID }}
+      TF_VAR_TAGS: ${{ vars.TAGS }}
+      TF_VAR_INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
+      TF_VAR_CACHE_RESET_TOKEN: ${{ secrets.CACHE_RESET_TOKEN }}
+      TF_VAR_NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
+      TF_VAR_NEXT_ASSET_PREFIX: ${{ vars.NEXT_ASSET_PREFIX }}
+      TF_VAR_NEXT_PUBLIC_MATOMO_URL: ${{ vars.NEXT_PUBLIC_MATOMO_URL }}
+      TF_VAR_NEXT_PUBLIC_MATOMO_SITE_ID: ${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}
+      TF_VAR_NEXT_PUBLIC_SENTRY_DSN: ${{ vars.NEXT_PUBLIC_SENTRY_DSN }}
+      TF_VAR_NEXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - name: Infrastructure
+        uses: ./.github/actions/infrastructure
+        with:
+          namespace: ${{ inputs.namespace }}
+
+      - name: Download static files artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: static-${{ inputs.namespace }}
+          path: .next/static
+
+      - name: Upload static files
+        run: |
+          BUCKET=$(tofu -chdir=infrastructure output -raw assets_bucket)
+          aws --endpoint-url https://s3.fr-par.scw.cloud s3 sync .next/static "s3://$BUCKET/_next/static" --acl public-read --cache-control "public, max-age=31536000, immutable"
+
+      - name: Plan infrastructure
+        run: .github/scripts/infrastructure-plan.sh -lock-timeout=5m
+
+      - name: Apply infrastructure
+        run: tofu -chdir=infrastructure apply -input=false -lock-timeout=5m plan.tfplan
+
+      - name: Check that the deployed container answers
+        id: verification
+        timeout-minutes: 5
+        run: |
+          URL="https://$(tofu -chdir=infrastructure output -raw web_base_url)"
+          until curl --fail --silent --show-error --max-time 10 "$URL/api/health" > /dev/null; do sleep 10; done
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
