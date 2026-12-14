@@ -103,7 +103,15 @@ export const SearchAddress = ({ className }: { className?: string }) => {
             }
             {...getInputProps()}
           />
-          <Options {...options} {...addressOptions} />
+          <Options
+            {...options}
+            {...addressOptions}
+            notice={
+              options.payload.unavailable == null
+                ? undefined
+                : `Recherche momentanément indisponible : ${options.payload.unavailable.join(', ')}`
+            }
+          />
         </div>
       )}
     </ComboBox>

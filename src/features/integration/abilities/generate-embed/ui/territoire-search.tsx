@@ -1,11 +1,11 @@
 'use client';
 
 import { Button, Input, Loading } from '@arckit/daisyui/primitives';
-import { tryPromise } from 'effect/Effect';
+import { map, tryPromise } from 'effect/Effect';
 import { type ReactNode, useId, useMemo } from 'react';
 import { RiSearchLine } from 'react-icons/ri';
 import { ComboBox } from '@/libraries/ui/primitives/combobox';
-import { debouncedSuggestions, loadingSuggestions } from '@/libraries/ui/primitives/debounced-suggestions';
+import { debouncedSuggestions, foundEverywhere, loadingSuggestions } from '@/libraries/ui/primitives/debounced-suggestions';
 import { Options } from '@/libraries/ui/primitives/options';
 
 const INPUT_MIN_LENGTH = 2;
@@ -48,7 +48,9 @@ export const TerritoireSearch = <TItem extends Searchable>({
     () =>
       debouncedSuggestions(
         (query: string) =>
-          tryPromise({ try: () => search(query), catch: (err) => new Error(`territoire search failed: ${err}`) }),
+          tryPromise({ try: () => search(query), catch: (err) => new Error(`territoire search failed: ${err}`) }).pipe(
+            map(foundEverywhere)
+          ),
         { minLength: INPUT_MIN_LENGTH }
       ),
     [search]

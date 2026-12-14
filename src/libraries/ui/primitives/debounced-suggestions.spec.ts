@@ -1,15 +1,15 @@
-import { fail, promise, succeed } from 'effect/Effect';
+import { fail, promise, runPromise, succeed } from 'effect/Effect';
 import { describe, expect, it } from 'vitest';
-import { debouncedSuggestions } from './debounced-suggestions';
+import { debouncedSuggestions, searchAcross } from './debounced-suggestions';
 
-const echo = (input: string) => succeed([input.toUpperCase()]);
+const echo = (input: string) => succeed({ items: [input.toUpperCase()], unavailable: [] });
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const slowFor = (delays: Record<string, number>) => (input: string) =>
   promise(async () => {
     await wait(delays[input] ?? 0);
-    return [input.toUpperCase()];
+    return { items: [input.toUpperCase()], unavailable: [] };
   });
 
 describe('debouncedSuggestions', () => {
@@ -63,11 +63,44 @@ describe('debouncedSuggestions', () => {
     expect(await load('abc')).toStrictEqual({ items: [], isLoading: false, error: 'search failed' });
   });
 
+  it('should name the sources that could not be searched alongside the items found', async () => {
+    const load = debouncedSuggestions(() => succeed({ items: ['Médiathèque'], unavailable: ['adresses'] }), {
+      minLength: 1,
+      delay: 0
+    });
+
+    expect(await load('abc')).toStrictEqual({ items: ['Médiathèque'], isLoading: false, unavailable: ['adresses'] });
+  });
+
   it('should keep separate state per instance', async () => {
     const first = debouncedSuggestions(echo, { minLength: 1, delay: 0 });
     const second = debouncedSuggestions(echo, { minLength: 1, delay: 0 });
 
     expect(await first('a')).toStrictEqual({ items: ['A'], isLoading: false });
     expect(await second('b')).toStrictEqual({ items: ['B'], isLoading: false });
+  });
+});
+
+const answering = (name: string, items: string[]) => ({ name, search: () => succeed(items) });
+
+const failing = (name: string) => ({ name, search: () => fail(new Error(`${name} failed`)) });
+
+describe('searchAcross', () => {
+  it('should gather the items of every source', async () => {
+    const search = searchAcross([answering('lieux', ['Médiathèque']), answering('adresses', ['Rue de Brest'])]);
+
+    expect(await runPromise(search('bre'))).toStrictEqual({ items: ['Médiathèque', 'Rue de Brest'], unavailable: [] });
+  });
+
+  it('should keep the items of the sources that answer and name the ones that fail', async () => {
+    const search = searchAcross([answering('lieux', ['Médiathèque']), failing('adresses')]);
+
+    expect(await runPromise(search('bre'))).toStrictEqual({ items: ['Médiathèque'], unavailable: ['adresses'] });
+  });
+
+  it('should fail when every source fails', async () => {
+    const search = searchAcross([failing('lieux'), failing('adresses')]);
+
+    await expect(runPromise(search('bre'))).rejects.toThrow('Recherche indisponible : lieux, adresses');
   });
 });
