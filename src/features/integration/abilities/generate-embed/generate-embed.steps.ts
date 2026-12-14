@@ -96,8 +96,9 @@ const demande = (email: string, nom: string, sortie: string): IntegrationRequest
 
 const boiteEnMemoire = () => {
   etat.messages = [];
-  return throttledIntegrationRequest(async (message) => {
+  return throttledIntegrationRequest((message) => {
     etat.messages = [...etat.messages, message];
+    return Promise.resolve();
   }, new Map());
 };
 

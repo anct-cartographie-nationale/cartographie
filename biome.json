@@ -382,7 +382,8 @@
         "*.config.{ts,mjs,js,cjs}",
         "*.config.*.{ts,mjs}",
         ".dependency-cruiser.cjs",
-        "vite-plugin-file-replacement.ts"
+        "vite-plugin-file-replacement.ts",
+        "src/**/*.steps.ts"
       ],
       "linter": {
         "rules": {

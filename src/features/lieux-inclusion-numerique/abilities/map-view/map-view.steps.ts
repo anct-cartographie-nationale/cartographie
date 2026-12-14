@@ -48,7 +48,9 @@ const chargerLaZone = async (latitude: number, longitude: number, filtres?: Data
 };
 
 After(() => {
-  if (etat.survole) leaveLieu(etat.survole);
+  if (etat.survole) {
+    leaveLieu(etat.survole);
+  }
 });
 
 When('je charge la zone de carte qui contient la position {float}, {float}', async (latitude: number, longitude: number) => {
