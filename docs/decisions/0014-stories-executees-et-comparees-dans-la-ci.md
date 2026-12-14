@@ -73,6 +73,17 @@ ne seraient ni stables ni indépendantes d'un service tiers. Les pages
 s'affichent sans elle. Les marqueurs et les contrôles de la carte s'affichent
 sur une carte au style en mémoire, sans tuile.
 
+La carte a ses propres stories. Son style et les lieux de chaque zone lui sont
+fournis par injection : le produit fournit le style de carte facile et
+l'appel à l'API, les stories un style en mémoire, sans tuile, et des lieux en
+mémoire. Les stories y jouent le zoom, les régions et les départements, les
+groupes de lieux et le survol partagé avec la liste.
+
+L'heure figée arrête les flux qui attendent que la carte se stabilise : la
+recherche autour du centre, déclenchée quand on déplace la carte, n'est
+vérifiée que de bout en bout. La couche de fragilité numérique charge ses
+tuiles depuis l'API : elle n'a pas de story.
+
 ### Un changement d'apparence se signale sans bloquer
 
 Les captures d'une branche sont comparées à celles de la branche principale.
@@ -96,8 +107,8 @@ rejoignent le site de documentation.
   les tient ensemble.
 - Bad, because les gestes sont simulés dans la page : les parcours complets
   gardent leurs tests de bout en bout.
-- Bad, because la carte elle-même reste vérifiée par les seuls parcours de bout
-  en bout.
+- Bad, because la recherche autour du centre de la carte et la couche de
+  fragilité numérique restent vérifiées par les seuls parcours de bout en bout.
 - Bad, because le Storybook d'une branche se télécharge depuis le run.
 - Bad, because les références expirent avec la rétention des runs : après une
   longue période sans fusion, la première comparaison ne signale rien.
@@ -143,3 +154,5 @@ instables et une CI qui dépend du réseau.
 ### Historique
 
 - 2026-12-14, Marc Gavanier : rédaction initiale de l'ADR.
+- 2026-12-14, Marc Gavanier : la carte a ses propres stories, son style et ses
+  lieux injectés.

@@ -1,12 +1,13 @@
 export {
   boundingBoxCenter,
+  isInMapChunk,
   MAP_CHUNK_OPTIONS,
-  mapChunk,
   type Position2D,
   spiderifyOffsets,
   splitBondingBox
 } from './geo';
 export { addHighlightLayers, removeHighlightLayers } from './layers';
+export { publishBoundingBox, publishMap, publishZoom } from './publish-map';
 export {
   boundingBox$,
   createStyledMapStream,
@@ -19,7 +20,6 @@ export {
   load$,
   map$,
   setBoundingBox,
-  setMap,
   setUserMapMove,
   setZoom,
   startLoad,
