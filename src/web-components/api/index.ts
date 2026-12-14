@@ -1,17 +1,8 @@
 export type {
   AllStats,
+  CartographieApi,
   DepartementWithCount,
   RegionWithCount
 } from './stats';
 
-export {
-  buildExportUrl,
-  fetchAllLieux,
-  fetchAllStats,
-  fetchDepartementLieux,
-  fetchLieu,
-  fetchLieuxAutour,
-  fetchRegionLieux,
-  fetchRegionTotalLieux,
-  fetchTotalLieux
-} from './stats';
+export { apiHttp, buildExportUrl } from './stats';

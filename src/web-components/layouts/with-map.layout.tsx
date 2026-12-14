@@ -5,13 +5,14 @@ import { useQuery } from '@tanstack/react-query';
 import { Outlet, useSearch } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { MapProvider } from 'react-map-gl/maplibre';
-import { Cartographie } from '@/features/cartographie';
 import { LieuxOnMap } from '@/features/lieux-inclusion-numerique';
 import { type Departement, departements, type Region, regions } from '@/libraries/collectivites';
 import { withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
+import { inject } from '@/libraries/injection';
 import { cn } from '@/libraries/utils';
 import { useFilteredSearchParams } from '@/shared/hooks';
-import { type AllStats, type DepartementWithCount, fetchAllStats, type RegionWithCount } from '../api';
+import type { AllStats, DepartementWithCount, RegionWithCount } from '../api';
+import { CARTE, CARTOGRAPHIE_API } from '../injection';
 
 const defaultRegions: RegionWithCount[] = (regions as Region[]).map((region) => ({
   ...region,
@@ -24,6 +25,8 @@ const defaultDepartements: DepartementWithCount[] = (departements as Departement
 }));
 
 export const WithMapLayout = () => {
+  const api = inject(CARTOGRAPHIE_API);
+  const Carte = inject(CARTE);
   const [showMap, setShowMap] = useState(false);
   const search = useSearch({ strict: false }) as Record<string, string>;
   const baseSearchParams = useMemo(() => withoutAutourParams(new URLSearchParams(search)), [search]);
@@ -33,7 +36,7 @@ export const WithMapLayout = () => {
 
   const { data: { regions: regionsWithCount, departements: departementsWithCount } = defaultStats } = useQuery({
     queryKey: ['stats', searchParams.toString()],
-    queryFn: () => fetchAllStats(searchParams)
+    queryFn: () => api.fetchAllStats(searchParams)
   });
 
   return (
@@ -47,7 +50,7 @@ export const WithMapLayout = () => {
             )}
           >
             <div className='lg:w-165 w-full h-full px-12 pt-8 pb-14 overflow-auto'>{<Outlet />}</div>
-            <Cartographie regions={regionsWithCount} departements={departementsWithCount} lieuxSlot={<LieuxOnMap />} />
+            <Carte regions={regionsWithCount} departements={departementsWithCount} lieuxSlot={<LieuxOnMap />} />
           </div>
         </MapProvider>
       </div>

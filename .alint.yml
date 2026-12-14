@@ -207,6 +207,7 @@ rules:
       - "!src/shared/injection/keys/*.key.ts"
       - "!src/libraries/**/*.key.ts"
       - "!src/configuration/**/*.key.ts"
+      - "!src/web-components/injection/*.key.ts"
       - "!src/app/_actions/*/*.action.ts"
       - "!src/features/**/implementations/*.email.tsx"
       - "!src/shared/injection/providers/*.provider.tsx"
@@ -474,10 +475,10 @@ rules:
   - id: web-component
     kind: dir_absent
     level: error
-    message: "web-components/ ne contient que api, breadcrumb, components, demo, layouts et pages"
+    message: "web-components/ ne contient que api, breadcrumb, components, demo, injection, layouts et pages"
     paths:
       - "src/web-components/**"
-      - "!src/web-components/{api,breadcrumb,components,demo,layouts,pages}"
+      - "!src/web-components/{api,breadcrumb,components,demo,injection,layouts,pages}"
 
   - id: pages-du-web-component
     kind: dir_only_contains

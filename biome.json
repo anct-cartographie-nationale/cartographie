@@ -388,6 +388,7 @@
         ".dependency-cruiser.cjs",
         "vite-plugin-file-replacement.ts",
         "src/**/*.steps.ts",
+        "src/web-components/api/stats.spec.ts",
         ".storybook/**"
       ],
       "linter": {

@@ -1,25 +1,13 @@
 import '@/styles/globals.css';
 import r2wc from '@r2wc/react-to-web-component';
+import { Cartographie } from '@/features/cartographie';
+import { provide } from '@/libraries/injection';
+import { apiHttp } from './api';
 import { App } from './app';
+import { ATTRIBUTS } from './configuration';
+import { CARTE, CARTOGRAPHIE_API } from './injection';
 
-customElements.define(
-  'cartographie-inclusion-numerique',
-  r2wc(App, {
-    props: {
-      apiUrl: 'string',
-      siteUrl: 'string',
-      logoUrl: 'string',
-      appName: 'string',
-      helpUrl: 'string',
-      helpLabel: 'string',
-      latitude: 'number',
-      longitude: 'number',
-      zoom: 'number',
-      territoireType: 'string',
-      territoires: 'string',
-      routeInitiale: 'string',
-      matomoUrl: 'string',
-      matomoSiteId: 'string'
-    }
-  })
-);
+provide(CARTOGRAPHIE_API, apiHttp);
+provide(CARTE, Cartographie);
+
+customElements.define('cartographie-inclusion-numerique', r2wc(App, { props: ATTRIBUTS }));

@@ -15,7 +15,7 @@ export const buildExportUrl = (path: string, searchParams?: URLSearchParams) => 
 
 export type AllStats = { regions: RegionWithCount[]; departements: DepartementWithCount[] };
 
-export const fetchAllStats = async (searchParams?: URLSearchParams): Promise<AllStats> => {
+const fetchAllStats = async (searchParams?: URLSearchParams): Promise<AllStats> => {
   const response = await fetch(buildUrl('/stats', searchParams));
   if (!response.ok) {
     throw new Error('Failed to fetch stats');
@@ -23,7 +23,7 @@ export const fetchAllStats = async (searchParams?: URLSearchParams): Promise<All
   return response.json();
 };
 
-export const fetchTotalLieux = async (searchParams?: URLSearchParams): Promise<number> => {
+const fetchTotalLieux = async (searchParams?: URLSearchParams): Promise<number> => {
   const response = await fetch(buildUrl('/stats/total', searchParams));
   if (!response.ok) {
     throw new Error('Failed to fetch total lieux');
@@ -32,7 +32,7 @@ export const fetchTotalLieux = async (searchParams?: URLSearchParams): Promise<n
   return data.totalLieux;
 };
 
-export const fetchRegionTotalLieux = async (slug: string, searchParams?: URLSearchParams): Promise<number> => {
+const fetchRegionTotalLieux = async (slug: string, searchParams?: URLSearchParams): Promise<number> => {
   const response = await fetch(buildUrl(`/stats/regions/${slug}`, searchParams));
   if (!response.ok) {
     throw new Error('Failed to fetch region total lieux');
@@ -41,12 +41,12 @@ export const fetchRegionTotalLieux = async (slug: string, searchParams?: URLSear
   return data.totalLieux;
 };
 
-export type DepartementLieuxResponse = {
+type DepartementLieuxResponse = {
   lieux: LieuListItem[];
   totalLieux: number;
 };
 
-export const fetchDepartementLieux = async (
+const fetchDepartementLieux = async (
   code: string,
   page = 1,
   limit = 10,
@@ -63,11 +63,7 @@ export const fetchDepartementLieux = async (
   return response.json();
 };
 
-export const fetchLieuxAutour = async (
-  page = 1,
-  limit = 10,
-  searchParams?: URLSearchParams
-): Promise<DepartementLieuxResponse> => {
+const fetchLieuxAutour = async (page = 1, limit = 10, searchParams?: URLSearchParams): Promise<DepartementLieuxResponse> => {
   const params = new URLSearchParams(searchParams);
   params.set('page', String(page));
   params.set('limit', String(limit));
@@ -79,12 +75,12 @@ export const fetchLieuxAutour = async (
   return response.json();
 };
 
-export type LieuxResponse = {
+type LieuxResponse = {
   lieux: LieuListItem[];
   totalLieux: number;
 };
 
-export const fetchAllLieux = async (page = 1, limit = 24, searchParams?: URLSearchParams): Promise<LieuxResponse> => {
+const fetchAllLieux = async (page = 1, limit = 24, searchParams?: URLSearchParams): Promise<LieuxResponse> => {
   const params = new URLSearchParams(searchParams);
   params.set('page', String(page));
   params.set('limit', String(limit));
@@ -96,12 +92,7 @@ export const fetchAllLieux = async (page = 1, limit = 24, searchParams?: URLSear
   return response.json();
 };
 
-export const fetchRegionLieux = async (
-  slug: string,
-  page = 1,
-  limit = 24,
-  searchParams?: URLSearchParams
-): Promise<LieuxResponse> => {
+const fetchRegionLieux = async (slug: string, page = 1, limit = 24, searchParams?: URLSearchParams): Promise<LieuxResponse> => {
   const params = new URLSearchParams(searchParams);
   params.set('page', String(page));
   params.set('limit', String(limit));
@@ -113,7 +104,7 @@ export const fetchRegionLieux = async (
   return response.json();
 };
 
-export const fetchLieu = async (id: string): Promise<LieuDetails | null> => {
+const fetchLieu = async (id: string): Promise<LieuDetails | null> => {
   const response = await fetch(buildUrl(`/lieux/${encodeURIComponent(id)}`));
   if (response.status === 404) {
     return null;
@@ -124,7 +115,7 @@ export const fetchLieu = async (id: string): Promise<LieuDetails | null> => {
   return response.json();
 };
 
-export const fetchSources = async (): Promise<string[]> => {
+const fetchSources = async (): Promise<string[]> => {
   const response = await fetch(buildUrl('/sources'));
   if (!response.ok) {
     throw new Error('Failed to fetch sources');
@@ -132,3 +123,17 @@ export const fetchSources = async (): Promise<string[]> => {
   const data: { sources?: string[] } = await response.json();
   return data.sources ?? [];
 };
+
+export const apiHttp = {
+  fetchAllStats,
+  fetchTotalLieux,
+  fetchRegionTotalLieux,
+  fetchDepartementLieux,
+  fetchLieuxAutour,
+  fetchAllLieux,
+  fetchRegionLieux,
+  fetchLieu,
+  fetchSources
+};
+
+export type CartographieApi = typeof apiHttp;

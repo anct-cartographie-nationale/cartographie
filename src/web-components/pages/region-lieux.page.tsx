@@ -4,14 +4,17 @@ import { useParams, useSearch } from '@tanstack/react-router';
 import { type FC, useMemo } from 'react';
 import { LieuxPage } from '@/features/lieux-inclusion-numerique';
 import { type Region, regionMatchingSlug, regions } from '@/libraries/collectivites';
+import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { useFilteredSearchParams } from '@/shared/hooks';
-import { buildExportUrl, fetchRegionLieux } from '../api';
+import { buildExportUrl } from '../api';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
+import { CARTOGRAPHIE_API } from '../injection';
 
 const PAGE_SIZE = 24;
 
 export const Page: FC = () => {
+  const api = inject(CARTOGRAPHIE_API);
   const { region: regionSlug } = useParams({ from: '/$region/lieux' });
   const search = useSearch({ from: '/$region/lieux' });
   const baseSearchParams = useMemo(() => new URLSearchParams(search), [search]);
@@ -22,7 +25,7 @@ export const Page: FC = () => {
 
   const { data } = useQuery({
     queryKey: ['lieux', 'region', regionSlug, currentPage, searchParams.toString()],
-    queryFn: region ? () => fetchRegionLieux(region.slug, currentPage, PAGE_SIZE, searchParams) : skipToken
+    queryFn: region ? () => api.fetchRegionLieux(region.slug, currentPage, PAGE_SIZE, searchParams) : skipToken
   });
 
   const breadcrumbsItems = useBreadcrumbItems([

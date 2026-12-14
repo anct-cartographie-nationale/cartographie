@@ -10,73 +10,28 @@ import { ContactAction, EditLieuAction } from '@/features/contact';
 import { fetchLieuxForChunk, lieuxCache } from '@/features/lieux-inclusion-numerique';
 import { LIEUX_CACHE, LIEUX_FOR_CHUNK } from '@/features/lieux-inclusion-numerique/injection';
 import { provide } from '@/libraries/injection';
-
 import { invalidateMapLocationIfChanged, THEME_COLORS } from '@/libraries/map';
 import { API_BASE_URL } from '@/shared/injection/keys/api-base-url.key';
 import { CONTACT_ACTION } from '@/shared/injection/keys/contact-action.key';
 import { EDIT_LIEU_ACTION } from '@/shared/injection/keys/edit-lieu-action.key';
 import { ERROR_REPORTER } from '@/shared/injection/keys/error-reporter.key';
 import { SITE_URL } from '@/shared/injection/keys/site-url.key';
-import { TERRITOIRE_FILTER, type TerritoireType } from '@/shared/injection/keys/territoire-filter.key';
+import { TERRITOIRE_FILTER } from '@/shared/injection/keys/territoire-filter.key';
 import { getThemeColors } from '@/shared/ui';
+import { type Attributs, configurationDepuisAttributs } from './configuration';
 import { createAppRouter } from './router';
 
-const DEFAULT_SITE_URL = 'https://cartographie.societenumerique.gouv.fr';
+export const App: FC<Attributs> = (attributs) => {
+  const configuration = configurationDepuisAttributs(attributs);
 
-type AppProps = {
-  apiUrl?: string;
-  siteUrl?: string;
-  logoUrl?: string;
-  appName?: string;
-  helpUrl?: string;
-  helpLabel?: string;
-  latitude?: number;
-  longitude?: number;
-  zoom?: number;
-  territoireType?: string;
-  territoires?: string;
-  routeInitiale?: string;
-  matomoUrl?: string;
-  matomoSiteId?: string;
-};
-
-export const App: FC<AppProps> = ({
-  apiUrl = '',
-  siteUrl,
-  logoUrl,
-  appName,
-  helpUrl,
-  helpLabel,
-  latitude,
-  longitude,
-  zoom,
-  territoireType,
-  territoires,
-  routeInitiale,
-  matomoUrl,
-  matomoSiteId
-}) => {
-  provide(API_BASE_URL, apiUrl);
+  provide(API_BASE_URL, configuration.apiUrl);
   provide(ERROR_REPORTER, createNoopReporter());
-  provide(SITE_URL, siteUrl);
-  provide(NAVBAR_CONFIG, {
-    logoUrl,
-    appName,
-    helpUrl,
-    helpLabel,
-    homeUrl: routeInitiale,
-    integrationUrl: `${siteUrl ?? DEFAULT_SITE_URL}/integrer`
-  });
-  provide(MAP_CONFIG, { latitude, longitude, zoom });
-  invalidateMapLocationIfChanged({ latitude, longitude, zoom });
-  provide(TERRITOIRE_FILTER, {
-    type: territoireType as TerritoireType | undefined,
-    codes: territoires
-      ?.split(',')
-      .map((s) => s.trim())
-      .filter(Boolean)
-  });
-  provide(EVENT_TRACKER_CONFIG, { url: matomoUrl, siteId: matomoSiteId });
+  provide(SITE_URL, configuration.siteUrl);
+  provide(NAVBAR_CONFIG, configuration.navbar);
+  provide(MAP_CONFIG, configuration.carte);
+  invalidateMapLocationIfChanged(configuration.carte);
+  provide(TERRITOIRE_FILTER, configuration.territoires);
+  provide(EVENT_TRACKER_CONFIG, configuration.suiviDAudience);
   provide(THEME_COLORS, getThemeColors);
   provide(MAP_STYLE, carteFacileMapStyle);
   provide(LIEUX_CACHE, lieuxCache);
@@ -85,7 +40,7 @@ export const App: FC<AppProps> = ({
   provide(CONTACT_ACTION, ContactAction);
   provide(EDIT_LIEU_ACTION, EditLieuAction);
 
-  const router = useMemo(() => createAppRouter(routeInitiale), [routeInitiale]);
+  const router = useMemo(() => createAppRouter(configuration.routeInitiale), [configuration.routeInitiale]);
 
   return (
     <>

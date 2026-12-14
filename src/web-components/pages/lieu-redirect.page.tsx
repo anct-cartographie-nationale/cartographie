@@ -1,10 +1,12 @@
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { Navigate, useParams, useSearch } from '@tanstack/react-router';
 import type { FC } from 'react';
+import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
-import { fetchLieu } from '../api';
+import { CARTOGRAPHIE_API } from '../injection';
 
 export const Page: FC = () => {
+  const api = inject(CARTOGRAPHIE_API);
   const { id } = useParams({ from: '/lieux/$id' });
   const search: Record<string, string> = useSearch({ from: '/lieux/$id' });
 
@@ -16,7 +18,7 @@ export const Page: FC = () => {
     error
   } = useQuery({
     queryKey: ['lieu', id],
-    queryFn: id ? () => fetchLieu(id) : skipToken
+    queryFn: id ? () => api.fetchLieu(id) : skipToken
   });
 
   if (isLoading) {

@@ -14,10 +14,11 @@ import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { useFilteredSearchParams } from '@/shared/hooks';
 import { TERRITOIRE_FILTER } from '@/shared/injection/keys/territoire-filter.key';
-import { fetchRegionTotalLieux } from '../api';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
+import { CARTOGRAPHIE_API } from '../injection';
 
 export const Page: FC = () => {
+  const api = inject(CARTOGRAPHIE_API);
   const { region: regionSlug } = useParams({ from: '/with-map/$region' });
   const search = useSearch({ strict: false }) as Record<string, string>;
   const baseSearchParams = useMemo(() => new URLSearchParams(search), [search]);
@@ -28,7 +29,7 @@ export const Page: FC = () => {
 
   const { data: totalLieux = 0 } = useQuery({
     queryKey: ['stats', 'region', regionSlug, searchParams.toString()],
-    queryFn: () => fetchRegionTotalLieux(regionSlug, searchParams),
+    queryFn: () => api.fetchRegionTotalLieux(regionSlug, searchParams),
     enabled: region !== undefined
   });
 
