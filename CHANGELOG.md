@@ -1,3 +1,10 @@
+## [6.38.1](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.0...v6.38.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* lire les horaires d'un lieu a l'heure de son fuseau horaire ([#305](https://github.com/anct-cartographie-nationale/cartographie/issues/305)) ([fc8be82](https://github.com/anct-cartographie-nationale/cartographie/commit/fc8be8268b6c873a433a6175d465586995707913))
+
 # [6.38.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.37.0...v6.38.0) (2026-12-14)
 
 
