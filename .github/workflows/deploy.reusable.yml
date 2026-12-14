@@ -86,6 +86,6 @@ jobs:
         id: verification
         timeout-minutes: 5
         run: |
-          URL="https://$(tofu -chdir=infrastructure output -raw web_base_url)"
+          URL=$(tofu -chdir=infrastructure output -raw web_base_url)
           until curl --fail --silent --show-error --max-time 10 "$URL/api/health" > /dev/null; do sleep 10; done
           echo "url=$URL" >> "$GITHUB_OUTPUT"
