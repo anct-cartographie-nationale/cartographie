@@ -58,6 +58,16 @@ resource "scaleway_container" "web" {
     concurrent_requests_threshold = 10
   }
 
+  startup_probe {
+    failure_threshold = 24
+    interval          = "5s"
+    timeout           = "2s"
+
+    http {
+      path = "/api/health"
+    }
+  }
+
   liveness_probe {
     failure_threshold = 3
     interval          = "10s"
