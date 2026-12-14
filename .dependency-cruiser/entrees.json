@@ -35,6 +35,7 @@
     "primitives/internal-link.tsx",
     "primitives/link.tsx",
     "primitives/options.tsx",
+    "primitives/popover.tsx",
     "primitives/skeleton.tsx",
     "primitives/tooltip.tsx"
   ],

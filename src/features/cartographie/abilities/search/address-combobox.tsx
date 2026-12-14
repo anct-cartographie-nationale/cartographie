@@ -1,16 +1,10 @@
 import type { ReactNode } from 'react';
 import type { Address } from '@/libraries/geoplateforme';
-import { fetchAddressSuggestions } from '@/libraries/geoplateforme';
-import { fetchLieuxSuggestions, fetchMediateursSuggestions } from '@/libraries/inclusion-numerique-api/search';
+import { inject } from '@/libraries/injection';
 import { debouncedSuggestions, loadingSuggestions, searchAcross } from '@/libraries/ui/primitives/debounced-suggestions';
+import { SEARCH_SOURCES } from './injection/search-sources.key';
 
-const loadSuggestions = debouncedSuggestions(
-  searchAcross<Address>([
-    { name: 'médiateurs', search: fetchMediateursSuggestions },
-    { name: 'lieux', search: fetchLieuxSuggestions },
-    { name: 'adresses', search: fetchAddressSuggestions }
-  ])
-);
+const loadSuggestions = debouncedSuggestions((input: string) => searchAcross(inject(SEARCH_SOURCES))(input));
 
 const itemToString = (item: Address | null): string => (item == null ? '' : (item.name ?? item.label));
 

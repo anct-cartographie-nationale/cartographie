@@ -1,10 +1,11 @@
 'use client';
 
 import { IndicatorBadge } from '@arckit/daisyui/primitives';
-import { Popover, Trigger } from '@arckit/daisyui/primitives-client';
+import { Trigger } from '@arckit/daisyui/primitives-client';
 import { useAppForm } from '@arckit/form';
 import { endLoad, startLoad } from '@/libraries/map';
 import { useQueryState, useRouter } from '@/libraries/nextjs/shim';
+import { Popover } from '@/libraries/ui/primitives/popover';
 import { arraysEqual } from '@/libraries/utils/array';
 import { noEmptyString } from '@/libraries/utils/string';
 import { useTransitionWithCallback } from '@/libraries/utils/use-transition-with-callback';
@@ -50,6 +51,7 @@ export const TerritoiresPrioritairesFilters = () => {
       scale='badge-xs'
     >
       <Popover
+        label='Filtrer par territoires prioritaires'
         trigger={<Trigger>Territoires prioritaires</Trigger>}
         className='border-base-200 rounded'
         contentClassName='w-110 ring ring-base-100 mt-2'

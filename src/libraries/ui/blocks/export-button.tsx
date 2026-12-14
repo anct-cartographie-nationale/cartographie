@@ -5,6 +5,7 @@ import { useState } from 'react';
 
 type ExportButtonProps = {
   href: string;
+  loadingLabel?: string;
   onExportStart?: () => void;
   onExportComplete?: () => void;
   onExportError?: (response: Response) => void;
@@ -50,7 +51,14 @@ const triggerDownload = async (res: Response) => {
   window.URL.revokeObjectURL(url);
 };
 
-export const ExportButton = ({ href, onExportStart, onExportComplete, onExportError, ...props }: ExportButtonProps) => {
+export const ExportButton = ({
+  href,
+  loadingLabel = 'Export en cours',
+  onExportStart,
+  onExportComplete,
+  onExportError,
+  ...props
+}: ExportButtonProps) => {
   const [isLoading, setLoading] = useState(false);
 
   const handleExport = async () => {
@@ -72,5 +80,13 @@ export const ExportButton = ({ href, onExportStart, onExportComplete, onExportEr
     }
   };
 
-  return <LoadingButton onClick={handleExport} isLoading={isLoading} {...props} />;
+  return (
+    <LoadingButton
+      onClick={handleExport}
+      isLoading={isLoading}
+      aria-busy={isLoading}
+      aria-label={isLoading ? loadingLabel : undefined}
+      {...props}
+    />
+  );
 };

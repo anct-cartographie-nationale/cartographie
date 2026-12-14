@@ -364,7 +364,10 @@
         "docs/astro.config.mjs",
         "*.config.{ts,mjs,js,cjs}",
         "*.config.*.{ts,mjs}",
-        ".commitlintrc.mjs"
+        ".commitlintrc.mjs",
+        "**/*.stories.tsx",
+        ".storybook/main.js",
+        ".storybook/preview.tsx"
       ],
       "linter": {
         "rules": {
@@ -383,7 +386,8 @@
         "*.config.*.{ts,mjs}",
         ".dependency-cruiser.cjs",
         "vite-plugin-file-replacement.ts",
-        "src/**/*.steps.ts"
+        "src/**/*.steps.ts",
+        ".storybook/**"
       ],
       "linter": {
         "rules": {

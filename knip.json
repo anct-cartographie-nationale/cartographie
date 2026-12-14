@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "entry": ["src/**/*.wc.{ts,tsx,css}!", "scripts/update-doc-version.js"],
+      "entry": ["src/**/*.wc.{ts,tsx,css}!", "scripts/update-doc-version.js", ".storybook/captures.setup.ts"],
       "project": ["src/**/*.{ts,tsx,css,mdx}!", "scripts/**/*.{js,mjs}", "infrastructure/nginx/**/*.ts"],
       "ignoreBinaries": ["dot"],
       "ignoreDependencies": ["@semantic-release/github"],

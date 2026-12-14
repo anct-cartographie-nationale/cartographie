@@ -65,7 +65,7 @@ export const Options = <T,>({
           )}
       </ul>
       {isOpen && items.length === 0 && children && <li className='fr-menu-options__item'>{children}</li>}
-      {isOpen && notice != null && <p className='px-3 py-2 text-xs text-base-content/70'>{notice}</p>}
+      {isOpen && notice != null && <p className='px-3 py-2 text-xs text-base-content/80'>{notice}</p>}
     </div>
   );
 };

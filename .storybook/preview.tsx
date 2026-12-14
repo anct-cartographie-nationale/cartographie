@@ -1,0 +1,63 @@
+import 'maplibre-gl/dist/maplibre-gl.css';
+import '@/styles/globals.css';
+import { Toaster } from '@arckit/daisyui/blocks-client';
+import { createNoopReporter } from '@arckit/telemetry/error-reporter';
+import type { Preview } from '@storybook/nextjs-vite';
+import { NuqsTestingAdapter } from 'nuqs/adapters/testing';
+import { type ReactNode, useMemo } from 'react';
+import { toast } from 'react-hot-toast';
+import { configure } from 'storybook/test';
+import { provide } from '@/libraries/injection';
+import { THEME_COLORS } from '@/libraries/map';
+import { Dernier, temoin } from '@/libraries/temoin';
+import { ERROR_REPORTER } from '@/shared/injection/keys/error-reporter.key';
+import { TERRITOIRE_FILTER } from '@/shared/injection/keys/territoire-filter.key';
+import { getThemeColors } from '@/shared/ui';
+
+configure({ asyncUtilTimeout: 5000 });
+
+provide(ERROR_REPORTER, createNoopReporter());
+provide(TERRITOIRE_FILTER, {});
+provide(THEME_COLORS, getThemeColors);
+
+const AdressesTemoin = ({ recherche, children }: { recherche: string; children: ReactNode }) => {
+  const adresses = useMemo(() => temoin<string>(recherche), [recherche]);
+
+  return (
+    <NuqsTestingAdapter hasMemory searchParams={recherche} onUrlUpdate={({ queryString }) => adresses.recevoir(queryString)}>
+      {children}
+      <Dernier de={adresses} libelle='Adresse de la page' />
+    </NuqsTestingAdapter>
+  );
+};
+
+const preview: Preview = {
+  beforeEach: () => {
+    toast.remove();
+  },
+  decorators: [
+    (Story, { parameters }) => {
+      const page = (
+        <div data-theme='light' className='min-h-dvh bg-base-100 text-base-content'>
+          <Toaster directionY='toast-top' directionX='toast-center' />
+          <Story />
+        </div>
+      );
+
+      return parameters['adresses'] === undefined ? (
+        <NuqsTestingAdapter hasMemory autoResetQueueOnUpdate={false}>
+          {page}
+        </NuqsTestingAdapter>
+      ) : (
+        <AdressesTemoin recherche={parameters['adresses']}>{page}</AdressesTemoin>
+      );
+    }
+  ],
+  parameters: {
+    layout: 'fullscreen',
+    a11y: { test: 'error' },
+    nextjs: { appDirectory: true }
+  }
+};
+
+export default preview;
