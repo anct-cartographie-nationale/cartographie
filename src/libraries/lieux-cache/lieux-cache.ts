@@ -109,9 +109,25 @@ export const getAllLieux = async (): Promise<LieuxRouteResponse> => (await getSt
 export const getSources = async (): Promise<string[]> =>
   [...new Set((await getAllLieux()).map((lieu) => lieu.source).filter(Boolean))].sort((a, b) => collator.compare(a, b));
 
-export const getLieuById = async (id: string): Promise<Lieu | undefined> => (await getStore()).byId.get(id);
+const getLieuById = async (id: string): Promise<Lieu | undefined> => (await getStore()).byId.get(id);
 
-export const getOpeningHoursCache = async (): Promise<OpeningHoursCache> => (await getStore()).openingHours;
+const getOpeningHoursCache = async (): Promise<OpeningHoursCache> => (await getStore()).openingHours;
+
+export type LieuxSource = {
+  getAllLieux: () => Promise<LieuxRouteResponse>;
+  getLieuById: (id: string) => Promise<Lieu | undefined>;
+  getOpeningHoursCache: () => Promise<OpeningHoursCache>;
+};
+
+export const lieuxCacheSource: LieuxSource = { getAllLieux, getLieuById, getOpeningHoursCache };
+
+const sourceOf = (store: LieuxStore): LieuxSource => ({
+  getAllLieux: async () => store.all,
+  getLieuById: async (id) => store.byId.get(id),
+  getOpeningHoursCache: async () => store.openingHours
+});
+
+export const inMemoryLieuxSource = (data: LieuxRouteResponse): LieuxSource => sourceOf(buildStore(data));
 
 export type CacheStatus = {
   instanceId: string;

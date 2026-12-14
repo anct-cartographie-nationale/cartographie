@@ -7,10 +7,10 @@ export default mergeConfig(
     test: {
       coverage: {
         thresholds: {
-          lines: 63,
+          lines: 62,
           branches: 69,
-          functions: 68,
-          statements: 64,
+          functions: 66,
+          statements: 63,
           'src/features/**/domain/**': {
             100: true,
             perFile: true

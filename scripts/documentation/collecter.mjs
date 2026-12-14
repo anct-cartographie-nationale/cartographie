@@ -56,7 +56,7 @@ const pageDesSpecifications = () => ({
   contenu: page({
     titre: 'Spécifications exécutables',
     corps: [
-      'Chaque ability est décrite par un scénario Gherkin, joué par les tests : ces spécifications font foi.',
+      'Chaque ability est décrite en Gherkin ; ses scénarios sont joués par Cucumber : ces spécifications font foi.',
       '',
       ...liste(specifications.map(({ slug }) => ({ slug, titre: slug.replace('specifications/', '') }))),
       ''
@@ -192,10 +192,11 @@ const pageDAccueil = () => ({
     'description: "Documentation générée du dépôt"',
     'template: splash',
     'hero:',
-    '  tagline: "Guides d’intégration, décisions, architecture et rapports, générés à chaque fusion sur main."',
+    '  tagline: "Guides d’intégration, décisions, spécifications exécutables, architecture et rapports, générés à chaque fusion sur main."',
     '  actions:',
     ...action('Intégrer la carte', 'guides/integration-url', 'icon: right-arrow'),
     ...action('Décisions', 'decisions', 'variant: minimal'),
+    ...(specifications.length > 0 ? action('Spécifications', 'specifications', 'variant: minimal') : []),
     ...action('Architecture', 'architecture', 'variant: minimal'),
     ...action('Rapports', 'rapports', 'variant: minimal'),
     '---',

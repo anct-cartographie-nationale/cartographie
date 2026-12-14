@@ -26,7 +26,9 @@ const ENTREES_ADMISES = donnees('entrees');
 
 const CONFINEMENT = donnees('confinement');
 
-const FICHIER_DE_TEST = '[.](?:spec|e2e)[.]tsx?$';
+const FICHIER_DE_TEST = '[.](?:spec|e2e|steps)[.]tsx?$';
+
+const SUPPORT_DE_SPECIFICATION = '[.]cucumber[.]ts$';
 
 const MODULES_NODE_DEPRECIES = [
   '^v8/tools/codemap$',
@@ -81,7 +83,7 @@ const parModule = (table) =>
     ).map(([module, lignes]) => [module, lignes.map(({ cibleAdmise }) => cibleAdmise)])
   );
 
-const OUTILS_DE_TEST = ['vitest'].map(cible);
+const OUTILS_DE_TEST = ['vitest', '@cucumber/cucumber', '@arckit/cucumber', 'node:assert'].map(cible);
 
 const exceptions = (nom, table, regle) =>
   Object.entries(table).map(([de, admis]) => ({
@@ -146,7 +148,7 @@ const GLOBAL = [
     name: 'pas-de-dev-dependency-en-production',
     severity: 'error',
     comment: "Le code de production n'importe aucune devDependency : elle n'est pas installée en production",
-    from: { path: '^src/', pathNot: [FICHIER_DE_TEST, ...cles(DEV_DEPENDENCIES_ADMISES)] },
+    from: { path: '^src/', pathNot: [FICHIER_DE_TEST, SUPPORT_DE_SPECIFICATION, ...cles(DEV_DEPENDENCIES_ADMISES)] },
     to: { dependencyTypes: ['npm-dev'] }
   },
   ...exceptions('pas-de-dev-dependency-en-production', DEV_DEPENDENCIES_ADMISES, (de, admis) => ({
@@ -159,6 +161,13 @@ const GLOBAL = [
     comment: "Aucun fichier n'importe un test",
     from: {},
     to: { path: FICHIER_DE_TEST }
+  },
+  {
+    name: 'support-de-specification-reserve-aux-steps',
+    severity: 'error',
+    comment: "Le support partagé d'une spécification n'est importé que par les steps",
+    from: { pathNot: '[.]steps[.]ts$' },
+    to: { path: SUPPORT_DE_SPECIFICATION }
   },
   {
     name: 'test-de-bout-en-bout-isole',
@@ -362,6 +371,7 @@ const admisDans = ({ feature, ability, couche }, supplementaires) => [
     (racine) => `${racine}(?:${VOISINES[couche].join('|')})/`
   ),
   ...(couche === 'racine' ? [racineDe({ feature, ability })] : []),
+  ...(couche === 'racine' && ability ? [`${racineDe({ feature })}[^/]+${SUPPORT_DE_SPECIFICATION}`] : []),
   ...[...SOCLES_DES_COUCHES[couche], ...supplementaires].map(cible),
   ...OUTILS_DE_TEST
 ];
@@ -421,7 +431,7 @@ const COUCHES_REGLES = [
     comment: "La racine d'une feature ne contient que son entrée, ses abilities, son domaine, ses clés et ses middlewares",
     from: {
       path: '^src/features/([^/]+)/',
-      pathNot: `^src/features/[^/]+/(?:abilities|index[.]ts$|${COUCHES_PAR_NIVEAU.feature.join('|')})`
+      pathNot: `^src/features/[^/]+/(?:abilities|index[.]ts$|[^/]+${SUPPORT_DE_SPECIFICATION}|${COUCHES_PAR_NIVEAU.feature.join('|')})`
     },
     to: {}
   },

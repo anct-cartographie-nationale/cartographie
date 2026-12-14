@@ -1,1 +1,1 @@
-export { fetchAllLieux } from './fetch-all-lieux';
+export { fetchAllLieux, fetchAllLieuxFrom } from './fetch-all-lieux';

@@ -83,6 +83,7 @@
     "^src/instrumentation[.]ts$",
     "/query/",
     "/abilities/(?:count|stats-query)/",
+    "^src/features/lieux-inclusion-numerique/lieux-inclusion-numerique[.]cucumber[.]ts$",
     "^src/libraries/lieux-cache/"
   ]
 }

@@ -1,1 +1,1 @@
-export { fetchLieuDetails } from './fetch-lieu-details';
+export { fetchLieuDetails, fetchLieuDetailsFrom } from './fetch-lieu-details';

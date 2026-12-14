@@ -6,7 +6,7 @@ import {
   type LieuxRouteResponse
 } from '@/libraries/inclusion-numerique-api';
 import type { Localisation } from '@/libraries/inclusion-numerique-api/transfer/geographic-distance';
-import { filterLieux, getAllLieux, getOpeningHoursCache, nearestLieux } from '@/libraries/lieux-cache';
+import { filterLieux, type LieuxSource, lieuxCacheSource, nearestLieux } from '@/libraries/lieux-cache';
 
 type PaginationParams = {
   page: number;
@@ -26,14 +26,16 @@ const toPaginatedListItems = (
   return { ...paginated, items: paginated.items.map(pick) };
 };
 
-export const fetchLieux =
+export const fetchLieuxFrom =
+  ({ getAllLieux, getOpeningHoursCache }: LieuxSource) =>
   (collectivite?: Collectivite) =>
   async (filters: FiltersSchema, pagination: PaginationParams): Promise<Paginated<LieuxRouteResponse[number]>> => {
     const [allLieux, ohCache] = await Promise.all([getAllLieux(), getOpeningHoursCache()]);
     return toPaginatedListItems(filterLieux(allLieux, filters, collectivite, ohCache), pagination);
   };
 
-export const fetchLieuxAutour =
+export const fetchLieuxAutourFrom =
+  ({ getAllLieux, getOpeningHoursCache }: LieuxSource) =>
   (centre: Localisation) =>
   async (filters: FiltersSchema, pagination: PaginationParams): Promise<Paginated<LieuxRouteResponse[number]>> => {
     const [allLieux, ohCache] = await Promise.all([getAllLieux(), getOpeningHoursCache()]);
@@ -42,3 +44,7 @@ export const fetchLieuxAutour =
       pagination
     );
   };
+
+export const fetchLieux = fetchLieuxFrom(lieuxCacheSource);
+
+export const fetchLieuxAutour = fetchLieuxAutourFrom(lieuxCacheSource);

@@ -170,6 +170,34 @@ jobs:
       - name: Test
         run: pnpm test:coverage
 
+  cucumber:
+    name: Cucumber
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Run cucumber with coverage
+        run: pnpm test:cucumber:coverage --format progress --format junit:junit/cucumber.xml
+      - name: Convert coverage
+        run: pnpm --silent coverage:cucumber
+      - name: Upload coverage
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: couverture-cucumber
+          path: coverage-cucumber/lcov.info
+          if-no-files-found: error
+          retention-days: 7
+      - name: Publish test summary
+        if: ${{ !cancelled() }}
+        uses: mikepenz/action-junit-report@a16be3a69023e9bd7e748ede768b3282ea7b30ce # v6.7.1
+        with:
+          report_paths: 'junit/*.xml'
+          check_name: 'Cucumber summary'
+          annotate_only: true
+
   build:
     name: Build
     runs-on: ubuntu-latest

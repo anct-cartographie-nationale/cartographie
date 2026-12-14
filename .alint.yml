@@ -62,18 +62,7 @@ rules:
       - "!src/features/cartographie/abilities/controls"
       - "!src/features/cartographie/abilities/map-view"
       - "!src/features/cartographie/abilities/search"
-      - "!src/features/collectivites-territoriales/abilities/append-collectivites"
-      - "!src/features/collectivites-territoriales/abilities/stats-query"
-      - "!src/features/contact/abilities/report-lieu-error"
-      - "!src/features/contact/abilities/send-message"
-      - "!src/features/integration/abilities/generate-embed"
-      - "!src/features/lieux-inclusion-numerique/abilities/count"
-      - "!src/features/lieux-inclusion-numerique/abilities/detail-view"
-      - "!src/features/lieux-inclusion-numerique/abilities/export"
-      - "!src/features/lieux-inclusion-numerique/abilities/exporters"
       - "!src/features/lieux-inclusion-numerique/abilities/filters"
-      - "!src/features/lieux-inclusion-numerique/abilities/list-view"
-      - "!src/features/lieux-inclusion-numerique/abilities/map-view"
       - "!src/features/lieux-inclusion-numerique/abilities/mediateurs-search"
     require:
       - kind: file_exists

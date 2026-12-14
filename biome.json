@@ -334,6 +334,7 @@
         "infrastructure/nginx/nginx.spec.ts",
         "docs/astro.config.mjs",
         "scripts/documentation/markdown.mjs",
+        "scripts/couverture/collecter.mjs",
         "*.config.{ts,mjs,js,cjs}"
       ],
       "linter": {
@@ -381,7 +382,8 @@
         "*.config.{ts,mjs,js,cjs}",
         "*.config.*.{ts,mjs}",
         ".dependency-cruiser.cjs",
-        "vite-plugin-file-replacement.ts"
+        "vite-plugin-file-replacement.ts",
+        "src/**/*.steps.ts"
       ],
       "linter": {
         "rules": {
