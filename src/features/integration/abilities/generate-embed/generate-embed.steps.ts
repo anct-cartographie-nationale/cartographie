@@ -234,3 +234,7 @@ When("l'heure de {int}:{int} arrive", (heures: number, minutes: number) => {
 Then("l'équipe est prévenue de la demande sous forme de {string}", (sortie: string) => {
   assert.strictEqual(etat.envoyee?.sortie, sortie);
 });
+
+Then("l'équipe n'est prévenue d'aucune nouvelle demande", () => {
+  assert.strictEqual(etat.envoyee, null);
+});
