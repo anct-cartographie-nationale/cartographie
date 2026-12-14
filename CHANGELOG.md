@@ -1,3 +1,10 @@
+# [6.37.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.7...v6.37.0) (2026-12-14)
+
+
+### Features
+
+* publier security.txt et lister les images a retirer du registre ([#295](https://github.com/anct-cartographie-nationale/cartographie/issues/295)) ([19364e7](https://github.com/anct-cartographie-nationale/cartographie/commit/19364e7d1288aff17a3ae9ac9d2e343bde21ffa4))
+
 ## [6.36.7](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.6...v6.36.7) (2026-12-14)
 
 
