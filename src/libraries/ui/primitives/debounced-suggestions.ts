@@ -1,8 +1,44 @@
 import { pipe } from 'effect';
-import { catch as catchError, type Effect, flatMap, map, runPromise, sleep, succeed } from 'effect/Effect';
+import { all, catch as catchError, type Effect, fail, flatMap, map, runPromise, sleep, succeed } from 'effect/Effect';
 import { get, makeUnsafe, set } from 'effect/Ref';
 
-export type Suggestions<TItem> = { items: TItem[]; isLoading: boolean; error?: string };
+export type Found<TItem> = { items: TItem[]; unavailable: string[] };
+
+export type SuggestionSource<TItem> = { name: string; search: (input: string) => Effect<TItem[], Error> };
+
+type SourceOutcome<TItem> = { items: TItem[] } | { unavailable: string };
+
+const outcomeOf = <TItem>({ name, search }: SuggestionSource<TItem>, input: string): Effect<SourceOutcome<TItem>> =>
+  pipe(
+    search(input),
+    map((items): SourceOutcome<TItem> => ({ items })),
+    catchError(() => succeed<SourceOutcome<TItem>>({ unavailable: name }))
+  );
+
+const foundFrom = <TItem>(outcomes: SourceOutcome<TItem>[]): Found<TItem> => ({
+  items: outcomes.flatMap((outcome) => ('items' in outcome ? outcome.items : [])),
+  unavailable: outcomes.flatMap((outcome) => ('unavailable' in outcome ? [outcome.unavailable] : []))
+});
+
+export const searchAcross =
+  <TItem>(sources: SuggestionSource<TItem>[]) =>
+  (input: string): Effect<Found<TItem>, Error> =>
+    pipe(
+      all(
+        sources.map((source) => outcomeOf(source, input)),
+        { concurrency: 'unbounded' }
+      ),
+      map(foundFrom),
+      flatMap((found) =>
+        found.unavailable.length === sources.length
+          ? fail(new Error(`Recherche indisponible : ${found.unavailable.join(', ')}`))
+          : succeed(found)
+      )
+    );
+
+export const foundEverywhere = <TItem>(items: TItem[]): Found<TItem> => ({ items, unavailable: [] });
+
+export type Suggestions<TItem> = { items: TItem[]; isLoading: boolean; error?: string; unavailable?: string[] };
 
 export type DebounceOptions = {
   minLength?: number;
@@ -12,12 +48,15 @@ export type DebounceOptions = {
 const DEFAULT_MIN_LENGTH = 3;
 const DEFAULT_DELAY = 300;
 
+const settledSuggestions = <TItem>({ items, unavailable }: Found<TItem>): Suggestions<TItem> =>
+  unavailable.length > 0 ? { items, isLoading: false, unavailable } : { items, isLoading: false };
+
 export const loadingSuggestions = <TItem>(): Partial<Suggestions<TItem>> => ({ isLoading: true });
 
-type SearchOutcome<TItem> = { items: TItem[] } | { error: string };
+type SearchOutcome<TItem> = Found<TItem> | { error: string };
 
 export const debouncedSuggestions = <TItem>(
-  search: (input: string) => Effect<TItem[], Error>,
+  search: (input: string) => Effect<Found<TItem>, Error>,
   { minLength = DEFAULT_MIN_LENGTH, delay = DEFAULT_DELAY }: DebounceOptions = {}
 ): ((input: string) => Promise<Suggestions<TItem>>) => {
   const latestInputRef = makeUnsafe('');
@@ -39,15 +78,13 @@ export const debouncedSuggestions = <TItem>(
     pipe(
       set(settledInputRef, input),
       flatMap(() => ('items' in outcome ? set(settledItemsRef, outcome.items) : set(settledItemsRef, []))),
-      map(() =>
-        'items' in outcome ? { items: outcome.items, isLoading: false } : { items: [], isLoading: false, error: outcome.error }
-      )
+      map(() => ('items' in outcome ? settledSuggestions(outcome) : { items: [], isLoading: false, error: outcome.error }))
     );
 
   const runSearch = (input: string): Effect<Suggestions<TItem>> =>
     pipe(
       search(input),
-      map((items): SearchOutcome<TItem> => ({ items })),
+      map((found): SearchOutcome<TItem> => found),
       catchError((error) => succeed<SearchOutcome<TItem>>({ error: error.message })),
       flatMap((outcome) =>
         get(latestInputRef).pipe(flatMap((latest) => (latest === input ? settle(input, outcome) : staleSuggestions())))

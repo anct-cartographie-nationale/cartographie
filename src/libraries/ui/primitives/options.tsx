@@ -26,6 +26,7 @@ export const Options = <T,>({
   getItemProps,
   itemToKey,
   renderItem,
+  notice,
   children
 }: {
   items: T[];
@@ -35,6 +36,7 @@ export const Options = <T,>({
   highlightedItem: T | null;
   getMenuProps?: () => object;
   getItemProps?: ({ item, index }: { item: T; index: number }) => object;
+  notice?: ReactNode;
   children?: ReactNode;
 } & OptionsData<T>) => {
   const isHighlighted = (item: T) => highlightedItem != null && itemToKey(item) === itemToKey(highlightedItem);
@@ -45,7 +47,7 @@ export const Options = <T,>({
     <div
       className={cn(
         'menu bg-input rounded-field border-base-200 absolute z-10 mt-1.5 w-72 flex-nowrap border shadow-lg',
-        !(isOpen && (items.length > 0 || showEmpty)) && 'hidden'
+        !(isOpen && (items.length > 0 || showEmpty || notice != null)) && 'hidden'
       )}
     >
       <ul className='max-h-50 overflow-scroll' {...getMenuProps?.()}>
@@ -63,6 +65,7 @@ export const Options = <T,>({
           )}
       </ul>
       {isOpen && items.length === 0 && children && <li className='fr-menu-options__item'>{children}</li>}
+      {isOpen && notice != null && <p className='px-3 py-2 text-xs text-base-content/70'>{notice}</p>}
     </div>
   );
 };

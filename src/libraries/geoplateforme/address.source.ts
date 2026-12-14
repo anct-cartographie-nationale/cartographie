@@ -1,4 +1,4 @@
-import { type Effect, tryPromise } from 'effect/Effect';
+import { type Effect, retry, tryPromise } from 'effect/Effect';
 import type { Feature, FeatureCollection, Point } from 'geojson';
 import type { Address } from './address';
 import { fetchGeocodage } from './geocodage';
@@ -47,4 +47,4 @@ export const fetchAddressSuggestions = (input: string): Effect<Address[], Error>
       return collection.features.map(featureToAddress).filter(onlyWithDefinedCoordinates);
     },
     catch: (err) => new Error(`Géoplateforme address fetch failed: ${err}`)
-  });
+  }).pipe(retry({ times: 1 }));

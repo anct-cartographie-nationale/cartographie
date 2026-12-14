@@ -1,16 +1,16 @@
-import { all, type Effect, map } from 'effect/Effect';
 import type { ReactNode } from 'react';
 import type { Address } from '@/libraries/geoplateforme';
 import { fetchAddressSuggestions } from '@/libraries/geoplateforme';
 import { fetchLieuxSuggestions, fetchMediateursSuggestions } from '@/libraries/inclusion-numerique-api/search';
-import { debouncedSuggestions, loadingSuggestions } from '@/libraries/ui/primitives/debounced-suggestions';
+import { debouncedSuggestions, loadingSuggestions, searchAcross } from '@/libraries/ui/primitives/debounced-suggestions';
 
-const fetchSuggestionsEffect = (input: string): Effect<Address[], Error> =>
-  all([fetchMediateursSuggestions(input), fetchLieuxSuggestions(input), fetchAddressSuggestions(input)]).pipe(
-    map(([mediateurs, lieux, ban]) => [...mediateurs, ...lieux, ...ban])
-  );
-
-const loadSuggestions = debouncedSuggestions(fetchSuggestionsEffect);
+const loadSuggestions = debouncedSuggestions(
+  searchAcross<Address>([
+    { name: 'médiateurs', search: fetchMediateursSuggestions },
+    { name: 'lieux', search: fetchLieuxSuggestions },
+    { name: 'adresses', search: fetchAddressSuggestions }
+  ])
+);
 
 const itemToString = (item: Address | null): string => (item == null ? '' : (item.name ?? item.label));
 

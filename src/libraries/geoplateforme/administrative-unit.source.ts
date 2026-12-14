@@ -1,4 +1,4 @@
-import { type Effect, tryPromise } from 'effect/Effect';
+import { type Effect, retry, tryPromise } from 'effect/Effect';
 import type { Feature, FeatureCollection, Point } from 'geojson';
 import type { GeocodedCommune, GeocodedEpci } from './administrative-unit';
 import { fetchGeocodage } from './geocodage';
@@ -74,10 +74,10 @@ export const searchCommunes = (input: string): Effect<GeocodedCommune[], Error> 
         ? (await searchMunicipalitiesByPostcode(input)).features.map(municipalityToCommune)
         : (await searchAdministrativeUnits<CommuneProperties>('commune', input)).features.map(featureToCommune),
     catch: (err) => new Error(`Géoplateforme commune search failed: ${err}`)
-  });
+  }).pipe(retry({ times: 1 }));
 
 export const searchEpcis = (input: string): Effect<GeocodedEpci[], Error> =>
   tryPromise({
     try: async () => (await searchAdministrativeUnits<EpciProperties>('epci', input)).features.map(featureToEpci),
     catch: (err) => new Error(`Géoplateforme EPCI search failed: ${err}`)
-  });
+  }).pipe(retry({ times: 1 }));
