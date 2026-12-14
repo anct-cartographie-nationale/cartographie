@@ -168,7 +168,7 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
       - name: Test
-        run: pnpm test -- --run
+        run: pnpm test:coverage
 
   build:
     name: Build
