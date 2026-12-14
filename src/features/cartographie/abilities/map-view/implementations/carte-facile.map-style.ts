@@ -1,3 +1,5 @@
+'use client';
+
 import { addOverlay, mapStyles, Overlay } from 'carte-facile';
 import type { MapStyle } from '../injection';
 
