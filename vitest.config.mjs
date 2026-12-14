@@ -25,7 +25,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'html', 'lcovonly', 'json-summary'],
       include: ['src/libraries/**/*.ts', 'src/features/**/*.ts'],
-      exclude: ['**/*.spec.ts', '**/*.d.ts', '**/index.ts']
+      exclude: ['**/*.spec.ts', '**/*.steps.ts', '**/*.cucumber.ts', '**/*.d.ts', '**/index.ts']
     }
   }
 });
