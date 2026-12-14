@@ -1,10 +1,10 @@
+import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
-
-process.loadEnvFile('.env');
 
 export default defineConfig({
   test: {
     include: ['infrastructure/**/*.spec.ts'],
+    env: loadEnv('', process.cwd(), ''),
     testTimeout: 120_000,
     hookTimeout: 120_000
   }
