@@ -1,3 +1,10 @@
+## [6.36.4](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.3...v6.36.4) (2026-12-14)
+
+
+### Bug Fixes
+
+* **recherche:** garder les suggestions quand le service de l'IGN ne repond pas ([#288](https://github.com/anct-cartographie-nationale/cartographie/issues/288)) ([993dc2b](https://github.com/anct-cartographie-nationale/cartographie/commit/993dc2bb8baf699efa9acd02c6b154e8dc4eb854))
+
 ## [6.36.3](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.36.2...v6.36.3) (2026-12-14)
 
 
