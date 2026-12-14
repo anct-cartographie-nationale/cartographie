@@ -1,3 +1,10 @@
+## [6.38.2](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.1...v6.38.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **storybook:** fixer le nom de l'application dans le Storybook publie ([#312](https://github.com/anct-cartographie-nationale/cartographie/issues/312)) ([ccb147f](https://github.com/anct-cartographie-nationale/cartographie/commit/ccb147f8e053f5dd1e5d6027f6ce1d98438143cb))
+
 ## [6.38.1](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.0...v6.38.1) (2026-12-14)
 
 
