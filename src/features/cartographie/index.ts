@@ -4,4 +4,4 @@ export {
   DepartementsPage,
   RegionsPage
 } from './abilities/map-view';
-export { SearchAddress } from './abilities/search';
+export { SEARCH_SOURCES, SearchAddress, searchSources } from './abilities/search';

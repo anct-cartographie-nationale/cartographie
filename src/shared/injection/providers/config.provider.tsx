@@ -5,6 +5,8 @@ import { sendContactMessageAction } from '@/app/_actions/contact/send-contact-me
 import { sendIntegrationRequestAction } from '@/app/_actions/integration/send-integration-request.action';
 import { errorReporter } from '@/configuration/telemetry/error-reporter';
 import { NAVBAR_CONFIG } from '@/features/brand/injection';
+import { SEARCH_SOURCES } from '@/features/cartographie/abilities/search/injection/search-sources.key';
+import { searchSources } from '@/features/cartographie/abilities/search/search-sources';
 import { ContactAction } from '@/features/contact';
 import { SEND_CONTACT_MESSAGE_ACTION } from '@/features/contact/abilities/send-message/injection/send-contact-message-action.key';
 import { geoplateformeTerritoireSource, SEND_INTEGRATION_REQUEST_ACTION, TERRITOIRE_SOURCE } from '@/features/integration';
@@ -26,6 +28,7 @@ export const ConfigProvider: FC<PropsWithChildren> = ({ children }) => {
     integrationUrl: '/integrer'
   });
   provide(TERRITOIRE_FILTER, {});
+  provide(SEARCH_SOURCES, searchSources);
   provide(THEME_COLORS, getThemeColors);
   provide(SEND_CONTACT_MESSAGE_ACTION, sendContactMessageAction);
   provide(CONTACT_ACTION, ContactAction);
