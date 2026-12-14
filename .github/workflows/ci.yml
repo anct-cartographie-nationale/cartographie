@@ -274,42 +274,63 @@ jobs:
           path: playwright-report
           retention-days: 7
 
-  deploy-preview:
-    name: Deploy Preview
+  infrastructure-changes:
+    name: Infrastructure changes
     if: github.ref != 'refs/heads/main' && github.event_name != 'merge_group'
-    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: '.node-version'
-      - name: Install pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-        working-directory: infrastructure
-      - name: Preview infrastructure deployment
-        uses: pulumi/actions@0ce33695f880624d4f27bd6db25e680c7df4d551 # v7.2.0
+          fetch-depth: 0
+      - name: Detect infrastructure changes
+        id: changes
+        run: |
+          if git diff --quiet origin/main...HEAD -- infrastructure/ .github/actions/infrastructure/ .github/scripts/infrastructure-plan.sh; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Aucun changement dans infrastructure/ : rien à planifier"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  infrastructure-plan:
+    name: Infrastructure plan
+    needs: infrastructure-changes
+    if: needs.infrastructure-changes.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
+      SCW_ACCESS_KEY: ${{ secrets.SCW_ACCESS_KEY }}
+      SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
+      TF_VAR_namespace: main
+      TF_VAR_import_ids: ${{ vars.INFRASTRUCTURE_IMPORT_IDS || 'null' }}
+      TF_VAR_SCW_PROJECT_ID: ${{ secrets.SCW_DEFAULT_PROJECT_ID }}
+      TF_VAR_TAGS: ${{ vars.TAGS }}
+      TF_VAR_INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
+      TF_VAR_CACHE_RESET_TOKEN: ${{ secrets.CACHE_RESET_TOKEN }}
+      TF_VAR_NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
+      TF_VAR_NEXT_ASSET_PREFIX: ${{ vars.NEXT_ASSET_PREFIX }}
+      TF_VAR_NEXT_PUBLIC_MATOMO_URL: ${{ vars.NEXT_PUBLIC_MATOMO_URL }}
+      TF_VAR_NEXT_PUBLIC_MATOMO_SITE_ID: ${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}
+      TF_VAR_NEXT_PUBLIC_SENTRY_DSN: ${{ vars.NEXT_PUBLIC_SENTRY_DSN }}
+      TF_VAR_NEXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          command: preview
-          stack-name: marc-gavanier/cartographie/prod
-          work-dir: infrastructure
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
-          SCW_ACCESS_KEY: ${{ secrets.SCW_ACCESS_KEY }}
-          SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
-          SCW_DEFAULT_PROJECT_ID: ${{ secrets.SCW_DEFAULT_PROJECT_ID }}
-          TAGS: ${{ vars.TAGS }}
-          INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
-          CACHE_RESET_TOKEN: ${{ secrets.CACHE_RESET_TOKEN }}
-          NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
-          NEXT_ASSET_PREFIX: ${{ vars.NEXT_ASSET_PREFIX }}
-          NEXT_PUBLIC_MATOMO_URL: ${{ vars.NEXT_PUBLIC_MATOMO_URL }}
-          NEXT_PUBLIC_MATOMO_SITE_ID: ${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}
-          NEXT_PUBLIC_SENTRY_DSN: ${{ vars.NEXT_PUBLIC_SENTRY_DSN }}
-          NEXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}
+          persist-credentials: false
+      - name: Infrastructure
+        uses: ./.github/actions/infrastructure
+        with:
+          namespace: main
+      - name: Format
+        run: tofu -chdir=infrastructure fmt -check -diff
+      - name: Plan against the deployed image
+        run: |
+          IMAGE=$(tofu -chdir=infrastructure output -json | jq -r '.web_container_image.value // "image-a-deployer"')
+          TF_VAR_WEB_CONTAINER_IMAGE="$IMAGE" .github/scripts/infrastructure-plan.sh -lock=false

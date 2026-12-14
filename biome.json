@@ -288,7 +288,6 @@
         "src/env.client.ts",
         "src/env.server.ts",
         "src/instrumentation.ts",
-        "infrastructure/src/env.ts",
         "infrastructure/nginx/nginx.spec.ts",
         "*.config.{ts,mjs,js,cjs}"
       ],

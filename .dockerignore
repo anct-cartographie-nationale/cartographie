@@ -9,3 +9,5 @@ docs
 **/.env*
 .husky
 .vscode
+infrastructure/.terraform
+infrastructure/*.tfplan

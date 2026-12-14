@@ -131,6 +131,14 @@ jobs:
           ref: ${{ needs.release-and-publish.outputs.version || github.sha }}
           persist-credentials: false
 
+      - name: Infrastructure
+        uses: ./.github/actions/infrastructure
+        with:
+          namespace: main
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
+
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -138,10 +146,6 @@ jobs:
 
       - name: Install pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-
-      - name: Install infrastructure dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
-        working-directory: infrastructure
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
@@ -168,6 +172,19 @@ jobs:
           SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
           SENTRY_URL: ${{ vars.SENTRY_URL }}
 
+      - name: Build and push image
+        id: image
+        env:
+          REGISTRE: rg.fr-par.scw.cloud/cartographie-prod-app-image-registry-namespace
+          SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
+        run: |
+          IMAGE="$REGISTRE/cartographie:${GITHUB_SHA::8}"
+          echo "$SCW_SECRET_KEY" | docker login "$REGISTRE" --username nologin --password-stdin
+          docker build --platform linux/amd64 --build-arg "DBIP_DATE=$(date -u +%Y-%m)" --build-arg BUILDKIT_INLINE_CACHE=1 --cache-from "$REGISTRE/cartographie:latest" --tag "$IMAGE" --tag "$REGISTRE/cartographie:latest" .
+          docker push "$IMAGE"
+          docker push "$REGISTRE/cartographie:latest"
+          echo "tag=${GITHUB_SHA::8}" >> "$GITHUB_OUTPUT"
+
       - name: Upload static files
         run: aws --endpoint-url https://s3.fr-par.scw.cloud s3 sync .next/static s3://cartographie-prod-app-static-assets/_next/static --acl public-read --cache-control "public, max-age=31536000, immutable"
         env:
@@ -175,24 +192,31 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
           AWS_DEFAULT_REGION: fr-par
 
-      - name: Deploy infrastructure
-        uses: pulumi/actions@0ce33695f880624d4f27bd6db25e680c7df4d551 # v7.2.0
-        with:
-          command: up
-          stack-name: marc-gavanier/cartographie/prod
-          work-dir: infrastructure
+      - name: Plan infrastructure
+        run: .github/scripts/infrastructure-plan.sh -lock-timeout=5m
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
           SCW_ACCESS_KEY: ${{ secrets.SCW_ACCESS_KEY }}
           SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
-          SCW_DEFAULT_PROJECT_ID: ${{ secrets.SCW_DEFAULT_PROJECT_ID }}
-          TAGS: ${{ vars.TAGS }}
-          INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
-          CACHE_RESET_TOKEN: ${{ secrets.CACHE_RESET_TOKEN }}
-          NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
-          NEXT_ASSET_PREFIX: ${{ vars.NEXT_ASSET_PREFIX }}
-          NEXT_PUBLIC_MATOMO_URL: ${{ vars.NEXT_PUBLIC_MATOMO_URL }}
-          NEXT_PUBLIC_MATOMO_SITE_ID: ${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}
-          NEXT_PUBLIC_SENTRY_DSN: ${{ vars.NEXT_PUBLIC_SENTRY_DSN }}
-          NEXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}
+          TF_VAR_namespace: main
+          TF_VAR_WEB_CONTAINER_IMAGE: rg.fr-par.scw.cloud/cartographie-prod-app-image-registry-namespace/cartographie:${{ steps.image.outputs.tag }}
+          TF_VAR_import_ids: ${{ vars.INFRASTRUCTURE_IMPORT_IDS || 'null' }}
+          TF_VAR_SCW_PROJECT_ID: ${{ secrets.SCW_DEFAULT_PROJECT_ID }}
+          TF_VAR_TAGS: ${{ vars.TAGS }}
+          TF_VAR_INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
+          TF_VAR_CACHE_RESET_TOKEN: ${{ secrets.CACHE_RESET_TOKEN }}
+          TF_VAR_NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
+          TF_VAR_NEXT_ASSET_PREFIX: ${{ vars.NEXT_ASSET_PREFIX }}
+          TF_VAR_NEXT_PUBLIC_MATOMO_URL: ${{ vars.NEXT_PUBLIC_MATOMO_URL }}
+          TF_VAR_NEXT_PUBLIC_MATOMO_SITE_ID: ${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}
+          TF_VAR_NEXT_PUBLIC_SENTRY_DSN: ${{ vars.NEXT_PUBLIC_SENTRY_DSN }}
+          TF_VAR_NEXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}
+
+      - name: Deploy infrastructure
+        run: tofu -chdir=infrastructure apply -input=false -lock-timeout=5m plan.tfplan
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
+          SCW_ACCESS_KEY: ${{ secrets.SCW_ACCESS_KEY }}
+          SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
