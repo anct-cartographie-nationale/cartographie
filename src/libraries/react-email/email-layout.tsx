@@ -21,7 +21,7 @@ const tailwindConfig = {
 };
 
 export const EmailLayout = ({ preview, children }: EmailLayoutProps) => (
-  <Html>
+  <Html lang='fr'>
     <Head />
     <Tailwind config={tailwindConfig}>
       <Body className='bg-base-200 p-6 text-[#161616]' style={{ fontFamily: 'Marianne, Arial, sans-serif' }}>
