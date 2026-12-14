@@ -12,7 +12,6 @@ export default defineConfig(({ mode }) => {
   const interactions = mode === 'interactions';
 
   return {
-    define: { 'process.env.NEXT_PUBLIC_APP_NAME': JSON.stringify('Lieux d’inclusion numérique') },
     plugins: [
       storybookTest({
         configDir: depuisIci('./.storybook'),
