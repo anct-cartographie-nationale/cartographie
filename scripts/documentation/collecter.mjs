@@ -154,7 +154,8 @@ const RAPPORTS = [
   {
     nom: 'Couverture',
     dossier: 'couverture',
-    description: 'Couverture réunie des tests unitaires, des spécifications et des interactions, fichier par fichier',
+    description:
+      'Couverture réunie des tests unitaires, des spécifications, des interactions et des parcours de bout en bout, fichier par fichier',
     source: 'coverage-total/rapport'
   },
   {

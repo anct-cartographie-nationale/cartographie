@@ -1,7 +1,8 @@
 {
   "dev-dependencies-admises": {},
   "hors-de-src-admis": {
-    "^src/configuration/app/version[.]ts$": ["^package[.]json$"]
+    "^src/configuration/app/version[.]ts$": ["^package[.]json$"],
+    "[.]e2e[.]ts$": ["^playwright[.]fixtures[.]ts$"]
   },
   "racine-du-depot-admise": {
     "^vite[.]config[.]wc[.]ts$": ["^vite-plugin-file-replacement[.]ts$"],

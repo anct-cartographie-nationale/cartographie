@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '@e2e';
 
 test.describe('Stats departements endpoint', () => {
   test('should return departements stats array', async ({ request }) => {

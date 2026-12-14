@@ -2,7 +2,11 @@ import { defineConfig, devices } from '@playwright/test';
 
 const isCI = Boolean(process.env['CI']);
 
-export default defineConfig({
+const couvertureV8 = process.env['COUVERTURE_V8'] ?? '';
+
+const avecCouverture = (commande: string) => (couvertureV8 ? `NODE_V8_COVERAGE=${couvertureV8} ${commande}` : commande);
+
+export default defineConfig<{ couvertureV8: string }>({
   testDir: './src',
   testMatch: '**/*.e2e.ts',
   fullyParallel: true,
@@ -12,6 +16,7 @@ export default defineConfig({
   ...(isCI ? { workers: 4 } : {}),
   reporter: isCI ? [['github'], ['html']] : 'html',
   use: {
+    couvertureV8,
     baseURL: 'http://localhost:3000',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure'
@@ -24,10 +29,11 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: isCI ? 'pnpm exec next build && pnpm exec next start' : 'pnpm dev',
+      command: isCI ? `pnpm exec next build && ${avecCouverture('pnpm exec next start')}` : avecCouverture('pnpm dev'),
       url: 'http://localhost:3000/api/stats/total',
       timeout: 300_000,
-      reuseExistingServer: !isCI
+      reuseExistingServer: !isCI,
+      gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 }
     },
     {
       command: 'pnpm exec vite --config vite.config.wc.ts --port 5173 --strictPort',

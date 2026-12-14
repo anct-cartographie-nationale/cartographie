@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '@e2e';
 
 test.describe('Lieu redirect page', () => {
   test('should redirect to full path with region and department', async ({ page }) => {

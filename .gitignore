@@ -13,6 +13,7 @@
 # testing
 /coverage
 /coverage-cucumber
+/coverage-e2e
 /coverage-total
 /junit
 /playwright-report

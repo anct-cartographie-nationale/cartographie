@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '@e2e';
 
 test.describe('Legacy /cartographie/regions/[region]/[departement] redirect', () => {
   test('should redirect to /[region]/[departement]', async ({ page }) => {

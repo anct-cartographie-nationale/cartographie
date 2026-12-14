@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page, test } from '@e2e';
 
 test.describe('Lieu detail HTML', () => {
   test('should send the lieu only once', async ({ page, request }) => {

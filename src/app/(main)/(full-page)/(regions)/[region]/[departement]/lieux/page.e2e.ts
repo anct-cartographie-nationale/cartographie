@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '@e2e';
 
 test.describe('Department lieux list page', () => {
   test.beforeEach(async ({ page }) => {

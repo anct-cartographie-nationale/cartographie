@@ -67,7 +67,11 @@ Lance les tests de mutation de [Stryker](https://stryker-mutator.io/) sur le cod
 
 ### `pnpm coverage:merge`
 
-Réunit la couverture des tests unitaires, des spécifications Cucumber et des interactions des stories (leurs fichiers `coverage-final.json`) dans `coverage-total/`, sur le périmètre de `scripts/couverture/perimetre.mjs`, et échoue sous les seuils qui y sont fixés. La CI publie ce rapport et son badge avec la documentation.
+Réunit la couverture des tests unitaires, des spécifications Cucumber, des interactions des stories et des tests de bout en bout (leurs fichiers `coverage-final.json`) dans `coverage-total/`, sur le périmètre de `scripts/couverture/perimetre.mjs`, et échoue sous les seuils qui y sont fixés. La CI publie ce rapport et son badge avec la documentation.
+
+### `pnpm test:e2e:coverage`
+
+Joue les tests de bout en bout de [Playwright](https://playwright.dev/) en relevant au passage la couverture V8 de Chromium et du serveur Next, construit sans minification et avec ses source maps. `pnpm coverage:e2e` la convertit ensuite dans `coverage-e2e/`, comme Vitest le fait pour sa couverture V8. Sans `COUVERTURE_V8`, `pnpm test:e2e` ne relève rien.
 
 ### `pnpm test:cucumber`
 

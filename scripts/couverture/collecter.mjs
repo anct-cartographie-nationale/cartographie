@@ -18,10 +18,10 @@ await session.post('Profiler.startPreciseCoverage', {
 });
 await session.post('Debugger.enable');
 
-const avecSonCode = async (script) => ({
+const avecSaSource = async (script) => ({
   url: script.url,
   functions: script.functions,
-  code: (
+  source: (
     await session.post('Debugger.getScriptSource', {
       scriptId: script.scriptId
     })
@@ -30,10 +30,10 @@ const avecSonCode = async (script) => ({
 
 const enregistrer = async () => {
   const { result } = await session.post('Profiler.takePreciseCoverage');
-  const scripts = await Promise.all(result.filter(({ url }) => url.startsWith(sources)).map(avecSonCode));
+  const scripts = await Promise.all(result.filter(({ url }) => url.startsWith(sources)).map(avecSaSource));
   session.disconnect();
   await mkdir(dossier, { recursive: true });
-  await writeFile(join(dossier, `${process.pid}.json`), JSON.stringify(scripts));
+  await writeFile(join(dossier, `${process.pid}.json`), JSON.stringify({ result: scripts }));
 };
 
 process.once('beforeExit', enregistrer);
