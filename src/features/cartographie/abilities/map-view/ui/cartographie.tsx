@@ -1,6 +1,5 @@
 'use client';
 
-import { addOverlay, mapStyles, Overlay } from 'carte-facile';
 import { Map as MapLibre, NavigationControl, type ViewStateChangeEvent } from 'react-map-gl/maplibre';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import '@/libraries/map/maplibre-worker';
@@ -16,10 +15,10 @@ import {
   createStyledMapStream,
   isLastUserMapCentre,
   load$,
-  setBoundingBox,
-  setMap,
+  publishBoundingBox,
+  publishMap,
+  publishZoom,
   setUserMapMove,
-  setZoom,
   useMapLocation,
   zoom$
 } from '@/libraries/map';
@@ -31,6 +30,7 @@ import { InternalButtonLink } from '@/libraries/ui/primitives/internal-link';
 import { cn } from '@/libraries/utils';
 import { ClientOnly } from '@/libraries/utils/client-only';
 import { MAP_CONFIG } from '@/shared/injection';
+import { MAP_STYLE, type MapStyle } from '../injection';
 import { DepartementsOnMap } from './departements-on-map';
 import { FragiliteNumeriqueLayers } from './fragilite-numerique-layers';
 import { RegionsOnMap } from './regions-on-map';
@@ -42,25 +42,21 @@ export const saveMapLocation = (zoom: number, lng: number, lat: number) => {
   sessionStorage.setItem('mapLocation', JSON.stringify({ zoom, lng, lat }));
 };
 
-const publishBoundingBox = (target: ViewStateChangeEvent['target']) => {
-  const lngLatBounds = target.getBounds();
-  setBoundingBox([lngLatBounds.getWest(), lngLatBounds.getSouth(), lngLatBounds.getEast(), lngLatBounds.getNorth()]);
-};
+const publishMapWithOverlays =
+  ({ addOverlays }: MapStyle) =>
+  (map: ViewStateChangeEvent['target']) => {
+    addOverlays(map);
+    publishMap(map);
+  };
 
-const publishMap = (map: ViewStateChangeEvent['target']) => {
-  addOverlay(map, Overlay.administrativeBoundaries);
-  setMap(map);
-  publishBoundingBox(map);
-};
-
-const usePublishMapOnceStyled = () => {
+const usePublishMapOnceStyled = (mapStyle: MapStyle) => {
   const { styledMap, firstStyledMap$ } = useMemo(createStyledMapStream<ViewStateChangeEvent['target']>, []);
-  useTap(firstStyledMap$, publishMap);
+  useTap(firstStyledMap$, publishMapWithOverlays(mapStyle));
   return styledMap;
 };
 
 const handleZoomEnd = ({ target }: ViewStateChangeEvent) => {
-  setZoom(target.getZoom());
+  publishZoom(target);
 };
 
 const handleMoveEnd = ({ target, originalEvent }: ViewStateChangeEvent) => {
@@ -89,9 +85,10 @@ export const Cartographie = ({
   const [fragiliteNumeriqueLayer, setFragiliteNumeriqueLayer] = useState<boolean>(false);
   const { theme } = useTheme();
   const savedLocation = useMapLocation();
+  const mapStyle = inject(MAP_STYLE);
 
   useAutourFromMapMoves();
-  const publishStyledMap = usePublishMapOnceStyled();
+  const publishStyledMap = usePublishMapOnceStyled(mapStyle);
 
   if (defaultConfig == null) {
     return null;
@@ -172,7 +169,7 @@ export const Cartographie = ({
               onStyleData={({ target }) => publishStyledMap(target)}
               initialViewState={{ ...config.localisation, zoom }}
               style={{ width: '100%', height: '100%' }}
-              mapStyle={mapStyles.simple}
+              mapStyle={mapStyle.style}
             >
               <FragiliteNumeriqueLayers fragiliteNumeriqueLayer={fragiliteNumeriqueLayer} zoom={zoom} />
               {zoom <= 7 && <RegionsOnMap regions={regions} selectedRegion={selectedRegion} />}

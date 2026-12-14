@@ -11,6 +11,7 @@
   "maplibre-gl": [
     "^src/libraries/map/",
     "^src/shared/ui/highlight-decoupage-administratif[.]ts$",
+    "^src/features/cartographie/abilities/map-view/injection/map-style[.]key[.]ts$",
     "^src/features/cartographie/abilities/map-view/ui/cartographie[.]tsx$",
     "^src/features/lieux-inclusion-numerique/abilities/detail-view/ui/fiche-lieu[.]page[.]tsx$"
   ],
@@ -23,7 +24,7 @@
     "^src/web-components/layouts/"
   ],
   "carte-facile": [
-    "^src/features/cartographie/abilities/map-view/ui/cartographie[.]tsx$",
+    "^src/features/cartographie/abilities/map-view/implementations/carte-facile[.]map-style[.]ts$",
     "^src/features/lieux-inclusion-numerique/abilities/detail-view/ui/sections/contact-card[.]tsx$"
   ],
   "mutable-supercluster": ["^src/features/lieux-inclusion-numerique/abilities/map-view/"],

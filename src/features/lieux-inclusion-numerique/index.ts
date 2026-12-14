@@ -14,4 +14,4 @@ export {
   LieuxPage,
   withNearestCommune
 } from './abilities/list-view';
-export { LieuxOnMap } from './abilities/map-view';
+export { fetchLieuxForChunk, LieuxOnMap, lieuxCache } from './abilities/map-view';

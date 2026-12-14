@@ -4,15 +4,26 @@ import { Button } from '@arckit/daisyui/primitives';
 import dynamic from 'next/dynamic';
 import { type ReactNode, useState } from 'react';
 import type { Departement, Region } from '@/libraries/collectivites';
+import { provide } from '@/libraries/injection';
 import { cn } from '@/libraries/utils';
 
 const LazyMap = dynamic(
   async () => {
-    const [{ MapProvider }, { Cartographie }, { LieuxOnMap }] = await Promise.all([
+    const [
+      { MapProvider },
+      { Cartographie, carteFacileMapStyle, MAP_STYLE },
+      { fetchLieuxForChunk, LieuxOnMap, lieuxCache },
+      { LIEUX_CACHE, LIEUX_FOR_CHUNK }
+    ] = await Promise.all([
       import('react-map-gl/maplibre'),
       import('@/features/cartographie'),
-      import('@/features/lieux-inclusion-numerique')
+      import('@/features/lieux-inclusion-numerique'),
+      import('@/features/lieux-inclusion-numerique/injection')
     ]);
+
+    provide(MAP_STYLE, carteFacileMapStyle);
+    provide(LIEUX_CACHE, lieuxCache);
+    provide(LIEUX_FOR_CHUNK, fetchLieuxForChunk);
 
     return ({
       regions,

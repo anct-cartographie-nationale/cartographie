@@ -90,6 +90,7 @@
       "app/api/stats/route.ts",
       "app/api/stats/total/route.ts"
     ],
+    "libraries/injection": ["app/(main)/(with-map)/client.layout.tsx"],
     "libraries/lieux-cache": [
       "app/(main)/(full-page)/(regions)/[region]/[departement]/lieux/[id]/page.tsx",
       "app/(main)/layout.tsx",

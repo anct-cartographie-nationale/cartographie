@@ -5,7 +5,6 @@ import { type MouseEvent, memo, Suspense, useEffect, useMemo, useState } from 'r
 import { Popup } from 'react-map-gl/maplibre';
 import type { ClusterFeature, ClusterProperties, PointFeature } from 'supercluster';
 import { withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
-import { provide } from '@/libraries/injection';
 import { map$, type Position2D, spiderifyOffsets } from '@/libraries/map';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { Link, useSearchParams } from '@/libraries/nextjs/shim';
@@ -13,11 +12,8 @@ import { Subscribe, useSubscribe } from '@/libraries/reactivity';
 import { ClusterMarker, LieuMarker } from '@/libraries/ui/map/markers';
 import { useFilteredSearchParams } from '@/shared/hooks/use-filtered-search-params';
 import { useLieuHighlight } from '@/shared/hooks/use-lieu-highlight';
-import { LIEUX_CACHE, LIEUX_FOR_CHUNK } from '../../../injection';
 import type { Lieu } from '../query/lieu';
-import { lieuxCache } from '../query/lieux.cache';
 import { lieuxWithHighlight$ } from '../query/lieux.stream';
-import { fetchLieuxForChunk } from '../query/lieux-for-chunk.fetch';
 import { setSearchParams } from '../query/search-params.stream';
 
 const isCluster = (
@@ -69,11 +65,6 @@ const LieuMarkerLink = memo(
 LieuMarkerLink.displayName = 'LieuMarkerLink';
 
 export const LieuxOnMapContent = () => {
-  useMemo(() => {
-    provide(LIEUX_CACHE, lieuxCache);
-    provide(LIEUX_FOR_CHUNK, fetchLieuxForChunk);
-  }, []);
-
   const urlSearchParams = useSearchParams();
   const baseSearchParams: URLSearchParams = useMemo(() => withoutAutourParams(urlSearchParams), [urlSearchParams]);
   const searchParams = useFilteredSearchParams(baseSearchParams);

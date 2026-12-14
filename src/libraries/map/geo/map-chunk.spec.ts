@@ -1,6 +1,6 @@
 import type { BBox } from 'geojson';
 import { describe, expect, it } from 'vitest';
-import { boundingBoxCenter, mapChunk, splitBondingBox } from './map-chunk';
+import { boundingBoxCenter, isInMapChunk, mapChunk, splitBondingBox } from './map-chunk';
 
 describe('map chunk', () => {
   it.each([
@@ -64,5 +64,20 @@ describe('split chunk', () => {
       [2.4, 48.7, 2.6, 48.8],
       [2.6, 48.7, 2.8, 48.8]
     ]);
+  });
+});
+
+describe('is in map chunk', () => {
+  it.each([
+    { lieu: { latitude: 48.85, longitude: 2.45 }, expected: true },
+    { lieu: { latitude: 48.9, longitude: 2.5 }, expected: true },
+    { lieu: { latitude: 48.8, longitude: 2.45 }, expected: false },
+    { lieu: { latitude: 48.85, longitude: 2.4 }, expected: false },
+    { lieu: { latitude: 48.95, longitude: 2.45 }, expected: false },
+    { lieu: { latitude: 48.85, longitude: 2.55 }, expected: false },
+    { lieu: { longitude: 2.45 }, expected: false },
+    { lieu: { latitude: 48.85, longitude: null }, expected: false }
+  ])('should tell whether $lieu is in the chunk of 2.4456, 48.8743', ({ lieu, expected }) => {
+    expect(isInMapChunk([2.4456, 48.8743])(lieu)).toBe(expected);
   });
 });

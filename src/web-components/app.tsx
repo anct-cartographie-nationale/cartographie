@@ -4,9 +4,11 @@ import { RouterProvider } from '@tanstack/react-router';
 import { type FC, useMemo } from 'react';
 import { EVENT_TRACKER_CONFIG } from '@/configuration/telemetry/event-tracker';
 import { NAVBAR_CONFIG } from '@/features/brand/injection';
-import { SEARCH_SOURCES, searchSources } from '@/features/cartographie';
+import { carteFacileMapStyle, MAP_STYLE, SEARCH_SOURCES, searchSources } from '@/features/cartographie';
 import { MAP_CONFIG } from '@/features/cartographie/injection';
 import { ContactAction, EditLieuAction } from '@/features/contact';
+import { fetchLieuxForChunk, lieuxCache } from '@/features/lieux-inclusion-numerique';
+import { LIEUX_CACHE, LIEUX_FOR_CHUNK } from '@/features/lieux-inclusion-numerique/injection';
 import { provide } from '@/libraries/injection';
 
 import { invalidateMapLocationIfChanged, THEME_COLORS } from '@/libraries/map';
@@ -76,6 +78,9 @@ export const App: FC<AppProps> = ({
   });
   provide(EVENT_TRACKER_CONFIG, { url: matomoUrl, siteId: matomoSiteId });
   provide(THEME_COLORS, getThemeColors);
+  provide(MAP_STYLE, carteFacileMapStyle);
+  provide(LIEUX_CACHE, lieuxCache);
+  provide(LIEUX_FOR_CHUNK, fetchLieuxForChunk);
   provide(SEARCH_SOURCES, searchSources);
   provide(CONTACT_ACTION, ContactAction);
   provide(EDIT_LIEU_ACTION, EditLieuAction);

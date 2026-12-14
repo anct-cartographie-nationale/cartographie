@@ -14,6 +14,7 @@
   "features/brand/abilities/layout/index.ts": ["web-components/layout.tsx"],
   "features/brand/injection/index.ts": ["web-components/app.tsx"],
   "features/cartographie/injection/index.ts": ["web-components/app.tsx"],
+  "features/lieux-inclusion-numerique/injection/index.ts": ["web-components/app.tsx"],
   "libraries/inclusion-numerique-api": [
     "web-components/api/stats.ts",
     "web-components/layouts/with-map.layout.tsx",

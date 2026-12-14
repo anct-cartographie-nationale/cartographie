@@ -12,7 +12,7 @@
     "lieux-inclusion-numerique/abilities/list-view/ui"
   ],
   "@gouvfr-anct/lieux-de-mediation-numerique": ["lieux-inclusion-numerique/abilities/exporters"],
-  "carte-facile": ["cartographie/abilities/map-view/ui", "lieux-inclusion-numerique/abilities/detail-view/ui"],
+  "carte-facile": ["cartographie/abilities/map-view/implementations", "lieux-inclusion-numerique/abilities/detail-view/ui"],
   "configuration/nextjs": [
     "contact/abilities/report-lieu-error/ui",
     "contact/abilities/send-message/ui",
@@ -29,9 +29,9 @@
     "integration/abilities/generate-embed/implementations",
     "integration/abilities/generate-embed/ui"
   ],
+  "features/cartographie/abilities/map-view/injection/index.ts": ["cartographie/abilities/map-view/implementations"],
   "features/lieux-inclusion-numerique/abilities/map-view/query/lieu.ts": ["lieux-inclusion-numerique/injection"],
   "framer-motion": ["lieux-inclusion-numerique/abilities/detail-view/ui"],
-  "geojson": ["lieux-inclusion-numerique/abilities/map-view/query"],
   "html-react-parser": ["lieux-inclusion-numerique/abilities/detail-view/ui"],
   "libraries/collectivites": [
     "cartographie/abilities/map-view/ui",
@@ -95,7 +95,11 @@
   "libraries/reactivity": ["cartographie/abilities/search"],
   "libraries/ui": ["brand/abilities/layout", "cartographie/abilities/search", "cartographie/abilities/search/injection"],
   "libraries/utils": ["cartographie/abilities/search"],
-  "maplibre-gl": ["cartographie/abilities/map-view/ui", "lieux-inclusion-numerique/abilities/detail-view/ui"],
+  "maplibre-gl": [
+    "cartographie/abilities/map-view/injection",
+    "cartographie/abilities/map-view/ui",
+    "lieux-inclusion-numerique/abilities/detail-view/ui"
+  ],
   "mutable-supercluster": [
     "lieux-inclusion-numerique/abilities/map-view",
     "lieux-inclusion-numerique/abilities/map-view/query",
