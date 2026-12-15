@@ -18,4 +18,9 @@ locals {
   smtp_secrets = local.is_main ? {
     SMTP_PASS = base64decode(data.scaleway_secret_version.smtp_password[0].data)
   } : {}
+
+  sentry_environnement = local.is_main ? {
+    NEXT_PUBLIC_SENTRY_DSN         = var.NEXT_PUBLIC_SENTRY_DSN
+    NEXT_PUBLIC_SENTRY_ENVIRONMENT = var.NEXT_PUBLIC_SENTRY_ENVIRONMENT
+  } : {}
 }
