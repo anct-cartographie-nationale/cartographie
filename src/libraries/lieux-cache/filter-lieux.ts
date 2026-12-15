@@ -8,12 +8,12 @@ import type { OpeningHoursCache } from './opening-hours-cache';
 type Lieu = LieuxRouteResponse[number];
 type LieuPredicate = (lieu: Lieu) => boolean;
 
-const codeInseeOf = (lieu: Lieu): string | undefined => lieu.adresse?.code_insee;
+const codeInseeOf = (lieu: Lieu): string => lieu.adresse.code_insee;
 
 const codeInseeStartsWith =
   (codes: string[]): LieuPredicate =>
   (lieu) =>
-    codes.some((code) => codeInseeOf(lieu)?.startsWith(code) ?? false);
+    codes.some((code) => codeInseeOf(lieu).startsWith(code));
 
 const regionToDeptCodes = (regionCodes: string[]): string[] =>
   regionCodes.flatMap((code) => (regions as Region[]).find((r) => r.code === code)?.departements ?? []);
@@ -22,7 +22,7 @@ const collectiviteCodes = (collectivite: Collectivite): string[] =>
   'departements' in collectivite ? collectivite.departements : [collectivite.code];
 
 const TERRITOIRE_MATCHERS: Record<NonNullable<FiltersSchema['territoire_type']>, (codes: string[]) => LieuPredicate> = {
-  communes: (codes) => (lieu) => codes.includes(codeInseeOf(lieu) ?? ''),
+  communes: (codes) => (lieu) => codes.includes(codeInseeOf(lieu)),
   departements: codeInseeStartsWith,
   regions: (codes) => codeInseeStartsWith(regionToDeptCodes(codes))
 };

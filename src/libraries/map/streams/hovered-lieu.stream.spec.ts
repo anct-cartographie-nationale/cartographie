@@ -1,5 +1,6 @@
+import { TestScheduler } from 'rxjs/testing';
 import { afterEach, describe, expect, it } from 'vitest';
-import { hoverLieu, isLieuHovered$, leaveLieu } from './hovered-lieu.stream';
+import { hoverLieu, isLieuHovered$, isLieuHoveredIn, leaveLieu } from './hovered-lieu.stream';
 
 const collect = (id: string) => {
   const values: boolean[] = [];
@@ -42,5 +43,24 @@ describe('hovered lieu stream', () => {
     stop();
 
     expect(values).toEqual([false, true]);
+  });
+});
+
+describe('isLieuHoveredIn', () => {
+  const testScheduler = () => new TestScheduler((actual, expected) => expect(actual).toStrictEqual(expected));
+
+  it('should tell a lieu when it is hovered then left', () => {
+    testScheduler().run(({ cold, expectObservable }) => {
+      expectObservable(isLieuHoveredIn(cold('n-a-n', { n: undefined, a: 'a' }))('a')).toBe('f-t-f', { f: false, t: true });
+    });
+  });
+
+  it('should tell a lieu only when its state changes', () => {
+    testScheduler().run(({ cold, expectObservable }) => {
+      expectObservable(isLieuHoveredIn(cold('n-b-a-a-c', { n: undefined, a: 'a', b: 'b', c: 'c' }))('a')).toBe('f---t---f', {
+        f: false,
+        t: true
+      });
+    });
   });
 });

@@ -1,30 +1,27 @@
 import { inclusionNumeriqueFetchApi, LIEUX_ROUTE, type LieuxRouteResponse } from '@/libraries/inclusion-numerique-api';
 import { inject, provide } from '@/libraries/injection';
 import { sharedAcrossBundles } from '@/libraries/nextjs/shared-across-bundles';
-import { indexLieuxById } from './index-lieux-by-id';
+import {
+  type CacheBuilds,
+  type CacheIdentity,
+  type CacheStatus,
+  type CacheTrigger,
+  NO_CACHE_BUILD,
+  recordBuild,
+  toCacheStatus
+} from './cache-status';
 import { LIEUX_SOURCE, type LieuxSource } from './lieux-source.key';
-import { OpeningHoursCache } from './opening-hours-cache';
+import { buildStore, type LieuxStore, sourceOf, sourcesOf } from './lieux-store';
+import type { OpeningHoursCache } from './opening-hours-cache';
 
 type Lieu = LieuxRouteResponse[number];
 
-type LieuxStore = {
-  all: LieuxRouteResponse;
-  byId: Map<string, Lieu>;
-  openingHours: OpeningHoursCache;
-};
-
-type LieuxCacheState = {
-  instanceId: string;
-  startedAt: string;
-  currentData: Promise<LieuxRouteResponse> | null;
-  currentStore: Promise<LieuxStore> | null;
-  currentRefresh: Promise<void> | null;
-  lastRefreshedAt: string | null;
-  storeBuiltAt: string | null;
-  lastTrigger: 'lazy' | 'refresh' | null;
-  buildCount: number;
-  size: number | null;
-};
+type LieuxCacheState = CacheIdentity &
+  CacheBuilds & {
+    currentData: Promise<LieuxRouteResponse> | null;
+    currentStore: Promise<LieuxStore> | null;
+    currentRefresh: Promise<void> | null;
+  };
 
 // One store per process, shared across Next's server bundle layers so that
 // POST /api/cache/reset (route-handler layer) and the fiche (pages layer) read
@@ -37,30 +34,13 @@ const state = sharedAcrossBundles(
     currentData: null,
     currentStore: null,
     currentRefresh: null,
-    lastRefreshedAt: null,
-    storeBuiltAt: null,
-    lastTrigger: null,
-    buildCount: 0,
-    size: null
+    ...NO_CACHE_BUILD
   })
 );
 
-const recordBuild = (data: LieuxRouteResponse, trigger: 'lazy' | 'refresh'): void => {
-  const now = new Date().toISOString();
-  state.storeBuiltAt ??= now;
-  state.lastRefreshedAt = now;
-  state.lastTrigger = trigger;
-  state.buildCount += 1;
-  state.size = data.length;
+const recordBuildOf = (data: LieuxRouteResponse, trigger: CacheTrigger): void => {
+  Object.assign(state, recordBuild(state, { size: data.length, trigger, builtAt: new Date().toISOString() }));
 };
-
-const collator = new Intl.Collator('fr', { sensitivity: 'base' });
-
-const buildStore = (data: LieuxRouteResponse): LieuxStore => ({
-  all: [...data].sort((a, b) => collator.compare(a.nom, b.nom)),
-  byId: indexLieuxById(data),
-  openingHours: new OpeningHoursCache(data)
-});
 
 const getData = (): Promise<LieuxRouteResponse> => {
   if (!state.currentData) {
@@ -79,7 +59,7 @@ const getStore = (): Promise<LieuxStore> => {
     state.currentStore = getData()
       .then((data) => {
         const store = buildStore(data);
-        recordBuild(data, 'lazy');
+        recordBuildOf(data, 'lazy');
         return store;
       })
       .catch((error: unknown) => {
@@ -97,7 +77,7 @@ export const invalidateCache = (): Promise<void> => {
       .then((data) => {
         state.currentData = Promise.resolve(data);
         state.currentStore = Promise.resolve(buildStore(data));
-        recordBuild(data, 'refresh');
+        recordBuildOf(data, 'refresh');
       })
       .finally(() => {
         state.currentRefresh = null;
@@ -120,39 +100,8 @@ export const lieuxSource: LieuxSource = {
   getOpeningHoursCache: () => inject(LIEUX_SOURCE).getOpeningHoursCache()
 };
 
-export const getSources = async (): Promise<string[]> =>
-  [...new Set((await lieuxSource.getAllLieux()).map((lieu) => lieu.source).filter(Boolean))].sort((a, b) =>
-    collator.compare(a, b)
-  );
-
-const sourceOf = (store: LieuxStore): LieuxSource => ({
-  getAllLieux: async () => store.all,
-  getLieuById: async (id) => store.byId.get(id),
-  getOpeningHoursCache: async () => store.openingHours
-});
+export const getSources = async (): Promise<string[]> => sourcesOf(await lieuxSource.getAllLieux());
 
 export const inMemoryLieuxSource = (data: LieuxRouteResponse): LieuxSource => sourceOf(buildStore(data));
 
-export type CacheStatus = {
-  instanceId: string;
-  pid: number;
-  uptimeSec: number;
-  startedAt: string;
-  storeBuiltAt: string | null;
-  lastRefreshedAt: string | null;
-  lastTrigger: 'lazy' | 'refresh' | null;
-  buildCount: number;
-  size: number | null;
-};
-
-export const getCacheStatus = (): CacheStatus => ({
-  instanceId: state.instanceId,
-  pid: process.pid,
-  uptimeSec: Math.round(process.uptime()),
-  startedAt: state.startedAt,
-  storeBuiltAt: state.storeBuiltAt,
-  lastRefreshedAt: state.lastRefreshedAt,
-  lastTrigger: state.lastTrigger,
-  buildCount: state.buildCount,
-  size: state.size
-});
+export const getCacheStatus = (): CacheStatus => toCacheStatus(state, { pid: process.pid, uptime: process.uptime() });

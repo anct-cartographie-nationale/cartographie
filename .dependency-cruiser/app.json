@@ -22,7 +22,13 @@
     "content/legal/mentions-legales.mdx": ["app/(legal)/mentions-legales/page.tsx"],
     "env.client.ts": [
       "app/(integration)/integrer/page.tsx",
-      "app/(main)/(full-page)/(regions)/[region]/[departement]/lieux/[id]/page.tsx"
+      "app/(main)/(full-page)/(regions)/[region]/[departement]/lieux/[id]/page.tsx",
+      "app/(main)/(full-page)/(regions)/[region]/[departement]/lieux/page.tsx",
+      "app/(main)/(full-page)/(regions)/[region]/lieux/page.tsx",
+      "app/(main)/(full-page)/(regions)/lieux/page.tsx",
+      "app/(main)/(with-map)/(regions)/[region]/[departement]/page.tsx",
+      "app/(main)/(with-map)/(regions)/[region]/page.tsx",
+      "app/(main)/(with-map)/(regions)/autour/page.tsx"
     ],
     "env.server.ts": ["app/(integration)/integrer/page.tsx", "app/api/cache/reset/route.ts"],
     "features/brand/abilities/layout/index.ts": [

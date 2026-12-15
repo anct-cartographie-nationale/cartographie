@@ -44,7 +44,7 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
   });
 
   return {
-    title: appPageTitle('Fiche du lieu', lieu?.nom ?? 'Lieu introuvable'),
+    title: appPageTitle(clientEnv.NEXT_PUBLIC_APP_NAME)('Fiche du lieu', lieu?.nom ?? 'Lieu introuvable'),
     description: `Consultez la fiche du lieu de médiation numérique ${lieu?.nom ?? ''}.`
   };
 };

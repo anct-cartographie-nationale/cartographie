@@ -2,6 +2,7 @@ import { withFetch } from '@arckit/nextjs/page';
 import { withPagination, withSearchParams } from '@arckit/nextjs/page/middlewares';
 import type { Metadata } from 'next';
 import { pageBuilder } from '@/configuration/nextjs';
+import { clientEnv } from '@/env.client';
 import { appendCollectivites } from '@/features/collectivites-territoriales';
 import { LieuxPage } from '@/features/lieux-inclusion-numerique';
 import { fetchLieux } from '@/features/lieux-inclusion-numerique/abilities/list-view/query/fetch-lieux';
@@ -11,7 +12,7 @@ import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { appPageTitle, pageSchema } from '@/libraries/utils';
 
 export const generateMetadata = async (): Promise<Metadata> => ({
-  title: appPageTitle('Liste des lieux', 'France'),
+  title: appPageTitle(clientEnv.NEXT_PUBLIC_APP_NAME)('Liste des lieux', 'France'),
   description: "Consultez la liste de tous les lieux d'inclusion numérique de France."
 });
 
