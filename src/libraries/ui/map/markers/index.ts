@@ -1,2 +1,2 @@
-export { ClusterMarker } from './cluster.marker';
-export { LieuMarker } from './lieu.marker';
+export { ClusterMarker } from './ClusterMarker';
+export { LieuMarker } from './LieuMarker';

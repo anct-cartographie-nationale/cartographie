@@ -4,9 +4,9 @@ import { Button, Input, Loading } from '@arckit/daisyui/primitives';
 import { map, tryPromise } from 'effect/Effect';
 import { type ReactNode, useId, useMemo } from 'react';
 import { RiSearchLine } from 'react-icons/ri';
-import { ComboBox } from '@/libraries/ui/primitives/combobox';
+import { ComboBox } from '@/libraries/ui/primitives/ComboBox';
 import { debouncedSuggestions, foundEverywhere, loadingSuggestions } from '@/libraries/ui/primitives/debounced-suggestions';
-import { Options } from '@/libraries/ui/primitives/options';
+import { Options } from '@/libraries/ui/primitives/Options';
 
 const INPUT_MIN_LENGTH = 2;
 

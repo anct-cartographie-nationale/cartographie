@@ -9,7 +9,7 @@ import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/tele
 import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { useSearchParams } from '@/libraries/nextjs/shim';
-import { Link } from '@/libraries/ui/primitives/link';
+import { Link } from '@/libraries/ui/primitives/Link';
 import { CONTACT_ACTION } from '../../action/contact-action.key';
 import { NAVBAR_CONFIG } from '../../action/navbar-config.key';
 

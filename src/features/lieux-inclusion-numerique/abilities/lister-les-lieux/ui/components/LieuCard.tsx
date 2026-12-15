@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { RiMapPin2Line, RiPhoneLine } from 'react-icons/ri';
 import type { LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { ConumLogo, FranceServicesLogo } from '@/libraries/ui/logos';
-import { LieuLogo } from '@/libraries/ui/logos/lieu.logo';
+import { LieuLogo } from '@/libraries/ui/logos/LieuLogo';
 import { cn } from '@/libraries/utils';
 import { adresseComplete } from '../presenters/adresse.presenter';
 import { distanceLabel } from '../presenters/distance.presenter';

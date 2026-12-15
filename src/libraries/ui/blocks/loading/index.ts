@@ -1,1 +1,1 @@
-export { LieuxListSkeleton } from './lieux-list.skeleton';
+export { LieuxListSkeleton } from './LieuxListSkeleton';

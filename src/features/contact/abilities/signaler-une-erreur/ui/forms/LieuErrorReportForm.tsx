@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 import { RiErrorWarningFill } from 'react-icons/ri';
 import { useServerAction } from '@/configuration/nextjs/client';
 import { inject } from '@/libraries/injection';
-import { SubmitButton } from '@/libraries/ui/blocks/submit-button';
+import { SubmitButton } from '@/libraries/ui/blocks/SubmitButton';
 import { SIGNALER_UNE_ERREUR_ACTION } from '../../action/signaler-une-erreur.key';
 import { signalerUneErreurValidation } from '../../action/signaler-une-erreur.validation';
 import { INFORMATIONS_INEXACTES, type Signalement } from '../../domain/signalement';

@@ -29,8 +29,8 @@ import {
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { usePathname, useSearchParams } from '@/libraries/nextjs/shim';
 import { Subscribe, useTap } from '@/libraries/reactivity';
-import { DropdownControls } from '@/libraries/ui/map/dropdown-controls';
-import { InternalButtonLink } from '@/libraries/ui/primitives/internal-link';
+import { DropdownControls } from '@/libraries/ui/map/DropdownControls';
+import { InternalButtonLink } from '@/libraries/ui/primitives/InternalButtonLink';
 import { cn } from '@/libraries/utils';
 import { ClientOnly } from '@/libraries/utils/client-only';
 import { MAP_STYLE, type MapLibreStyle } from '../../action/map-style.key';

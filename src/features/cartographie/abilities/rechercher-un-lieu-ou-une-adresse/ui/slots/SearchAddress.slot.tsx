@@ -9,8 +9,8 @@ import { autourHref, autourKey } from '@/libraries/inclusion-numerique-api/filte
 import { highlightCommune, map$, removeHighlightDecoupageAdministratif, requestResultsFocus } from '@/libraries/map';
 import { usePathname, useRouter, useSearchParams } from '@/libraries/nextjs/shim';
 import { useSubscribe } from '@/libraries/reactivity';
-import { ComboBox } from '@/libraries/ui/primitives/combobox';
-import { Options } from '@/libraries/ui/primitives/options';
+import { ComboBox } from '@/libraries/ui/primitives/ComboBox';
+import { Options } from '@/libraries/ui/primitives/Options';
 import { cn } from '@/libraries/utils';
 import { AddressComboBox, AddressOptions } from '../forms/AddressComboBox';
 import { hrefApresEffacement, natureDeLAdresse } from '../presenters/search-address.presenter';

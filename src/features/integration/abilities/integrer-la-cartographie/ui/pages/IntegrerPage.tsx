@@ -1,4 +1,4 @@
-import { Link } from '@/libraries/ui/primitives/link';
+import { Link } from '@/libraries/ui/primitives/Link';
 import { IntegrationGenerator } from '../components/IntegrationGenerator';
 
 type IntegrerPageProps = {

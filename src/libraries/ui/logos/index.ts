@@ -1,5 +1,5 @@
-export { ConumLogo } from './conum.logo';
-export { CoopLogo } from './coop.logo';
-export { FranceServicesLogo } from './france-services.logo';
-export { MonInclusionNumeriqueLogo } from './mon-inclusion-numerique.logo';
-export { RepubliqueFrancaiseLogo } from './republique-francaise.logo';
+export { ConumLogo } from './ConumLogo';
+export { CoopLogo } from './CoopLogo';
+export { FranceServicesLogo } from './FranceServicesLogo';
+export { MonInclusionNumeriqueLogo } from './MonInclusionNumeriqueLogo';
+export { RepubliqueFrancaiseLogo } from './RepubliqueFrancaiseLogo';
