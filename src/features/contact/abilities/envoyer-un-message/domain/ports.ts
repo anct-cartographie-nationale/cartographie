@@ -1,3 +1,7 @@
-import type { DemandeDeContact } from './demande-de-contact';
+import type { MessageALEquipe } from './message-a-l-equipe';
 
-export type EnvoyerUnMessage = (demande: DemandeDeContact) => Promise<void>;
+export type EnvoyerLeMessage = (message: MessageALEquipe) => Promise<void>;
+
+export type EnvoyerUnMessagePorts = {
+  readonly envoyerLeMessage: EnvoyerLeMessage;
+};

@@ -344,7 +344,7 @@ const SOCLE_D_UN_COMPOSANT = [
 ];
 
 const SOCLES_DES_COUCHES = {
-  domain: ['zod'],
+  domain: ['zod', 'libraries/model', 'libraries/result'],
   action: ['zod', 'piqure', '@arckit/nextjs'],
   fixtures: ['libraries/inclusion-numerique-api'],
   middlewares: ['next', '@arckit/nextjs', 'libraries/collectivites', 'libraries/nextjs'],

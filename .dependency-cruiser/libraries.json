@@ -34,6 +34,6 @@
   "rxjs": ["map", "reactivity", "temoin"],
   "sanitize-html": ["inclusion-numerique-api"],
   "tailwind-merge": ["utils"],
-  "zod": ["api-publique", "inclusion-numerique-api", "map", "utils"],
+  "zod": ["api-publique", "inclusion-numerique-api", "map", "model", "utils"],
   "zod-openapi": ["api-publique"]
 }
