@@ -1,6 +1,7 @@
 import type { BBox } from 'geojson';
 import { describe, expect, it } from 'vitest';
 import { boundingBoxCenter, isInMapChunk, mapChunk, splitBondingBox } from './map-chunk';
+import { MAP_CHUNK_OPTIONS } from './map-chunk-options';
 
 describe('map chunk', () => {
   it.each([
@@ -48,9 +49,6 @@ describe('split chunk', () => {
     const chunks: BBox[] = splitBondingBox(boundingBox, { verticalStep: 0.1, horizontalStep: 0.2 });
 
     expect(chunks).toEqual<BBox[]>([
-      [2.2, 49.1, 2.4, 49.2],
-      [2.4, 49.1, 2.6, 49.2],
-      [2.6, 49.1, 2.8, 49.2],
       [2.2, 49, 2.4, 49.1],
       [2.4, 49, 2.6, 49.1],
       [2.6, 49, 2.8, 49.1],
@@ -64,6 +62,27 @@ describe('split chunk', () => {
       [2.4, 48.7, 2.6, 48.8],
       [2.6, 48.7, 2.8, 48.8]
     ]);
+  });
+
+  it.each([
+    {
+      ville: 'Bourges',
+      boundingBox: [2.2, 46.95, 2.6, 47.2],
+      expected: [
+        [1.2, 46.8, 2.4, 47.4],
+        [2.4, 46.8, 3.6, 47.4]
+      ]
+    },
+    { ville: 'Brest', boundingBox: [-4.6, 48.3, -4.3, 48.5], expected: [[-4.8, 48, -3.6, 48.6]] },
+    { ville: 'Saint-Denis de La Réunion', boundingBox: [55.4, -20.95, 55.5, -20.85], expected: [[55.2, -21, 56.4, -20.4]] }
+  ])('should only ask for the chunks seen around $ville', ({ boundingBox, expected }) => {
+    expect(splitBondingBox(boundingBox as BBox, MAP_CHUNK_OPTIONS)).toEqual(expected);
+  });
+
+  it('should not add a column when the steps do not add up exactly', () => {
+    const chunks = splitBondingBox([0, 0, 0.8, 0.1], { verticalStep: 0.1, horizontalStep: 0.1 });
+
+    expect(chunks).toHaveLength(8);
   });
 });
 
