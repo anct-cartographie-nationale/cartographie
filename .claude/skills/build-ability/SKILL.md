@@ -49,14 +49,14 @@ Le reste, mécanique, avance.
 
 - Règle ou saisie nouvelle : lancer **`domain-modeler`**, présenter son modèle et ses questions,
   **attendre** (A).
-- Une fois validé : `domain/` (schémas Zod, fonctions pures, ports) selon §3, chaque source avec son
+- Une fois validé : `domain/` (types, fonctions pures, ports) et `action/` (validation de la saisie) selon §3, chaque source avec son
   `.spec.ts` écrit d'abord, qui échoue, puis le code minimal (TS-2, TS-4). Couverture 100 % (TS-5).
 
 ### 2. Scénario d'abord
 
 - Écrire `<ability>.ability.md` (Gherkin en français, dans du Markdown) et `<ability>.steps.ts`
-  **avant** l'implémentation (TS-1). Les steps appellent les fonctions de `query/`, `presenter/` et
-  `domain/` avec des données écrites dans le scénario : `inMemoryLieuxSource` de
+  **avant** l'implémentation (TS-1). Les steps appellent les fonctions de `domain/`, `action/`,
+  `implementations/` et `ui/presenters/` avec des données écrites dans le scénario : `inMemoryLieuxSource` de
   `@/libraries/lieux-cache`, aides partagées dans `<feature>.cucumber.ts` (ex. `Étant donné les lieux :`,
   `nous sommes le …`). Phrasés uniques entre fichiers.
 
@@ -65,13 +65,10 @@ Le reste, mécanique, avance.
 ```text
 abilities/<ability>/
 ├── <ability>.ability.md · <ability>.steps.ts
-├── index.ts                     # réexporte ce que la feature expose ; absent d'une ability purement serveur (DV-5)
 ├── domain/                      # §3
-├── query/                       # lecture : source passée en paramètre (AR-9), flux .stream.ts, code serveur .server.ts
-├── presenter/                   # mise en forme pure, <nom>.presenter.ts + spec (UI-1)
-├── implementations/             # courriel .email.tsx, service extérieur
-├── injection/                   # clés .key.ts (AR-6)
-└── ui/                          # composants humbles ; ui/pages/<nom>.page.tsx + story (UI-2)
+├── action/                      # clés .key.ts (AR-6), saisie .validation.ts (DM-4)
+├── implementations/<technique>/ # email/, rxjs/… : .query (source en paramètre, AR-9), .mutation, .stream, .email.tsx
+└── ui/                          # par rôle (UI-6) : pages/<Nom>Page.tsx + story, forms/, components/, presenters/…
 ```
 
 - Imports : couches voisines et socle (AR-3). Un import en plus est une ligne de

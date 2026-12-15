@@ -21,7 +21,7 @@ exception listée dans `.alint.yml` ou `.dependency-cruiser/`.
 ## Périmètre
 
 On te donne une **feature** (ex. `contact`). Couvre :
-- `src/features/<feature>/` : domain, abilities, injection, middlewares, fixtures, spécifications ;
+- `src/features/<feature>/` : domain, abilities, action, ui, implementations, middlewares, fixtures, spécifications ;
 - les points d'entrée qui la servent : pages et routes de `src/app`, server actions de
   `src/app/_actions/<feature>/`, pages du web component dans `src/web-components`, fournisseurs
   (`src/shared/injection/providers/config.provider.tsx`, `src/web-components/app.tsx`) ;

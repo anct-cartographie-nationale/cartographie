@@ -33,8 +33,8 @@ abilities), dans `docs/decisions/`.
    remplacement, repérer l'ancien code et **tous** ses consommateurs (`src`, `.storybook`,
    `.storybook-wc`, `playwright.fixtures.ts`). **Attendre (A).**
 3. **Modéliser le domaine partagé.** Lancer **`domain-modeler`** une fois pour la feature, présenter,
-   trancher les questions ouvertes, **attendre (B)**. Puis créer `domain/` (schémas, fonctions pures,
-   ports, tests à 100 %) et `injection/` pour les clés partagées par les abilities.
+   trancher les questions ouvertes, **attendre (B)**. Puis créer `domain/` (types, fonctions pures,
+   ports, tests à 100 %) et `action/` pour les clés partagées par les abilities.
 4. **Enchaîner `/build-ability`** sur chaque ability, dans l'ordre : scénario, implémentation,
    branchement sur les deux assemblages, stories, auto-revue, gate, PR. En cas de remplacement :
    coexistence, rien supprimé sans remplaçant branché (PR-3).
