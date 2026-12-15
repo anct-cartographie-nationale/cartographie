@@ -1,4 +1,5 @@
 {
+  "@arckit/daisyui": ["brand/abilities/presenter-l-en-tete/action"],
   "@arckit/form": ["lieux-inclusion-numerique/abilities/filtrer-les-lieux/ui/slots"],
   "@arckit/resultset": [
     "lieux-inclusion-numerique/abilities/lister-les-lieux/implementations/lieux-cache",
@@ -99,7 +100,10 @@
     "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/presenters"
   ],
   "qrcode": ["integration/abilities/integrer-la-cartographie/ui/hooks"],
-  "react": ["lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/implementations/lieux-cache"],
+  "react": [
+    "brand/abilities/presenter-l-en-tete/action",
+    "lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/implementations/lieux-cache"
+  ],
   "react-hot-toast": [
     "cartographie/abilities/se-geolocaliser/ui/slots",
     "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/components"

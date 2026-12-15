@@ -10,7 +10,7 @@ import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { useSearchParams } from '@/libraries/nextjs/shim';
 import { Link } from '@/libraries/ui/primitives/link';
-import { CONTACT_ACTION } from '@/shared/injection/keys/contact-action.key';
+import { CONTACT_ACTION } from '../../action/contact-action.key';
 import { NAVBAR_CONFIG } from '../../action/navbar-config.key';
 
 type NavbarProps = {
