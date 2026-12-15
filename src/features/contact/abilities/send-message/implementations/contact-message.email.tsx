@@ -1,18 +1,16 @@
 import { Column, Hr, Link, Row, Section, Text } from 'react-email';
 import { EmailLayout } from '@/libraries/react-email';
-import type { ContactFormData } from '../domain/contact-form.schema';
+import type { ContactFormData, TypeDemande } from '../domain/contact-form.schema';
 
-const BADGE_COLORS: Record<string, { bg: string; text: string }> = {
+const BADGE_COLORS: Record<TypeDemande, { bg: string; text: string }> = {
   Bug: { bg: '#ffe9e9', text: '#ce0600' },
   'Renseignements sur un lieu': { bg: '#e8edff', text: '#0163cb' },
   'Demander de mettre à jour une page': { bg: '#b8fec9', text: '#18753c' },
   'Demander de supprimer une information': { bg: '#fee9b8', text: '#716043' }
 };
 
-const DEFAULT_BADGE = { bg: '#e8edff', text: '#0163cb' };
-
-const Badge = ({ label }: { label: string }) => {
-  const { bg, text } = BADGE_COLORS[label] ?? DEFAULT_BADGE;
+const Badge = ({ label }: { label: TypeDemande }) => {
+  const { bg, text } = BADGE_COLORS[label];
   return (
     <span
       style={{
