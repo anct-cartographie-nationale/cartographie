@@ -96,7 +96,7 @@ pnpm docs:collect         # seulement son contenu
 
 - une feature n'importe ni une autre feature, ni `src/app` ;
 - une ability n'importe aucune autre ability ;
-- le domaine d'une feature n'importe que lui-même, Zod et, par une ligne de `couches.json`, le référentiel pur `libraries/collectivites` ;
+- le domaine d'une feature n'importe que lui-même, Zod, `libraries/model`, `libraries/result` et, par une ligne de `couches.json`, le référentiel pur `libraries/collectivites` ;
 - l'interface d'une feature n'importe pas ses implémentations ;
 - un point d'entrée importe le fichier qui définit le symbole, pas une entrée de feature ;
 - une bibliothèque s'importe par son `index.ts` ou celui d'un de ses sujets, et n'importe que celles déclarées pour elle dans `.dependency-cruiser.cjs` ;
