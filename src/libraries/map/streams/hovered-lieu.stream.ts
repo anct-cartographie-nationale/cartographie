@@ -12,8 +12,12 @@ export const leaveLieu = (id: string) => {
   }
 };
 
-export const isLieuHovered$ = (id: string): Observable<boolean> =>
-  hoveredLieu$.pipe(
-    map((hovered) => hovered === id),
-    distinctUntilChanged()
-  );
+export const isLieuHoveredIn =
+  (hovered$: Observable<string | undefined>) =>
+  (id: string): Observable<boolean> =>
+    hovered$.pipe(
+      map((hovered) => hovered === id),
+      distinctUntilChanged()
+    );
+
+export const isLieuHovered$ = isLieuHoveredIn(hoveredLieu$);
