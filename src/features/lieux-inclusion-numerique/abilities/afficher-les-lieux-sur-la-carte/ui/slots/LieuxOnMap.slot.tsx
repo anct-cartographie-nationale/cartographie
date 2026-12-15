@@ -10,7 +10,7 @@ import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { Link, useSearchParams } from '@/libraries/nextjs/shim';
 import { Subscribe, useSubscribe } from '@/libraries/reactivity';
 import { ClusterMarker, LieuMarker } from '@/libraries/ui/map/markers';
-import { useLieuHighlight } from '@/shared/hooks/use-lieu-highlight';
+import { useLieuHighlight } from '../../../../ui/hooks/use-lieu-highlight';
 import { LIEUX_SUR_LA_CARTE } from '../../action/lieux-sur-la-carte.key';
 import { isCluster, isLieu, type PointDuLieu, type Regroupement } from '../../domain/lieu';
 import type { Regroupeur } from '../../domain/ports';

@@ -39,11 +39,6 @@
     "shared/injection/providers/config.provider.tsx",
     "shared/injection/providers/map-position.provider.tsx"
   ],
-  "libraries/map": [
-    "shared/hooks/use-lieu-highlight.ts",
-    "shared/injection/providers/config.provider.tsx",
-    "shared/injection/providers/map-position.provider.tsx"
-  ],
-  "libraries/nextjs": ["shared/injection/providers/map-position.provider.tsx"],
-  "libraries/reactivity": ["shared/hooks/use-lieu-highlight.ts"]
+  "libraries/map": ["shared/injection/providers/config.provider.tsx", "shared/injection/providers/map-position.provider.tsx"],
+  "libraries/nextjs": ["shared/injection/providers/map-position.provider.tsx"]
 }

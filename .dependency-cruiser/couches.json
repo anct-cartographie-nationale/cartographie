@@ -78,7 +78,8 @@
     "lieux-inclusion-numerique/abilities/filtrer-les-lieux/ui/slots",
     "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/components",
     "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/hooks",
-    "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/pages"
+    "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/pages",
+    "lieux-inclusion-numerique/ui/hooks"
   ],
   "libraries/nextjs": [
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/presenters",

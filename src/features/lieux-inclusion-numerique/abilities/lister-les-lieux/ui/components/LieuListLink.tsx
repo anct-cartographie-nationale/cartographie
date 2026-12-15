@@ -3,7 +3,7 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { Link } from '@/libraries/ui/primitives/link';
 import { cn } from '@/libraries/utils';
-import { useLieuHighlight } from '@/shared/hooks/use-lieu-highlight';
+import { useLieuHighlight } from '../../../../ui/hooks/use-lieu-highlight';
 import { LieuCard } from './LieuCard';
 
 type LieuListLinkProps = {
