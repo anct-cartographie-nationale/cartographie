@@ -1,3 +1,10 @@
+## [6.38.4](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.3...v6.38.4) (2026-12-15)
+
+
+### Bug Fixes
+
+* **web-component:** retablir help-url et mettre contact au standard ([#323](https://github.com/anct-cartographie-nationale/cartographie/issues/323)) ([93e42e1](https://github.com/anct-cartographie-nationale/cartographie/commit/93e42e1a87dffbf1761b909cf5add1bc3801ab73))
+
 ## [6.38.3](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.2...v6.38.3) (2026-12-14)
 
 
