@@ -1,14 +1,16 @@
 import assert from 'node:assert';
 import { Before, type DataTable, Given, Then, When } from '@cucumber/cucumber';
 import { fail, succeed } from 'effect/Effect';
-import { provide } from '@/libraries/injection';
+import { inject, provide } from '@/libraries/injection';
 import { SEARCH_SOURCES } from './action/search-sources.key';
-import { AddressComboBox } from './ui/forms/AddressComboBox';
 import { destinationDeLAdresse, hrefApresEffacement } from './ui/presenters/search-address.presenter';
+import { nomDeLAdresse, suggestionsDAdresses } from './ui/presenters/suggestions-d-adresses.presenter';
+
+const chercher = suggestionsDAdresses(() => inject(SEARCH_SOURCES));
 
 type Proposition = Parameters<typeof destinationDeLAdresse>[0];
 
-type Suggestions = Awaited<ReturnType<typeof AddressComboBox.loadSuggestions>>;
+type Suggestions = Awaited<ReturnType<typeof chercher>>;
 
 const EN_PANNE = 'en panne';
 
@@ -48,18 +50,18 @@ Given('les sources de propositions :', (sources: DataTable) => {
 });
 
 When('je saisis {string}', async (saisie: string) => {
-  etat.suggestions = await AddressComboBox.loadSuggestions(saisie);
+  etat.suggestions = await chercher(saisie);
 });
 
 When(
   'je saisis sans pause {string}, puis {string}, puis {string}',
   async (premiere: string, deuxieme: string, derniere: string) => {
-    await Promise.all([premiere, deuxieme, derniere].map(AddressComboBox.loadSuggestions));
+    await Promise.all([premiere, deuxieme, derniere].map(chercher));
   }
 );
 
 Then('les propositions sont {string}', (noms: string) => {
-  assert.strictEqual(etat.suggestions?.items.map(AddressComboBox.itemToString).join(', '), noms);
+  assert.strictEqual(etat.suggestions?.items.map(nomDeLAdresse).join(', '), noms);
 });
 
 Then("les sources n'ont reçu que la recherche {string}", (recherche: string) => {

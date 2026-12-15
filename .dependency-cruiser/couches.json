@@ -16,6 +16,7 @@
   ],
   "effect": [
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/action",
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/presenters",
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/slots",
     "integration/abilities/integrer-la-cartographie/ui/components"
   ],
@@ -45,6 +46,7 @@
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/action",
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/implementations/http",
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/forms",
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/presenters",
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/slots"
   ],
   "libraries/inclusion-numerique-api": [
@@ -85,6 +87,12 @@
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/presenters",
     "lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api",
     "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/presenters"
+  ],
+  "libraries/suggestions": [
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/forms",
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/presenters",
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/slots",
+    "integration/abilities/integrer-la-cartographie/ui/components"
   ],
   "maplibre-gl": [
     "cartographie/abilities/explorer-la-carte/action",

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Observable } from 'rxjs';
-import { useSubscribe } from './use-subscribe';
+import { useSubscribe } from '../use-subscribe';
 
 export const Subscribe = <T,>({
   to$,

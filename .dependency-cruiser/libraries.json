@@ -8,7 +8,7 @@
   "date-fns": ["lieux-cache"],
   "date-fns-tz": ["lieux-cache"],
   "downshift": ["ui"],
-  "effect": ["geoplateforme", "inclusion-numerique-api", "ui"],
+  "effect": ["geoplateforme", "inclusion-numerique-api", "suggestions"],
   "env.server.ts": ["inclusion-numerique-api"],
   "geojson": ["geoplateforme", "map"],
   "libraries/api": ["inclusion-numerique-api"],

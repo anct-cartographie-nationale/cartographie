@@ -1,5 +1,5 @@
 import { Column, Hr, Link, Row, Section, Text } from 'react-email';
-import { EmailLayout } from '@/libraries/react-email';
+import { EmailLayout } from '@/libraries/react-email/components';
 import type { IntegrationRequest } from '../../../../domain/integration-request';
 import { SORTIE_LABELS, territoireLabel, VUE_LABELS } from '../../domain/integration-request-labels';
 import { integrationRequestSubject } from '../../domain/integration-request-subject';

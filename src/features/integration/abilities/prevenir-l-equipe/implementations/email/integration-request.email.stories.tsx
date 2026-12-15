@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { ApercuDuCourriel, courrielEnHtml } from '@/libraries/react-email';
+import { courrielEnHtml } from '@/libraries/react-email';
+import { ApercuDuCourriel } from '@/libraries/react-email/components';
 import type { IntegrationRequest } from '../../../../domain/integration-request';
 import { IntegrationRequestEmail } from './integration-request.email';
 

@@ -1,12 +1,11 @@
 import type { ReactNode } from 'react';
 import type { Address } from '@/libraries/geoplateforme';
 import { inject } from '@/libraries/injection';
-import { debouncedSuggestions, loadingSuggestions, searchAcross } from '@/libraries/ui/primitives/debounced-suggestions';
+import { loadingSuggestions } from '@/libraries/suggestions';
 import { SEARCH_SOURCES } from '../../action/search-sources.key';
+import { nomDeLAdresse, suggestionsDAdresses } from '../presenters/suggestions-d-adresses.presenter';
 
-const loadSuggestions = debouncedSuggestions((input: string) => searchAcross(inject(SEARCH_SOURCES))(input));
-
-const itemToString = (item: Address | null): string => (item == null ? '' : (item.name ?? item.label));
+const loadSuggestions = suggestionsDAdresses(() => inject(SEARCH_SOURCES));
 
 const itemToKey = (item: Address): string => item.id;
 
@@ -18,12 +17,12 @@ const renderItem = ({ item }: { item: Address }): ReactNode => (
 );
 
 export const AddressComboBox: {
-  itemToString: typeof itemToString;
+  itemToString: typeof nomDeLAdresse;
   itemToKey: typeof itemToKey;
   loadSuggestions: typeof loadSuggestions;
   beforeLoadSuggestions: typeof loadingSuggestions;
 } = {
-  itemToString,
+  itemToString: nomDeLAdresse,
   itemToKey,
   loadSuggestions,
   beforeLoadSuggestions: loadingSuggestions

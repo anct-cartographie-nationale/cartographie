@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 import { RiErrorWarningFill } from 'react-icons/ri';
 import { useServerAction } from '@/configuration/nextjs/client';
 import { inject } from '@/libraries/injection';
-import { SubmitButton } from '@/libraries/ui/blocks/SubmitButton';
+import { SubmitButton } from '@/libraries/ui/blocks';
 import { ENVOYER_UN_MESSAGE_ACTION } from '../../action/envoyer-un-message.key';
 import { envoyerUnMessageValidation } from '../../action/envoyer-un-message.validation';
 import { STATUTS, TYPES_DE_DEMANDE } from '../../domain/demande-de-contact';

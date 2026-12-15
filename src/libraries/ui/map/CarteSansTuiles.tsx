@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { Map as MapLibre, type ViewStateChangeEvent } from 'react-map-gl/maplibre';
 import { map$, publishMap, publishVue, publishZoom } from '@/libraries/map';
-import { Subscribe } from '@/libraries/reactivity';
+import { Subscribe } from '@/libraries/reactivity/components';
 import { STYLE_SANS_TUILES } from './style-sans-tuiles';
 
 const publierLaCarte = ({ target }: { target: ViewStateChangeEvent['target'] }) => {

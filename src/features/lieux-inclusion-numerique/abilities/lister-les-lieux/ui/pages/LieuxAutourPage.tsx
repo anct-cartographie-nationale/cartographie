@@ -7,11 +7,8 @@ import { type Autour, autourKey, withoutAutourParams } from '@/libraries/inclusi
 import type { LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { useSearchParams } from '@/libraries/nextjs/shim';
-import { Breadcrumbs } from '@/libraries/ui/blocks/Breadcrumbs';
-import { NextPageLink, PageLink, PreviousPageLink } from '@/libraries/ui/blocks/pagination-links';
-import { SkipLinksPortal } from '@/libraries/ui/blocks/skip-links/SkipLinksPortal';
-import { contentId } from '@/libraries/ui/blocks/skip-links/skip-links';
-import { Link } from '@/libraries/ui/primitives/Link';
+import { Breadcrumbs, contentId, NextPageLink, PageLink, PreviousPageLink, SkipLinksPortal } from '@/libraries/ui/blocks';
+import { Link } from '@/libraries/ui/primitives';
 import { LieuxList } from '../components/LieuxList';
 import { useMapAutourLocation } from '../hooks/use-map-autour-location';
 import { useResultsFocus } from '../hooks/use-results-focus';

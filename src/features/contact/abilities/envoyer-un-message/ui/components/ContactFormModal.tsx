@@ -1,7 +1,7 @@
 'use client';
 
 import { Modal, ModalBox, ModalCloseButton } from '@arckit/daisyui/primitives-client';
-import { Link } from '@/libraries/ui/primitives/Link';
+import { Link } from '@/libraries/ui/primitives';
 import { ContactForm } from '../forms/ContactForm';
 
 type ContactFormModalProps = {

@@ -11,7 +11,8 @@ import { ERROR_REPORTER } from '@/configuration/telemetry/error-reporter/error-r
 import { TERRITOIRE_FILTER } from '@/libraries/filtre-de-territoire';
 import { provide } from '@/libraries/injection';
 import { getThemeColors, THEME_COLORS } from '@/libraries/map';
-import { Dernier, temoin } from '@/libraries/temoin';
+import { temoin } from '@/libraries/temoin';
+import { Dernier } from '@/libraries/temoin/components';
 
 configure({ asyncUtilTimeout: 5000 });
 

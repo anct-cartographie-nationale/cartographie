@@ -1,4 +1,4 @@
-import { geographicDistance, type Localisation } from '@/libraries/inclusion-numerique-api/transfer/geographic-distance';
+import { geographicDistance, type Localisation } from '@/libraries/inclusion-numerique-api/transfer';
 
 type MaybeLocated = { latitude?: number | undefined; longitude?: number | undefined };
 

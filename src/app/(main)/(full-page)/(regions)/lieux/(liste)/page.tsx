@@ -7,7 +7,7 @@ import { appendCollectivites } from '@/features/collectivites-territoriales/abil
 import { fetchLieux } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/implementations/lieux-cache/fetch-lieux.query';
 import { LieuxPage } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/pages/LieuxPage';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
-import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer/to-lieu-list-item';
+import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { appPageTitle, pageSchema } from '@/libraries/utils';
 

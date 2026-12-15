@@ -1,3 +1,5 @@
+'use client';
+
 import { type UseComboboxReturnValue, useCombobox } from 'downshift';
 import { type Dispatch, type ReactNode, type SetStateAction, useState } from 'react';
 

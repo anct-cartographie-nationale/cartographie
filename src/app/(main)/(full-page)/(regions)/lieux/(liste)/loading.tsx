@@ -1,8 +1,6 @@
 import { Button } from '@arckit/daisyui/primitives';
 import { RiRoadMapLine } from 'react-icons/ri';
-import { Breadcrumbs } from '@/libraries/ui/blocks/Breadcrumbs';
-import { LieuxListSkeleton } from '@/libraries/ui/blocks/loading';
-import { contentId } from '@/libraries/ui/blocks/skip-links/skip-links';
+import { Breadcrumbs, contentId, LieuxListSkeleton } from '@/libraries/ui/blocks';
 
 export default function Loading() {
   return (

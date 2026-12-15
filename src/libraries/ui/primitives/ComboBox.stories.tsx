@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { useId, useMemo } from 'react';
 import { expect } from 'storybook/test';
-import { Recus, temoin } from '@/libraries/temoin';
+import { temoin } from '@/libraries/temoin';
+import { Recus } from '@/libraries/temoin/components';
 import { ComboBox } from './ComboBox';
 import { Options } from './Options';
 

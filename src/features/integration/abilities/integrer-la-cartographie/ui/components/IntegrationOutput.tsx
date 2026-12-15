@@ -4,8 +4,8 @@ import { Button, ButtonLink, Checkbox, Input } from '@arckit/daisyui/primitives'
 import { useId, useState } from 'react';
 import { RiDownloadLine, RiExternalLinkLine, RiFileCopyLine } from 'react-icons/ri';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
-import { ClipboardButton } from '@/libraries/ui/blocks/ClipboardButton';
-import { Link } from '@/libraries/ui/primitives/Link';
+import { ClipboardButton } from '@/libraries/ui/blocks';
+import { Link } from '@/libraries/ui/primitives';
 import { cn } from '@/libraries/utils';
 import type { IntegrationUsage, Sortie, Vue } from '../../../../domain/integration-request';
 import { buildIframeHtml } from '../../domain/iframe-html';

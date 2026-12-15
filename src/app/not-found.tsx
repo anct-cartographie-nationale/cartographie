@@ -1,7 +1,7 @@
 import { ButtonLink } from '@arckit/daisyui/primitives';
-import { OvoidBackground } from '@/libraries/ui/backgrounds/OvoidBackground';
-import { contentId } from '@/libraries/ui/blocks/skip-links/skip-links';
-import { TechnicalErrorIllustration } from '@/libraries/ui/pictograms/system/TechnicalErrorIllustration';
+import { OvoidBackground } from '@/libraries/ui/backgrounds';
+import { contentId } from '@/libraries/ui/blocks';
+import { TechnicalErrorIllustration } from '@/libraries/ui/pictograms';
 
 const NotFound = async () => (
   <main id={contentId} className='overflow-scroll flex h-full'>

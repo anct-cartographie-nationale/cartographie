@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { ApercuDuCourriel, courrielEnHtml } from '@/libraries/react-email';
+import { courrielEnHtml } from '@/libraries/react-email';
+import { ApercuDuCourriel } from '@/libraries/react-email/components';
 import type { Signalement } from '../../domain/signalement';
 import { LieuErrorReportEmail } from './lieu-error-report.email';
 

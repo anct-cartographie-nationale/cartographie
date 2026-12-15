@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { useMemo } from 'react';
 import { expect, screen } from 'storybook/test';
 import { provide } from '@/libraries/injection';
-import { actionTemoin, Recus, recus } from '@/libraries/temoin';
+import { actionTemoin, recus } from '@/libraries/temoin';
+import { Recus } from '@/libraries/temoin/components';
 import { type EchecDeSignalerUneErreur, SIGNALER_UNE_ERREUR_ACTION } from '../../action/signaler-une-erreur.key';
 import { EditLieuAction } from './EditLieuAction.slot';
 

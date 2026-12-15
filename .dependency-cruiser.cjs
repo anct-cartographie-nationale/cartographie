@@ -664,6 +664,22 @@ const MODULES_SERVEUR = [
 
 const ENVIRONNEMENTS = [
   {
+    name: 'node-sans-composant-ni-css',
+    severity: 'error',
+    comment:
+      "Le code chargé par Node (domaines, implémentations, steps, racine d'une library, entrées serveur de la configuration) n'atteint, même indirectement et par un import de type, ni la librairie de composants ni une feuille de style",
+    from: {
+      path: [
+        '^src/features/.+/domain/',
+        '^src/features/.+/implementations/',
+        '^src/features/.+[.](?:steps|cucumber)[.]ts$',
+        '^src/libraries/[^/]+/index[.]ts$',
+        '^src/configuration/.+/(?:index|server)[.]ts$'
+      ]
+    },
+    to: { path: ['node_modules/@arckit/daisyui/', '[.]css$'], reachable: true }
+  },
+  {
     name: 'client-sans-serveur',
     severity: 'error',
     comment:

@@ -99,12 +99,12 @@ pnpm docs:collect         # seulement son contenu
 - le domaine d'une feature n'importe que lui-même, Zod et, par une ligne de `couches.json`, le référentiel pur `libraries/collectivites` ;
 - l'interface d'une feature n'importe pas ses implémentations ;
 - un point d'entrée importe le fichier qui définit le symbole, pas une entrée de feature ;
-- une bibliothèque n'importe que celles déclarées pour elle dans `.dependency-cruiser.cjs` ;
+- une bibliothèque s'importe par son `index.ts` ou celui d'un de ses sujets, et n'importe que celles déclarées pour elle dans `.dependency-cruiser.cjs` ;
 - le web component n'importe pas `src/app`.
 
 ### Règles d'arborescence
 
-`pnpm lint:structure` vérifie `.alint.yml` : dossiers admis, nommage, catégories rangées dans leur dossier, un test à côté de chaque source du domaine, une story à côté de chaque page de feature, de chaque courriel et de chaque composant de `src/libraries/ui`, une spécification par ability. L'existant qui n'y satisfait pas encore est listé en négation (`!chemin`) dans la règle concernée : qui ajoute le test, la story ou la spécification retire la ligne.
+`pnpm lint:structure` vérifie `.alint.yml` : dossiers admis, nommage, catégories rangées dans leur dossier, un test à côté de chaque source du domaine, une story à côté de chaque page de feature, de chaque courriel et de chaque composant des libraries, une spécification par ability. L'existant qui n'y satisfait pas encore est listé en négation (`!chemin`) dans la règle concernée : qui ajoute le test, la story ou la spécification retire la ligne.
 
 ### Structure d'une feature
 
@@ -186,7 +186,7 @@ La logique est extraite dans des fonctions pures, et ce sont elles qui sont test
 
 ### Stories
 
-Chaque page d'une feature et chaque composant de `src/libraries/ui` a sa story à côté de lui. Voir [l'ADR des stories](./docs/decisions/0014-stories-executees-et-comparees-dans-la-ci.md).
+Chaque page d'une feature et chaque composant des libraries a sa story à côté de lui. Voir [l'ADR des stories](./docs/decisions/0014-stories-executees-et-comparees-dans-la-ci.md).
 
 - Une page s'affiche entièrement dans le navigateur. Ses données lui sont passées en exemple, ses dépendances lui sont fournies par `provide` dans un décorateur, avec des implémentations en mémoire : jamais de `vi.mock`, de `vi.fn`, de `vi.spyOn` ni de `fn()` de Storybook.
 - La carte MapLibre n'est pas rendue dans les pages : ses tuiles viennent du réseau. Les marqueurs et les contrôles s'affichent sur `CarteSansTuiles`, au style en mémoire.

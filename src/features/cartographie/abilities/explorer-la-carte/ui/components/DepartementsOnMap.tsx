@@ -3,7 +3,7 @@ import type { Departement } from '@/libraries/collectivites';
 import { type Region, regionMatchingDepartement } from '@/libraries/collectivites';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { Link, useSearchParams } from '@/libraries/nextjs/shim';
-import { ClusterMarker } from '@/libraries/ui/map/markers';
+import { ClusterMarker } from '@/libraries/ui/map';
 
 export const DepartementsOnMap = ({
   regions,

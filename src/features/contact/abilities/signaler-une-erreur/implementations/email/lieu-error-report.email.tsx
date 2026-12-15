@@ -1,5 +1,5 @@
 import { Hr, Link, Section, Text } from 'react-email';
-import { EmailLayout } from '@/libraries/react-email';
+import { EmailLayout } from '@/libraries/react-email/components';
 import type { Signalement } from '../../domain/signalement';
 
 export const LieuErrorReportEmail = ({ lieuNom, lieuUrl, informations, precision, email }: Signalement) => (

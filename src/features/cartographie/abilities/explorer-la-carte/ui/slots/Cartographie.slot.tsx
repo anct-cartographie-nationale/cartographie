@@ -27,11 +27,11 @@ import {
 } from '@/libraries/map';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { usePathname, useSearchParams } from '@/libraries/nextjs/shim';
-import { Subscribe, useTap } from '@/libraries/reactivity';
-import { DropdownControls } from '@/libraries/ui/map/DropdownControls';
-import { InternalButtonLink } from '@/libraries/ui/primitives/InternalButtonLink';
+import { useTap } from '@/libraries/reactivity';
+import { Subscribe } from '@/libraries/reactivity/components';
+import { DropdownControls } from '@/libraries/ui/map';
+import { ClientOnly, InternalButtonLink } from '@/libraries/ui/primitives';
 import { cn } from '@/libraries/utils';
-import { ClientOnly } from '@/libraries/utils/ClientOnly';
 import { MAP_STYLE, type MapLibreStyle } from '../../action/map-style.key';
 import { DepartementsOnMap } from '../components/DepartementsOnMap';
 import { FragiliteNumeriqueLayers } from '../components/FragiliteNumeriqueLayers';

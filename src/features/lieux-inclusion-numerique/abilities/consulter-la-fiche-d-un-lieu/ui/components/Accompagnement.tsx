@@ -1,9 +1,6 @@
 import type { ComponentType } from 'react';
 import { RiCheckLine } from 'react-icons/ri';
-import { InternetIcon } from '@/libraries/ui/pictograms/digital/InternetIcon';
-import { SittingAtATableIcon } from '@/libraries/ui/pictograms/user/SittingAtATableIcon';
-import { TeacherIcon } from '@/libraries/ui/pictograms/user/TeacherIcon';
-import { PairIcon } from '@/libraries/ui/pictograms/work/PairIcon';
+import { InternetIcon, PairIcon, SittingAtATableIcon, TeacherIcon } from '@/libraries/ui/pictograms';
 
 const typesAccompagnementIcons: Record<string, ComponentType<{ width?: number; height?: number }>> = {
   'Accompagnement individuel': SittingAtATableIcon,

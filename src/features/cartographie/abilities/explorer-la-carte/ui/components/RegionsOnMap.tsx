@@ -2,7 +2,7 @@ import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/tele
 import type { Region } from '@/libraries/collectivites';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { Link, useSearchParams } from '@/libraries/nextjs/shim';
-import { ClusterMarker } from '@/libraries/ui/map/markers';
+import { ClusterMarker } from '@/libraries/ui/map';
 
 export const RegionsOnMap = ({
   regions,

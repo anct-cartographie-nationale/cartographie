@@ -8,7 +8,7 @@ import { RiCodeBlock, RiMenuLine, RiQuestionFill } from 'react-icons/ri';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
 import { inject } from '@/libraries/injection';
 import { useSearchParams } from '@/libraries/nextjs/shim';
-import { Link } from '@/libraries/ui/primitives/Link';
+import { Link } from '@/libraries/ui/primitives';
 import { CONTACT_ACTION } from '../../action/contact-action.key';
 import { NAVBAR_CONFIG } from '../../action/navbar-config.key';
 import { identiteDeLEnTete, retourALAccueil } from '../presenters/en-tete.presenter';
