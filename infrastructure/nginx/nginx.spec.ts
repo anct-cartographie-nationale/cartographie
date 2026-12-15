@@ -115,7 +115,7 @@ describe('Nginx reverse proxy', () => {
       const { output } = await container.exec([
         'sh',
         '-c',
-        'find /app /etc/crowdsec /etc/nginx -not -type l -not -path "/app/.next/cache*" \\( -user node -o -perm -o+w \\)'
+        'find /app /etc/crowdsec /etc/nginx -not -type l -not -path "/app/.next/cache*" \\( -user node -o -perm -o+w -o -group node -perm -g+w \\)'
       ]);
 
       expect(output.trim()).toBe('');
