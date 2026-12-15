@@ -102,6 +102,7 @@
   "qrcode": ["integration/abilities/integrer-la-cartographie/ui/hooks"],
   "react": [
     "brand/abilities/presenter-l-en-tete/action",
+    "lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/action",
     "lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/implementations/lieux-cache"
   ],
   "react-hot-toast": [

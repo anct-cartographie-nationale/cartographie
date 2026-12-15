@@ -11,7 +11,7 @@ import { ClipboardButton } from '@/libraries/ui/blocks/clipboard-button';
 import { contentId } from '@/libraries/ui/blocks/skip-links/skip-links';
 import { SkipLinksPortal } from '@/libraries/ui/blocks/skip-links/skip-links-portal';
 import { BackButtonLink } from '@/libraries/ui/primitives/back-button-link';
-import { EDIT_LIEU_ACTION } from '@/shared/injection/keys/edit-lieu-action.key';
+import { EDIT_LIEU_ACTION } from '../../action/edit-lieu-action.key';
 import { Accompagnement } from '../components/Accompagnement';
 import { ContactCard } from '../components/ContactCard';
 import { Description } from '../components/Description';

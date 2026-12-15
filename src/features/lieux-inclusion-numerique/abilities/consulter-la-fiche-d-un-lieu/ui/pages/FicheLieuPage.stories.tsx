@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, waitFor } from 'storybook/test';
 import type { LieuDetails } from '@/libraries/inclusion-numerique-api/types';
 import { provide } from '@/libraries/injection';
-import { EDIT_LIEU_ACTION, type EditLieuActionProps } from '@/shared/injection/keys/edit-lieu-action.key';
+import { EDIT_LIEU_ACTION, type EditLieuActionProps } from '../../action/edit-lieu-action.key';
 import { FicheLieuPage } from './FicheLieuPage';
 
 const ModificationDuLieu = ({ lieuNom }: EditLieuActionProps) => <p>Proposer une modification de {lieuNom}</p>;

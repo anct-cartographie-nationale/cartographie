@@ -119,11 +119,7 @@
       "app/(main)/(full-page)/(regions)/lieux/(liste)/loading.tsx"
     ],
     "react-map-gl": ["app/(main)/(with-map)/client.layout.tsx"],
-    "shared/injection": [
-      "app/(main)/(full-page)/(regions)/[region]/[departement]/lieux/[id]/page.tsx",
-      "app/(main)/layout.tsx",
-      "app/layout.tsx"
-    ],
+    "shared/injection": ["app/(main)/layout.tsx", "app/layout.tsx"],
     "styles/globals.css": ["app/layout.tsx"]
   },
   "server-actions": {}
