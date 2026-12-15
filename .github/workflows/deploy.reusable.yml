@@ -5,15 +5,15 @@ on:
   workflow_call:
     inputs:
       namespace:
-        description: 'Environment to deploy: main for production'
+        description: "Environment to deploy: main for production"
         type: string
         required: true
       ref:
-        description: 'Git reference whose infrastructure to apply'
+        description: "Git reference whose infrastructure to apply"
         type: string
         required: true
       image:
-        description: 'Container image to deploy'
+        description: "Container image to deploy"
         type: string
         required: true
 

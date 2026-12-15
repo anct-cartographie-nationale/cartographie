@@ -5,16 +5,16 @@ on:
   workflow_call:
     inputs:
       namespace:
-        description: 'Environment to build for: main for production'
+        description: "Environment to build for: main for production"
         type: string
         required: true
       ref:
-        description: 'Git reference to build'
+        description: "Git reference to build"
         type: string
         required: true
     outputs:
       image:
-        description: 'Pushed container image'
+        description: "Pushed container image"
         value: ${{ jobs.build.outputs.image }}
 
 permissions:

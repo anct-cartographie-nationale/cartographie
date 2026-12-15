@@ -1,23 +1,15 @@
 packages:
   - "."
 
-ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
-
-onlyBuiltDependencies:
-  - '@tailwindcss/oxide'
-  - esbuild
-
 minimumReleaseAge: 21600
 minimumReleaseAgeExclude:
-  - '@arckit/*'
-  - '@gouvfr-anct/lieux-de-mediation-numerique'
+  - "@arckit/*"
+  - "@gouvfr-anct/lieux-de-mediation-numerique"
   - cross-spawn@7.1.2
 
 allowBuilds:
-  '@scarf/scarf': false
-  '@sentry/cli': true
+  "@scarf/scarf": false
+  "@sentry/cli": true
   cpu-features: true
   esbuild: true
   protobufjs: true
@@ -26,8 +18,8 @@ allowBuilds:
 
 overrides:
   postcss-selector-parser@6: ^6.1.5
-  'cross-spawn@>=7 <7.1.2': ^7.1.2
-  'engine.io@>=6 <6.6.13': ^6.6.13
-  'glob@>=9 <14.0.6': ^14.0.6
-  'next@>=16 <16.4.5': ^16.4.5
-  'ws@>=8 <8.23.0': ^8.23.0
+  "cross-spawn@>=7 <7.1.2": ^7.1.2
+  "engine.io@>=6 <6.6.13": ^6.6.13
+  "glob@>=9 <14.0.6": ^14.0.6
+  "next@>=16 <16.4.5": ^16.4.5
+  "ws@>=8 <8.23.0": ^8.23.0

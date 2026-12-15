@@ -40,21 +40,21 @@ rules:
     kind: for_each_dir
     level: error
     message: "À la racine d'une feature, seuls ses hooks Cucumber partagés, nommés d'après leur sujet, et la spécification d'une feature sans ability, nommée d'après elle (ST-1)"
-    select: ["src/features/*"]
+    select: [ "src/features/*" ]
     require:
       - kind: dir_only_contains
         select: "{path}"
-        allow: ["*.cucumber.ts", "{basename}.feature.md", "{basename}.steps.ts"]
+        allow: [ "*.cucumber.ts", "{basename}.feature.md", "{basename}.steps.ts" ]
 
   - id: racine-d-une-ability
     kind: for_each_dir
     level: error
     message: "À la racine d'une ability, seules sa spécification et ses steps, nommées d'après elle (ST-2)"
-    select: ["src/features/*/abilities/*"]
+    select: [ "src/features/*/abilities/*" ]
     require:
       - kind: dir_only_contains
         select: "{path}"
-        allow: ["{basename}.ability.md", "{basename}.steps.ts"]
+        allow: [ "{basename}.ability.md", "{basename}.steps.ts" ]
 
   - id: dossiers-sans-fichier-d-une-feature
     kind: file_absent
@@ -68,7 +68,7 @@ rules:
     kind: filename_regex
     level: error
     message: "Un fichier du domaine n'a pas de catégorie : <nom>.ts, son test <nom>.spec.ts (ST-3)"
-    paths: ["src/features/**/domain/**"]
+    paths: [ "src/features/**/domain/**" ]
     pattern: '^[a-z0-9]+(-[a-z0-9]+)*(\.spec)?\.ts$'
 
   - id: pages
@@ -139,13 +139,13 @@ rules:
     level: error
     message: "middlewares/ ne contient que des with-<nom>.ts et leurs tests (ST-1)"
     select: "src/features/*/middlewares"
-    allow: ["with-*.ts", "with-*.spec.ts"]
+    allow: [ "with-*.ts", "with-*.spec.ts" ]
 
   - id: nom-d-une-implementation
     kind: filename_regex
     level: error
     message: "Une implémentation porte une seule catégorie, celle de son rôle (ST-3)"
-    paths: ["src/features/**/implementations/*/**"]
+    paths: [ "src/features/**/implementations/*/**" ]
     pattern: '^([a-z0-9]+(-[a-z0-9]+)*\.(query|mutation|transfer|client|sql|where|select|order-by|payload|params|response|middleware|classeur|adapter|stream|cache)(\.(spec|wc))?\.ts|[a-z0-9]+(-[a-z0-9]+)*\.(email|email-fragment)\.tsx|[a-z0-9]+(-[a-z0-9]+)*\.email\.stories\.tsx|index\.ts)$'
 
   - id: presenters-d-une-ui
@@ -153,63 +153,63 @@ rules:
     level: error
     message: "ui/presenters/ ne contient que des .presenter.ts (UI-6)"
     select: "{src/features/**/ui/presenters,src/features/**/ui/presenters/*}"
-    allow: ["*.presenter.{ts,wc.ts,spec.ts}"]
+    allow: [ "*.presenter.{ts,wc.ts,spec.ts}" ]
 
   - id: libelles
     kind: dir_only_contains
     level: error
     message: "ui/labels/ ne contient que des .labels.ts(x) (UI-6)"
     select: "{src/features/**/ui/labels,src/features/**/ui/labels/*}"
-    allow: ["*.labels.{ts,tsx,wc.ts,wc.tsx,spec.ts}"]
+    allow: [ "*.labels.{ts,tsx,wc.ts,wc.tsx,spec.ts}" ]
 
   - id: etat-d-url
     kind: dir_only_contains
     level: error
     message: "ui/search-params/ ne contient que des .search-params.ts (UI-6)"
     select: "src/features/**/ui/search-params"
-    allow: ["*.search-params.{ts,wc.ts,spec.ts}"]
+    allow: [ "*.search-params.{ts,wc.ts,spec.ts}" ]
 
   - id: colonnes
     kind: dir_only_contains
     level: error
     message: "ui/columns/ ne contient que des .columns.ts(x) (UI-6)"
     select: "src/features/**/ui/columns"
-    allow: ["*.columns.{ts,tsx,wc.ts,wc.tsx,spec.ts}"]
+    allow: [ "*.columns.{ts,tsx,wc.ts,wc.tsx,spec.ts}" ]
 
   - id: filtres
     kind: dir_only_contains
     level: error
     message: "ui/filtres/ ne contient que des .filtre.ts (UI-6)"
     select: "src/features/**/ui/filtres"
-    allow: ["*.filtre.{ts,wc.ts,spec.ts}"]
+    allow: [ "*.filtre.{ts,wc.ts,spec.ts}" ]
 
   - id: hooks
     kind: dir_only_contains
     level: error
     message: "ui/hooks/ ne contient que des use-<nom>.ts (UI-6)"
     select: "src/features/**/ui/hooks"
-    allow: ["use-*.ts"]
+    allow: [ "use-*.ts" ]
 
   - id: slots
     kind: dir_only_contains
     level: error
     message: "ui/slots/ ne contient que des <Nom>.slot.tsx et leurs stories (UI-6)"
     select: "src/features/**/ui/slots"
-    allow: ["[A-Z]*.slot.{tsx,wc.tsx,stories.tsx}"]
+    allow: [ "[A-Z]*.slot.{tsx,wc.tsx,stories.tsx}" ]
 
   - id: layouts
     kind: dir_only_contains
     level: error
     message: "ui/layouts/ ne contient que des <Nom>Layout.tsx et leurs stories (UI-6)"
     select: "src/features/**/ui/layouts"
-    allow: ["[A-Z]*Layout.{tsx,wc.tsx,stories.tsx}"]
+    allow: [ "[A-Z]*Layout.{tsx,wc.tsx,stories.tsx}" ]
 
   - id: composants
     kind: dir_only_contains
     level: error
     message: "ui/components/ ne contient que des composants <Nom>.tsx et leurs stories (UI-6)"
     select: "{src/features/**/ui/components,src/features/**/ui/components/*}"
-    allow: ["[A-Z]*.tsx"]
+    allow: [ "[A-Z]*.tsx" ]
 
   - id: formulaires
     kind: dir_only_contains
@@ -236,14 +236,14 @@ rules:
     level: error
     message: "domain/ ne contient que du TypeScript sans JSX"
     select: "{src/features/**/domain,src/features/**/domain/*}"
-    allow: ["*.ts"]
+    allow: [ "*.ts" ]
 
   - id: fixtures
     kind: dir_only_contains
     level: error
     message: "fixtures/ ne contient que des données de test en TypeScript"
     select: "src/features/*/fixtures"
-    allow: ["*.ts"]
+    allow: [ "*.ts" ]
 
   - id: dossiers-sans-fichier
     kind: file_absent
@@ -515,26 +515,26 @@ rules:
     level: error
     message: "app/_actions/<feature>/ ne contient que des <ability>.action.ts"
     select: "src/app/_actions/*"
-    allow: ["*.action.ts"]
+    allow: [ "*.action.ts" ]
 
   - id: pas-de-sous-dossier
     kind: dir_absent
     level: error
     message: "Les actions d'une feature tiennent dans un seul dossier"
-    paths: ["src/app/_actions/*/*"]
+    paths: [ "src/app/_actions/*/*" ]
 
   - id: libraries
     kind: dir_only_contains
     level: error
     message: "Une library ne contient que du TypeScript, et du JSON de données"
     select: "src/libraries/**"
-    allow: ["*.ts", "*.tsx", "*.json"]
+    allow: [ "*.ts", "*.tsx", "*.json" ]
 
   - id: profondeur-des-libraries
     kind: dir_absent
     level: error
     message: "Une library a au plus deux niveaux de sous-dossiers par sujet"
-    paths: ["src/libraries/*/*/*/*"]
+    paths: [ "src/libraries/*/*/*/*" ]
 
   - id: entree-d-une-library
     kind: for_each_file
@@ -552,7 +552,7 @@ rules:
     level: error
     message: "configuration/ ne contient que du TypeScript"
     select: "src/configuration/**"
-    allow: ["*.ts", "*.tsx"]
+    allow: [ "*.ts", "*.tsx" ]
 
   - id: entree-d-un-module-de-configuration
     kind: for_each_dir
@@ -576,28 +576,28 @@ rules:
     level: error
     message: "web-components/pages/ ne contient que des <nom>.page.tsx"
     select: "src/web-components/pages"
-    allow: ["*.page.tsx"]
+    allow: [ "*.page.tsx" ]
 
   - id: layouts-du-web-component
     kind: dir_only_contains
     level: error
     message: "web-components/layouts/ ne contient que des <nom>.layout.tsx"
     select: "src/web-components/layouts"
-    allow: ["*.layout.tsx"]
+    allow: [ "*.layout.tsx" ]
 
   - id: contenu
     kind: dir_only_contains
     level: error
     message: "content/ ne contient que des pages en MDX"
     select: "{src/content,src/content/**}"
-    allow: ["*.mdx"]
+    allow: [ "*.mdx" ]
 
   - id: styles
     kind: dir_only_contains
     level: error
     message: "styles/ ne contient que du CSS"
     select: "{src/styles,src/styles/**}"
-    allow: ["*.css"]
+    allow: [ "*.css" ]
 
   - id: dossiers-en-kebab-case
     kind: dir_absent
@@ -654,20 +654,20 @@ rules:
     kind: file_content_matches
     level: error
     message: "Un fichier qui ne contient que des blancs n'a rien à faire dans le dépôt"
-    paths: ["src/**/*.{ts,tsx,md,mdx,css,json,html}"]
+    paths: [ "src/**/*.{ts,tsx,md,mdx,css,json,html}" ]
     pattern: '\S'
 
   - id: pas-de-fichier-vide
     kind: no_empty_files
     level: error
     message: "Un fichier vide n'a rien à faire dans le dépôt"
-    paths: ["src/**"]
+    paths: [ "src/**" ]
 
   - id: pas-de-collision-de-casse
     kind: no_case_conflicts
     level: error
     message: "Deux chemins ne diffèrent pas que par la casse (macOS et Windows ne les distinguent pas)"
-    paths: ["src/**"]
+    paths: [ "src/**" ]
 
   - id: hook-client
     kind: file_starts_with

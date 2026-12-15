@@ -21,6 +21,7 @@ Ce guide vous explique comment afficher la Cartographie Nationale des lieux d'in
 ## Quand utiliser cette méthode ?
 
 L'intégration par web component est idéale si vous souhaitez :
+
 - Personnaliser l'apparence (logo, nom, couleurs)
 - Intégrer la cartographie dans votre propre site web
 - Ajouter votre tracking analytics (Matomo)
@@ -39,6 +40,7 @@ Pour suivre ce guide, vous pouvez utiliser **l'éditeur en ligne W3Schools** qui
 👉 **[Ouvrir l'éditeur W3Schools](https://www.w3schools.com/html/tryit.asp?filename=tryhtml_basic)**
 
 Une fois sur la page :
+
 1. Vous verrez un éditeur de code à gauche
 2. Cliquez sur **Run** pour voir le résultat à droite
 3. Modifiez le code et cliquez à nouveau sur **Run** pour voir vos changements
@@ -161,10 +163,10 @@ Vous pouvez personnaliser l'apparence en ajoutant des attributs à la balise. Te
 />
 ```
 
-| Attribut | Description | Exemple |
-|----------|-------------|---------|
-| `logo-url` | Adresse de votre logo (PNG, SVG, JPG) | `https://mon-site.fr/logo.png` |
-| `app-name` | Nom affiché dans la barre de navigation | `Hub Numérique` |
+| Attribut   | Description                             | Exemple                        |
+| ---------- | --------------------------------------- | ------------------------------ |
+| `logo-url` | Adresse de votre logo (PNG, SVG, JPG)   | `https://mon-site.fr/logo.png` |
+| `app-name` | Nom affiché dans la barre de navigation | `Hub Numérique`                |
 
 ### Ajouter un lien d'aide
 
@@ -176,10 +178,10 @@ Vous pouvez personnaliser l'apparence en ajoutant des attributs à la balise. Te
 />
 ```
 
-| Attribut | Description                                     | Exemple                        |
-|----------|-------------------------------------------------|--------------------------------|
-| `help-url` | Adresse de votre page d'aide ou mail de contact | `https://hub-numerique.fr/aide` ou `mailto:contact@hub-numerique.fr` |
-| `help-label` | Texte du bouton (par défaut : "Aide")           | `Besoin d'aide ?`              |
+| Attribut     | Description                                     | Exemple                                                              |
+| ------------ | ----------------------------------------------- | -------------------------------------------------------------------- |
+| `help-url`   | Adresse de votre page d'aide ou mail de contact | `https://hub-numerique.fr/aide` ou `mailto:contact@hub-numerique.fr` |
+| `help-label` | Texte du bouton (par défaut : "Aide")           | `Besoin d'aide ?`                                                    |
 
 ### Personnaliser la position initiale de la carte
 
@@ -194,11 +196,11 @@ Par défaut, la carte est centrée sur la France métropolitaine. Vous pouvez mo
 />
 ```
 
-| Attribut | Description | Exemple |
-|----------|-------------|---------|
-| `latitude` | Latitude du centre de la carte | `-21.1151` (La Réunion) |
-| `longitude` | Longitude du centre de la carte | `55.5364` (La Réunion) |
-| `zoom` | Niveau de zoom initial (entre 0 et 20) | `10` |
+| Attribut    | Description                            | Exemple                 |
+| ----------- | -------------------------------------- | ----------------------- |
+| `latitude`  | Latitude du centre de la carte         | `-21.1151` (La Réunion) |
+| `longitude` | Longitude du centre de la carte        | `55.5364` (La Réunion)  |
+| `zoom`      | Niveau de zoom initial (entre 0 et 20) | `10`                    |
 
 > **Astuce** : Vous pouvez trouver les coordonnées d'un lieu sur [OpenStreetMap](https://www.openstreetmap.org/) en faisant un clic droit sur la carte.
 
@@ -244,29 +246,31 @@ Vous pouvez afficher uniquement les lieux d'un ou plusieurs territoires spécifi
 />
 ```
 
-| Attribut | Description | Valeurs possibles |
-|----------|-------------|-------------------|
-| `territoire-type` | Type de territoire à filtrer | `regions`, `departements`, `communes` |
-| `territoires` | Liste de codes INSEE séparés par des virgules | Codes région, département ou commune |
-| `route-initiale` | Page de démarrage | `/{region-slug}` ou `/{region-slug}/{departement-slug}` |
+| Attribut          | Description                                   | Valeurs possibles                                       |
+| ----------------- | --------------------------------------------- | ------------------------------------------------------- |
+| `territoire-type` | Type de territoire à filtrer                  | `regions`, `departements`, `communes`                   |
+| `territoires`     | Liste de codes INSEE séparés par des virgules | Codes région, département ou commune                    |
+| `route-initiale`  | Page de démarrage                             | `/{region-slug}` ou `/{region-slug}/{departement-slug}` |
 
 #### Codes INSEE des territoires
 
 Les codes à utiliser sont les **codes INSEE** (Code Officiel Géographique) :
+
 - **Régions** : codes INSEE à 2 chiffres (ex: `11` pour Île-de-France, `84` pour Auvergne-Rhône-Alpes)
 - **Départements** : codes INSEE à 2-3 caractères (ex: `75` pour Paris, `69` pour Rhône, `2A` pour Corse-du-Sud)
 - **Communes** : codes INSEE à 5 chiffres (ex: `76351` pour Le Havre). **Attention** : ce n'est pas le code postal !
 
 **Où trouver ces codes ?**
+
 - 📋 **[Liste complète des codes et slugs](./codes-territoires.md)** : régions et départements
 - 🗺️ **[Carte Base Adresse Nationale](https://adresse.data.gouv.fr/carte-base-adresse-nationale)** : pour les communes, recherchez et consultez le champ "COG"
 
 #### Format des routes
 
-| Route | Description |
-|-------|-------------|
-| `/` | Page d'accueil avec toutes les régions |
-| `/{region-slug}` | Départements d'une région (ex: `/ile-de-france`) |
+| Route                               | Description                                         |
+| ----------------------------------- | --------------------------------------------------- |
+| `/`                                 | Page d'accueil avec toutes les régions              |
+| `/{region-slug}`                    | Départements d'une région (ex: `/ile-de-france`)    |
 | `/{region-slug}/{departement-slug}` | Lieux d'un département (ex: `/ile-de-france/paris`) |
 
 > Les slugs sont les versions URL des noms de territoires (sans accents, en minuscules, avec des tirets). Consultez la [liste complète des slugs](./codes-territoires.md).
@@ -283,14 +287,15 @@ Si vous disposez de votre propre instance [Matomo](https://matomo.org/), vous po
 />
 ```
 
-| Attribut | Description | Exemple |
-|----------|-------------|---------|
-| `matomo-url` | URL de votre instance Matomo | `https://analytics.mon-site.fr` |
-| `matomo-site-id` | Identifiant du site dans Matomo | `1` |
+| Attribut         | Description                     | Exemple                         |
+| ---------------- | ------------------------------- | ------------------------------- |
+| `matomo-url`     | URL de votre instance Matomo    | `https://analytics.mon-site.fr` |
+| `matomo-site-id` | Identifiant du site dans Matomo | `1`                             |
 
 > **Note** : Le tracking est effectué en mode **cookieless** (sans cookies), conforme aux recommandations de la CNIL. Aucune bannière de consentement n'est nécessaire.
 
 **Événements trackés automatiquement :**
+
 - Pages visitées (régions, départements, fiches lieux)
 - Recherches d'adresses
 - Sélection de régions et départements sur la carte
@@ -375,34 +380,34 @@ Pour utiliser ces couleurs, créez une balise `<style>` dans le `<head>` de votr
 
 #### Principales variables à connaître
 
-| Variable | Rôle |
-|----------|------|
-| `--color-primary` | Couleur principale des boutons et éléments interactifs |
-| `--color-primary-content` | Couleur du texte sur fond primary |
-| `--color-base-100` | Couleur de fond principale |
-| `--color-base-content` | Couleur du texte principal |
-| `--radius-field` | Arrondi des champs de formulaire |
-| `--radius-box` | Arrondi des cartes et conteneurs |
+| Variable                  | Rôle                                                   |
+| ------------------------- | ------------------------------------------------------ |
+| `--color-primary`         | Couleur principale des boutons et éléments interactifs |
+| `--color-primary-content` | Couleur du texte sur fond primary                      |
+| `--color-base-100`        | Couleur de fond principale                             |
+| `--color-base-content`    | Couleur du texte principal                             |
+| `--radius-field`          | Arrondi des champs de formulaire                       |
+| `--radius-box`            | Arrondi des cartes et conteneurs                       |
 
 ---
 
 ### Récapitulatif des attributs
 
-| Attribut | Obligatoire | Description                                                         |
-|----------|:-----------:|---------------------------------------------------------------------|
-| `api-url` | Oui | URL de l'API des données d'inclusion numérique                      |
-| `logo-url` | Non | URL de votre logo                                                   |
-| `app-name` | Non | Nom de votre application                                            |
-| `help-url` | Non | URL de la page d'aide                                               |
-| `help-label` | Non | Texte du bouton d'aide                                              |
-| `latitude` | Non | Latitude du centre de la carte (par défaut : France métropolitaine) |
-| `longitude` | Non | Longitude du centre de la carte (par défaut : France métropolitaine)|
-| `zoom` | Non | Niveau de zoom initial (par défaut : 5)                             |
-| `territoire-type` | Non | Type de filtre territoire : `regions`, `departements` ou `communes` |
-| `territoires` | Non | Liste de codes territoires séparés par des virgules                 |
-| `route-initiale` | Non | Route de départ (ex: `/ile-de-france/paris`)                        |
-| `matomo-url` | Non | URL de votre instance Matomo pour le tracking                       |
-| `matomo-site-id` | Non | Identifiant du site dans votre instance Matomo                      |
+| Attribut          | Obligatoire | Description                                                          |
+| ----------------- | :---------: | -------------------------------------------------------------------- |
+| `api-url`         |     Oui     | URL de l'API des données d'inclusion numérique                       |
+| `logo-url`        |     Non     | URL de votre logo                                                    |
+| `app-name`        |     Non     | Nom de votre application                                             |
+| `help-url`        |     Non     | URL de la page d'aide                                                |
+| `help-label`      |     Non     | Texte du bouton d'aide                                               |
+| `latitude`        |     Non     | Latitude du centre de la carte (par défaut : France métropolitaine)  |
+| `longitude`       |     Non     | Longitude du centre de la carte (par défaut : France métropolitaine) |
+| `zoom`            |     Non     | Niveau de zoom initial (par défaut : 5)                              |
+| `territoire-type` |     Non     | Type de filtre territoire : `regions`, `departements` ou `communes`  |
+| `territoires`     |     Non     | Liste de codes territoires séparés par des virgules                  |
+| `route-initiale`  |     Non     | Route de départ (ex: `/ile-de-france/paris`)                         |
+| `matomo-url`      |     Non     | URL de votre instance Matomo pour le tracking                        |
+| `matomo-site-id`  |     Non     | Identifiant du site dans votre instance Matomo                       |
 
 ---
 
@@ -536,5 +541,6 @@ Pour utiliser ces couleurs, créez une balise `<style>` dans le `<head>` de votr
 ## Besoin d'aide ?
 
 Si vous rencontrez des difficultés :
+
 - Consultez les [issues GitHub](https://github.com/anct-cartographie-nationale/cartographie/issues) pour voir si votre problème a déjà été résolu
 - Ouvrez une nouvelle issue pour poser votre question

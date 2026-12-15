@@ -28,14 +28,14 @@ Une destruction voulue se fait donc depuis un poste, après lecture du plan.
 
 La variable `namespace` choisit l'environnement : `main` pour la production, un nom tiré de la branche pour une preview (`.github/scripts/namespace-de-branche.sh`).
 
-|                              | Production (`main`)                        | Preview (nom de la branche)        |
-| ---------------------------- | ------------------------------------------ | ---------------------------------- |
-| Noms                         | `cartographie-prod-...`                    | `cartographie-<namespace>-...`     |
-| Instances                    | 1 à 5                                      | 0 à 1                              |
-| Adresse                      | Domaine public en CNAME                    | Domaine généré par Scaleway        |
-| E-mails                      | Brevo, mot de passe dans le Secret Manager | Aucun envoi                        |
-| Bucket de fichiers statiques | Protégé                                    | Détruit avec son contenu           |
-| Registre                     | Le sien                                    | Celui de la production             |
+|                              | Production (`main`)                        | Preview (nom de la branche)    |
+| ---------------------------- | ------------------------------------------ | ------------------------------ |
+| Noms                         | `cartographie-prod-...`                    | `cartographie-<namespace>-...` |
+| Instances                    | 1 à 5                                      | 0 à 1                          |
+| Adresse                      | Domaine public en CNAME                    | Domaine généré par Scaleway    |
+| E-mails                      | Brevo, mot de passe dans le Secret Manager | Aucun envoi                    |
+| Bucket de fichiers statiques | Protégé                                    | Détruit avec son contenu       |
+| Registre                     | Le sien                                    | Celui de la production         |
 
 Une preview construit son application avec `NEXT_ASSET_PREFIX` égal à la sortie `asset_prefix`, prévisible avant la construction. Son bucket doit exister avant l'envoi des fichiers, donc avant le conteneur : un premier `apply` limité à `-target=scaleway_object_bucket_acl.assets` le crée.
 

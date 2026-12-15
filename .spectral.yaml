@@ -1,2 +1,2 @@
 extends:
-  - [spectral:oas, all]
+  - [ spectral:oas, all ]
