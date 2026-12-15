@@ -12,6 +12,7 @@ import { SubmitButton } from '@/libraries/ui/blocks/submit-button';
 import { ENVOYER_UN_MESSAGE_ACTION } from '../../action/envoyer-un-message.key';
 import { envoyerUnMessageValidation } from '../../action/envoyer-un-message.validation';
 import { STATUTS, TYPES_DE_DEMANDE } from '../../domain/demande-de-contact';
+import { ENVOYER_UN_MESSAGE_ECHECS } from '../labels/envoyer-un-message-echecs.labels';
 
 const STATUT_OPTIONS = STATUTS.map((statut) => ({ label: statut, value: statut }));
 
@@ -21,12 +22,6 @@ type ContactFormProps = {
   onClose: () => void;
 };
 
-const ERROR_MESSAGES: Record<string, string> = {
-  'internal-error': "Une erreur est survenue lors de l'envoi de votre message. Veuillez réessayer."
-};
-
-const contactErrorMessage = (code: string): string => ERROR_MESSAGES[code] ?? 'Une erreur est survenue. Veuillez réessayer.';
-
 export const ContactForm = ({ onClose }: ContactFormProps) => {
   const [envoyerUnMessage, isPending] = useServerAction(inject(ENVOYER_UN_MESSAGE_ACTION), {
     onSuccess: () => {
@@ -34,7 +29,7 @@ export const ContactForm = ({ onClose }: ContactFormProps) => {
       form.reset();
       onClose();
     },
-    onError: toastError(contactErrorMessage)
+    onError: toastError((code) => ENVOYER_UN_MESSAGE_ECHECS[code])
   });
 
   const form = useAppForm({

@@ -12,6 +12,7 @@ import { SubmitButton } from '@/libraries/ui/blocks/submit-button';
 import { SIGNALER_UNE_ERREUR_ACTION } from '../../action/signaler-une-erreur.key';
 import { signalerUneErreurValidation } from '../../action/signaler-une-erreur.validation';
 import { INFORMATIONS_INEXACTES, type Signalement } from '../../domain/signalement';
+import { SIGNALER_UNE_ERREUR_ECHECS } from '../labels/signaler-une-erreur-echecs.labels';
 
 const INFORMATIONS_OPTIONS = INFORMATIONS_INEXACTES.map((information, index) => ({
   label: information,
@@ -33,7 +34,7 @@ export const LieuErrorReportForm = ({ titleId, lieuNom, lieuUrl, onBack, onSent 
       toast.success('Votre signalement a bien été envoyé.');
       onSent();
     },
-    onError: toastError(() => 'Une erreur est survenue lors de l’envoi de votre signalement. Veuillez réessayer.')
+    onError: toastError((code) => SIGNALER_UNE_ERREUR_ECHECS[code])
   });
 
   const defaultValues: Signalement = { lieuNom, lieuUrl, informations: [], precision: '', email: '' };

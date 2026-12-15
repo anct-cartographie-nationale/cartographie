@@ -10,7 +10,7 @@ export const envoyerUnMessageAction = actionBuilder()
   .use(withInput((raw) => envoyerUnMessageValidation.parse(raw)))
   .use(withActionLogger('action:contact:send'))
   .use(withErrorReporter('sendContactMessageAction'))
-  .execute<void>(async ({ input }) => {
+  .execute<void, 'internal-error'>(async ({ input }) => {
     await envoyerUnMessage(input);
     return ServerActionSuccess();
   });

@@ -3,10 +3,10 @@ import { useMemo } from 'react';
 import { expect, screen } from 'storybook/test';
 import { provide } from '@/libraries/injection';
 import { actionTemoin, Recus, recus } from '@/libraries/temoin';
-import { ENVOYER_UN_MESSAGE_ACTION } from '../../action/envoyer-un-message.key';
+import { type EchecDEnvoyerUnMessage, ENVOYER_UN_MESSAGE_ACTION } from '../../action/envoyer-un-message.key';
 import { ContactAction } from './ContactAction.slot';
 
-type Reponse = { success: true; data: undefined } | { success: false; error: string };
+type Reponse = { success: true; data: undefined } | { success: false; error: EchecDEnvoyerUnMessage };
 
 const ENVOI_REUSSI: Reponse = { success: true, data: undefined };
 

@@ -10,7 +10,7 @@ export const signalerUneErreurAction = actionBuilder()
   .use(withInput((raw) => signalerUneErreurValidation.parse(raw)))
   .use(withActionLogger('action:contact:report-lieu-error'))
   .use(withErrorReporter('sendLieuErrorReportAction'))
-  .execute<void>(async ({ input }) => {
+  .execute<void, 'internal-error'>(async ({ input }) => {
     await signalerUneErreur(input);
     return ServerActionSuccess();
   });

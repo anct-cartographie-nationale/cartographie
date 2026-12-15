@@ -3,10 +3,10 @@ import { useMemo } from 'react';
 import { expect, screen } from 'storybook/test';
 import { provide } from '@/libraries/injection';
 import { actionTemoin, Recus, recus } from '@/libraries/temoin';
-import { SIGNALER_UNE_ERREUR_ACTION } from '../../action/signaler-une-erreur.key';
+import { type EchecDeSignalerUneErreur, SIGNALER_UNE_ERREUR_ACTION } from '../../action/signaler-une-erreur.key';
 import { EditLieuAction } from './EditLieuAction.slot';
 
-type Reponse = { success: true; data: undefined } | { success: false; error: string };
+type Reponse = { success: true; data: undefined } | { success: false; error: EchecDeSignalerUneErreur };
 
 const ENVOI_REUSSI: Reponse = { success: true, data: undefined };
 
