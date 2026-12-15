@@ -168,7 +168,7 @@ Une clé est déclarée par ce qui la lit : une feature, dans `action/`, ou la b
 
 ### Carte réactive
 
-L'état de la carte vit dans des flux RxJS, et la vue en découle. Les flux de la carte sont dans `src/libraries/map/streams/` (`map$`, `zoom$`, `boundingBox$`, `hoveredLieu$`…). Pour les consommer : `Subscribe`, `useSubscribe` et `useTap`, dans `src/libraries/reactivity`. Pour un nouvel état partagé entre la carte et la liste, ajouter un flux plutôt qu'un état impératif.
+L'état de la carte vit dans des flux RxJS, et la vue en découle. Les flux de la carte sont dans `src/libraries/map/streams/` (`map$`, `zoom$`, `vue$`, `hoveredLieu$`…). Pour les consommer : `Subscribe`, `useSubscribe` et `useTap`, dans `src/libraries/reactivity`. Pour un nouvel état partagé entre la carte et la liste, ajouter un flux plutôt qu'un état impératif.
 
 ### Données
 
