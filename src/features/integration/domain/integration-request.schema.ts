@@ -13,26 +13,55 @@ export const SORTIE_LABELS: Record<Sortie, string> = {
   'web-component': 'Web component'
 };
 
-export const integrationRequestSchema = z.object({
-  email: emailSchema,
-  territoire: z.object({
-    type: z.enum(['region', 'departement', 'epci', 'commune']),
+const territoireSchema = z.discriminatedUnion('type', [
+  z.object({
+    type: z.enum(['region', 'departement', 'commune']),
+    code: z.string().min(1),
+    nom: z.string().min(1)
+  }),
+  z.object({
+    type: z.literal('epci'),
     code: z.string().min(1),
     nom: z.string().min(1),
-    nombreCommunes: z.number().int().positive().optional()
-  }),
-  vue: z.enum(['filtree', 'centree']),
-  sortie: sortieSchema,
-  personnalisation: z
-    .object({
-      titre: z.string(),
-      logoUrl: z.string(),
-      couleurPrincipale: z.string().optional()
-    })
-    .optional(),
-  lien: z.url(),
-  code: z.string().optional()
+    nombreCommunes: z.number().int().positive()
+  })
+]);
+
+const lienSchema = z.object({
+  sortie: sortieSchema.extract(['lien', 'qr-code']),
+  lien: z.url()
 });
+
+const iframeSchema = z.object({
+  sortie: sortieSchema.extract(['iframe']),
+  lien: z.url(),
+  code: z.string()
+});
+
+const webComponentSchema = z.object({
+  sortie: sortieSchema.extract(['web-component']),
+  lien: z.url(),
+  code: z.string(),
+  personnalisation: z.object({
+    titre: z.string(),
+    logoUrl: z.string(),
+    couleurPrincipale: z.string().optional()
+  })
+});
+
+export type IntegrationUsage = z.infer<typeof lienSchema> | z.infer<typeof iframeSchema> | z.infer<typeof webComponentSchema>;
+
+const demande = {
+  email: emailSchema,
+  territoire: territoireSchema,
+  vue: z.enum(['filtree', 'centree'])
+};
+
+export const integrationRequestSchema = z.discriminatedUnion('sortie', [
+  lienSchema.extend(demande),
+  iframeSchema.extend(demande),
+  webComponentSchema.extend(demande)
+]);
 
 export type IntegrationRequest = z.infer<typeof integrationRequestSchema>;
 

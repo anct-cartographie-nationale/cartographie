@@ -4,10 +4,11 @@ import { Input } from '@arckit/daisyui/primitives';
 import { startTransition, useId, useState } from 'react';
 import { useServerAction } from '@/configuration/nextjs/client';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
-import { emailSchema, type Territoire, type Vue } from '@/features/integration/domain';
+import { emailSchema, type IntegrationUsage, type Territoire, type Vue } from '@/features/integration/domain';
 import { inject } from '@/libraries/injection';
 import { SEND_INTEGRATION_REQUEST_ACTION } from '../injection/send-integration-request-action.key';
-import { IntegrationOutput, type IntegrationUsage } from './integration-output';
+import { integrationRequest, missingHint } from '../presenter/integration-generator.presenter';
+import { IntegrationOutput } from './integration-output';
 import { TerritoirePicker } from './territoire-picker';
 
 const VUES: { value: Vue; label: string; description: string }[] = [
@@ -22,18 +23,6 @@ const VUES: { value: Vue; label: string; description: string }[] = [
     description: 'Tous les lieux restent visibles, la carte démarre simplement sur votre territoire.'
   }
 ];
-
-const OUTPUT_HINT = "pour obtenir votre lien, votre code d'intégration ou votre QR code.";
-
-const missingHint = ({ hasEmail, hasTerritoire }: { hasEmail: boolean; hasTerritoire: boolean }): string => {
-  if (!(hasEmail || hasTerritoire)) {
-    return `Renseignez votre adresse e-mail et sélectionnez un territoire ${OUTPUT_HINT}`;
-  }
-  if (!hasEmail) {
-    return `Renseignez votre adresse e-mail ${OUTPUT_HINT}`;
-  }
-  return `Sélectionnez un territoire ${OUTPUT_HINT}`;
-};
 
 type IntegrationGeneratorProps = {
   siteUrl: string;
@@ -120,13 +109,6 @@ const ChoixDeLaVue = ({ vue, choisir }: { vue: Vue; choisir: (vue: Vue) => void 
   </fieldset>
 );
 
-const territoireDeLaDemande = (territoire: Territoire) => ({
-  type: territoire.type,
-  code: territoire.code,
-  nom: territoire.nom,
-  ...(territoire.type === 'epci' ? { nombreCommunes: territoire.filtre.codes.length } : {})
-});
-
 export const IntegrationGenerator = ({ siteUrl, version }: IntegrationGeneratorProps) => {
   const [email, setEmail] = useState('');
   const [emailTouched, setEmailTouched] = useState(false);
@@ -153,7 +135,7 @@ export const IntegrationGenerator = ({ siteUrl, version }: IntegrationGeneratorP
     }
     trackEvent({ category: TrackerCategory.EMBED, action: TrackerAction.EMBED_REQUEST_SEND, name: usage.sortie });
     startTransition(() => {
-      sendIntegrationRequest({ email, territoire: territoireDeLaDemande(territoire), vue, ...usage });
+      sendIntegrationRequest(integrationRequest({ email, territoire, vue, usage }));
     });
   };
 

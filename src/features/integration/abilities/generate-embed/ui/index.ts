@@ -1,1 +1,1 @@
-export { IntegrationGenerator } from './integration-generator';
+export { IntegrerPage } from './pages';
