@@ -130,4 +130,44 @@ describe('prévenir l’équipe', () => {
 
     expect(boite.envoyes).toStrictEqual([request]);
   });
+
+  it('should send a new request once the hour is over', async () => {
+    const boite = boiteEnMemoire();
+
+    await boite.demander(request, 0);
+    await boite.demander(qrCode, 60);
+
+    expect(boite.envoyes).toStrictEqual([request, qrCode]);
+  });
+
+  it('should schedule nothing for a repeated request', async () => {
+    const boite = boiteEnMemoire();
+
+    await boite.demander(request, 0);
+    await boite.demander(request, 20);
+
+    expect(boite.delais()).toStrictEqual([]);
+  });
+
+  it('should cancel the scheduled sending once a new request is sent, even after several changes', async () => {
+    const boite = boiteEnMemoire();
+
+    await boite.demander(request, 0);
+    await boite.demander(qrCode, 20);
+    await boite.demander(iframe, 40);
+    await boite.demander(qrCode, 60);
+
+    expect(boite.delais()).toStrictEqual([]);
+  });
+
+  it('should open a new hour when the held request is sent', async () => {
+    const boite = boiteEnMemoire();
+
+    await boite.demander(request, 0);
+    await boite.demander(qrCode, 20);
+    await boite.finDeLHeure();
+    await boite.demander(qrCode, 70);
+
+    expect(boite.envoyes).toStrictEqual([request, qrCode]);
+  });
 });
