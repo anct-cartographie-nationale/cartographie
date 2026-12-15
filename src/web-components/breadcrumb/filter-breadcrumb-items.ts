@@ -1,6 +1,6 @@
 export type BreadcrumbItem = { label: string; href?: string };
 
-import type { TerritoireFilter } from '@/shared/injection/keys/territoire-filter.key';
+import type { TerritoireFilter } from '@/libraries/filtre-de-territoire';
 
 type BreadcrumbLevel = 'france' | 'region' | 'departement' | 'other';
 

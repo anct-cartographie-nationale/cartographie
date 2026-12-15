@@ -3,9 +3,9 @@ import { useQuery } from '@tanstack/react-query';
 import { useSearch } from '@tanstack/react-router';
 import { type FC, useMemo } from 'react';
 import { LieuxPage } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/pages/LieuxPage';
+import { useFilteredSearchParams } from '@/libraries/filtre-de-territoire';
 import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
-import { useFilteredSearchParams } from '@/shared/hooks';
 import { buildExportUrl } from '../api';
 import { CARTOGRAPHIE_API } from '../injection';
 

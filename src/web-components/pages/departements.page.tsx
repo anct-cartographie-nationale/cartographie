@@ -10,10 +10,9 @@ import {
   regionMatchingSlug,
   regions
 } from '@/libraries/collectivites';
+import { TERRITOIRE_FILTER, useFilteredSearchParams } from '@/libraries/filtre-de-territoire';
 import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
-import { useFilteredSearchParams } from '@/shared/hooks';
-import { TERRITOIRE_FILTER } from '@/shared/injection/keys/territoire-filter.key';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
 import { CARTOGRAPHIE_API } from '../injection';
 

@@ -1,10 +1,10 @@
 'use client';
 
 import type { Departement } from '@/libraries/collectivites';
+import { TERRITOIRE_FILTER } from '@/libraries/filtre-de-territoire';
 import { inject } from '@/libraries/injection';
 import { cadrage, forgetUserMapCentre, highlightDepartement, MAP_CONFIG, map$, setZoom } from '@/libraries/map';
 import { useTap } from '@/libraries/reactivity';
-import { TERRITOIRE_FILTER } from '@/shared/injection';
 
 export const useMapDepartementLocation = (departement: Departement) => {
   const mapConfig = inject(MAP_CONFIG);

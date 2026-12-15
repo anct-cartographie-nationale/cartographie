@@ -11,6 +11,20 @@
   "@r2wc/react-to-web-component": ["web-components/index.ts"],
   "@tanstack/router-zod-adapter": ["web-components/router.tsx"],
   "configuration/telemetry": ["web-components/app.tsx", "web-components/layout.tsx"],
+  "libraries/filtre-de-territoire": [
+    "web-components/app.tsx",
+    "web-components/breadcrumb/filter-breadcrumb-items.ts",
+    "web-components/breadcrumb/use-breadcrumb-items.ts",
+    "web-components/configuration.ts",
+    "web-components/layouts/with-map.layout.tsx",
+    "web-components/pages/autour.page.tsx",
+    "web-components/pages/departement-lieux.page.tsx",
+    "web-components/pages/departement.page.tsx",
+    "web-components/pages/departements.page.tsx",
+    "web-components/pages/lieux.page.tsx",
+    "web-components/pages/region-lieux.page.tsx",
+    "web-components/pages/regions.page.tsx"
+  ],
   "libraries/inclusion-numerique-api": [
     "web-components/api/stats.ts",
     "web-components/app.tsx",
@@ -24,16 +38,6 @@
   "piqure": ["web-components/injection/carte.key.ts", "web-components/injection/cartographie-api.key.ts"],
   "react-map-gl": ["web-components/layout.tsx", "web-components/layouts/with-map.layout.tsx"],
   "rxjs": ["web-components/requetes-en-cours.stream.ts"],
-  "shared/hooks": [
-    "web-components/layouts/with-map.layout.tsx",
-    "web-components/pages/autour.page.tsx",
-    "web-components/pages/departement-lieux.page.tsx",
-    "web-components/pages/departement.page.tsx",
-    "web-components/pages/departements.page.tsx",
-    "web-components/pages/lieux.page.tsx",
-    "web-components/pages/region-lieux.page.tsx",
-    "web-components/pages/regions.page.tsx"
-  ],
   "styles/globals.css": ["web-components/index.ts"],
   "zod": ["web-components/search-params.schema.ts"]
 }

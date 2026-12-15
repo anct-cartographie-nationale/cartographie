@@ -2,6 +2,7 @@
 
 import { type MouseEvent, memo, Suspense, useMemo, useState } from 'react';
 import { Popup } from 'react-map-gl/maplibre';
+import { useFilteredSearchParams } from '@/libraries/filtre-de-territoire';
 import { withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
 import { inject } from '@/libraries/injection';
 import { map$, type Position2D, type publishMap, spiderifyOffsets } from '@/libraries/map';
@@ -9,7 +10,6 @@ import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { Link, useSearchParams } from '@/libraries/nextjs/shim';
 import { Subscribe, useSubscribe } from '@/libraries/reactivity';
 import { ClusterMarker, LieuMarker } from '@/libraries/ui/map/markers';
-import { useFilteredSearchParams } from '@/shared/hooks/use-filtered-search-params';
 import { useLieuHighlight } from '@/shared/hooks/use-lieu-highlight';
 import { LIEUX_SUR_LA_CARTE } from '../../action/lieux-sur-la-carte.key';
 import { isCluster, isLieu, type PointDuLieu, type Regroupement } from '../../domain/lieu';

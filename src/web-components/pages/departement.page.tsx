@@ -11,9 +11,9 @@ import {
   regionMatchingSlug,
   regions
 } from '@/libraries/collectivites';
+import { useFilteredSearchParams } from '@/libraries/filtre-de-territoire';
 import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
-import { useFilteredSearchParams } from '@/shared/hooks';
 import { buildExportUrl } from '../api';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
 import { CARTOGRAPHIE_API } from '../injection';

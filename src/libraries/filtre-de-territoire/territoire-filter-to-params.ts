@@ -1,4 +1,4 @@
-import type { TerritoireFilter } from '@/shared/injection';
+import type { TerritoireFilter } from './territoire-filter.key';
 
 export const territoireFilterToParams = (searchParams: URLSearchParams, filter: TerritoireFilter): URLSearchParams => {
   const params = new URLSearchParams(searchParams);

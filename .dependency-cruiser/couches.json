@@ -35,6 +35,10 @@
     "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/pages",
     "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/presenters"
   ],
+  "libraries/filtre-de-territoire": [
+    "lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/ui/slots",
+    "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/hooks"
+  ],
   "libraries/geoplateforme": [
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/action",
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/implementations/http",

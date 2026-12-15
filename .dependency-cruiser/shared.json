@@ -32,9 +32,9 @@
     "shared/injection/providers/config.provider.tsx"
   ],
   "features/integration/action/prevenir-l-equipe.key.ts": ["shared/injection/providers/config.provider.tsx"],
+  "libraries/filtre-de-territoire": ["shared/injection/providers/config.provider.tsx"],
   "libraries/inclusion-numerique-api": ["shared/injection/providers/config.provider.tsx"],
   "libraries/injection": [
-    "shared/hooks/use-filtered-search-params.ts",
     "shared/injection/providers/config.provider.tsx",
     "shared/injection/providers/map-position.provider.tsx"
   ],

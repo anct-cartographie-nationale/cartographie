@@ -7,11 +7,11 @@ import { NuqsTestingAdapter } from 'nuqs/adapters/testing';
 import { type ReactNode, useMemo } from 'react';
 import { toast } from 'react-hot-toast';
 import { configure } from 'storybook/test';
+import { TERRITOIRE_FILTER } from '@/libraries/filtre-de-territoire';
 import { provide } from '@/libraries/injection';
 import { getThemeColors, THEME_COLORS } from '@/libraries/map';
 import { Dernier, temoin } from '@/libraries/temoin';
 import { ERROR_REPORTER } from '@/shared/injection/keys/error-reporter.key';
-import { TERRITOIRE_FILTER } from '@/shared/injection/keys/territoire-filter.key';
 
 configure({ asyncUtilTimeout: 5000 });
 

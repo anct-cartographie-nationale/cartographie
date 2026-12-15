@@ -3,9 +3,8 @@ import { useSearch } from '@tanstack/react-router';
 import { type FC, useMemo } from 'react';
 import { RegionsPage } from '@/features/cartographie/abilities/explorer-la-carte/ui/pages/RegionsPage';
 import { filterRegionsByTerritoire } from '@/libraries/collectivites';
+import { TERRITOIRE_FILTER, useFilteredSearchParams } from '@/libraries/filtre-de-territoire';
 import { inject } from '@/libraries/injection';
-import { useFilteredSearchParams } from '@/shared/hooks';
-import { TERRITOIRE_FILTER } from '@/shared/injection/keys/territoire-filter.key';
 import { CARTOGRAPHIE_API } from '../injection';
 
 export const Page: FC = () => {
