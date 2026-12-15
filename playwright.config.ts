@@ -11,6 +11,7 @@ export default defineConfig<{ couvertureV8: string }>({
   testMatch: '**/*.e2e.ts',
   fullyParallel: true,
   forbidOnly: isCI,
+  failOnFlakyTests: isCI,
   retries: isCI ? 1 : 0,
   maxFailures: isCI ? 5 : 0,
   ...(isCI ? { workers: 4 } : {}),
