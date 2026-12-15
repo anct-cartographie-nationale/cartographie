@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Reporter, TestCase, TestModule } from 'vitest/node';
+import { SANS_REFERENCE } from './sans-reference';
 
 type Erreur = { readonly message: string };
 
@@ -17,6 +18,11 @@ const ecartsDuModule = (module: TestModule): readonly string[] =>
     .filter((test) => erreursDe(test).some(estUnEcartVisuel))
     .map(nomDe);
 
+const sansReferenceDuModule = (module: TestModule): readonly string[] =>
+  [...module.children.allTests()].filter((test) => SANS_REFERENCE in test.meta()).map(nomDe);
+
+const enListe = (noms: readonly string[]): string => noms.map((nom) => `- ${nom}\n`).join('');
+
 const pannesDuModule = (module: TestModule): readonly string[] => [
   ...module.errors().map(({ message }) => `${module.relativeModuleId} : ${message}`),
   ...testsEnEchec(module).flatMap((test) =>
@@ -29,10 +35,10 @@ const pannesDuModule = (module: TestModule): readonly string[] => [
 export const bilanDesStories = (dossier: string): Reporter => ({
   onTestRunEnd: (modules, erreursNonRattrapees) => {
     const pannes = [...modules.flatMap(pannesDuModule), ...erreursNonRattrapees.map(({ message }) => message)];
-    const ecarts = modules.flatMap(ecartsDuModule);
 
     mkdirSync(dossier, { recursive: true });
+    writeFileSync(join(dossier, 'ecarts.md'), enListe(modules.flatMap(ecartsDuModule)));
+    writeFileSync(join(dossier, 'sans-reference.md'), enListe(modules.flatMap(sansReferenceDuModule)));
     writeFileSync(join(dossier, 'pannes.txt'), pannes.join('\n'));
-    writeFileSync(join(dossier, 'ecarts.md'), ecarts.map((ecart) => `- ${ecart}\n`).join(''));
   }
 });

@@ -227,7 +227,7 @@ Une règle qui change se change dans l'outil qui la vérifie et dans ce référe
 - Ne jamais contourner les hooks (`--no-verify`). Au commit : Biome, ADR, architecture, secrets. Au push : historique, Biome, architecture, types.
 - Une PR passe toute la CI, puis la file de fusion, qui la fusionne en squash. Son titre devient le message du commit : il suit les Commits Conventionnels.
 - Les noms des jobs de `ci.yml` et `pr-title.yml` sont des checks obligatoires : en renommer un bloque toutes les fusions.
-- Les jobs Stories, Interactions et Storybook exécutent les stories. Sur une branche, Stories compare ses captures aux références de la dernière fusion sur `main` et signale un changement d'apparence sans bloquer ; sur `main`, il refait les références et les garde avec le run. Le rapport des stories et le Storybook sont des artefacts du run, et rejoignent la documentation sur `main`.
+- Les jobs Stories, Interactions et Storybook exécutent les stories. Sur une branche, Stories compare ses captures aux références de la dernière fusion sur `main` et signale sans bloquer un changement d'apparence, ainsi que les stories nouvelles ou renommées, qui n'ont pas de référence à comparer ; sur `main`, il refait les références et les garde avec le run. Le rapport des stories et le Storybook sont des artefacts du run, et rejoignent la documentation sur `main`.
 - Une fusion sur `main` lance la release (`release.yml`) : semantic-release publie la version sur npm, puis le site est déployé depuis son tag. La CI publie ensuite la documentation, à part.
 - Renovate propose les montées de dépendances. Une version publiée depuis moins de 15 jours est refusée : ne pas abaisser ce délai.
 
