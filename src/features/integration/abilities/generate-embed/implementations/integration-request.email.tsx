@@ -1,23 +1,12 @@
 import { Column, Hr, Link, Row, Section, Text } from 'react-email';
-import { type IntegrationRequest, integrationRequestSubject, SORTIE_LABELS } from '@/features/integration/domain';
+import {
+  type IntegrationRequest,
+  integrationRequestSubject,
+  SORTIE_LABELS,
+  territoireLabel,
+  VUE_LABELS
+} from '@/features/integration/domain';
 import { EmailLayout } from '@/libraries/react-email';
-
-const TERRITOIRE_LABELS: Record<IntegrationRequest['territoire']['type'], string> = {
-  region: 'Région',
-  departement: 'Département',
-  epci: 'Intercommunalité',
-  commune: 'Commune'
-};
-
-const VUE_LABELS: Record<IntegrationRequest['vue'], string> = {
-  filtree: 'Uniquement les lieux du territoire',
-  centree: 'Carte centrée sur le territoire'
-};
-
-const territoireLabel = ({ type, nom, code, nombreCommunes }: IntegrationRequest['territoire']): string =>
-  type === 'epci'
-    ? `${TERRITOIRE_LABELS[type]} ${nom} (${nombreCommunes ?? 0} communes)`
-    : `${TERRITOIRE_LABELS[type]} ${nom} (${code})`;
 
 const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
   <Row className='mb-3'>

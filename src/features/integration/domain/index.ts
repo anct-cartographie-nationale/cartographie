@@ -9,6 +9,7 @@ export {
   SORTIE_LABELS,
   type Sortie
 } from './integration-request.schema';
+export { territoireLabel, VUE_LABELS } from './integration-request-labels';
 export {
   flushPending,
   receiveRequest,
