@@ -128,11 +128,7 @@
     "lieux-inclusion-numerique/abilities/map-view/ui"
   ],
   "rxjs": ["lieux-inclusion-numerique/abilities/list-view/ui", "lieux-inclusion-numerique/abilities/map-view"],
-  "shared/injection": [
-    "brand/abilities/layout",
-    "cartographie/injection",
-    "lieux-inclusion-numerique/abilities/map-view/query"
-  ],
+  "shared/injection": ["brand/abilities/layout", "lieux-inclusion-numerique/abilities/map-view/query"],
   "shared/ui": ["cartographie/abilities/controls", "cartographie/abilities/search"],
   "supercluster": [
     "lieux-inclusion-numerique/abilities/map-view",
