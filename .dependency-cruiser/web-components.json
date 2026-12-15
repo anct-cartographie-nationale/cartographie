@@ -20,10 +20,12 @@
     "web-components/layouts/with-map.layout.tsx",
     "web-components/pages/autour.page.tsx"
   ],
-  "libraries/map": ["web-components/app.tsx", "web-components/components/load-stream-sync.tsx"],
+  "libraries/map": ["web-components/app.tsx", "web-components/layout.tsx"],
+  "libraries/reactivity": ["web-components/layout.tsx"],
   "libraries/utils": ["web-components/layouts/with-map.layout.tsx"],
   "piqure": ["web-components/injection/carte.key.ts", "web-components/injection/cartographie-api.key.ts"],
   "react-map-gl": ["web-components/layout.tsx", "web-components/layouts/with-map.layout.tsx"],
+  "rxjs": ["web-components/requetes-en-cours.stream.ts"],
   "shared/hooks": [
     "web-components/layouts/with-map.layout.tsx",
     "web-components/pages/autour.page.tsx",

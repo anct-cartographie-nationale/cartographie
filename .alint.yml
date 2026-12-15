@@ -471,10 +471,10 @@ rules:
   - id: web-component
     kind: dir_absent
     level: error
-    message: "web-components/ ne contient que api, breadcrumb, components, demo, injection, layouts et pages"
+    message: "web-components/ ne contient que api, breadcrumb, demo, injection, layouts et pages"
     paths:
       - "src/web-components/**"
-      - "!src/web-components/{api,breadcrumb,components,demo,injection,layouts,pages}"
+      - "!src/web-components/{api,breadcrumb,demo,injection,layouts,pages}"
 
   - id: pages-du-web-component
     kind: dir_only_contains

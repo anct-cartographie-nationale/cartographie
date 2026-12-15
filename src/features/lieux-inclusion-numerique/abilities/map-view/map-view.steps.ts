@@ -8,11 +8,10 @@ import { provide } from '@/libraries/injection';
 import { setVue } from '@/libraries/map';
 import { hoverLieu, leaveLieu } from '@/libraries/map/streams/hovered-lieu.stream';
 import { LIEUX_CACHE, LIEUX_FOR_CHUNK } from '../../injection';
-import { filtresDuTableau, lieuxReferences, liste, maintenant } from '../../lieux-inclusion-numerique.cucumber';
+import { filtresDuTableau, lieuxReferences, maintenant } from '../../lieux-inclusion-numerique.cucumber';
 import { fetchLieuxForChunkServerFrom } from './query/fetch-lieux-for-chunk.server';
 import type { Lieu } from './query/lieu';
 import { lieuxWithHighlight$ } from './query/lieux.stream';
-import { searchLieuxByNameFrom } from './query/search-lieux-by-name.server';
 
 type Element = PointFeature<Lieu> | ClusterFeature<ClusterProperties>;
 
@@ -23,8 +22,7 @@ const etat: {
   presentation?: string;
   miseEnEvidence?: string | undefined;
   survole?: string;
-  proposes: string[];
-} = { zone: [], proposes: [] };
+} = { zone: [] };
 
 const enTexte = (lieu: object): Record<string, string> =>
   Object.fromEntries(Object.entries(lieu).map(([champ, valeur]) => [champ, String(valeur)]));
@@ -107,10 +105,6 @@ When(
   }
 );
 
-When('je recherche les lieux dont le nom contient {string}', async (recherche: string) => {
-  etat.proposes = (await searchLieuxByNameFrom(lieuxReferences())(recherche)).map(({ nom }) => nom);
-});
-
 Then('la zone reçoit les lieux :', (lieux: DataTable) => {
   assert.deepStrictEqual(etat.zone, lieux.hashes());
 });
@@ -121,8 +115,4 @@ Then('la carte présente {string}', (attendu: string) => {
 
 Then('le regroupement mis en évidence contient {string}', (noms: string) => {
   assert.strictEqual(etat.miseEnEvidence, noms);
-});
-
-Then('la recherche propose {string}', (noms: string) => {
-  assert.deepStrictEqual(etat.proposes, liste(noms));
 });

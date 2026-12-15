@@ -65,7 +65,7 @@ Le reste, mécanique, avance.
 ```text
 abilities/<ability>/
 ├── <ability>.ability.md · <ability>.steps.ts
-├── index.ts                     # réexporte ce que la feature expose
+├── index.ts                     # réexporte ce que la feature expose ; absent d'une ability purement serveur (DV-5)
 ├── domain/                      # §3
 ├── query/                       # lecture : source passée en paramètre (AR-9), flux .stream.ts, code serveur .server.ts
 ├── presenter/                   # mise en forme pure, <nom>.presenter.ts + spec (UI-1)

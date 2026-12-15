@@ -1,6 +1,6 @@
 import { ThemeProvider } from '@arckit/daisyui/theme';
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
-import { type FC, type ReactNode, useState } from 'react';
+import { type FC, type ReactNode, useMemo, useState } from 'react';
 import { MapProvider } from 'react-map-gl/maplibre';
 import { EventTracker } from '@/configuration/telemetry/event-tracker';
 import { Navbar } from '@/features/brand/abilities/layout';
@@ -13,8 +13,10 @@ import {
   TerritoiresPrioritairesFilters
 } from '@/features/lieux-inclusion-numerique';
 import { inject } from '@/libraries/injection';
-import { LoadStreamSync } from './components/load-stream-sync';
+import { setRequetesEnCours } from '@/libraries/map';
+import { useTap } from '@/libraries/reactivity';
 import { CARTOGRAPHIE_API } from './injection';
+import { requetesEnCours$ } from './requetes-en-cours.stream';
 
 type WebComponentLayoutProps = {
   children: ReactNode;
@@ -37,11 +39,14 @@ const DisponibiliteFiltersWithSources: FC = () => {
 
 export const WebComponentLayout: FC<WebComponentLayoutProps> = ({ children }) => {
   const [queryClient] = useState(nouveauClientDeRequetes);
+  useTap(
+    useMemo(() => requetesEnCours$(queryClient), [queryClient]),
+    setRequetesEnCours
+  );
 
   return (
     <QueryClientProvider client={queryClient}>
       <EventTracker />
-      <LoadStreamSync />
       <ThemeProvider attribute='data-theme' defaultTheme='light' enableSystem disableTransitionOnChange>
         <MapProvider>
           <div className='h-full flex flex-col'>

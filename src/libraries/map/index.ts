@@ -26,6 +26,7 @@ export {
   lastUserMapCentre$,
   load$,
   map$,
+  setRequetesEnCours,
   setUserMapMove,
   setVue,
   setZoom,

@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useClientSnapshot } from '@/libraries/utils';
 import { defaultSkipLinks, skipLinksId } from './skip-links';
 import { SkipLinks } from './skip-links-nav';
 
@@ -12,9 +12,7 @@ export const SkipLinksPortal = ({
   links?: { label: string; anchor: string }[];
   elementId?: string;
 }) => {
-  const [isMounted, setIsMounted] = useState(false);
+  const emplacement = useClientSnapshot(() => document.getElementById(elementId) ?? document.body);
 
-  useEffect(() => setIsMounted(true), []);
-
-  return isMounted ? createPortal(<SkipLinks links={links} />, document.getElementById(elementId) ?? document.body) : null;
+  return emplacement ? createPortal(<SkipLinks links={links} />, emplacement) : null;
 };
