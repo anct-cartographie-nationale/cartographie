@@ -105,20 +105,3 @@
   | Auvergne-Rhône-Alpes | /auvergne-rhone-alpes?services=Aide+aux+d%C3%A9marches+administratives              |
   | Rhône                | /auvergne-rhone-alpes/rhone?services=Aide+aux+d%C3%A9marches+administratives        |
   | À proximité          |                                                                                     |
-
-## Règle: Un lieu se retrouve par son identifiant, même ancien
-
-> Les liens partagés avant la reprise des données portent l'ancien identifiant
-> de la cartographie : ils mènent toujours au lieu.
-
-### Scénario: Un lieu est retrouvé par son identifiant ou par son ancien identifiant
-
-* Étant donné les lieux :
-  | id                        | ancien identifiant | nom                 | code INSEE |
-  | mediatheque-lyon_a1b2     | 6403               | Médiathèque de Lyon | 69123      |
-* Quand je cherche le lieu "mediatheque-lyon_a1b2"
-* Alors le lieu trouvé est "Médiathèque de Lyon"
-* Quand je cherche le lieu "6403"
-* Alors le lieu trouvé est "Médiathèque de Lyon"
-* Quand je cherche le lieu "inconnu"
-* Alors aucun lieu n'est trouvé

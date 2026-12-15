@@ -93,6 +93,10 @@ Then('la fiche présente le lieu {string}', (nom: string) => {
   assert.strictEqual(etat.lieu?.nom, nom);
 });
 
+Then("aucune fiche n'est trouvée", () => {
+  assert.strictEqual(etat.lieu, undefined);
+});
+
 Then('les horaires affichés sont :', (horaires: DataTable) => {
   assert.deepStrictEqual(etat.semaine, horaires.hashes());
 });

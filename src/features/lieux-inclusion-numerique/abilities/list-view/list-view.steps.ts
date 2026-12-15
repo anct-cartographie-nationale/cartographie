@@ -7,7 +7,6 @@ import { autourSchema } from '@/libraries/inclusion-numerique-api/filters/autour
 import { filtresDuTableau, lieuxReferences, liste, maintenant } from '../../lieux-inclusion-numerique.cucumber';
 import { autourBreadcrumbs, autourStatus, autourTitle } from './presenter/autour.presenter';
 import { distanceLabel } from './presenter/distance.presenter';
-import { fetchLieuByIdFrom } from './query/fetch-lieu-by-id';
 import { fetchLieuxAutourFrom, fetchLieuxFrom } from './query/fetch-lieux';
 
 type Lieu = LieuxRouteResponse[number];
@@ -16,7 +15,6 @@ const etat: {
   liste?: Paginated<Lieu>;
   annonce?: string;
   filAriane: { libellé: string; lien: string }[];
-  trouve?: Lieu | undefined;
   libelles: string[];
 } = { filAriane: [], libelles: [] };
 
@@ -69,10 +67,6 @@ When('je consulte les lieux proches de la commune {string} avec les filtres {str
   ).map(({ label, href }) => ({ libellé: label, lien: href ?? '' }));
 });
 
-When('je cherche le lieu {string}', async (id: string) => {
-  etat.trouve = await fetchLieuByIdFrom(lieuxReferences())(encodeURIComponent(id));
-});
-
 Then('les lieux listés sont {string}', (noms: string) => {
   assert.deepStrictEqual(
     listeConsultee().items.map(({ nom }) => nom),
@@ -122,12 +116,4 @@ Then("les distances s'écrivent :", (libelles: DataTable) => {
 
 Then("le fil d'Ariane est :", (filAriane: DataTable) => {
   assert.deepStrictEqual(etat.filAriane, filAriane.hashes());
-});
-
-Then('le lieu trouvé est {string}', (nom: string) => {
-  assert.strictEqual(etat.trouve?.nom, nom);
-});
-
-Then("aucun lieu n'est trouvé", () => {
-  assert.strictEqual(etat.trouve, undefined);
 });
