@@ -24,9 +24,16 @@ type FicheLieuPageProps = {
   listHref: string;
   lieu: LieuDetails;
   lieuUrl: string;
+  maintenant: Date;
 };
 
-export const FicheLieuPage = ({ breadcrumbsItems = [], listHref, lieu, lieuUrl }: FicheLieuPageProps): ReactNode => {
+export const FicheLieuPage = ({
+  breadcrumbsItems = [],
+  listHref,
+  lieu,
+  lieuUrl,
+  maintenant
+}: FicheLieuPageProps): ReactNode => {
   const EditLieuAction = inject(EDIT_LIEU_ACTION);
 
   return (
@@ -39,7 +46,7 @@ export const FicheLieuPage = ({ breadcrumbsItems = [], listHref, lieu, lieuUrl }
             <RiArrowGoBackLine size={16} aria-hidden={true} />
             Retour à la liste
           </BackButtonLink>
-          <InformationsGenerales {...lieu} />
+          <InformationsGenerales {...lieu} maintenant={maintenant} />
           <hr className='border-base-200 mt-4 mb-6' />
           <section>
             <Accompagnement {...lieu} />

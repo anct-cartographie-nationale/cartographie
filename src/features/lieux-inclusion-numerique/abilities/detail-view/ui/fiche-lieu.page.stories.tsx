@@ -59,7 +59,8 @@ const meta: Meta<typeof FicheLieuPage> = {
       { label: 'Médiathèque de Bourges' }
     ],
     listHref: '/centre-val-de-loire/cher/lieux',
-    lieuUrl: '/centre-val-de-loire/cher/lieux/mediatheque-de-bourges'
+    lieuUrl: '/centre-val-de-loire/cher/lieux/mediatheque-de-bourges',
+    maintenant: new Date('2026-06-15T10:00:00.000+02:00')
   }
 };
 

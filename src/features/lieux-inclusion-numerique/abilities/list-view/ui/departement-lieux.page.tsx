@@ -21,6 +21,7 @@ export const DepartementLieuxPage = ({
   departement,
   breadcrumbsItems,
   exportHref,
+  maintenant,
   children
 }: {
   paginated: Paginated<LieuListItem>;
@@ -28,6 +29,7 @@ export const DepartementLieuxPage = ({
   departement: Departement;
   breadcrumbsItems?: { label: string; href?: string }[];
   exportHref?: string;
+  maintenant: Date;
   children?: ReactNode;
 }): ReactNode => {
   const urlSearchParams = useSearchParams();
@@ -59,7 +61,7 @@ export const DepartementLieuxPage = ({
             href={exportHref ?? hrefWithSearchParams(`${departement.slug}/lieux/exporter`)(searchParams, ['page'])}
           />
         </div>
-        <LieuxList searchParams={searchParams} lieux={items} className='flex flex-col gap-2' />
+        <LieuxList searchParams={searchParams} maintenant={maintenant} lieux={items} className='flex flex-col gap-2' />
         <div className='text-center mt-10'>
           <Pagination
             currentPage={currentPage}

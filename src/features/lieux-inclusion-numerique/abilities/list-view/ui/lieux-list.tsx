@@ -6,11 +6,12 @@ import { LieuListLink } from './lieu-list-link';
 type LieuxListProps = {
   lieux: LieuListItem[];
   searchParams: URLSearchParams;
+  maintenant: Date;
   size?: 'md' | 'lg';
   className?: string;
 };
 
-export const LieuxList = ({ lieux, size = 'md', searchParams, className }: LieuxListProps): ReactNode => (
+export const LieuxList = ({ lieux, size = 'md', searchParams, maintenant, className }: LieuxListProps): ReactNode => (
   <ul className={className}>
     {lieux.map(
       ({ id, region, departement, ...lieu }): ReactNode => (
@@ -20,6 +21,7 @@ export const LieuxList = ({ lieux, size = 'md', searchParams, className }: Lieux
             href={hrefWithSearchParams(`/${region}/${departement}/lieux/${id}`)(searchParams, ['page'])}
             lieu={lieu}
             size={size}
+            maintenant={maintenant}
           />
         </li>
       )

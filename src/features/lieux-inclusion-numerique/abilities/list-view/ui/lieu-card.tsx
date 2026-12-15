@@ -11,6 +11,7 @@ import { OpenBadge } from './open-badge';
 
 type LieuCardProps = Omit<LieuListItem, 'id' | 'region' | 'departement'> & {
   size: 'md' | 'lg';
+  maintenant: Date;
   className?: string;
 };
 
@@ -24,6 +25,7 @@ export const LieuCard = ({
   isFranceServices,
   isConum,
   size,
+  maintenant,
   className
 }: LieuCardProps): ReactNode => (
   <Card kind='card-border' className={className} data-testid='lieu-card'>
@@ -33,7 +35,7 @@ export const LieuCard = ({
           <h2 className={cn('card-title text-primary', size === 'lg' && 'text-xl')}>{nom}</h2>
           {(horaires || isByAppointment) && (
             <div className={cn('flex gap-2', size === 'md' && 'mt-2', size === 'lg' && 'mt-3')}>
-              {horaires && <OpenBadge horaires={horaires} codeInsee={adresse.code_insee} />}
+              {horaires && <OpenBadge horaires={horaires} codeInsee={adresse.code_insee} maintenant={maintenant} />}
               {isByAppointment && (
                 <Badge color='badge-info' scale='badge-sm' className='font-bold uppercase'>
                   Sur rendez-vous

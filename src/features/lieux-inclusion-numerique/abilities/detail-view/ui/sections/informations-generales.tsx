@@ -18,6 +18,7 @@ type InformationsGeneralesProps = {
   osmOpeningHours?: string;
   isFranceServices?: boolean;
   isConum?: boolean;
+  maintenant: Date;
 };
 
 export const InformationsGenerales = ({
@@ -27,10 +28,10 @@ export const InformationsGenerales = ({
   fuseauHoraire,
   osmOpeningHours,
   isFranceServices = false,
-  isConum = false
+  isConum = false,
+  maintenant
 }: InformationsGeneralesProps) => {
   const [openHoursIsVisible, setOpenHoursIsVisible] = useState(false);
-  const maintenant = new Date();
   const fraicheur = fraicheurDuLieu(dateMaj, maintenant);
 
   return (

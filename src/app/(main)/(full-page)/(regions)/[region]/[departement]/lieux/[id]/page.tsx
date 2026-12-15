@@ -1,4 +1,4 @@
-import { withFetch } from '@arckit/nextjs/page';
+import { withFetch, withMap } from '@arckit/nextjs/page';
 import { withParams, withRequired, withSearchParams } from '@arckit/nextjs/page/middlewares';
 import type { Metadata } from 'next';
 import { sendLieuErrorReportAction } from '@/app/_actions/contact/send-lieu-error-report.action';
@@ -67,8 +67,10 @@ export default pageBuilder()
   )
   .use(withRequired('lieu'))
   .use(withCanonicalLieuId())
-  .render(async ({ region, departement, lieu, urlSearchParams }) => (
+  .use(withMap('maintenant', () => new Date()))
+  .render(async ({ region, departement, lieu, urlSearchParams, maintenant }) => (
     <FicheLieuPage
+      maintenant={maintenant}
       lieu={toLieuDetails(appendCollectivites(lieu))}
       breadcrumbsItems={[
         { label: 'France', href: hrefWithSearchParams('/')(urlSearchParams, ['page']) },

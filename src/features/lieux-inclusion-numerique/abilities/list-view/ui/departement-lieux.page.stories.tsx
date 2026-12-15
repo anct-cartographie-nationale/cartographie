@@ -6,7 +6,7 @@ import { hoverLieu } from '@/libraries/map/streams/hovered-lieu.stream';
 import { Subscribe } from '@/libraries/reactivity';
 import { MAP_CONFIG } from '@/shared/injection';
 import { DepartementLieuxPage } from './departement-lieux.page';
-import { centreValDeLoire, cher, lieuxExemples, plusieursPages, premierePage } from './lieux.exemples';
+import { centreValDeLoire, cher, lieuxExemples, maintenantDesExemples, plusieursPages, premierePage } from './lieux.exemples';
 
 const meta: Meta<typeof DepartementLieuxPage> = {
   title: 'Pages/Lieux/Lieux d’un département',
@@ -20,7 +20,8 @@ const meta: Meta<typeof DepartementLieuxPage> = {
   args: {
     region: centreValDeLoire,
     departement: cher,
-    exportHref: 'data:text/csv,nom%0AM%C3%A9diath%C3%A8que'
+    exportHref: 'data:text/csv,nom%0AM%C3%A9diath%C3%A8que',
+    maintenant: maintenantDesExemples
   }
 };
 

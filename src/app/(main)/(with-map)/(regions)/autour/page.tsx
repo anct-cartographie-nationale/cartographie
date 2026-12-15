@@ -1,4 +1,4 @@
-import { withFetch } from '@arckit/nextjs/page';
+import { withFetch, withMap } from '@arckit/nextjs/page';
 import { withDecode, withPagination, withSearchParams } from '@arckit/nextjs/page/middlewares';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -24,17 +24,19 @@ export default pageBuilder()
   .use(withSearchParams())
   .use(withDecode('searchParams', filtersSchema.extend(autourSchema.shape), notFound))
   .use(withPagination((value) => pageSchema.parse(value)))
+  .use(withMap('maintenant', () => new Date()))
   .use(
-    withFetch('lieuxData', ({ searchParams, page }) =>
+    withFetch('lieuxData', ({ searchParams, page, maintenant }) =>
       fetchLieuxAutour({ latitude: searchParams.lat, longitude: searchParams.lng })(
         searchParams,
         { page, limit: PAGE_SIZE },
-        new Date()
+        maintenant
       )
     )
   )
-  .render(async ({ searchParams: { lat, lng, adresse, commune, geolocalise }, lieuxData }) => (
+  .render(async ({ searchParams: { lat, lng, adresse, commune, geolocalise }, lieuxData, maintenant }) => (
     <LieuxAutourPage
+      maintenant={maintenant}
       paginated={{
         ...lieuxData,
         items: lieuxData.items.map((lieu) =>
