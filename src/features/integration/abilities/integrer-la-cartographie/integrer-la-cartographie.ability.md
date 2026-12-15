@@ -2,7 +2,6 @@
 
 > Une collectivité ou une structure choisit un territoire, une vue et une
 > forme d'intégration : un lien, un QR code, une iframe ou un web component.
-> L'équipe de la cartographie est prévenue de chaque nouvelle intégration.
 
 ## Règle: Le territoire choisi donne la page, le filtre et le cadrage de la carte
 

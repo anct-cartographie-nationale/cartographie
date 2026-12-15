@@ -2,12 +2,14 @@ export const SORTIES = ['lien', 'qr-code', 'iframe', 'web-component'] as const;
 
 export const VUES = ['filtree', 'centree'] as const;
 
+export const TERRITOIRES_ADMINISTRATIFS = ['region', 'departement', 'commune'] as const;
+
 export type Sortie = (typeof SORTIES)[number];
 
 export type Vue = (typeof VUES)[number];
 
 type TerritoireIntegre =
-  | { readonly type: 'region' | 'departement' | 'commune'; readonly code: string; readonly nom: string }
+  | { readonly type: (typeof TERRITOIRES_ADMINISTRATIFS)[number]; readonly code: string; readonly nom: string }
   | { readonly type: 'epci'; readonly code: string; readonly nom: string; readonly nombreCommunes: number };
 
 type Personnalisation = {

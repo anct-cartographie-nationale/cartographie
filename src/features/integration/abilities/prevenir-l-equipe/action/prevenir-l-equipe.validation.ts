@@ -1,12 +1,12 @@
 import { z } from 'zod';
 import { adresseEMailValidation } from '../../../action/adresse-e-mail.validation';
-import { SORTIES, VUES } from '../../../domain/integration-request';
+import { SORTIES, TERRITOIRES_ADMINISTRATIFS, VUES } from '../../../domain/integration-request';
 
 const sortieSchema = z.enum(SORTIES);
 
 const territoireSchema = z.discriminatedUnion('type', [
   z.object({
-    type: z.enum(['region', 'departement', 'commune']),
+    type: z.enum(TERRITOIRES_ADMINISTRATIFS),
     code: z.string().min(1),
     nom: z.string().min(1)
   }),
