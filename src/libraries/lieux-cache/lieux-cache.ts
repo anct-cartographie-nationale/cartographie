@@ -23,9 +23,6 @@ type LieuxCacheState = CacheIdentity &
     currentRefresh: Promise<void> | null;
   };
 
-// One store per process, shared across Next's server bundle layers so that
-// POST /api/cache/reset (route-handler layer) and the fiche (pages layer) read
-// the same instance. Still per-replica — multi-replica is handled separately.
 const state = sharedAcrossBundles(
   'lieux-cache',
   (): LieuxCacheState => ({
