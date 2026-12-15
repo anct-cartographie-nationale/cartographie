@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { IntegrationRequest } from '@/features/integration/domain';
-import { type Scheduler, type ThrottleState, throttledIntegrationRequest } from './throttled-integration-request';
+import type { SuivisDesDemandes } from './ports';
+import { prevenirLEquipe } from './prevenir-l-equipe';
 
 const MINUTE = 60 * 1000;
 
@@ -19,40 +20,38 @@ const iframe: IntegrationRequest = { ...request, sortie: 'iframe', code: '<ifram
 const boiteEnMemoire = () => {
   const envoyes: IntegrationRequest[] = [];
   const instant = { courant: 0 };
-  const taches = new Map<number, () => Promise<void>>();
-  const state: ThrottleState = new Map();
-  const scheduler: Scheduler = {
-    now: () => instant.courant,
-    schedule: (task) => {
-      const id = taches.size;
-      taches.set(id, task);
-      return () => taches.delete(id);
-    }
-  };
-  const envoyer = throttledIntegrationRequest(
-    (message) => {
+  const taches = new Map<number, { envoi: () => Promise<void>; delai: number }>();
+  const suivis: SuivisDesDemandes = new Map();
+  const prevenir = prevenirLEquipe({
+    envoyerLaDemande: (message) => {
       envoyes.push(message);
       return Promise.resolve();
     },
-    state,
-    scheduler
-  );
+    programmerUnEnvoi: (envoi, delai) => {
+      const id = taches.size;
+      taches.set(id, { envoi, delai });
+      return () => taches.delete(id);
+    },
+    lireLHeure: () => instant.courant,
+    suivis
+  });
 
   return {
     envoyes,
-    oublier: () => state.clear(),
+    delais: () => Array.from(taches.values(), ({ delai }) => delai),
+    oublier: () => suivis.clear(),
     demander: async (demande: IntegrationRequest, minutes: number) => {
       instant.courant = minutes * MINUTE;
-      await envoyer(demande);
+      await prevenir(demande);
     },
     finDeLHeure: async () => {
       instant.courant = 60 * MINUTE;
-      await Promise.all([...taches.values()].map((tache) => tache()));
+      await Promise.all(Array.from(taches.values(), ({ envoi }) => envoi()));
     }
   };
 };
 
-describe('throttled integration request', () => {
+describe('prévenir l’équipe', () => {
   it('should send the first request at once', async () => {
     const boite = boiteEnMemoire();
 
@@ -68,6 +67,15 @@ describe('throttled integration request', () => {
     await boite.demander(qrCode, 20);
 
     expect(boite.envoyes).toStrictEqual([request]);
+  });
+
+  it('should hold a changed request until one hour after the sent one', async () => {
+    const boite = boiteEnMemoire();
+
+    await boite.demander(request, 0);
+    await boite.demander(qrCode, 20);
+
+    expect(boite.delais()).toStrictEqual([40 * MINUTE]);
   });
 
   it('should send the last version of a changed request at the end of the hour', async () => {
@@ -112,18 +120,5 @@ describe('throttled integration request', () => {
     await boite.finDeLHeure();
 
     expect(boite.envoyes).toStrictEqual([request]);
-  });
-
-  it('should hold a changed request with the shared state and the timer by default', async () => {
-    const envoyes: IntegrationRequest[] = [];
-    const envoyer = throttledIntegrationRequest((message) => {
-      envoyes.push(message);
-      return Promise.resolve();
-    });
-
-    await envoyer({ ...request, email: 'etat-partage@example.fr' });
-    await envoyer({ ...qrCode, email: 'etat-partage@example.fr' });
-
-    expect(envoyes).toStrictEqual([{ ...request, email: 'etat-partage@example.fr' }]);
   });
 });

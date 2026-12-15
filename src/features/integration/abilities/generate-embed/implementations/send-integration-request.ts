@@ -1,10 +1,11 @@
 import { render } from 'react-email';
 import { serverEnv } from '@/env.server';
-import { type IntegrationRequest, integrationRequestSubject } from '@/features/integration/domain';
+import { integrationRequestSubject } from '@/features/integration/domain';
 import { smtpTransporter } from '@/libraries/email';
+import type { EnvoyerLaDemande } from '../domain/ports';
 import { IntegrationRequestEmail } from './integration-request.email';
 
-export const sendIntegrationRequest = async (request: IntegrationRequest): Promise<void> => {
+export const sendIntegrationRequest: EnvoyerLaDemande = async (request) => {
   const transporter = smtpTransporter({
     host: serverEnv.SMTP_HOST,
     port: serverEnv.SMTP_PORT,

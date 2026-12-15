@@ -20,7 +20,7 @@ import {
   type Vue
 } from '@/features/integration/domain';
 import { departements, regions } from '@/libraries/collectivites';
-import { throttledIntegrationRequest } from './implementations/throttled-integration-request';
+import { prevenirLEquipe } from './domain/prevenir-l-equipe';
 
 const SITE = 'https://cartographie.societenumerique.gouv.fr/';
 
@@ -99,10 +99,15 @@ const demande = (email: string, nom: string, sortie: string): IntegrationRequest
 
 const boiteEnMemoire = () => {
   etat.messages = [];
-  return throttledIntegrationRequest((message) => {
-    etat.messages = [...etat.messages, message];
-    return Promise.resolve();
-  }, new Map());
+  return prevenirLEquipe({
+    envoyerLaDemande: (message) => {
+      etat.messages = [...etat.messages, message];
+      return Promise.resolve();
+    },
+    programmerUnEnvoi: () => () => undefined,
+    lireLHeure: () => heure('10:00'),
+    suivis: new Map()
+  });
 };
 
 const recevoir = (requete: IntegrationRequest, instant: string) => {

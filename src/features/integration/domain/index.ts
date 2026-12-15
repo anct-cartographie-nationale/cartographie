@@ -12,6 +12,7 @@ export {
   throttleKey
 } from './integration-request-throttle';
 export { buildIntegrationUrl } from './integration-url';
+export type { TerritoireSource } from './ports';
 export {
   type Commune,
   type Epci,
@@ -22,5 +23,4 @@ export {
   territoireFromEpci,
   territoireFromRegion
 } from './territoire';
-export type { TerritoireSource } from './territoire-source';
 export { buildWebComponentHtml } from './web-component-html';

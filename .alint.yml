@@ -413,7 +413,6 @@ rules:
       - "src/features/**/domain/**/*.ts"
       - "!src/features/**/domain/**/*.spec.ts"
       - "!src/features/**/domain/**/{index,ports}.ts"
-      - "!src/features/integration/domain/territoire-source.ts"
     require:
       - kind: file_exists
         paths: "{dir}/{stem}.spec.ts"
