@@ -73,7 +73,8 @@ abilities/<ability>/
 
 - Imports : couches voisines et socle (AR-3). Un import en plus est une ligne de
   `.dependency-cruiser/couches.json`, à justifier (PR-7).
-- Ni autre ability (AR-2), ni autre feature (AR-1) : clé partagée dans `src/shared/injection/keys/`.
+- Ni autre ability (AR-2), ni autre feature (AR-1) : la clé et les props attendues se déclarent
+  dans l'`action/` de l'ability qui lit la valeur, le point d'entrée la fournit.
 - Pas de `next/*` : façades de `@/libraries/nextjs/shim` (AR-7). Pas de code serveur atteignable par
   un `'use client'` ni par le web component (AR-8).
 - Un état partagé avec la carte : un flux RxJS, consommé par `Subscribe`, `useSubscribe` ou `useTap`

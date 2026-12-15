@@ -8,7 +8,6 @@ const TABLES_VIDES = {
   app: { routes: {}, 'server-actions': {} },
   libraries: {},
   configuration: {},
-  shared: {},
   'web-components': {},
   entrees: {}
 };
@@ -17,7 +16,7 @@ const chemin = (table) => `${DOSSIER}/${table}.json`;
 
 const ecrire = (table, contenu) => writeFile(chemin(table), contenu);
 
-const ZONE_PARTAGEE = /^src\/(?:libraries|configuration|shared)\//;
+const ZONE_PARTAGEE = /^src\/(?:libraries|configuration)\//;
 
 const PREFIXE_NODE = /^node:/;
 
@@ -63,7 +62,6 @@ const LIGNES = [
   { regle: /^imports-d-une-server-action$/, table: 'server-actions', ligne: depuisLeFichier },
   { regle: /^imports-d-une-library$/, table: 'libraries', ligne: depuisLeModule },
   { regle: /^imports-d-un-module-de-configuration$/, table: 'configuration', ligne: depuisLeModule },
-  { regle: /^imports-de-shared$/, table: 'shared', ligne: depuisLeFichier },
   { regle: /^imports-des-web-components$/, table: 'web-components', ligne: depuisLeFichier },
   {
     regle: /^entrees-d/,

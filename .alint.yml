@@ -4,10 +4,10 @@ rules:
   - id: zones-de-src
     kind: dir_absent
     level: error
-    message: "src ne contient que app, features, libraries, shared, configuration, web-components, content, styles et @types (AGENTS.md)"
+    message: "src ne contient que app, features, libraries, configuration, web-components, content, styles et @types (AGENTS.md)"
     paths:
       - "src/*"
-      - "!src/{app,features,libraries,shared,configuration,web-components,content,styles,@types}"
+      - "!src/{app,features,libraries,configuration,web-components,content,styles,@types}"
 
   - id: fichiers-a-la-racine-de-src
     kind: file_absent
@@ -260,7 +260,6 @@ rules:
       - "src/app/_actions/*"
       - "src/libraries/ui/*"
       - "src/configuration/telemetry/*"
-      - "src/shared/injection/keys/*/**"
 
   - id: un-test-a-cote-de-chaque-source-du-domaine
     kind: for_each_file
@@ -317,7 +316,6 @@ rules:
       - "src/**/*.layout.tsx"
       - "!src/features/**/ui/presenters/**/*.presenter.{ts,wc.ts}"
       - "!src/features/**/action/*.key.ts"
-      - "!src/shared/injection/keys/*.key.ts"
       - "!src/libraries/**/*.key.ts"
       - "!src/configuration/**/*.key.ts"
       - "!src/web-components/injection/*.key.ts"
@@ -543,29 +541,6 @@ rules:
     require:
       - kind: file_exists
         paths: "{dir}/index.ts"
-
-  - id: shared
-    kind: dir_absent
-    level: error
-    message: "shared/ ne contient que hooks, injection/keys, injection/providers et ui"
-    paths:
-      - "src/shared/**"
-      - "!src/shared/{hooks,injection,ui}"
-      - "!src/shared/injection/{keys,providers}"
-
-  - id: cles-partagees
-    kind: dir_only_contains
-    level: error
-    message: "shared/injection/keys/ ne contient que des clés .key.ts et les schémas de leurs valeurs"
-    select: "src/shared/injection/keys"
-    allow: ["*.key.ts", "*.schema.ts"]
-
-  - id: fournisseurs-partages
-    kind: dir_only_contains
-    level: error
-    message: "shared/injection/providers/ ne contient que des .provider.tsx"
-    select: "src/shared/injection/providers"
-    allow: ["*.provider.tsx"]
 
   - id: configuration
     kind: dir_only_contains

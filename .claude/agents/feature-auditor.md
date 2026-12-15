@@ -24,7 +24,7 @@ On te donne une **feature** (ex. `contact`). Couvre :
 - `src/features/<feature>/` : domain, abilities, action, ui, implementations, middlewares, fixtures, spécifications ;
 - les points d'entrée qui la servent : pages et routes de `src/app`, server actions de
   `src/app/_actions/<feature>/`, pages du web component dans `src/web-components`, fournisseurs
-  (`src/shared/injection/providers/config.provider.tsx`, `src/web-components/app.tsx`) ;
+  (`src/app/config.provider.tsx`, `src/web-components/app.tsx`) ;
 - ses stories et ses tests de bout en bout ;
 - les imports entrants et sortants (AR-1, AR-2).
 
