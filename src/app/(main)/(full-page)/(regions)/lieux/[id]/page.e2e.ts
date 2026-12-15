@@ -1,6 +1,14 @@
 import { expect, test } from '@e2e';
 
 test.describe('Lieu redirect page', () => {
+  test('should be redirected by the server, without waiting for the page', async ({ request }) => {
+    const [lieu] = await (await request.get('/api/lieux/search?q=M%C3%A9diath%C3%A8que')).json();
+
+    const response = await request.get(`/lieux/${lieu.id}`, { maxRedirects: 0 });
+
+    expect(response.headers()['location']).toMatch(new RegExp(`/lieux/${lieu.id}$`));
+  });
+
   test('should redirect to full path with region and department', async ({ page }) => {
     // First navigate to a lieu detail to get a valid ID
     await page.goto('/ile-de-france/seine-et-marne/lieux');
