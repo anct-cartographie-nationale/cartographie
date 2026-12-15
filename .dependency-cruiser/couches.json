@@ -1,5 +1,4 @@
 {
-  "@arckit/daisyui": ["cartographie/abilities/controls", "cartographie/abilities/search"],
   "@arckit/form": ["lieux-inclusion-numerique/abilities/filters/ui"],
   "@arckit/resultset": [
     "lieux-inclusion-numerique/abilities/list-view",
@@ -7,25 +6,27 @@
     "lieux-inclusion-numerique/abilities/list-view/ui"
   ],
   "@gouvfr-anct/lieux-de-mediation-numerique": ["lieux-inclusion-numerique/abilities/exporters"],
-  "carte-facile": ["cartographie/abilities/map-view/implementations", "lieux-inclusion-numerique/abilities/detail-view/ui"],
+  "carte-facile": ["lieux-inclusion-numerique/abilities/detail-view/ui"],
   "configuration/nextjs": ["integration/abilities/integrer-la-cartographie/ui/components"],
-  "configuration/telemetry": ["cartographie/abilities/search"],
   "date-fns": ["lieux-inclusion-numerique/abilities/detail-view/presenter"],
   "date-fns-tz": [
     "lieux-inclusion-numerique/abilities/detail-view/presenter",
     "lieux-inclusion-numerique/abilities/list-view/presenter"
   ],
   "effect": [
-    "cartographie/abilities/search",
-    "cartographie/abilities/search/injection",
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/action",
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/slots",
     "integration/abilities/integrer-la-cartographie/ui/components"
   ],
   "features/lieux-inclusion-numerique/abilities/map-view/query/lieu.ts": ["lieux-inclusion-numerique/injection"],
   "framer-motion": ["lieux-inclusion-numerique/abilities/detail-view/ui"],
   "html-react-parser": ["lieux-inclusion-numerique/abilities/detail-view/ui"],
   "libraries/collectivites": [
-    "cartographie/abilities/map-view/ui",
-    "cartographie/abilities/search/presenter",
+    "cartographie/abilities/explorer-la-carte/ui/components",
+    "cartographie/abilities/explorer-la-carte/ui/hooks",
+    "cartographie/abilities/explorer-la-carte/ui/pages",
+    "cartographie/abilities/explorer-la-carte/ui/slots",
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/presenters",
     "collectivites-territoriales/abilities/compter-les-lieux-par-territoire/domain",
     "collectivites-territoriales/abilities/rattacher-un-lieu-a-son-territoire/domain",
     "collectivites-territoriales/domain",
@@ -37,12 +38,18 @@
     "lieux-inclusion-numerique/abilities/list-view/presenter",
     "lieux-inclusion-numerique/abilities/list-view/ui"
   ],
-  "libraries/geoplateforme": ["cartographie/abilities/search", "cartographie/abilities/search/injection"],
+  "libraries/geoplateforme": [
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/action",
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/implementations/http",
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/forms",
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/slots"
+  ],
   "libraries/inclusion-numerique-api": [
-    "cartographie/abilities/controls",
-    "cartographie/abilities/map-view/ui",
-    "cartographie/abilities/search",
-    "cartographie/abilities/search/presenter",
+    "cartographie/abilities/explorer-la-carte/ui/hooks",
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/implementations/http",
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/presenters",
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/slots",
+    "cartographie/abilities/se-geolocaliser/ui/slots",
     "lieux-inclusion-numerique/abilities/count",
     "lieux-inclusion-numerique/abilities/detail-view",
     "lieux-inclusion-numerique/abilities/detail-view/ui",
@@ -53,16 +60,13 @@
     "lieux-inclusion-numerique/abilities/map-view",
     "lieux-inclusion-numerique/abilities/map-view/ui"
   ],
-  "libraries/injection": [
-    "cartographie/abilities/controls",
-    "cartographie/abilities/search",
-    "lieux-inclusion-numerique/abilities/map-view",
-    "lieux-inclusion-numerique/abilities/map-view/query"
-  ],
+  "libraries/injection": ["lieux-inclusion-numerique/abilities/map-view", "lieux-inclusion-numerique/abilities/map-view/query"],
   "libraries/lieux-cache": ["lieux-inclusion-numerique/abilities/count"],
   "libraries/map": [
-    "cartographie/abilities/map-view/ui",
-    "cartographie/abilities/search",
+    "cartographie/abilities/explorer-la-carte/ui/components",
+    "cartographie/abilities/explorer-la-carte/ui/hooks",
+    "cartographie/abilities/explorer-la-carte/ui/slots",
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/slots",
     "lieux-inclusion-numerique/abilities/detail-view/ui",
     "lieux-inclusion-numerique/abilities/filters/ui",
     "lieux-inclusion-numerique/abilities/list-view/ui",
@@ -72,18 +76,13 @@
     "lieux-inclusion-numerique/injection"
   ],
   "libraries/nextjs": [
-    "cartographie/abilities/controls",
-    "cartographie/abilities/search",
-    "cartographie/abilities/search/presenter",
+    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/presenters",
     "lieux-inclusion-numerique/abilities/list-view/presenter",
     "lieux-inclusion-numerique/abilities/map-view/query"
   ],
-  "libraries/reactivity": ["cartographie/abilities/search"],
-  "libraries/ui": ["cartographie/abilities/search"],
-  "libraries/utils": ["cartographie/abilities/search"],
   "maplibre-gl": [
-    "cartographie/abilities/map-view/injection",
-    "cartographie/abilities/map-view/ui",
+    "cartographie/abilities/explorer-la-carte/action",
+    "cartographie/abilities/explorer-la-carte/ui/slots",
     "lieux-inclusion-numerique/abilities/detail-view/ui"
   ],
   "mutable-supercluster": [
@@ -91,23 +90,23 @@
     "lieux-inclusion-numerique/abilities/map-view/query",
     "lieux-inclusion-numerique/abilities/map-view/ui"
   ],
-  "next-themes": ["cartographie/abilities/map-view/ui", "lieux-inclusion-numerique/abilities/detail-view/ui"],
+  "next-themes": ["cartographie/abilities/explorer-la-carte/ui/slots", "lieux-inclusion-numerique/abilities/detail-view/ui"],
   "opening_hours": [
     "lieux-inclusion-numerique/abilities/detail-view/presenter",
     "lieux-inclusion-numerique/abilities/list-view/presenter"
   ],
   "qrcode": ["integration/abilities/integrer-la-cartographie/ui/hooks"],
-  "react": ["cartographie/abilities/search", "lieux-inclusion-numerique/abilities/detail-view/query"],
-  "react-hot-toast": ["cartographie/abilities/controls", "lieux-inclusion-numerique/abilities/list-view/ui"],
-  "react-icons": ["cartographie/abilities/controls", "cartographie/abilities/search"],
+  "react": ["lieux-inclusion-numerique/abilities/detail-view/query"],
+  "react-hot-toast": ["cartographie/abilities/se-geolocaliser/ui/slots", "lieux-inclusion-numerique/abilities/list-view/ui"],
   "react-map-gl": [
-    "cartographie/abilities/map-view/ui",
+    "cartographie/abilities/explorer-la-carte/ui/components",
+    "cartographie/abilities/explorer-la-carte/ui/slots",
     "lieux-inclusion-numerique/abilities/detail-view/ui",
     "lieux-inclusion-numerique/abilities/map-view/ui"
   ],
   "rxjs": ["lieux-inclusion-numerique/abilities/list-view/ui", "lieux-inclusion-numerique/abilities/map-view"],
   "shared/injection": ["lieux-inclusion-numerique/abilities/map-view/query"],
-  "shared/ui": ["cartographie/abilities/controls", "cartographie/abilities/search"],
+  "shared/ui": ["cartographie/abilities/explorer-la-carte/ui/hooks"],
   "supercluster": [
     "lieux-inclusion-numerique/abilities/map-view",
     "lieux-inclusion-numerique/abilities/map-view/query",

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useParams, useSearch } from '@tanstack/react-router';
 import { type FC, useMemo } from 'react';
-import { DepartementsPage } from '@/features/cartographie';
+import { DepartementsPage } from '@/features/cartographie/abilities/explorer-la-carte/ui/pages/DepartementsPage';
 import {
   departements,
   filterDepartementsByTerritoire,

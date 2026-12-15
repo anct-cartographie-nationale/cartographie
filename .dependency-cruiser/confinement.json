@@ -11,21 +11,21 @@
   "maplibre-gl": [
     "^src/libraries/map/",
     "^src/shared/ui/highlight-decoupage-administratif[.]ts$",
-    "^src/features/cartographie/abilities/map-view/injection/map-style[.]key[.]ts$",
-    "^src/features/cartographie/abilities/map-view/ui/cartographie[.]tsx$",
-    "^src/features/lieux-inclusion-numerique/abilities/detail-view/ui/fiche-lieu[.]page[.]tsx$"
+    "^src/features/lieux-inclusion-numerique/abilities/detail-view/ui/fiche-lieu[.]page[.]tsx$",
+    "^src/features/cartographie/abilities/explorer-la-carte/action/map-style[.]key[.]ts$",
+    "^src/features/cartographie/abilities/explorer-la-carte/ui/slots/Cartographie[.]slot[.]tsx$"
   ],
   "react-map-gl": [
     "^src/libraries/ui/map/",
-    "^src/features/cartographie/abilities/map-view/ui/",
     "^src/features/lieux-inclusion-numerique/abilities/(?:detail|map)-view/ui/",
     "^src/app/\\(main\\)/\\(with-map\\)/client[.]layout[.]tsx$",
     "^src/web-components/layout[.]tsx$",
-    "^src/web-components/layouts/"
+    "^src/web-components/layouts/",
+    "^src/features/cartographie/abilities/explorer-la-carte/ui/(?:components|slots)/"
   ],
   "carte-facile": [
-    "^src/features/cartographie/abilities/map-view/implementations/carte-facile[.]map-style[.]ts$",
-    "^src/features/lieux-inclusion-numerique/abilities/detail-view/ui/sections/contact-card[.]tsx$"
+    "^src/features/lieux-inclusion-numerique/abilities/detail-view/ui/sections/contact-card[.]tsx$",
+    "^src/features/cartographie/abilities/explorer-la-carte/implementations/carte-facile/map-style[.]adapter[.]ts$"
   ],
   "mutable-supercluster": ["^src/features/lieux-inclusion-numerique/abilities/map-view/"],
   "supercluster": ["^src/features/lieux-inclusion-numerique/abilities/map-view/"],
@@ -60,9 +60,9 @@
   ],
   "effect": [
     "^src/libraries/(?:geoplateforme|inclusion-numerique-api/search|ui/primitives)/",
-    "^src/features/cartographie/abilities/search/",
     "^src/features/integration/abilities/integrer-la-cartographie/implementations/geoplateforme/",
-    "^src/features/integration/abilities/integrer-la-cartographie/ui/components/TerritoireSearch[.]tsx$"
+    "^src/features/integration/abilities/integrer-la-cartographie/ui/components/TerritoireSearch[.]tsx$",
+    "^src/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/(?:action/search-sources[.]key|ui/slots/SearchAddress[.]slot[.]stories)[.]tsx?$"
   ],
   "sanitize-html": ["^src/libraries/inclusion-numerique-api/transfer/to-safe-html[.]ts$"],
   "html-react-parser": ["^src/features/lieux-inclusion-numerique/abilities/detail-view/ui/sections/description[.]tsx$"],

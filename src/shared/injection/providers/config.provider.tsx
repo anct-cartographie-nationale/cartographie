@@ -5,10 +5,10 @@ import { envoyerUnMessageAction } from '@/app/_actions/contact/envoyer-un-messag
 import { prevenirLEquipeAction } from '@/app/_actions/integration/prevenir-l-equipe.action';
 import { errorReporter } from '@/configuration/telemetry/error-reporter';
 import { NAVBAR_CONFIG } from '@/features/brand/abilities/presenter-l-en-tete/action/navbar-config.key';
-import { geolocalisationDuNavigateur } from '@/features/cartographie/abilities/controls/implementations/navigateur.geolocalisation';
-import { GEOLOCALISATION } from '@/features/cartographie/abilities/controls/injection/geolocalisation.key';
-import { SEARCH_SOURCES } from '@/features/cartographie/abilities/search/injection/search-sources.key';
-import { searchSources } from '@/features/cartographie/abilities/search/search-sources';
+import { SEARCH_SOURCES } from '@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/action/search-sources.key';
+import { searchSources } from '@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/implementations/http/search-sources.query';
+import { GEOLOCALISATION } from '@/features/cartographie/abilities/se-geolocaliser/action/geolocalisation.key';
+import { geolocalisationDuNavigateur } from '@/features/cartographie/abilities/se-geolocaliser/implementations/navigateur/geolocalisation.query';
 import { ENVOYER_UN_MESSAGE_ACTION } from '@/features/contact/abilities/envoyer-un-message/action/envoyer-un-message.key';
 import { ContactAction } from '@/features/contact/abilities/envoyer-un-message/ui/slots/ContactAction.slot';
 import { TERRITOIRE_SOURCE } from '@/features/integration/abilities/integrer-la-cartographie/action/territoire-source.key';

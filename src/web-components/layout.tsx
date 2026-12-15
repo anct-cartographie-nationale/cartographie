@@ -4,7 +4,8 @@ import { type FC, type ReactNode, useMemo, useState } from 'react';
 import { MapProvider } from 'react-map-gl/maplibre';
 import { EventTracker } from '@/configuration/telemetry/event-tracker';
 import { Navbar } from '@/features/brand/abilities/presenter-l-en-tete/ui/slots/Navbar.slot';
-import { Geolocate, SearchAddress } from '@/features/cartographie';
+import { SearchAddress } from '@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/slots/SearchAddress.slot';
+import { Geolocate } from '@/features/cartographie/abilities/se-geolocaliser/ui/slots/Geolocate.slot';
 import {
   BesoinsFilters,
   DisponibiliteFilters,

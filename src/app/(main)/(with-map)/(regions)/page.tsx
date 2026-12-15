@@ -1,7 +1,7 @@
 import { withFetch, withMap } from '@arckit/nextjs/page';
 import { withSearchParams } from '@arckit/nextjs/page/middlewares';
 import { pageBuilder } from '@/configuration/nextjs';
-import { RegionsPage } from '@/features/cartographie';
+import { RegionsPage } from '@/features/cartographie/abilities/explorer-la-carte/ui/pages/RegionsPage';
 import { countLieux } from '@/features/lieux-inclusion-numerique/abilities/count/count-lieux';
 import { filterRegionsByTerritoire } from '@/libraries/collectivites';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';

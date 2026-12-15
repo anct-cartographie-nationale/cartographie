@@ -530,6 +530,7 @@ const SOCLES_DES_COUCHES_ALIGNEES = {
   'implementations/geoplateforme': ['effect', 'libraries/geoplateforme'],
   'implementations/memory': ['libraries/nextjs/shared-across-bundles.ts'],
   'implementations/rxjs': ['rxjs', 'libraries/reactivity', 'libraries/injection'],
+  'implementations/carte-facile': ['carte-facile'],
   'ui/pages': SOCLE_D_UN_COMPOSANT,
   'ui/layouts': SOCLE_D_UN_COMPOSANT,
   'ui/components': SOCLE_D_UN_COMPOSANT,

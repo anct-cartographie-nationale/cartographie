@@ -11,12 +11,16 @@ const LazyMap = dynamic(
   async () => {
     const [
       { MapProvider },
-      { Cartographie, carteFacileMapStyle, MAP_STYLE },
+      { MAP_STYLE },
+      { carteFacileMapStyle },
+      { Cartographie },
       { fetchLieuxForChunk, LieuxOnMap, lieuxCache },
       { LIEUX_CACHE, LIEUX_FOR_CHUNK }
     ] = await Promise.all([
       import('react-map-gl/maplibre'),
-      import('@/features/cartographie'),
+      import('@/features/cartographie/abilities/explorer-la-carte/action/map-style.key'),
+      import('@/features/cartographie/abilities/explorer-la-carte/implementations/carte-facile/map-style.adapter'),
+      import('@/features/cartographie/abilities/explorer-la-carte/ui/slots/Cartographie.slot'),
       import('@/features/lieux-inclusion-numerique'),
       import('@/features/lieux-inclusion-numerique/injection')
     ]);

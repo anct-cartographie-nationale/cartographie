@@ -2,7 +2,8 @@ import { ThemeChanger } from '@arckit/daisyui/blocks-client';
 import { layoutBuilder, withSearchParamsFromHeaders } from '@arckit/nextjs/layout';
 import type { Metadata } from 'next';
 import { Navbar } from '@/features/brand/abilities/presenter-l-en-tete/ui/slots/Navbar.slot';
-import { Geolocate, SearchAddress } from '@/features/cartographie';
+import { SearchAddress } from '@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/slots/SearchAddress.slot';
+import { Geolocate } from '@/features/cartographie/abilities/se-geolocaliser/ui/slots/Geolocate.slot';
 import { isIframeMode } from '@/features/integration/abilities/integrer-la-cartographie/domain/integration-mode';
 import {
   BesoinsFilters,

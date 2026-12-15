@@ -7,14 +7,18 @@
   "features/brand/abilities/presenter-l-en-tete/action/navbar-config.key.ts": [
     "shared/injection/providers/config.provider.tsx"
   ],
-  "features/cartographie/abilities/controls/implementations/navigateur.geolocalisation.ts": [
+  "features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/action/search-sources.key.ts": [
     "shared/injection/providers/config.provider.tsx"
   ],
-  "features/cartographie/abilities/controls/injection/geolocalisation.key.ts": [
+  "features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/implementations/http/search-sources.query.ts": [
     "shared/injection/providers/config.provider.tsx"
   ],
-  "features/cartographie/abilities/search/injection/search-sources.key.ts": ["shared/injection/providers/config.provider.tsx"],
-  "features/cartographie/abilities/search/search-sources.ts": ["shared/injection/providers/config.provider.tsx"],
+  "features/cartographie/abilities/se-geolocaliser/action/geolocalisation.key.ts": [
+    "shared/injection/providers/config.provider.tsx"
+  ],
+  "features/cartographie/abilities/se-geolocaliser/implementations/navigateur/geolocalisation.query.ts": [
+    "shared/injection/providers/config.provider.tsx"
+  ],
   "features/contact/abilities/envoyer-un-message/action/envoyer-un-message.key.ts": [
     "shared/injection/providers/config.provider.tsx"
   ],

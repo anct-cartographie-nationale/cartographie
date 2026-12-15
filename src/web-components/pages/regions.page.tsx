@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useSearch } from '@tanstack/react-router';
 import { type FC, useMemo } from 'react';
-import { RegionsPage } from '@/features/cartographie';
+import { RegionsPage } from '@/features/cartographie/abilities/explorer-la-carte/ui/pages/RegionsPage';
 import { filterRegionsByTerritoire } from '@/libraries/collectivites';
 import { inject } from '@/libraries/injection';
 import { useFilteredSearchParams } from '@/shared/hooks';
