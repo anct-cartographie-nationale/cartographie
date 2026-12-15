@@ -297,15 +297,16 @@ rules:
     require: no_dangling
 
   - id: transfert-teste
-    kind: file_graph
+    kind: for_each_file
     level: error
     message: "Une transformation des données du Dataspace a son test à côté d'elle, <nom>.spec.ts"
-    nodes: "src/libraries/inclusion-numerique-api/transfer/*.ts"
-    edges:
-      derive_target:
-        from: '^(.+/(?:[^i/]|i[^n/])[^/]*?)(?:\.spec)?\.ts$'
-        to: "$1.spec.ts"
-    require: no_dangling
+    select:
+      - "src/libraries/inclusion-numerique-api/transfer/*.ts"
+      - "!src/libraries/inclusion-numerique-api/transfer/*.spec.ts"
+      - "!src/libraries/inclusion-numerique-api/transfer/index.ts"
+    require:
+      - kind: file_exists
+        paths: "{dir}/{stem}.spec.ts"
 
   - id: categorie-dans-son-dossier
     kind: file_absent
