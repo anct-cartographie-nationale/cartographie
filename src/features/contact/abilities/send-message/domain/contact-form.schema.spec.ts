@@ -45,7 +45,7 @@ describe('contact form schema', () => {
   });
 
   it('should refuse an invalid page url', () => {
-    expect(issuesOf({ ...message, pageUrl: 'cartographie' })).toHaveLength(1);
+    expect(issuesOf({ ...message, pageUrl: 'cartographie' })).toMatchObject([{ message: 'URL invalide' }]);
   });
 
   it('should refuse a message without type de demande', () => {
