@@ -8,6 +8,10 @@ import { enSvg, sortieDe, sousDossiers } from './commandes.mjs';
 import { infrastructureDisponible, pageDeLInfrastructure } from './infrastructure.mjs';
 import { cellule, page, pageDuDepot, tableau, url } from './markdown.mjs';
 
+const OCTETS_PAR_MO = 1_048_576;
+
+const TAMPON_DE_SORTIE_EN_MO = 256;
+
 const CONTENU = 'docs/site/src/content/docs';
 const ANNEXES = 'docs/site/annexes';
 const FEATURES = 'src/features';
@@ -20,12 +24,14 @@ const guides = [
   { source: 'docs/observabilité.md', slug: 'exploitation/observabilite' }
 ];
 
+const EXTENSION_MARKDOWN = /\.md$/;
+
 const decisions = readdirSync('docs/decisions')
   .filter((fichier) => fichier.endsWith('.md') && fichier !== 'adr-template.md')
   .sort()
   .map((fichier) => ({
     source: `docs/decisions/${fichier}`,
-    slug: fichier === 'README.md' ? 'decisions' : `decisions/${fichier.replace(/\.md$/, '')}`
+    slug: fichier === 'README.md' ? 'decisions' : `decisions/${fichier.replace(EXTENSION_MARKDOWN, '')}`
   }));
 
 const features = sousDossiers(FEATURES);
@@ -65,8 +71,12 @@ const pageDesSpecifications = () => ({
 });
 
 const depcruise = async (arguments_) =>
-  (await promisify(execFile)('node_modules/.bin/depcruise', arguments_, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }))
-    .stdout;
+  (
+    await promisify(execFile)('node_modules/.bin/depcruise', arguments_, {
+      encoding: 'utf8',
+      maxBuffer: TAMPON_DE_SORTIE_EN_MO * OCTETS_PAR_MO
+    })
+  ).stdout;
 
 const grapheDesImports = async (feature) =>
   enSvg(await depcruise(['src', '--include-only', `^src/features/${feature}/`, '--collapse', COUCHES, '--output-type', 'dot']));
@@ -223,7 +233,7 @@ const ecrirePage = async ({ slug, contenu }) => {
 const rapportDesImports = () =>
   spawnSync('node_modules/.bin/depcruise', ['src', '--output-type', 'err-html'], {
     encoding: 'utf8',
-    maxBuffer: 256 * 1024 * 1024
+    maxBuffer: TAMPON_DE_SORTIE_EN_MO * OCTETS_PAR_MO
   }).stdout;
 
 await Promise.all([rm(CONTENU, { recursive: true, force: true }), rm(ANNEXES, { recursive: true, force: true })]);

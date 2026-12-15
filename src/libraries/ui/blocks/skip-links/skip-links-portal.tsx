@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { defaultSkipLinks, SkipLinks, skipLinksId } from './skip-links';
+import { defaultSkipLinks, skipLinksId } from './skip-links';
+import { SkipLinks } from './skip-links-nav';
 
 export const SkipLinksPortal = ({
   links = defaultSkipLinks,

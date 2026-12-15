@@ -42,7 +42,7 @@ export const Page: FC = () => {
     { label: departement?.nom ?? '' }
   ]);
 
-  if (!region || !departement) {
+  if (!(region && departement)) {
     return <div>Page non trouvée</div>;
   }
 

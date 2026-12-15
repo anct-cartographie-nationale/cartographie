@@ -7,7 +7,9 @@ import { page } from './markdown.mjs';
 
 const INFRASTRUCTURE = 'infrastructure';
 
-const estDeclaration = (fichier) => /\.tf$|^\.terraform\.lock\.hcl$/.test(fichier);
+const DECLARATION_OPENTOFU = /\.tf$|^\.terraform\.lock\.hcl$/;
+
+const estDeclaration = (fichier) => DECLARATION_OPENTOFU.test(fichier);
 
 export const infrastructureDisponible = () =>
   readdirSync(INFRASTRUCTURE).some((fichier) => fichier.endsWith('.tf')) &&
@@ -40,7 +42,7 @@ const ressourcesAtteintes = (successeurs, libelles, depart) => {
     if (noeud === undefined) {
       return atteintes;
     }
-    const suivants = (successeurs.get(noeud) ?? []).filter((suivant) => !vus.has(suivant) && !suivant.includes('provider['));
+    const suivants = (successeurs.get(noeud) ?? []).filter((suivant) => !(vus.has(suivant) || suivant.includes('provider[')));
     const nouveauxVus = new Set([...vus, ...suivants]);
     const ressources = suivants.filter((suivant) => RESSOURCE.test(libelles.get(suivant) ?? ''));
     const intermediaires = suivants.filter((suivant) => !RESSOURCE.test(libelles.get(suivant) ?? ''));

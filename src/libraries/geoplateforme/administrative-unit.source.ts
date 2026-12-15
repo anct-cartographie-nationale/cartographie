@@ -62,7 +62,9 @@ const searchAdministrativeUnits = <TProperties>(
 ): Promise<FeatureCollection<Point, TProperties>> =>
   fetchGeocodage({ q: input, index: 'poi', category, limit: String(SUGGESTIONS_LIMIT) });
 
-const isPostcode = (input: string): boolean => /^\d{5}$/.test(input);
+const CODE_POSTAL = /^\d{5}$/;
+
+const isPostcode = (input: string): boolean => CODE_POSTAL.test(input);
 
 const searchMunicipalitiesByPostcode = (postcode: string): Promise<FeatureCollection<Point, MunicipalityProperties>> =>
   fetchGeocodage({ q: postcode, type: 'municipality', limit: String(SUGGESTIONS_LIMIT) });

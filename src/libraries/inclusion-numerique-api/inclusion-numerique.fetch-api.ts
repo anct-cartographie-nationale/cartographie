@@ -4,6 +4,8 @@ import { fetchApi } from '@/libraries/utils/fetch-api';
 import { LIEUX_ROUTE, type LieuxRouteOptions, type LieuxRouteResponse } from './routes/lieux';
 import { MEDIATEURS_ROUTE, type MediateursRouteOptions, type MediateursRouteResponse } from './routes/mediateurs';
 
+const PLAGE_NON_SATISFAISABLE = 416;
+
 type InclusionNumeriqueApiRoute = typeof LIEUX_ROUTE | typeof MEDIATEURS_ROUTE;
 
 type InclusionNumeriqueApiOptions = {
@@ -59,14 +61,14 @@ export const inclusionNumeriqueFetchApi = async <TRoute extends InclusionNumeriq
   const res = await fetchApi(
     {
       baseUrl: 'https://api.inclusion-numerique.anct.gouv.fr',
-      revalidate: 21600,
+      revalidate: 21_600,
       token: serverEnv.INCLUSION_NUMERIQUE_API_TOKEN,
       ...(fetchOptions?.noCache != null && { noCache: fetchOptions.noCache })
     },
     withStripNullsHeader(headers ?? new Headers())
   )(route, finalOptions ? toQueryParams(finalOptions, separators[route]) : undefined);
 
-  if (res.status === 416) {
+  if (res.status === PLAGE_NON_SATISFAISABLE) {
     return [[] as InclusionNumeriqueApiResponse[TRoute], res.headers];
   }
 

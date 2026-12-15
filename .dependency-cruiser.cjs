@@ -58,16 +58,26 @@ const cles = (table) => Object.keys(table);
 const litteral = (chemin) =>
   chemin.replace(/[.()[\]$^+?*{}|\\]/g, (caractere) => (caractere === ']' ? '\\]' : `[${caractere}]`));
 
+const AVEC_EXTENSION = /[.][a-z]+$/;
+
+const MODULE_DE_SRC = /^(?:app|libraries|configuration|features|shared|web-components|styles|content)\/|^env[.]/;
+
+const DOSSIER_DE_FEATURE = /^([^/]+)(?:\/abilities\/([^/]+))?(?:\/([^/]+))?$/;
+
+const MODULE_TYPESCRIPT = /[.]tsx?$/;
+
+const DIRECTIVE_USE_CLIENT = /^\s*['"]use client['"]/;
+
 const fichier = (chemin) => `^${litteral(`src/${chemin}`)}$`;
 
 const dossier = (chemin) => `^${litteral(`src/${chemin}`)}/`;
 
-const emplacement = (chemin) => (/[.][a-z]+$/.test(chemin) ? fichier(chemin) : dossier(chemin));
+const emplacement = (chemin) => (AVEC_EXTENSION.test(chemin) ? fichier(chemin) : dossier(chemin));
 
 const CIBLES = [
-  [(nom) => nom.startsWith('node:'), (nom) => `^(?:node:)?${nom.slice(5)}$`],
+  [(nom) => nom.startsWith('node:'), (nom) => `^(?:node:)?${nom.slice('node:'.length)}$`],
   [(nom) => nom === 'package.json', () => '^package[.]json$'],
-  [(nom) => /^(?:app|libraries|configuration|features|shared|web-components|styles|content)\/|^env[.]/.test(nom), emplacement],
+  [(nom) => MODULE_DE_SRC.test(nom), emplacement],
   [() => true, (nom) => `node_modules/${nom}/`]
 ];
 
@@ -394,7 +404,7 @@ const depuisLaCouche = (racine, couche) =>
 const DOSSIERS_ADMIS = parModule(IMPORTS_ADMIS_DES_COUCHES);
 
 const emplacementDuDossier = (chemin) => {
-  const [, feature, ability, couche] = chemin.match(/^([^/]+)(?:\/abilities\/([^/]+))?(?:\/([^/]+))?$/);
+  const [, feature, ability, couche] = chemin.match(DOSSIER_DE_FEATURE);
   return { feature, ability, couche: couche ?? 'racine' };
 };
 
@@ -620,8 +630,8 @@ const CONFINEMENT_REGLES = Object.entries(CONFINEMENT).map(([paquet, lieux]) => 
 }));
 
 const MODULES_CLIENT = readdirSync('src', { recursive: true })
-  .filter((chemin) => /[.]tsx?$/.test(chemin))
-  .filter((chemin) => /^\s*['"]use client['"]/.test(readFileSync(`src/${chemin}`, 'utf8')));
+  .filter((chemin) => MODULE_TYPESCRIPT.test(chemin))
+  .filter((chemin) => DIRECTIVE_USE_CLIENT.test(readFileSync(`src/${chemin}`, 'utf8')));
 
 const MODULES_SERVEUR = [
   '^src/env[.]server[.]ts$',

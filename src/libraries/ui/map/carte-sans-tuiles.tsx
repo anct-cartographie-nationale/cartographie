@@ -1,15 +1,10 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Map as MapLibre, type StyleSpecification, type ViewStateChangeEvent } from 'react-map-gl/maplibre';
+import { Map as MapLibre, type ViewStateChangeEvent } from 'react-map-gl/maplibre';
 import { map$, publishBoundingBox, publishMap, publishZoom } from '@/libraries/map';
 import { Subscribe } from '@/libraries/reactivity';
-
-export const STYLE_SANS_TUILES: StyleSpecification = {
-  version: 8,
-  sources: {},
-  layers: [{ id: 'fond', type: 'background', paint: { 'background-color': '#eeeeee' } }]
-};
+import { STYLE_SANS_TUILES } from './style-sans-tuiles';
 
 const publierLaCarte = ({ target }: { target: ViewStateChangeEvent['target'] }) => {
   publishZoom(target);

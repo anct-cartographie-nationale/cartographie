@@ -17,6 +17,21 @@ const chemin = (table) => `${DOSSIER}/${table}.json`;
 
 const ecrire = (table, contenu) => writeFile(chemin(table), contenu);
 
+const ZONE_PARTAGEE = /^src\/(?:libraries|configuration|shared)\//;
+
+const PREFIXE_NODE = /^node:/;
+
+const COUCHE_D_UNE_FEATURE =
+  /^src\/features\/([^/]+\/(?:abilities\/[^/]+\/)?(?:domain|query|presenter|injection|implementations|middlewares|ui))\//;
+
+const ABILITY_D_UNE_FEATURE = /^src\/features\/([^/]+\/abilities\/[^/]+)\//;
+
+const FIN_DU_NOM_DE_ZONE = 3;
+
+const OCTETS_PAR_MO = 1_048_576;
+
+const TAMPON_DE_SORTIE_EN_MO = 1024;
+
 const enJson = (contenu) => `${JSON.stringify(contenu, null, 2)}\n`;
 
 const paquet = (cible) => {
@@ -26,22 +41,19 @@ const paquet = (cible) => {
 
 const NOMS_DE_CIBLE = [
   [(cible) => cible.includes('node_modules/'), paquet],
-  [(cible) => /^src\/(?:libraries|configuration|shared)\//.test(cible), (cible) => cible.split('/').slice(1, 3).join('/')],
-  [(cible) => cible.startsWith('src/'), (cible) => cible.slice(4)],
+  [(cible) => ZONE_PARTAGEE.test(cible), (cible) => cible.split('/').slice(1, FIN_DU_NOM_DE_ZONE).join('/')],
+  [(cible) => cible.startsWith('src/'), (cible) => cible.slice('src/'.length)],
   [(cible) => cible === 'package.json', (cible) => cible],
-  [() => true, (cible) => `node:${cible.replace(/^node:/, '')}`]
+  [() => true, (cible) => `node:${cible.replace(PREFIXE_NODE, '')}`]
 ];
 
 const nomDeLaCible = (cible) => NOMS_DE_CIBLE.find(([concerne]) => concerne(cible))[1](cible);
 
-const dossierDeLaCouche = (source) =>
-  source.match(
-    /^src\/features\/([^/]+\/(?:abilities\/[^/]+\/)?(?:domain|query|presenter|injection|implementations|middlewares|ui))\//
-  )?.[1] ?? source.match(/^src\/features\/([^/]+\/abilities\/[^/]+)\//)[1];
+const dossierDeLaCouche = (source) => source.match(COUCHE_D_UNE_FEATURE)?.[1] ?? source.match(ABILITY_D_UNE_FEATURE)[1];
 
 const premierSegment = (source) => source.split('/')[2];
 
-const depuisLeFichier = ({ from, to }) => [nomDeLaCible(to), from.slice(4)];
+const depuisLeFichier = ({ from, to }) => [nomDeLaCible(to), from.slice('src/'.length)];
 
 const depuisLeModule = ({ from, to }) => [nomDeLaCible(to), premierSegment(from)];
 
@@ -56,7 +68,7 @@ const LIGNES = [
   {
     regle: /^entrees-d/,
     table: 'entrees',
-    ligne: ({ to }) => [to.split('/').slice(1, 3).join('/'), to.split('/').slice(3).join('/')]
+    ligne: ({ to }) => [to.split('/').slice(1, FIN_DU_NOM_DE_ZONE).join('/'), to.split('/').slice(FIN_DU_NOM_DE_ZONE).join('/')]
   }
 ];
 
@@ -87,7 +99,7 @@ await Promise.all(Object.entries(TABLES_VIDES).map(([table, vide]) => ecrire(tab
 
 const cruise = spawnSync('pnpm', ['--silent', 'lint:imports', '--output-type', 'json'], {
   encoding: 'utf8',
-  maxBuffer: 1024 * 1024 * 1024
+  maxBuffer: TAMPON_DE_SORTIE_EN_MO * OCTETS_PAR_MO
 });
 
 const violations = await Promise.resolve(cruise.stdout)

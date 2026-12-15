@@ -13,7 +13,7 @@ describe('featureToCommune', () => {
       code: '2A004',
       nom: 'Ajaccio',
       codeDepartement: '2A',
-      population: 76320,
+      population: 76_320,
       latitude: 41.927,
       longitude: 8.736
     });
@@ -32,13 +32,13 @@ describe('municipalityToCommune', () => {
       municipalityToCommune({
         type: 'Feature',
         geometry: { type: 'Point', coordinates: [55.45, -20.88] },
-        properties: { citycode: '97411', name: 'Saint-Denis', context: '974, La Réunion', population: 153810 }
+        properties: { citycode: '97411', name: 'Saint-Denis', context: '974, La Réunion', population: 153_810 }
       })
     ).toStrictEqual({
       code: '97411',
       nom: 'Saint-Denis',
       codeDepartement: '974',
-      population: 153810,
+      population: 153_810,
       latitude: -20.88,
       longitude: 55.45
     });

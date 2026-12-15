@@ -2,6 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 const isCI = Boolean(process.env['CI']);
 
+const ECHECS_AVANT_ARRET_EN_CI = 5;
+
 const couvertureV8 = process.env['COUVERTURE_V8'] ?? '';
 
 const avecCouverture = (commande: string) => (couvertureV8 ? `NODE_V8_COVERAGE=${couvertureV8} ${commande}` : commande);
@@ -13,7 +15,7 @@ export default defineConfig<{ couvertureV8: string }>({
   forbidOnly: isCI,
   failOnFlakyTests: isCI,
   retries: isCI ? 1 : 0,
-  maxFailures: isCI ? 5 : 0,
+  maxFailures: isCI ? ECHECS_AVANT_ARRET_EN_CI : 0,
   ...(isCI ? { workers: 4 } : {}),
   reporter: isCI ? [['github'], ['html']] : 'html',
   use: {

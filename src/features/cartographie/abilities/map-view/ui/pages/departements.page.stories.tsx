@@ -4,7 +4,7 @@ import { provide } from '@/libraries/injection';
 import { MAP_CONFIG } from '@/shared/injection';
 import { DepartementsPage } from './departements.page';
 
-const localisation = { longitude: 1.685278, latitude: 47.480556 };
+const localisation = { longitude: 1.685_278, latitude: 47.480_556 };
 
 const centreValDeLoire: Region = {
   code: '24',

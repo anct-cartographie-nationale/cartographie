@@ -67,7 +67,7 @@ export const centreValDeLoire: Region = {
   slug: 'centre-val-de-loire',
   departements: ['18', '28', '36', '37', '41', '45'],
   zoom: 8,
-  localisation: { longitude: 1.685278, latitude: 47.480556 }
+  localisation: { longitude: 1.685_278, latitude: 47.480_556 }
 };
 
 export const cher: Departement = {
@@ -76,5 +76,5 @@ export const cher: Departement = {
   nom: 'Cher',
   slug: 'cher',
   zoom: 9.3,
-  localisation: { longitude: 2.491138526672551, latitude: 47.06585606637031 }
+  localisation: { longitude: 2.491_138_526_672_551, latitude: 47.065_856_066_370_31 }
 };

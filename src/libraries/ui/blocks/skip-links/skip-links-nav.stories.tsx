@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { defaultSkipLinks, SkipLinks } from './skip-links';
+import { defaultSkipLinks } from './skip-links';
+import { SkipLinks } from './skip-links-nav';
 
 const meta: Meta<typeof SkipLinks> = {
   title: 'Librairies/UI/Blocs/Liens d’évitement/Liens',

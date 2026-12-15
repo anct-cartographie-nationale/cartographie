@@ -148,7 +148,7 @@ describe('countFromHeaders', () => {
   it('should handle large counts', () => {
     const headers = new Headers({ 'content-range': '0-99/123456' });
 
-    expect(countFromHeaders(headers)).toBe(123456);
+    expect(countFromHeaders(headers)).toBe(123_456);
   });
 
   it('should handle count of 0', () => {

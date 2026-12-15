@@ -45,7 +45,7 @@ export const Page: FC = () => {
     { label: lieu?.adresse.split(', ')[1] ?? lieu?.adresse ?? '' }
   ]);
 
-  if (!region || !departement) {
+  if (!(region && departement)) {
     return <div>Page non trouvée</div>;
   }
   if (isLoading) {

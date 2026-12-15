@@ -5,6 +5,8 @@ import { API_BASE_URL, ERROR_REPORTER } from '@/shared/injection';
 import type { LieuxForChunk } from '../../../injection';
 import type { Lieu } from './lieu';
 
+const DELAI_D_UN_MORCEAU_EN_MS = 15_000;
+
 const searchParamsWithLocation =
   (position: Position2D) =>
   (urlSearchParams: URLSearchParams): URLSearchParams => {
@@ -27,7 +29,7 @@ export const fetchLieuxForChunk: LieuxForChunk = async (
   const searchParams: URLSearchParams = searchParamsWithLocation(position)(urlSearchParams);
 
   const response: Response = await fetch(hrefWithSearchParams(`${inject(API_BASE_URL)}/lieux/chunk`)(searchParams, ['page']), {
-    signal: AbortSignal.timeout(15_000)
+    signal: AbortSignal.timeout(DELAI_D_UN_MORCEAU_EN_MS)
   });
 
   if (!response.ok) {

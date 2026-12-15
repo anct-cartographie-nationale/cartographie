@@ -44,8 +44,8 @@ describe('output', (): void => {
         ].join('|'),
         formations_labels: [FormationLabel.FormeAMonEspaceSante, FormationLabel.ArniaMednum].join('|'),
         autres_formations_labels: ['SudLabs', 'Nièvre médiation numérique'].join('|'),
-        latitude: 43.52609,
-        longitude: 5.41423,
+        latitude: 43.526_09,
+        longitude: 5.414_23,
         modalites_acces: [ModaliteAcces.ContacterParMail, ModaliteAcces.SePresenter].join('|'),
         modalites_accompagnement: [ModaliteAccompagnement.EnAutonomie, ModaliteAccompagnement.AccompagnementIndividuel].join(
           '|'
@@ -103,8 +103,8 @@ describe('output', (): void => {
         ].join('|'),
         formations_labels: [FormationLabel.FormeAMonEspaceSante, FormationLabel.ArniaMednum].join('|'),
         autres_formations_labels: ['SudLabs', 'Nièvre médiation numérique'].join('|'),
-        latitude: 43.52609,
-        longitude: 5.41423,
+        latitude: 43.526_09,
+        longitude: 5.414_23,
         modalites_acces: [ModaliteAcces.ContacterParMail, ModaliteAcces.SePresenter].join('|'),
         modalites_accompagnement: [ModaliteAccompagnement.EnAutonomie, ModaliteAccompagnement.AccompagnementIndividuel].join(
           '|'
@@ -261,8 +261,8 @@ describe('output', (): void => {
         code_postal: '64120',
         adresse: 'Maison France Service " St Palais "',
         complement_adresse: 'Bâtiment " La Bobine créative "',
-        latitude: 43.323496,
-        longitude: -1.037223,
+        latitude: 43.323_496,
+        longitude: -1.037_223,
         courriels: 'ape.64062@pole-emploi.fr',
         site_web: 'https://www.pole-emploi.fr/',
         presentation_detail:
@@ -295,8 +295,8 @@ describe('output', (): void => {
         code_postal: '59000',
         adresse: "83 Rue de l'Abbé Aerts",
         code_insee: '59350',
-        latitude: 50.624933,
-        longitude: 3.051349,
+        latitude: 50.624_933,
+        longitude: 3.051_349,
         telephone: '+33180059880',
         courriels: 'cslille@emmaus-connect.org',
         site_web: 'https://emmaus-connect.org/',

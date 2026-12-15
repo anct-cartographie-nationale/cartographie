@@ -74,9 +74,9 @@ describe('autourKey', () => {
   });
 
   it('is the same before and after a round trip through the url', () => {
-    const lieu = autourSchema.parse({ lat: String(48.450798), lng: String(-4.257626) });
+    const lieu = autourSchema.parse({ lat: String(48.450_798), lng: String(-4.257_626) });
 
-    expect(autourKey(lieu)).toBe(autourKey({ lat: 48.450798, lng: -4.257626 }));
+    expect(autourKey(lieu)).toBe(autourKey({ lat: 48.450_798, lng: -4.257_626 }));
   });
 });
 

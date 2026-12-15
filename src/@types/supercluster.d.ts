@@ -1,11 +1,11 @@
 declare module 'mutable-supercluster' {
   import type { BBox, Feature, Point } from 'geojson';
 
-  interface ClusterProperties {
+  type ClusterProperties = {
     cluster: boolean;
     cluster_id: number;
     point_count: number;
-  }
+  };
   export default class MutableSupercluster<P, C = ClusterProperties> {
     constructor(options: {
       radius?: number;

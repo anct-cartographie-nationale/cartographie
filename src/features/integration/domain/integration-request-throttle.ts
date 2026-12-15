@@ -1,6 +1,8 @@
 import type { IntegrationRequest } from './integration-request.schema';
 
-export const THROTTLE_WINDOW_MS = 60 * 60 * 1000;
+const MILLISECONDES_PAR_SECONDE = 1000;
+
+export const THROTTLE_WINDOW_MS = 60 * 60 * MILLISECONDES_PAR_SECONDE;
 
 export type ThrottleEntry = {
   sentAt: number;

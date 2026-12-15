@@ -3,8 +3,10 @@ import { autourSchema } from '@/libraries/inclusion-numerique-api/filters/autour
 import { filtersSchema } from '@/libraries/inclusion-numerique-api/filters/filters.schema';
 import { paginationSchema } from '@/libraries/inclusion-numerique-api/pagination';
 
+const LONGUEUR_MAXIMALE_DE_LA_RECHERCHE = 100;
+
 export const rechercheParNom = z.object({
-  q: z.string().min(1).max(100).meta({ description: 'Texte cherché dans le nom' })
+  q: z.string().min(1).max(LONGUEUR_MAXIMALE_DE_LA_RECHERCHE).meta({ description: 'Texte cherché dans le nom' })
 });
 
 export const listeNationale = paginationSchema(24).extend(filtersSchema.shape);

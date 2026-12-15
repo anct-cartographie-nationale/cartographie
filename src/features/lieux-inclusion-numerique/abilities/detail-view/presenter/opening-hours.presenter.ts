@@ -26,9 +26,15 @@ const heureDuLieu = (maintenant: Date, fuseauHoraire: string): Date => toZonedTi
 
 export const dayOfTheWeek = (date: Date, weekDay: WeekDay): Date => setDay(date, weekDay, { weekStartsOn: WeekDay.Monday });
 
+const DEBUT_DES_MINUTES = 3;
+
+const FIN_DES_MINUTES = 5;
+
+const MIDI = 12;
+
 const timeParts = (time: Time): { hours: number; minutes: number } => ({
   hours: Number(time.slice(0, 2)),
-  minutes: Number(time.slice(3, 5))
+  minutes: Number(time.slice(DEBUT_DES_MINUTES, FIN_DES_MINUTES))
 });
 
 export const dateTimeFor =
@@ -50,7 +56,7 @@ const appendTimeTableInterval = (
     {
       start: formatHour(intervalStart),
       end: formatHour(intervalEnd),
-      startAM: intervalStart.getHours() < 12
+      startAM: intervalStart.getHours() < MIDI
     }
   ]
 });

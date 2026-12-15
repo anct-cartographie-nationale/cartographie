@@ -37,6 +37,53 @@ type TerritoirePickerProps = {
   onChange: (territoire: Territoire | null) => void;
 };
 
+const ChoixDeLEchelle = ({ type, choisir }: { type: TerritoireType; choisir: (type: TerritoireType) => void }) => (
+  <fieldset className='fieldset'>
+    <legend className='fieldset-legend text-base'>Échelle du territoire</legend>
+    <div className='flex flex-wrap gap-4'>
+      {TERRITOIRE_TYPES.map(({ value, label }) => (
+        <label key={value} className='flex items-center gap-2 cursor-pointer'>
+          <input
+            type='radio'
+            name='territoire-type'
+            className='radio radio-primary'
+            value={value}
+            checked={type === value}
+            onChange={() => choisir(value)}
+          />
+          {label}
+        </label>
+      ))}
+    </div>
+  </fieldset>
+);
+
+const ChoixDeLaRegion = ({ selectId, onChange }: { selectId: string } & TerritoirePickerProps) => (
+  <div>
+    <label htmlFor={selectId} className='mb-1 block'>
+      Région
+    </label>
+    <Select
+      id={selectId}
+      className='w-full bg-input'
+      defaultValue=''
+      onChange={(event) => {
+        const region = sortedRegions.find(({ code }) => code === event.target.value);
+        onChange(region ? territoireFromRegion(region) : null);
+      }}
+    >
+      <option value='' disabled>
+        Sélectionnez une région
+      </option>
+      {sortedRegions.map(({ code, nom }) => (
+        <option key={code} value={code}>
+          {nom}
+        </option>
+      ))}
+    </Select>
+  </div>
+);
+
 export const TerritoirePicker = ({ onChange }: TerritoirePickerProps) => {
   const [type, setType] = useState<TerritoireType>('departement');
   const selectId = useId();
@@ -53,49 +100,8 @@ export const TerritoirePicker = ({ onChange }: TerritoirePickerProps) => {
 
   return (
     <div className='flex flex-col gap-4'>
-      <fieldset className='fieldset'>
-        <legend className='fieldset-legend text-base'>Échelle du territoire</legend>
-        <div className='flex flex-wrap gap-4'>
-          {TERRITOIRE_TYPES.map(({ value, label }) => (
-            <label key={value} className='flex items-center gap-2 cursor-pointer'>
-              <input
-                type='radio'
-                name='territoire-type'
-                className='radio radio-primary'
-                value={value}
-                checked={type === value}
-                onChange={() => changeType(value)}
-              />
-              {label}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      {type === 'region' && (
-        <div>
-          <label htmlFor={selectId} className='mb-1 block'>
-            Région
-          </label>
-          <Select
-            id={selectId}
-            className='w-full bg-input'
-            defaultValue=''
-            onChange={(event) => {
-              const region = sortedRegions.find(({ code }) => code === event.target.value);
-              onChange(region ? territoireFromRegion(region) : null);
-            }}
-          >
-            <option value='' disabled>
-              Sélectionnez une région
-            </option>
-            {sortedRegions.map(({ code, nom }) => (
-              <option key={code} value={code}>
-                {nom}
-              </option>
-            ))}
-          </Select>
-        </div>
-      )}
+      <ChoixDeLEchelle type={type} choisir={changeType} />
+      {type === 'region' && <ChoixDeLaRegion selectId={selectId} onChange={onChange} />}
       {type === 'departement' && (
         <div>
           <label htmlFor={selectId} className='mb-1 block'>

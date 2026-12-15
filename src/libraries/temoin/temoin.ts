@@ -1,6 +1,4 @@
-import type { ReactNode } from 'react';
 import { concat, from, type Observable, ReplaySubject, scan, startWith } from 'rxjs';
-import { Subscribe } from '@/libraries/reactivity';
 
 export type Temoin<TRecu> = {
   recevoir: (recu: TRecu) => void;
@@ -8,9 +6,9 @@ export type Temoin<TRecu> = {
   dernier$: Observable<TRecu>;
 };
 
-const accumuler = <TRecu,>(precedents: readonly TRecu[], recu: TRecu): readonly TRecu[] => [...precedents, recu];
+const accumuler = <TRecu>(precedents: readonly TRecu[], recu: TRecu): readonly TRecu[] => [...precedents, recu];
 
-export const temoin = <TRecu,>(...initiaux: TRecu[]): Temoin<TRecu> => {
+export const temoin = <TRecu>(...initiaux: TRecu[]): Temoin<TRecu> => {
   const arrivees = new ReplaySubject<TRecu>();
   const dernier$ = concat(from(initiaux), arrivees);
 
@@ -36,26 +34,6 @@ export const actionTemoin = <TSaisie, TReponse>(
     }
   };
 };
-
-export const Recus = <TRecu,>({ de, libelle }: { de: Temoin<TRecu>; libelle: string }): ReactNode => (
-  <Subscribe to$={de.recus$}>
-    {(recus) => (
-      <output aria-label={libelle} className='block text-xs'>
-        {JSON.stringify(recus)}
-      </output>
-    )}
-  </Subscribe>
-);
-
-export const Dernier = <TRecu,>({ de, libelle }: { de: Temoin<TRecu>; libelle: string }): ReactNode => (
-  <Subscribe to$={de.dernier$} fallback={<output aria-label={libelle} className='block text-xs' />}>
-    {(dernier) => (
-      <output aria-label={libelle} className='block text-xs'>
-        {String(dernier)}
-      </output>
-    )}
-  </Subscribe>
-);
 
 export const recus = (ecran: { getByLabelText: (libelle: string) => HTMLElement }, libelle: string): unknown =>
   JSON.parse(ecran.getByLabelText(libelle).textContent ?? '[]');

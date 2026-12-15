@@ -55,8 +55,10 @@ export const toQueryParams = <T extends Record<string, object>>(options: T, sepa
 export const filterUnion = (values: string[]) => (filterTemplate: (value: string) => string) =>
   values.length > 0 ? { or: `(${values.map(filterTemplate).join(',')})` } : {};
 
+const TOTAL_DU_CONTENT_RANGE = /\/(\d+)$/;
+
 export const countFromHeaders = (headers: Headers): number => {
-  const match = headers.get('content-range')?.match(/\/(\d+)$/);
+  const match = headers.get('content-range')?.match(TOTAL_DU_CONTENT_RANGE);
   return match?.[1] == null ? 0 : Number.parseInt(match[1], 10);
 };
 

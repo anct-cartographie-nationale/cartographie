@@ -7,7 +7,9 @@ export type SmtpConfig = {
   pass: string | undefined;
 };
 
+const PORT_SMTP_CHIFFRE = 465;
+
 export const smtpTransporter = ({ host, port, user, pass }: SmtpConfig): Transporter =>
   host == null
     ? nodemailer.createTransport({ jsonTransport: true })
-    : nodemailer.createTransport({ host, port, secure: port === 465, auth: { user, pass } });
+    : nodemailer.createTransport({ host, port, secure: port === PORT_SMTP_CHIFFRE, auth: { user, pass } });

@@ -50,7 +50,9 @@ const plusGrosContributeurs = (morceaux) =>
     .sort((a, b) => b.taille - a.taille)
     .slice(0, CONTRIBUTEURS_AFFICHES);
 
-const enKo = (octets) => `${Math.round(octets / 1024).toLocaleString('fr-FR')} Ko`;
+const OCTETS_PAR_KO = 1024;
+
+const enKo = (octets) => `${Math.round(octets / OCTETS_PAR_KO).toLocaleString('fr-FR')} Ko`;
 
 export const pageDesBundles = async () => {
   const resumes = JSON.parse(lire(ANALYSE))

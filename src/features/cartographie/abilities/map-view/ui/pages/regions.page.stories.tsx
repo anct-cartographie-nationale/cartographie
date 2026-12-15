@@ -13,7 +13,7 @@ const meta: Meta<typeof RegionsPage> = {
       return <Story />;
     }
   ],
-  args: { regions, totalLieux: 12345 }
+  args: { regions, totalLieux: 12_345 }
 };
 
 export default meta;
