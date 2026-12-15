@@ -1,3 +1,10 @@
+## [6.38.7](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.6...v6.38.7) (2026-12-15)
+
+
+### Bug Fixes
+
+* **carte:** ne demander que les lieux affiches, avec leurs filtres ([#329](https://github.com/anct-cartographie-nationale/cartographie/issues/329)) ([865fef9](https://github.com/anct-cartographie-nationale/cartographie/commit/865fef9eaacdde7039f27e5f817a3ba67a654088))
+
 ## [6.38.6](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.5...v6.38.6) (2026-12-15)
 
 
