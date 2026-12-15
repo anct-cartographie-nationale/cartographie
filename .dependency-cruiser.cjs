@@ -17,8 +17,6 @@ const IMPORTS_ADMIS_DES_LIBRARIES = donnees('libraries');
 
 const IMPORTS_ADMIS_DE_LA_CONFIGURATION = donnees('configuration');
 
-const IMPORTS_ADMIS_DE_SHARED = donnees('shared');
-
 const IMPORTS_ADMIS_DES_WEB_COMPONENTS = donnees('web-components');
 
 const ENTREES_ADMISES = donnees('entrees');
@@ -59,7 +57,7 @@ const litteral = (chemin) =>
 
 const AVEC_EXTENSION = /[.][a-z]+$/;
 
-const MODULE_DE_SRC = /^(?:app|libraries|configuration|features|shared|web-components|styles|content)\/|^env[.]/;
+const MODULE_DE_SRC = /^(?:app|libraries|configuration|features|web-components|styles|content)\/|^env[.]/;
 
 const DOSSIER_DE_FEATURE = /^([^/]+)(?:\/abilities\/([^/]+))?(?:\/([^/]+))?(?:\/([^/]+))?$/;
 
@@ -342,10 +340,7 @@ const SOCLE_D_UN_COMPOSANT = [
   'libraries/nextjs',
   'libraries/reactivity',
   'libraries/ui',
-  'libraries/utils',
-  'shared/hooks',
-  'shared/injection',
-  'shared/ui'
+  'libraries/utils'
 ];
 
 const SOCLES_DES_COUCHES = {
@@ -368,7 +363,7 @@ const SOCLES_DES_COUCHES = {
   'ui/forms': [...SOCLE_D_UN_COMPOSANT, '@arckit/form', '@arckit/nextjs', 'configuration/nextjs', 'react-hot-toast', 'zod'],
   'ui/labels': ['react', 'react-icons', 'libraries/ui'],
   'ui/filtres': ['libraries/nextjs'],
-  'ui/hooks': ['react', 'libraries/injection', 'libraries/nextjs', 'libraries/reactivity', 'shared/hooks', 'shared/injection'],
+  'ui/hooks': ['react', 'libraries/injection', 'libraries/nextjs', 'libraries/reactivity'],
   'ui/columns': ['react', 'react-icons', 'libraries/ui'],
   'ui/presenters': [],
   'ui/search-params': []
@@ -579,27 +574,9 @@ const CONFIGURATION_REGLES = zoneDeModules({
     imports: 'imports-d-un-module-de-configuration'
   },
   entrees: ['(?:index|client|server)[.]tsx?$', '[^/]+/(?:index|client|server)[.]tsx?$'],
-  interdits: ['app', 'features', 'shared', 'web-components'],
+  interdits: ['app', 'features', 'web-components'],
   table: IMPORTS_ADMIS_DE_LA_CONFIGURATION
 });
-
-const SHARED_REGLES = [
-  {
-    name: 'shared-sans-web-components',
-    severity: 'error',
-    comment: "Le code partagé entre features n'importe pas les web components",
-    from: { path: '^src/shared/' },
-    to: { path: '^src/web-components/' }
-  },
-  ...zoneDeFichiers({
-    regle: 'imports-de-shared',
-    nom: 'Le code partagé entre features',
-    path: '^src/shared/',
-    pathNot: [],
-    socle: ['^src/shared/', ...['piqure', 'react'].map(cible), ...OUTILS_DE_TEST],
-    table: IMPORTS_ADMIS_DE_SHARED
-  })
-];
 
 const WEB_COMPONENTS_REGLES = [
   {
@@ -630,8 +607,7 @@ const WEB_COMPONENTS_REGLES = [
         '@tanstack/react-router',
         'libraries/collectivites',
         'libraries/injection',
-        'libraries/nextjs',
-        'shared/injection'
+        'libraries/nextjs'
       ].map(cible),
       ...OUTILS_DE_TEST
     ],
@@ -715,7 +691,6 @@ module.exports = {
     ...COUCHES_REGLES,
     ...LIBRARIES_REGLES,
     ...CONFIGURATION_REGLES,
-    ...SHARED_REGLES,
     ...WEB_COMPONENTS_REGLES,
     ...ENV_REGLES,
     ...CONFINEMENT_REGLES,

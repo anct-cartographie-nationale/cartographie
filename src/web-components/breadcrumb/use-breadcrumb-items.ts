@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
+import { TERRITOIRE_FILTER } from '@/libraries/filtre-de-territoire';
 import { inject } from '@/libraries/injection';
-import { TERRITOIRE_FILTER } from '@/shared/injection/keys/territoire-filter.key';
 import type { BreadcrumbItem } from './filter-breadcrumb-items';
 import { filterBreadcrumbItems } from './filter-breadcrumb-items';
 

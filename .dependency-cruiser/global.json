@@ -9,7 +9,7 @@
     "^vitest[.]domaine[.]config[.]mjs$": ["^vitest[.]config[.]mjs$"]
   },
   "serveur-admis-dans-un-client": {
-    "shared/injection/providers/config.provider.tsx": [
+    "app/config.provider.tsx": [
       "configuration/telemetry/error-reporter/server.ts",
       "configuration/telemetry/logger/server.ts",
       "env.server.ts",

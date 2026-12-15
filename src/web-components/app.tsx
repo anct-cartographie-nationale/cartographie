@@ -2,7 +2,9 @@ import { Toaster } from '@arckit/daisyui/blocks-client';
 import { createNoopReporter } from '@arckit/telemetry/error-reporter';
 import { RouterProvider } from '@tanstack/react-router';
 import { type FC, useMemo } from 'react';
+import { ERROR_REPORTER } from '@/configuration/telemetry/error-reporter/error-reporter.key';
 import { EVENT_TRACKER_CONFIG } from '@/configuration/telemetry/event-tracker';
+import { CONTACT_ACTION } from '@/features/brand/abilities/presenter-l-en-tete/action/contact-action.key';
 import { NAVBAR_CONFIG } from '@/features/brand/abilities/presenter-l-en-tete/action/navbar-config.key';
 import { MAP_STYLE } from '@/features/cartographie/abilities/explorer-la-carte/action/map-style.key';
 import { carteFacileMapStyle } from '@/features/cartographie/abilities/explorer-la-carte/implementations/carte-facile/map-style.adapter';
@@ -16,17 +18,13 @@ import { LIEUX_SUR_LA_CARTE } from '@/features/lieux-inclusion-numerique/abiliti
 import { fetchLieuxForChunk } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api/lieux-for-chunk.query';
 import { lieuxWithHighlight } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/rxjs/lieux.stream';
 import { creerSupercluster } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/supercluster/supercluster.adapter';
+import { EDIT_LIEU_ACTION } from '@/features/lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/action/edit-lieu-action.key';
+import { TERRITOIRE_FILTER } from '@/libraries/filtre-de-territoire';
+import { API_BASE_URL } from '@/libraries/inclusion-numerique-api/api-base-url.key';
 import { provide } from '@/libraries/injection';
-import { invalidateMapLocationIfChanged, THEME_COLORS } from '@/libraries/map';
-import { API_BASE_URL } from '@/shared/injection/keys/api-base-url.key';
-import { CONTACT_ACTION } from '@/shared/injection/keys/contact-action.key';
-import { EDIT_LIEU_ACTION } from '@/shared/injection/keys/edit-lieu-action.key';
-import { ERROR_REPORTER } from '@/shared/injection/keys/error-reporter.key';
-import { MAP_CONFIG } from '@/shared/injection/keys/map-config.key';
-import { SITE_URL } from '@/shared/injection/keys/site-url.key';
-import { TERRITOIRE_FILTER } from '@/shared/injection/keys/territoire-filter.key';
-import { getThemeColors } from '@/shared/ui';
+import { getThemeColors, invalidateMapLocationIfChanged, MAP_CONFIG, THEME_COLORS } from '@/libraries/map';
 import { type Attributs, configurationDepuisAttributs } from './configuration';
+import { SITE_URL } from './injection';
 import { createAppRouter } from './router';
 
 const lieuxSurLaCarte = {

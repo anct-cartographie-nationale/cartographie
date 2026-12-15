@@ -1,16 +1,11 @@
 {
   "@sentry/nextjs": ["^src/configuration/telemetry/error-reporter/", "^next[.]config[.]ts$"],
-  "@arckit/telemetry": [
-    "^src/configuration/telemetry/",
-    "^src/shared/injection/keys/error-reporter[.]key[.]ts$",
-    "^src/web-components/app[.]tsx$"
-  ],
+  "@arckit/telemetry": ["^src/configuration/telemetry/", "^src/web-components/app[.]tsx$"],
   "pino": ["^src/configuration/telemetry/logger/"],
   "nodemailer": ["^src/libraries/email/"],
   "react-email": ["^src/libraries/react-email/", "/implementations/"],
   "maplibre-gl": [
     "^src/libraries/map/",
-    "^src/shared/ui/highlight-decoupage-administratif[.]ts$",
     "^src/features/lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/pages/FicheLieuPage[.]tsx$",
     "^src/features/cartographie/abilities/explorer-la-carte/action/map-style[.]key[.]ts$",
     "^src/features/cartographie/abilities/explorer-la-carte/ui/slots/Cartographie[.]slot[.]tsx$"

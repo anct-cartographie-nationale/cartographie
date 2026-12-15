@@ -4,7 +4,7 @@ import {
   PreviousPageLink as ArckitPreviousPageLink
 } from '@arckit/daisyui/blocks';
 import type { ComponentProps, ReactNode } from 'react';
-import { PaginationLink } from '../primitives/pagination-link';
+import { PaginationLink } from '../primitives/PaginationLink';
 
 const renderPaginationLink = (props: { href: string; children: ReactNode; className: string; title: string }) => (
   <PaginationLink {...props} />

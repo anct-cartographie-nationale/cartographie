@@ -1,8 +1,8 @@
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { API_BASE_URL } from '@/libraries/inclusion-numerique-api/api-base-url.key';
 import { provide } from '@/libraries/injection';
-import { API_BASE_URL } from '@/shared/injection/keys/api-base-url.key';
 import { apiHttp, buildExportUrl } from './stats';
 
 const statistiques = { regions: [], departements: [] };

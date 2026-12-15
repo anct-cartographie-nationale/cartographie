@@ -7,7 +7,7 @@ import { hoveredLieu$, niveauDeDetail, vue$ } from '@/libraries/map';
 import { hoverLieu } from '@/libraries/map/streams/hovered-lieu.stream';
 import { Subscribe } from '@/libraries/reactivity';
 import { Recus, recus, temoin } from '@/libraries/temoin';
-import { CarteSansTuiles } from '@/libraries/ui/map/carte-sans-tuiles';
+import { CarteSansTuiles } from '@/libraries/ui/map/CarteSansTuiles';
 import { LIEUX_SUR_LA_CARTE } from '../../action/lieux-sur-la-carte.key';
 import { clusterContainingLieu } from '../../domain/cluster-containing-lieu';
 import { type Lieu, toPointFeature } from '../../domain/lieu';

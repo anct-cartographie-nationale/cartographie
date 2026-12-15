@@ -12,9 +12,8 @@ import {
 } from '@/libraries/collectivites';
 import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
-import { SITE_URL } from '@/shared/injection/keys/site-url.key';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
-import { CARTOGRAPHIE_API } from '../injection';
+import { CARTOGRAPHIE_API, SITE_URL } from '../injection';
 
 export const Page: FC = () => {
   const api = inject(CARTOGRAPHIE_API);

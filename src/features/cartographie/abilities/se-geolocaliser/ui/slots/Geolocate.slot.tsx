@@ -5,8 +5,8 @@ import toast from 'react-hot-toast';
 import { RiCrosshair2Line } from 'react-icons/ri';
 import { autourHref, autourKey } from '@/libraries/inclusion-numerique-api/filters/autour';
 import { inject } from '@/libraries/injection';
+import { requestResultsFocus } from '@/libraries/map';
 import { useRouter, useSearchParams } from '@/libraries/nextjs/shim';
-import { requestResultsFocus } from '@/shared/ui/results-focus.stream';
 import { GEOLOCALISATION } from '../../action/geolocalisation.key';
 import { SE_GEOLOCALISER_ECHECS } from '../labels/se-geolocaliser-echecs.labels';
 

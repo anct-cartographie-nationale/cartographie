@@ -1,1 +1,6 @@
-export { addHighlightLayers, removeHighlightLayers } from './highlight-layer';
+export {
+  highlightCommune,
+  highlightDepartement,
+  highlightRegion,
+  removeHighlightDecoupageAdministratif
+} from './highlight-decoupage-administratif';

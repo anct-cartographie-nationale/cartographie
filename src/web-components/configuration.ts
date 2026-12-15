@@ -1,4 +1,4 @@
-import type { TerritoireType } from '@/shared/injection/keys/territoire-filter.key';
+import type { TerritoireType } from '@/libraries/filtre-de-territoire';
 
 export const ATTRIBUTS = {
   apiUrl: 'string',

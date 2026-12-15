@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
 import { provide } from '@/libraries/injection';
-import { CONTACT_ACTION, type ContactActionProps } from '@/shared/injection/keys/contact-action.key';
+import { CONTACT_ACTION, type ContactActionProps } from '../../action/contact-action.key';
 import { NAVBAR_CONFIG, type NavbarConfig } from '../../action/navbar-config.key';
 import { Navbar } from './Navbar.slot';
 

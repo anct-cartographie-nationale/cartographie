@@ -4,9 +4,9 @@ import type { ReactNode } from 'react';
 import type { Departement, Region } from '@/libraries/collectivites';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { useSearchParams } from '@/libraries/nextjs/shim';
-import { Breadcrumbs } from '@/libraries/ui/blocks/breadcrumbs';
-import { InternalButtonLink } from '@/libraries/ui/primitives/internal-link';
-import { Link } from '@/libraries/ui/primitives/link';
+import { Breadcrumbs } from '@/libraries/ui/blocks/Breadcrumbs';
+import { InternalButtonLink } from '@/libraries/ui/primitives/InternalButtonLink';
+import { Link } from '@/libraries/ui/primitives/Link';
 import { useMapRegionLocation } from '../hooks/use-map-region-location';
 
 export const DepartementsPage = ({

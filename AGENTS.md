@@ -84,8 +84,7 @@ pnpm docs:collect         # seulement son contenu
   - `cartographie/` : redirections des anciennes adresses
 - `src/web-components/` : points d'entrée du web component, avec son routeur TanStack ; `index.ts` déclare la balise et lui fournit l'API HTTP et la carte, `configuration.ts` lit les attributs de la balise, `injection/` contient ses clés propres, `demo/` contient la page de démonstration
 - `src/features/` : capacités métier, découpées en `abilities/`
-- `src/shared/` : code partagé entre features, propre à la cartographie (clés d'injection, hooks, interface)
-- `src/libraries/` : bibliothèques techniques, sans feature
+- `src/libraries/` : bibliothèques techniques, sans feature ; ce qui sert à plusieurs features vit dans celle de son sujet (`map`, `filtre-de-territoire`…)
 - `src/configuration/` : branchement de Next.js et de la télémétrie
 - `src/env.client.ts`, `src/env.server.ts` : variables d'environnement, validées par Zod
 - `infrastructure/` : ressources Scaleway (OpenTofu) et configuration de nginx
@@ -165,11 +164,11 @@ provide(API_BASE_URL, '/api');
 const baseUrl = inject(API_BASE_URL);
 ```
 
-Les clés partagées sont dans `src/shared/injection/keys/`, celles d'une feature dans `action/`. Le site fournit les valeurs dans `ConfigProvider`, le web component dans `src/web-components/app.tsx`, depuis les attributs de sa balise. Une clé ajoutée se fournit des deux côtés, sauf les clés propres au web component, dans `src/web-components/injection/`.
+Une clé est déclarée par ce qui la lit : une feature, dans `action/`, ou la bibliothèque de son sujet ; celle du rapporteur d'erreurs est dans `src/configuration/telemetry`. Quand une feature a besoin d'un composant d'une autre, elle déclare la clé et les props attendues ; l'autre feature déclare les siennes, et TypeScript les compare là où le point d'entrée appelle `provide`. Le site fournit les valeurs dans `ConfigProvider` (`src/app/config.provider.tsx`), le web component dans `src/web-components/app.tsx`, depuis les attributs de sa balise. Une clé ajoutée se fournit des deux côtés, sauf les clés propres au web component, dans `src/web-components/injection/`.
 
 ### Carte réactive
 
-L'état de la carte vit dans des flux RxJS, et la vue en découle. Les flux de la carte sont dans `src/libraries/map/streams/` (`map$`, `zoom$`, `boundingBox$`, `hoveredLieu$`…). Pour les consommer : `Subscribe`, `useSubscribe` et `useTap`, dans `src/libraries/reactivity`. Pour un nouvel état partagé entre la carte et la liste, ajouter un flux plutôt qu'un état impératif.
+L'état de la carte vit dans des flux RxJS, et la vue en découle. Les flux de la carte sont dans `src/libraries/map/streams/` (`map$`, `zoom$`, `vue$`, `hoveredLieu$`…). Pour les consommer : `Subscribe`, `useSubscribe` et `useTap`, dans `src/libraries/reactivity`. Pour un nouvel état partagé entre la carte et la liste, ajouter un flux plutôt qu'un état impératif.
 
 ### Données
 

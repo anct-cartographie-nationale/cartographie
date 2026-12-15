@@ -5,9 +5,9 @@ import { RegionsPage } from '@/features/cartographie/abilities/explorer-la-carte
 import { countLieux } from '@/features/lieux-inclusion-numerique/abilities/compter-les-lieux/implementations/lieux-cache/count-lieux.query';
 import { filterRegionsByTerritoire } from '@/libraries/collectivites';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
+import { SkipLinksPortal } from '@/libraries/ui/blocks/skip-links/SkipLinksPortal';
 import { contentId } from '@/libraries/ui/blocks/skip-links/skip-links';
-import { SkipLinksPortal } from '@/libraries/ui/blocks/skip-links/skip-links-portal';
-import { LocationFranceIllustration } from '@/libraries/ui/pictograms/map/location-france.illustration';
+import { LocationFranceIllustration } from '@/libraries/ui/pictograms/map/LocationFranceIllustration';
 
 export default pageBuilder()
   .use(withSearchParams((raw) => filtersSchema.parse(raw)))

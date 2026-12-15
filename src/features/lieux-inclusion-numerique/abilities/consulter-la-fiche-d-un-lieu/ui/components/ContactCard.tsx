@@ -15,7 +15,7 @@ import {
 import { Map as MapLibre, NavigationControl } from 'react-map-gl/maplibre';
 import '@/libraries/map/maplibre-worker';
 import { LieuMarker } from '@/libraries/ui/map/markers';
-import { Link } from '@/libraries/ui/primitives/link';
+import { Link } from '@/libraries/ui/primitives/Link';
 import { ClientOnly } from '@/libraries/utils';
 import { titreDuContact, valeursDuChamp } from '../presenters/contact.presenter';
 

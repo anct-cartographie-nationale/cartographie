@@ -2,9 +2,8 @@
 
 import { useMemo } from 'react';
 import { filter, map, withLatestFrom } from 'rxjs';
-import { forgetUserMapCentre, isSameCentre, lastUserMapCentre$, map$, setZoom } from '@/libraries/map';
+import { forgetUserMapCentre, highlightCommune, isSameCentre, lastUserMapCentre$, map$, setZoom } from '@/libraries/map';
 import { useTap } from '@/libraries/reactivity';
-import { highlightCommune } from '@/shared/ui/highlight-decoupage-administratif';
 
 const AUTOUR_ZOOM = 13;
 

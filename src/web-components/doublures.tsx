@@ -2,8 +2,8 @@ import { type ReactNode, useMemo } from 'react';
 import { type Departement, departements, type Region, regions } from '@/libraries/collectivites';
 import type { LieuDetails, LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { inject, provide } from '@/libraries/injection';
+import { MAP_CONFIG } from '@/libraries/map';
 import { Recus, temoin } from '@/libraries/temoin';
-import { MAP_CONFIG } from '@/shared/injection/keys/map-config.key';
 import type { AllStats, CartographieApi } from './api';
 import { CARTE, CARTOGRAPHIE_API, type CarteProps } from './injection';
 

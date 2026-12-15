@@ -2,10 +2,15 @@
 
 import { Button } from '@arckit/daisyui/primitives';
 import { useState } from 'react';
-import type { EditLieuActionProps } from '@/shared/injection/keys/edit-lieu-action.key';
 import { EditLieuModal } from '../components/EditLieuModal';
 import { LieuEditChoices } from '../components/LieuEditChoices';
 import { LieuErrorReportForm } from '../forms/LieuErrorReportForm';
+
+export type EditLieuActionProps = {
+  lieuId: string;
+  lieuNom: string;
+  lieuUrl: string;
+};
 
 export const EditLieuAction = ({ lieuId, lieuNom, lieuUrl }: EditLieuActionProps) => {
   const [isReporting, setIsReporting] = useState(false);

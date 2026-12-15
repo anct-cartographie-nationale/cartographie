@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import type { Region } from '@/libraries/collectivites';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { Link, useSearchParams } from '@/libraries/nextjs/shim';
-import { InternalButtonLink } from '@/libraries/ui/primitives/internal-link';
+import { InternalButtonLink } from '@/libraries/ui/primitives/InternalButtonLink';
 import { useMapInitialLocation } from '../hooks/use-map-initial-location';
 
 export const RegionsPage = ({

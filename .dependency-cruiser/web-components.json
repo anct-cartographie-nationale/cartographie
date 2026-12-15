@@ -11,19 +11,11 @@
   "@r2wc/react-to-web-component": ["web-components/index.ts"],
   "@tanstack/router-zod-adapter": ["web-components/router.tsx"],
   "configuration/telemetry": ["web-components/app.tsx", "web-components/layout.tsx"],
-  "libraries/inclusion-numerique-api": [
-    "web-components/api/stats.ts",
-    "web-components/doublures.tsx",
-    "web-components/layouts/with-map.layout.tsx",
-    "web-components/pages/autour.page.tsx"
-  ],
-  "libraries/map": ["web-components/app.tsx", "web-components/layout.tsx"],
-  "libraries/reactivity": ["web-components/layout.tsx"],
-  "libraries/utils": ["web-components/layouts/with-map.layout.tsx"],
-  "piqure": ["web-components/injection/carte.key.ts", "web-components/injection/cartographie-api.key.ts"],
-  "react-map-gl": ["web-components/layout.tsx", "web-components/layouts/with-map.layout.tsx"],
-  "rxjs": ["web-components/requetes-en-cours.stream.ts"],
-  "shared/hooks": [
+  "libraries/filtre-de-territoire": [
+    "web-components/app.tsx",
+    "web-components/breadcrumb/filter-breadcrumb-items.ts",
+    "web-components/breadcrumb/use-breadcrumb-items.ts",
+    "web-components/configuration.ts",
     "web-components/layouts/with-map.layout.tsx",
     "web-components/pages/autour.page.tsx",
     "web-components/pages/departement-lieux.page.tsx",
@@ -33,7 +25,23 @@
     "web-components/pages/region-lieux.page.tsx",
     "web-components/pages/regions.page.tsx"
   ],
-  "shared/ui": ["web-components/app.tsx"],
+  "libraries/inclusion-numerique-api": [
+    "web-components/api/stats.ts",
+    "web-components/app.tsx",
+    "web-components/doublures.tsx",
+    "web-components/layouts/with-map.layout.tsx",
+    "web-components/pages/autour.page.tsx"
+  ],
+  "libraries/map": ["web-components/app.tsx", "web-components/doublures.tsx", "web-components/layout.tsx"],
+  "libraries/reactivity": ["web-components/layout.tsx"],
+  "libraries/utils": ["web-components/layouts/with-map.layout.tsx"],
+  "piqure": [
+    "web-components/injection/carte.key.ts",
+    "web-components/injection/cartographie-api.key.ts",
+    "web-components/injection/site-url.key.ts"
+  ],
+  "react-map-gl": ["web-components/layout.tsx", "web-components/layouts/with-map.layout.tsx"],
+  "rxjs": ["web-components/requetes-en-cours.stream.ts"],
   "styles/globals.css": ["web-components/index.ts"],
   "zod": ["web-components/search-params.schema.ts"]
 }

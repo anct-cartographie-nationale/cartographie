@@ -2,8 +2,8 @@
 
 import { useMemo, useRef } from 'react';
 import { filter } from 'rxjs';
+import { clearResultsFocusRequest, resultsFocusRequest$ } from '@/libraries/map';
 import { useTap } from '@/libraries/reactivity';
-import { clearResultsFocusRequest, resultsFocusRequest$ } from '@/shared/ui/results-focus.stream';
 
 export const useResultsFocus = (key: string) => {
   const titleRef = useRef<HTMLHeadingElement>(null);

@@ -4,10 +4,10 @@ rules:
   - id: zones-de-src
     kind: dir_absent
     level: error
-    message: "src ne contient que app, features, libraries, shared, configuration, web-components, content, styles et @types (AGENTS.md)"
+    message: "src ne contient que app, features, libraries, configuration, web-components, content, styles et @types (AGENTS.md)"
     paths:
       - "src/*"
-      - "!src/{app,features,libraries,shared,configuration,web-components,content,styles,@types}"
+      - "!src/{app,features,libraries,configuration,web-components,content,styles,@types}"
 
   - id: fichiers-a-la-racine-de-src
     kind: file_absent
@@ -260,7 +260,6 @@ rules:
       - "src/app/_actions/*"
       - "src/libraries/ui/*"
       - "src/configuration/telemetry/*"
-      - "src/shared/injection/keys/*/**"
 
   - id: un-test-a-cote-de-chaque-source-du-domaine
     kind: for_each_file
@@ -317,13 +316,13 @@ rules:
       - "src/**/*.layout.tsx"
       - "!src/features/**/ui/presenters/**/*.presenter.{ts,wc.ts}"
       - "!src/features/**/action/*.key.ts"
-      - "!src/shared/injection/keys/*.key.ts"
       - "!src/libraries/**/*.key.ts"
       - "!src/configuration/**/*.key.ts"
       - "!src/web-components/injection/*.key.ts"
       - "!src/app/_actions/*/*.action.ts"
       - "!src/features/**/implementations/email/*.email.tsx"
-      - "!src/shared/injection/providers/*.provider.tsx"
+      - "!src/app/config.provider.tsx"
+      - "!src/app/(main)/map-position.provider.tsx"
       - "!src/web-components/pages/*.page.tsx"
       - "!src/web-components/layouts/*.layout.tsx"
       - "!src/app/**/client.layout.tsx"
@@ -402,6 +401,17 @@ rules:
     require:
       - kind: file_exists
         paths: "{dir}/{stem}.stories.tsx"
+
+  - id: composant-partage-en-pascal-case
+    kind: filename_regex
+    level: error
+    message: "Dans une library ou la configuration, un .tsx porte le nom du composant qu'il exporte, en PascalCase et sans autre suffixe que .stories, .spec ou .wc (ST-4)"
+    paths:
+      - "src/{libraries,configuration}/**/*.tsx"
+      - "!src/libraries/nextjs/shim/{link,navigation,query-state}.{tsx,wc.tsx}"
+      - "!src/libraries/temoin/affichage.tsx"
+      - "!src/libraries/ui/blocks/pagination-links.{tsx,stories.tsx}"
+    pattern: '^[A-Z][A-Za-z0-9]*(\.(stories|spec|wc))?\.tsx$'
 
   - id: composant-de-librairie-avec-story
     kind: for_each_file
@@ -492,6 +502,8 @@ rules:
       - "!src/app/**/page.spec.tsx"
       - "!src/app/**/{page,route}.e2e.ts"
       - "!src/app/{favicon.ico,favicon.svg}"
+      - "!src/app/config.provider.tsx"
+      - "!src/app/(main)/map-position.provider.tsx"
       - "!src/app/(main)/metadata.ts"
       - "!src/app/(main)/(with-map)/client.layout.tsx"
 
@@ -540,29 +552,6 @@ rules:
     require:
       - kind: file_exists
         paths: "{dir}/index.ts"
-
-  - id: shared
-    kind: dir_absent
-    level: error
-    message: "shared/ ne contient que hooks, injection/keys, injection/providers et ui"
-    paths:
-      - "src/shared/**"
-      - "!src/shared/{hooks,injection,ui}"
-      - "!src/shared/injection/{keys,providers}"
-
-  - id: cles-partagees
-    kind: dir_only_contains
-    level: error
-    message: "shared/injection/keys/ ne contient que des clés .key.ts et les schémas de leurs valeurs"
-    select: "src/shared/injection/keys"
-    allow: ["*.key.ts", "*.schema.ts"]
-
-  - id: fournisseurs-partages
-    kind: dir_only_contains
-    level: error
-    message: "shared/injection/providers/ ne contient que des .provider.tsx"
-    select: "src/shared/injection/providers"
-    allow: ["*.provider.tsx"]
 
   - id: configuration
     kind: dir_only_contains

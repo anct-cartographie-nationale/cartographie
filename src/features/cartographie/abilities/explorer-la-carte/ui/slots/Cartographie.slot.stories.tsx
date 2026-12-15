@@ -1,10 +1,11 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
 import { type Departement, departements, type Region, regions } from '@/libraries/collectivites';
+import { API_BASE_URL } from '@/libraries/inclusion-numerique-api/api-base-url.key';
 import { provide } from '@/libraries/injection';
+import { MAP_CONFIG } from '@/libraries/map';
 import { LieuMarker } from '@/libraries/ui/map/markers';
 import { STYLE_SANS_TUILES } from '@/libraries/ui/map/style-sans-tuiles';
-import { API_BASE_URL, MAP_CONFIG } from '@/shared/injection';
 import { MAP_STYLE } from '../../action/map-style.key';
 import { DepartementsPage } from '../pages/DepartementsPage';
 import { RegionsPage } from '../pages/RegionsPage';

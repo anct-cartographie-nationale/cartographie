@@ -1,4 +1,4 @@
-export { EventTracker } from './event-tracker';
+export { EventTracker } from './EventTracker';
 
 export { EVENT_TRACKER_CONFIG } from './event-tracker-config.key';
 

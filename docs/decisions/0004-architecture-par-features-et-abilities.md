@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-03-06
+date: 2026-12-15
 decision-makers:
   - Marc Gavanier
 ---
@@ -40,14 +40,25 @@ exemple afficher la liste des lieux ou en exporter le contenu.
 ### Une feature n'en importe pas une autre
 
 Une feature ne dépend ni d'une autre feature, ni des points d'entrée. Ce qui
-sert à plusieurs features se place dans une bibliothèque, s'il est technique, ou
-dans le code partagé, s'il est propre à la cartographie.
+sert à plusieurs features se place dans la bibliothèque de son sujet : il n'y a
+pas de dossier pour le code partagé. Quand une feature affiche un composant d'une
+autre, elle déclare ce qu'elle attend, et le point d'entrée le lui fournit.
 
 ### Une ability n'en importe pas une autre
 
-Au sein d'une feature, une ability n'utilise d'une autre que son interface. Dans
-une ability, la lecture des données, leur mise en forme et l'affichage sont
-séparés.
+Au sein d'une feature, une ability n'importe aucune autre. Ce que deux abilities
+partagent remonte à la racine de la feature, qui n'importe jamais une ability.
+
+### Une ability sépare ses décisions, ses moyens et son affichage
+
+Une ability porte le nom d'une intention et sa spécification. Elle range à part
+ses règles et les ports dont elles ont besoin, les implémentations de ces ports,
+un dossier par technique, ses contrats d'entrée, et son interface, un dossier par
+rôle. L'interface ne connaît pas les implémentations : elle les reçoit des points
+d'entrée.
+
+C'est la structure de la Coop de la médiation numérique : qui connaît l'un des
+deux dépôts se repère dans l'autre.
 
 ### Les points d'entrée composent
 
@@ -67,8 +78,12 @@ déclarée, et jamais une feature.
 - Good, because deux abilities se modifient en parallèle sans toucher aux mêmes
   fichiers.
 - Good, because on trouve le code d'un comportement en partant de son nom.
+- Good, because une implémentation se remplace sans toucher à l'interface, et une
+  page s'affiche sans serveur avec des implémentations en mémoire.
 - Bad, because un besoin commun à deux features demande de remonter du code dans
-  une bibliothèque ou dans le code partagé.
+  une bibliothèque.
+- Bad, because les points d'entrée assemblent plus de pièces, et les chemins des
+  imports sont plus longs.
 
 ### Confirmation
 
@@ -102,3 +117,5 @@ vérifiées.
 - 2026-12-10, Marc Gavanier : rédaction de l'ADR a posteriori, d'après
   l'historique git.
 - 2026-12-14, Marc Gavanier : ajout des raisons de la décision.
+- 2026-12-15, Marc Gavanier : structure d'une ability alignée sur la Coop, et fin
+  du code partagé entre features.

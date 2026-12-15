@@ -7,9 +7,9 @@ import {
   autourBreadcrumbs,
   withNearestCommune
 } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/presenters/autour.presenter';
+import { useFilteredSearchParams } from '@/libraries/filtre-de-territoire';
 import { autourSchema, withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
 import { inject } from '@/libraries/injection';
-import { useFilteredSearchParams } from '@/shared/hooks';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
 import { CARTOGRAPHIE_API } from '../injection';
 

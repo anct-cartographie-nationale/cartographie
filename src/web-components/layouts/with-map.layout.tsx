@@ -7,10 +7,10 @@ import { useMemo, useState } from 'react';
 import { MapProvider } from 'react-map-gl/maplibre';
 import { LieuxOnMap } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/ui/slots/LieuxOnMap.slot';
 import { type Departement, departements, type Region, regions } from '@/libraries/collectivites';
+import { useFilteredSearchParams } from '@/libraries/filtre-de-territoire';
 import { withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
 import { inject } from '@/libraries/injection';
 import { cn } from '@/libraries/utils';
-import { useFilteredSearchParams } from '@/shared/hooks';
 import type { AllStats, DepartementWithCount, RegionWithCount } from '../api';
 import { CARTE, CARTOGRAPHIE_API } from '../injection';
 

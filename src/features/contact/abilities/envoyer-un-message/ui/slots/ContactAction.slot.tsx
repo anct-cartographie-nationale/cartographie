@@ -1,9 +1,13 @@
 'use client';
 
-import { Button } from '@arckit/daisyui/primitives';
-import { useState } from 'react';
-import type { ContactActionProps } from '@/shared/injection/keys/contact-action.key';
+import { Button, type ButtonClass } from '@arckit/daisyui/primitives';
+import { type ReactNode, useState } from 'react';
 import { ContactFormModal } from '../components/ContactFormModal';
+
+export type ContactActionProps = ButtonClass & {
+  children: ReactNode;
+  className?: string;
+};
 
 export const ContactAction = ({ children, className, ...buttonProps }: ContactActionProps) => {
   const [isOpen, setIsOpen] = useState(false);

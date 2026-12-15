@@ -1,9 +1,9 @@
 'use client';
 
 import { Layer, type LayerProps, Source } from 'react-map-gl/maplibre';
+import { API_BASE_URL } from '@/libraries/inclusion-numerique-api/api-base-url.key';
 import { inject } from '@/libraries/injection';
 import { type Maillage, maillage, ZOOM_MAXIMAL_DES_DEPARTEMENTS, ZOOM_MINIMAL_DES_COMMUNES } from '@/libraries/map';
-import { API_BASE_URL } from '@/shared/injection';
 
 const toAbsoluteUrl = (baseUrl: string): string => {
   if (baseUrl.startsWith('http')) {

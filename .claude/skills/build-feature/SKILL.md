@@ -26,8 +26,7 @@ abilities), dans `docs/decisions/`.
 
 1. **Délimiter.** Une feature est une capacité métier autonome (ADR-0004). Vérifier qu'elle ne
    recouvre pas une feature existante de `src/features` : si oui, l'étendre plutôt que d'en créer une.
-   Ce qui servirait à plusieurs features va dans `libraries/` (technique) ou `shared/` (propre à la
-   cartographie) (AR-4). Dire si elle vit sur le site seulement, ou aussi dans le web component.
+   Ce qui servirait à plusieurs features va dans la library de son sujet, sous `libraries/` (AR-4). Dire si elle vit sur le site seulement, ou aussi dans le web component.
 2. **Découper.** Lister les comportements, un par ability, nommés par leur intention (ST-10). Fixer
    l'**ordre** : le plus petit et le plus clair d'abord, une lecture avant ce qui en dépend. En cas de
    remplacement, repérer l'ancien code et **tous** ses consommateurs (`src`, `.storybook`,

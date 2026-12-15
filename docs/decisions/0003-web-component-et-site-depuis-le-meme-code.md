@@ -107,7 +107,8 @@ cartographie est fait de fonctions.
 
 - [Façades de Next.js](../../src/libraries/nextjs/shim)
 - [Assemblage du web component](../../src/web-components)
-- [Clés d'injection partagées](../../src/shared/injection)
+- [Conteneur d'injection](../../src/libraries/injection)
+- [Valeurs fournies par le site](../../src/app/config.provider.tsx)
 - [Guide d'intégration par web component](../integration-web-component.md)
 
 ### Références
