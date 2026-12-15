@@ -278,6 +278,20 @@ export const AfficherLaCarte: Story = {
   }
 };
 
+export const MenuDesFiltres: Story = {
+  name: 'Sur un petit écran, le menu de l’en-tête ouvre les filtres',
+  tags: ['interaction'],
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  play: async ({ canvas, userEvent }) => {
+    const besoins = await canvas.findByText('Besoins');
+    await expect(besoins.checkVisibility()).toBe(false);
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Ouvrir le menu' }));
+
+    await waitFor(() => expect(besoins.checkVisibility()).toBe(true));
+  }
+};
+
 export const FiltrerParBesoin: Story = {
   name: 'Filtrer par besoin recompte les lieux de la carte',
   tags: ['interaction'],

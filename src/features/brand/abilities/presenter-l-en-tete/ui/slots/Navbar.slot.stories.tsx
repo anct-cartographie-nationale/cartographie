@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, waitFor } from 'storybook/test';
+import { expect } from 'storybook/test';
 import { provide } from '@/libraries/injection';
 import { CONTACT_ACTION, type ContactActionProps } from '@/shared/injection/keys/contact-action.key';
 import { NAVBAR_CONFIG, type NavbarConfig } from '../../action/navbar-config.key';
@@ -68,19 +68,5 @@ export const RetourALAccueil: Story = {
       'href',
       '/?services=Aide+aux+d%C3%A9marches+administratives'
     );
-  }
-};
-
-export const MenuDesFiltres: Story = {
-  name: 'Sur un petit écran, le menu de l’en-tête ouvre les filtres',
-  tags: ['interaction'],
-  globals: { viewport: { value: 'mobile1', isRotated: false } },
-  play: async ({ canvas, userEvent }) => {
-    const filtres = await canvas.findByText('Filtrer les lieux');
-    await expect(filtres.checkVisibility()).toBe(false);
-
-    await userEvent.click(canvas.getByRole('button', { name: 'Ouvrir le menu' }));
-
-    await waitFor(() => expect(filtres.checkVisibility()).toBe(true));
   }
 };
