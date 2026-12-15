@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, waitFor } from 'storybook/test';
 import { provide } from '@/libraries/injection';
 import { CONTACT_ACTION, type ContactActionProps } from '@/shared/injection/keys/contact-action.key';
-import { NAVBAR_CONFIG, type NavbarConfig } from '../../injection/navbar-config.key';
-import { Navbar } from './navbar';
+import { NAVBAR_CONFIG, type NavbarConfig } from '../../action/navbar-config.key';
+import { Navbar } from './Navbar.slot';
 
 const ContactDeLEquipe = ({ children, className }: ContactActionProps) => (
   <button type='button' className={className}>

@@ -3,7 +3,7 @@ import { createNoopReporter } from '@arckit/telemetry/error-reporter';
 import { RouterProvider } from '@tanstack/react-router';
 import { type FC, useMemo } from 'react';
 import { EVENT_TRACKER_CONFIG } from '@/configuration/telemetry/event-tracker';
-import { NAVBAR_CONFIG } from '@/features/brand/injection';
+import { NAVBAR_CONFIG } from '@/features/brand/abilities/presenter-l-en-tete/action/navbar-config.key';
 import {
   carteFacileMapStyle,
   GEOLOCALISATION,

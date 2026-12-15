@@ -1,6 +1,6 @@
 import { ThemeChanger } from '@arckit/daisyui/blocks-client';
 import type { ReactNode } from 'react';
-import { Navbar } from '@/features/brand/abilities/layout';
+import { Navbar } from '@/features/brand/abilities/presenter-l-en-tete/ui/slots/Navbar.slot';
 import { Footer, FooterLegal } from '@/libraries/ui/blocks/footer';
 import { contentId, footerId, skipLinksId } from '@/libraries/ui/blocks/skip-links/skip-links';
 import { SkipLinksPortal } from '@/libraries/ui/blocks/skip-links/skip-links-portal';

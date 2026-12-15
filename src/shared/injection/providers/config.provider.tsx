@@ -4,7 +4,7 @@ import type { FC, PropsWithChildren } from 'react';
 import { envoyerUnMessageAction } from '@/app/_actions/contact/envoyer-un-message.action';
 import { sendIntegrationRequestAction } from '@/app/_actions/integration/send-integration-request.action';
 import { errorReporter } from '@/configuration/telemetry/error-reporter';
-import { NAVBAR_CONFIG } from '@/features/brand/injection';
+import { NAVBAR_CONFIG } from '@/features/brand/abilities/presenter-l-en-tete/action/navbar-config.key';
 import { geolocalisationDuNavigateur } from '@/features/cartographie/abilities/controls/implementations/navigateur.geolocalisation';
 import { GEOLOCALISATION } from '@/features/cartographie/abilities/controls/injection/geolocalisation.key';
 import { SEARCH_SOURCES } from '@/features/cartographie/abilities/search/injection/search-sources.key';

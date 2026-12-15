@@ -1,7 +1,7 @@
 import { ThemeChanger } from '@arckit/daisyui/blocks-client';
 import { layoutBuilder, withSearchParamsFromHeaders } from '@arckit/nextjs/layout';
 import type { Metadata } from 'next';
-import { Navbar } from '@/features/brand/abilities/layout';
+import { Navbar } from '@/features/brand/abilities/presenter-l-en-tete/ui/slots/Navbar.slot';
 import { Geolocate, SearchAddress } from '@/features/cartographie';
 import { isIframeMode } from '@/features/integration/domain';
 import {
