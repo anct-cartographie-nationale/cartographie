@@ -54,14 +54,12 @@ src/features/<feature>/
 ├── <feature>.feature.md         # feature sans ability qui porte une règle (+ <feature>.steps.ts)
 ├── domain/                      # modèle pur (§3), partagé par les abilities
 ├── fixtures/                    # données de test en TypeScript
-├── implementations/             # adaptateurs partagés
 ├── injection/                   # clés d'injection .key.ts et leur index.ts
 ├── middlewares/{page,route}/    # with-<nom>.ts et leur index.ts
-├── ui/                          # interface commune aux abilities
 └── abilities/<ability>/
     ├── <ability>.ability.md     # spécification Gherkin, en français
     ├── <ability>.steps.ts       # ses steps Cucumber
-    ├── index.ts                 # entrée de l'ability
+    ├── index.ts                 # entrée de l'ability, sauf si elle est purement serveur (DV-5)
     ├── domain/                  # modèle propre à l'ability
     ├── query/                   # lecture des données, flux RxJS (.stream.ts), code serveur (.server.ts)
     ├── presenter/               # <nom>.presenter.ts et leurs tests
@@ -72,7 +70,7 @@ src/features/<feature>/
 
 | ID   | Règle | Sévérité | Détection |
 |------|-------|----------|-----------|
-| ST-1 | **Dossiers d'une feature** : à la racine, seuls `abilities`, `domain`, `fixtures`, `implementations`, `injection`, `middlewares` (avec `page/` et `route/`), `ui` ; et comme fichiers `index.ts`, `*.cucumber.ts`, `<feature>.feature.md`, `<feature>.steps.ts`. | BLOCKER | outil : alint `dossiers-d-une-feature`, `racine-d-une-feature` |
+| ST-1 | **Dossiers d'une feature** : à la racine, seuls `abilities`, `domain`, `fixtures`, `injection`, `middlewares` (avec `page/` et `route/`) ; et comme fichiers `index.ts`, `*.cucumber.ts`, `<feature>.feature.md`, `<feature>.steps.ts`. | BLOCKER | outil : alint `dossiers-d-une-feature`, `racine-d-une-feature`, dependency-cruiser `couche-connue` |
 | ST-2 | **Dossiers d'une ability** : `domain`, `implementations`, `injection`, `presenter`, `query`, `ui` (avec `ui/pages/` et `ui/sections/`) ; à sa racine, du TypeScript et `<ability>.ability.md`. | BLOCKER | outil : alint `dossiers-d-une-feature`, `racine-d-une-ability` |
 | ST-3 | **Un dossier, un rôle** : `injection/` ne contient que des `.key.ts` et `index.ts` ; `domain/` que du `.ts`, nommé `<nom>.ts` ou `<nom>.schema.ts` ; `presenter/` que des `.presenter.ts` ; `implementations/` du `.ts` et des courriels `.email.tsx` ; `middlewares/{page,route}/` des `with-<nom>.ts` ; `fixtures/` du `.ts` ; `ui/pages/` des `<nom>.page.tsx` ; `ui/sections/` des `.tsx`. Une catégorie (`.presenter`, `.key`, `.action`, `.email`, `.provider`, `.page`, `.layout`) ne vit que dans le dossier de son rôle. | BLOCKER | outil : alint `injection`, `domaine`, `nom-d-un-fichier-du-domaine`, `presenters`, `implementations`, `middlewares`, `fixtures`, `pages-d-une-ability`, `sections`, `categorie-dans-son-dossier` |
 | ST-4 | **Nommage** : fichiers et dossiers en kebab-case ; un `.tsx` dont l'export principal est un composant peut être en PascalCase. Les segments de route suivent les conventions de Next. | BLOCKER | outil : alint `nommage`, `dossiers-en-kebab-case`, `segments-de-route` |
@@ -174,7 +172,7 @@ src/features/<feature>/
 | DV-2 | Les **clés d'injection** vivent dans `injection/`, pas dans un dossier `action/` ; une ability n'a ni `action/` ni `.validation.ts`. | Structure imposée par `.alint.yml`. |
 | DV-3 | Les **spécifications et les stories** utilisent des implémentations en mémoire (`inMemoryLieuxSource`, `actionTemoin`, style de carte sans tuile). | Pas de base de données : les lieux viennent du Dataspace et sont gardés en mémoire (ADR-0007, ADR-0014). |
 | DV-4 | Une page de `app` se construit avec `pageBuilder()` et ses middlewares. | Point d'entrée du dépôt (`src/configuration/nextjs`). |
-| DV-5 | Une ability et une feature ont une **entrée `index.ts`** ; `query/` et `ui/` peuvent en avoir une. | Règles `entree-d-une-feature` et `entree-d-une-ability`. |
+| DV-5 | Une feature et une ability ont une **entrée `index.ts`** ; `query/` et `ui/` peuvent en avoir une. Une ability **purement serveur** n'en a pas : `count`, `export`, `exporters`, `mediateurs-search` et `lieux-search`. `app` importe son module par son chemin ; seul `exporters/to-csv`, qui ne fait que mettre en forme, passe par l'entrée de la feature. `stats-query` garde son entrée, que celle de sa feature ne réexporte pas. | Règles `entree-d-une-feature` et `entree-d-une-ability`. Réexporté par l'entrée de la feature, un code serveur entrerait dans le web component, qui l'importe (AR-8). |
 | DV-6 | Des composants en kebab-case (`contact-action.tsx`) ; des noms d'abilities en anglais. | Admis par alint ; état du dépôt. |
 | DV-7 | Les **exceptions listées** dans `.alint.yml` et les tables de `.dependency-cruiser/` : abilities sans spécification, courriels sans story, imports admis. | Décidées et relues ; on ne les re-signale pas. |
 | DV-8 | Un composant qui déclenche une server action a un **jumeau `.wc.tsx`** (souvent un lien `mailto:`) au lieu de l'action dans le web component. | Le web component n'a pas de serveur (ADR-0003). |

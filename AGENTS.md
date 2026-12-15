@@ -111,10 +111,8 @@ pnpm docs:collect         # seulement son contenu
 src/features/<feature>/
 ├── index.ts            # ce que la feature expose
 ├── domain/             # facultatif : modèle pur
-├── implementations/    # facultatif : adaptateurs
 ├── injection/          # facultatif : clés d'injection
 ├── middlewares/        # facultatif : middlewares de pages et de routes
-├── ui/                 # facultatif : interface commune aux abilities
 └── abilities/<ability>/
     ├── query/          # lecture des données, flux RxJS
     ├── presenter/      # mise en forme
