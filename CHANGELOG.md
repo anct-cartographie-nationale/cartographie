@@ -1,3 +1,10 @@
+## [6.38.6](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.5...v6.38.6) (2026-12-15)
+
+
+### Bug Fixes
+
+* **carte:** cadrer la France comme les autres territoires et mettre la feature au standard ([#326](https://github.com/anct-cartographie-nationale/cartographie/issues/326)) ([cb82199](https://github.com/anct-cartographie-nationale/cartographie/commit/cb82199f004b39c754edc5515fb9eec436c52b9a))
+
 ## [6.38.5](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.4...v6.38.5) (2026-12-15)
 
 
