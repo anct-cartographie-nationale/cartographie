@@ -8,14 +8,6 @@
     "^vite[.]config[.]wc[.]ts$": ["^vite-plugin-file-replacement[.]ts$"],
     "^vitest[.]domaine[.]config[.]mjs$": ["^vitest[.]config[.]mjs$"]
   },
-  "racine-d-une-feature-admise": {
-    "features/lieux-inclusion-numerique/injection/lieux-cache.key.ts": [
-      "features/lieux-inclusion-numerique/abilities/map-view/query/lieu.ts"
-    ],
-    "features/lieux-inclusion-numerique/injection/lieux-for-chunk.key.ts": [
-      "features/lieux-inclusion-numerique/abilities/map-view/query/lieu.ts"
-    ]
-  },
   "serveur-admis-dans-un-client": {
     "shared/injection/providers/config.provider.tsx": [
       "configuration/telemetry/error-reporter/server.ts",

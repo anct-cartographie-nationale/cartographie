@@ -28,7 +28,6 @@ export {
   map$,
   setRequetesEnCours,
   setUserMapMove,
-  setVue,
   setZoom,
   startLoad,
   userMapCentre$,

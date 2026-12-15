@@ -1,7 +1,7 @@
 import { withFetch, withMap } from '@arckit/nextjs/page';
 import { withParams, withRequired, withSearchParams } from '@arckit/nextjs/page/middlewares';
 import { pageBuilder } from '@/configuration/nextjs';
-import { fetchLieuDetails } from '@/features/lieux-inclusion-numerique/abilities/detail-view/query';
+import { fetchLieuDetails } from '@/features/lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/implementations/lieux-cache/fetch-lieu-details.query';
 import {
   departementMatchingCode,
   departements,

@@ -6,13 +6,11 @@ import { EventTracker } from '@/configuration/telemetry/event-tracker';
 import { Navbar } from '@/features/brand/abilities/presenter-l-en-tete/ui/slots/Navbar.slot';
 import { SearchAddress } from '@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/slots/SearchAddress.slot';
 import { Geolocate } from '@/features/cartographie/abilities/se-geolocaliser/ui/slots/Geolocate.slot';
-import {
-  BesoinsFilters,
-  DisponibiliteFilters,
-  DispositifsFilters,
-  PublicCibleFilters,
-  TerritoiresPrioritairesFilters
-} from '@/features/lieux-inclusion-numerique';
+import { BesoinsFilters } from '@/features/lieux-inclusion-numerique/abilities/filtrer-les-lieux/ui/slots/BesoinsFilters.slot';
+import { DisponibiliteFilters } from '@/features/lieux-inclusion-numerique/abilities/filtrer-les-lieux/ui/slots/DisponibiliteFilters.slot';
+import { DispositifsFilters } from '@/features/lieux-inclusion-numerique/abilities/filtrer-les-lieux/ui/slots/DispositifsFilters.slot';
+import { PublicCibleFilters } from '@/features/lieux-inclusion-numerique/abilities/filtrer-les-lieux/ui/slots/PublicCibleFilters.slot';
+import { TerritoiresPrioritairesFilters } from '@/features/lieux-inclusion-numerique/abilities/filtrer-les-lieux/ui/slots/TerritoiresPrioritairesFilters.slot';
 import { inject } from '@/libraries/injection';
 import { setRequetesEnCours } from '@/libraries/map';
 import { useTap } from '@/libraries/reactivity';

@@ -2,7 +2,11 @@ import { Page as toPage, PageSize as toPageSize } from '@arckit/resultset';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { useSearch } from '@tanstack/react-router';
 import { type FC, useMemo } from 'react';
-import { autourBreadcrumbs, LieuxAutourPage, withNearestCommune } from '@/features/lieux-inclusion-numerique';
+import { LieuxAutourPage } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/pages/LieuxAutourPage';
+import {
+  autourBreadcrumbs,
+  withNearestCommune
+} from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/presenters/autour.presenter';
 import { autourSchema, withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
 import { inject } from '@/libraries/injection';
 import { useFilteredSearchParams } from '@/shared/hooks';

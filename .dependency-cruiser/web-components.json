@@ -11,7 +11,6 @@
   "@r2wc/react-to-web-component": ["web-components/index.ts"],
   "@tanstack/router-zod-adapter": ["web-components/router.tsx"],
   "configuration/telemetry": ["web-components/app.tsx", "web-components/layout.tsx"],
-  "features/lieux-inclusion-numerique/injection/index.ts": ["web-components/app.tsx"],
   "libraries/inclusion-numerique-api": [
     "web-components/api/stats.ts",
     "web-components/doublures.tsx",

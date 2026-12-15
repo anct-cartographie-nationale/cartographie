@@ -1,160 +1,5 @@
 version: 1
 
-vars: &features-a-aligner
-  features_a_aligner: "{lieux-inclusion-numerique}"
-
-templates:
-  - id: dossiers-d-une-feature
-    kind: dir_absent
-    level: error
-    message: "Dossier hors de la structure d'une feature (feature-architecture.md §1, ST-1, ST-2, UI-6)"
-    paths:
-      - "src/features/**"
-      - "!src/features/{{vars.features_a_aligner}}"
-      - "!src/features/{{vars.features_a_aligner}}/**"
-      - "!src/features/*"
-      - "!src/features/*/{abilities,action,domain,fixtures,implementations,middlewares,ui}"
-      - "!src/features/*/abilities/*"
-      - "!src/features/*/abilities/*/{action,domain,implementations,ui}"
-      - "!src/features/**/domain/*"
-      - "!src/features/*/fixtures/*"
-      - "!src/features/**/implementations/*"
-      - "!src/features/**/implementations/*/*"
-      - "!src/features/**/ui/{columns,components,filtres,forms,hooks,labels,layouts,pages,presenters,search-params,slots}"
-      - "!src/features/**/ui/{components,forms,labels,presenters}/*"
-
-  - id: racine-d-une-feature
-    kind: for_each_dir
-    level: error
-    message: "À la racine d'une feature, seuls ses hooks Cucumber partagés, nommés d'après leur sujet, et la spécification d'une feature sans ability, nommée d'après elle (ST-1)"
-    select: ["src/features/*", "!src/features/{{vars.features_a_aligner}}"]
-    require:
-      - kind: dir_only_contains
-        select: "{path}"
-        allow: ["*.cucumber.ts", "{basename}.feature.md", "{basename}.steps.ts"]
-
-  - id: racine-d-une-ability
-    kind: for_each_dir
-    level: error
-    message: "À la racine d'une ability, seules sa spécification et ses steps, nommées d'après elle (ST-2)"
-    select: ["src/features/*/abilities/*", "!src/features/{{vars.features_a_aligner}}/abilities/*"]
-    require:
-      - kind: dir_only_contains
-        select: "{path}"
-        allow: ["{basename}.ability.md", "{basename}.steps.ts"]
-
-  - id: dossiers-sans-fichier-d-une-feature
-    kind: file_absent
-    level: error
-    message: "Ce dossier ne contient que des dossiers : un par technique dans implementations/, un par rôle dans ui/ (ST-3)"
-    paths:
-      - "src/features/**/implementations/*"
-      - "src/features/**/ui/*"
-      - "!src/features/{{vars.features_a_aligner}}/**"
-
-  - id: nom-d-un-fichier-du-domaine
-    kind: filename_regex
-    level: error
-    message: "Un fichier du domaine n'a pas de catégorie : <nom>.ts, son test <nom>.spec.ts (ST-3)"
-    paths: ["src/features/**/domain/**", "!src/features/{{vars.features_a_aligner}}/**"]
-    pattern: '^[a-z0-9]+(-[a-z0-9]+)*(\.spec)?\.ts$'
-
-  - id: pages
-    kind: file_absent
-    level: error
-    message: "ui/pages/ ne contient que des <Nom>Page.tsx et leurs stories (UI-6)"
-    paths:
-      - "src/features/**/ui/pages/*"
-      - "!src/features/{{vars.features_a_aligner}}/**"
-      - "!src/features/**/ui/pages/[A-Z]*Page.{tsx,wc.tsx,stories.tsx}"
-
-  - id: barrels-d-une-feature
-    kind: file_absent
-    level: error
-    message: "Dans une feature, un barrel n'est admis que dans domain/index.ts et implementations/<technique>/index.ts : ailleurs, on importe le fichier qui définit le symbole (ST-5)"
-    paths:
-      - "src/features/**/index.{ts,tsx}"
-      - "!src/features/{{vars.features_a_aligner}}/**"
-      - "!src/features/**/domain/index.ts"
-      - "!src/features/**/implementations/*/index.ts"
-
-  - id: categorie-hors-de-son-dossier
-    kind: file_absent
-    level: error
-    message: "Dans une feature, une catégorie ne vit que dans le dossier de son rôle (ST-3, UI-6)"
-    paths:
-      - "src/features/**/*.{validation,errors,transfer,labels,search-params,columns,filtre,slot,form-data,form-options,stream,cache}.{ts,tsx,wc.ts,wc.tsx}"
-      - "src/features/**/*.{query,mutation,sql,where,select,order-by,payload,params,response,client,middleware,classeur,adapter}.{ts,wc.ts}"
-      - "src/features/**/*.email-fragment.tsx"
-      - "!src/features/{{vars.features_a_aligner}}/**"
-      - "!src/features/**/action/*.{validation,errors,transfer}.ts"
-      - "!src/features/**/implementations/*/**/*.{transfer,query,mutation,sql,where,select,order-by,payload,params,response,client,middleware,classeur,adapter}.{ts,wc.ts}"
-      - "!src/features/**/implementations/rxjs/**/*.{stream,cache}.{ts,wc.ts}"
-      - "!src/features/**/implementations/email/*.email-fragment.tsx"
-      - "!src/features/**/ui/labels/**/*.labels.{ts,tsx,wc.ts,wc.tsx}"
-      - "!src/features/**/ui/search-params/*.search-params.{ts,wc.ts}"
-      - "!src/features/**/ui/columns/*.columns.{ts,tsx,wc.ts,wc.tsx}"
-      - "!src/features/**/ui/filtres/*.filtre.{ts,wc.ts}"
-      - "!src/features/**/ui/slots/*.slot.{tsx,wc.tsx}"
-      - "!src/features/**/ui/forms/**/*.{validation,form-data,form-options}.{ts,wc.ts}"
-
-  - id: dossiers-d-une-feature-a-aligner
-    kind: dir_absent
-    level: error
-    message: "Dossier hors de la structure d'une feature (AGENTS.md, Structure d'une feature à aligner)"
-    paths:
-      - "src/features/{{vars.features_a_aligner}}/**"
-      - "!src/features/*"
-      - "!src/features/*/{abilities,domain,fixtures,implementations,injection,middlewares,ui}"
-      - "!src/features/*/middlewares/{page,route}"
-      - "!src/features/*/abilities/*"
-      - "!src/features/*/abilities/*/{domain,implementations,injection,presenter,query,ui}"
-      - "!src/features/*/abilities/*/ui/{pages,sections}"
-      - "!src/features/lieux-inclusion-numerique/abilities/exporters/to-csv"
-
-  - id: racine-d-une-feature-a-aligner
-    kind: for_each_dir
-    level: error
-    message: "À la racine d'une feature, seuls son entrée index.ts, ses hooks Cucumber partagés et la spécification d'une feature sans ability, nommée d'après elle"
-    select: "src/features/{{vars.features_a_aligner}}"
-    require:
-      - kind: dir_only_contains
-        select: "{path}"
-        allow: ["index.ts", "*.cucumber.ts", "{basename}.feature.md", "{basename}.steps.ts"]
-
-  - id: racine-d-une-ability-a-aligner
-    kind: for_each_dir
-    level: error
-    message: "À la racine d'une ability, du TypeScript et sa spécification, nommée d'après elle"
-    select: "src/features/{{vars.features_a_aligner}}/abilities/*"
-    require:
-      - kind: dir_only_contains
-        select: "{path}"
-        allow: ["*.ts", "*.tsx", "{basename}.ability.md"]
-
-  - id: nom-d-un-fichier-du-domaine-a-aligner
-    kind: filename_regex
-    level: error
-    message: "Un fichier du domaine se nomme <nom>.ts, ou <nom>.schema.ts pour un schéma Zod ; son test <nom>.spec.ts"
-    paths: ["src/features/{{vars.features_a_aligner}}/**/domain/**"]
-    pattern: '^[a-z0-9]+(-[a-z0-9]+)*(\.schema)?(\.spec)?\.ts$'
-
-  - id: pages-d-une-ability-a-aligner
-    kind: file_absent
-    level: error
-    message: "ui/pages/ ne contient que des <nom>.page.tsx, leurs stories et leur entrée index.ts"
-    paths:
-      - "src/features/{{vars.features_a_aligner}}/**/ui/pages/*"
-      - "!src/features/**/ui/pages/*.page.tsx"
-      - "!src/features/**/ui/pages/*.page.stories.tsx"
-      - "!src/features/**/ui/pages/index.ts"
-
-  - id: dossiers-sans-fichier-d-une-feature-a-aligner
-    kind: file_absent
-    level: error
-    message: "middlewares/ ne contient que page/ et route/"
-    paths: ["src/features/{{vars.features_a_aligner}}/middlewares/*"]
-
 rules:
   - id: zones-de-src
     kind: dir_absent
@@ -175,60 +20,92 @@ rules:
       - "!src/env.client.wc.ts"
 
   - id: dossiers-d-une-feature
-    extends_template: dossiers-d-une-feature
-    vars: *features-a-aligner
+    kind: dir_absent
+    level: error
+    message: "Dossier hors de la structure d'une feature (feature-architecture.md §1, ST-1, ST-2, UI-6)"
+    paths:
+      - "src/features/**"
+      - "!src/features/*"
+      - "!src/features/*/{abilities,action,domain,fixtures,implementations,middlewares,ui}"
+      - "!src/features/*/abilities/*"
+      - "!src/features/*/abilities/*/{action,domain,implementations,ui}"
+      - "!src/features/**/domain/*"
+      - "!src/features/*/fixtures/*"
+      - "!src/features/**/implementations/*"
+      - "!src/features/**/implementations/*/*"
+      - "!src/features/**/ui/{columns,components,filtres,forms,hooks,labels,layouts,pages,presenters,search-params,slots}"
+      - "!src/features/**/ui/{components,forms,labels,presenters}/*"
 
   - id: racine-d-une-feature
-    extends_template: racine-d-une-feature
-    vars: *features-a-aligner
+    kind: for_each_dir
+    level: error
+    message: "À la racine d'une feature, seuls ses hooks Cucumber partagés, nommés d'après leur sujet, et la spécification d'une feature sans ability, nommée d'après elle (ST-1)"
+    select: ["src/features/*"]
+    require:
+      - kind: dir_only_contains
+        select: "{path}"
+        allow: ["*.cucumber.ts", "{basename}.feature.md", "{basename}.steps.ts"]
 
   - id: racine-d-une-ability
-    extends_template: racine-d-une-ability
-    vars: *features-a-aligner
+    kind: for_each_dir
+    level: error
+    message: "À la racine d'une ability, seules sa spécification et ses steps, nommées d'après elle (ST-2)"
+    select: ["src/features/*/abilities/*"]
+    require:
+      - kind: dir_only_contains
+        select: "{path}"
+        allow: ["{basename}.ability.md", "{basename}.steps.ts"]
 
   - id: dossiers-sans-fichier-d-une-feature
-    extends_template: dossiers-sans-fichier-d-une-feature
-    vars: *features-a-aligner
+    kind: file_absent
+    level: error
+    message: "Ce dossier ne contient que des dossiers : un par technique dans implementations/, un par rôle dans ui/ (ST-3)"
+    paths:
+      - "src/features/**/implementations/*"
+      - "src/features/**/ui/*"
 
   - id: nom-d-un-fichier-du-domaine
-    extends_template: nom-d-un-fichier-du-domaine
-    vars: *features-a-aligner
+    kind: filename_regex
+    level: error
+    message: "Un fichier du domaine n'a pas de catégorie : <nom>.ts, son test <nom>.spec.ts (ST-3)"
+    paths: ["src/features/**/domain/**"]
+    pattern: '^[a-z0-9]+(-[a-z0-9]+)*(\.spec)?\.ts$'
 
   - id: pages
-    extends_template: pages
-    vars: *features-a-aligner
+    kind: file_absent
+    level: error
+    message: "ui/pages/ ne contient que des <Nom>Page.tsx et leurs stories (UI-6)"
+    paths:
+      - "src/features/**/ui/pages/*"
+      - "!src/features/**/ui/pages/[A-Z]*Page.{tsx,wc.tsx,stories.tsx}"
 
   - id: barrels-d-une-feature
-    extends_template: barrels-d-une-feature
-    vars: *features-a-aligner
+    kind: file_absent
+    level: error
+    message: "Dans une feature, un barrel n'est admis que dans domain/index.ts et implementations/<technique>/index.ts : ailleurs, on importe le fichier qui définit le symbole (ST-5)"
+    paths:
+      - "src/features/**/index.{ts,tsx}"
+      - "!src/features/**/domain/index.ts"
+      - "!src/features/**/implementations/*/index.ts"
 
   - id: categorie-hors-de-son-dossier
-    extends_template: categorie-hors-de-son-dossier
-    vars: *features-a-aligner
-
-  - id: dossiers-d-une-feature-a-aligner
-    extends_template: dossiers-d-une-feature-a-aligner
-    vars: *features-a-aligner
-
-  - id: racine-d-une-feature-a-aligner
-    extends_template: racine-d-une-feature-a-aligner
-    vars: *features-a-aligner
-
-  - id: racine-d-une-ability-a-aligner
-    extends_template: racine-d-une-ability-a-aligner
-    vars: *features-a-aligner
-
-  - id: nom-d-un-fichier-du-domaine-a-aligner
-    extends_template: nom-d-un-fichier-du-domaine-a-aligner
-    vars: *features-a-aligner
-
-  - id: pages-d-une-ability-a-aligner
-    extends_template: pages-d-une-ability-a-aligner
-    vars: *features-a-aligner
-
-  - id: dossiers-sans-fichier-d-une-feature-a-aligner
-    extends_template: dossiers-sans-fichier-d-une-feature-a-aligner
-    vars: *features-a-aligner
+    kind: file_absent
+    level: error
+    message: "Dans une feature, une catégorie ne vit que dans le dossier de son rôle (ST-3, UI-6)"
+    paths:
+      - "src/features/**/*.{validation,errors,transfer,labels,search-params,columns,filtre,slot,form-data,form-options,stream,cache}.{ts,tsx,wc.ts,wc.tsx}"
+      - "src/features/**/*.{query,mutation,sql,where,select,order-by,payload,params,response,client,middleware,classeur,adapter}.{ts,wc.ts}"
+      - "src/features/**/*.email-fragment.tsx"
+      - "!src/features/**/action/*.{validation,errors,transfer}.ts"
+      - "!src/features/**/implementations/*/**/*.{transfer,query,mutation,sql,where,select,order-by,payload,params,response,client,middleware,classeur,adapter}.{ts,wc.ts}"
+      - "!src/features/**/implementations/rxjs/**/*.{stream,cache}.{ts,wc.ts}"
+      - "!src/features/**/implementations/email/*.email-fragment.tsx"
+      - "!src/features/**/ui/labels/**/*.labels.{ts,tsx,wc.ts,wc.tsx}"
+      - "!src/features/**/ui/search-params/*.search-params.{ts,wc.ts}"
+      - "!src/features/**/ui/columns/*.columns.{ts,tsx,wc.ts,wc.tsx}"
+      - "!src/features/**/ui/filtres/*.filtre.{ts,wc.ts}"
+      - "!src/features/**/ui/slots/*.slot.{tsx,wc.tsx}"
+      - "!src/features/**/ui/forms/**/*.{validation,form-data,form-options}.{ts,wc.ts}"
 
   - id: contrats-d-action
     kind: dir_only_contains
@@ -353,19 +230,12 @@ rules:
       - "!src/features/cartographie/abilities/explorer-la-carte"
       - "!src/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse"
       - "!src/features/cartographie/abilities/se-geolocaliser"
-      - "!src/features/lieux-inclusion-numerique/abilities/mediateurs-search"
+      - "!src/features/lieux-inclusion-numerique/abilities/rechercher-un-mediateur-par-son-nom"
     require:
       - kind: file_exists
         paths: "{path}/{basename}.ability.md"
       - kind: file_exists
         paths: "{path}/{basename}.steps.ts"
-
-  - id: injection
-    kind: dir_only_contains
-    level: error
-    message: "injection/ ne contient que des clés .key.ts et leur entrée index.ts"
-    select: "src/features/**/injection"
-    allow: ["*.key.ts", "index.ts"]
 
   - id: domaine
     kind: dir_only_contains
@@ -373,15 +243,6 @@ rules:
     message: "domain/ ne contient que du TypeScript sans JSX"
     select: "{src/features/**/domain,src/features/**/domain/*}"
     allow: ["*.ts"]
-
-  - id: middlewares
-    kind: file_absent
-    level: error
-    message: "middlewares/page et middlewares/route ne contiennent que des with-<nom>.ts et leur entrée index.ts"
-    paths:
-      - "src/features/*/middlewares/*/*"
-      - "!src/features/*/middlewares/*/{index,with-*}.ts"
-      - "!src/features/*/middlewares/*/with-*.spec.ts"
 
   - id: fixtures
     kind: dir_only_contains
@@ -424,13 +285,6 @@ rules:
       - "*.email.spec.tsx"
       - "*.email.stories.tsx"
 
-  - id: presenters
-    kind: dir_only_contains
-    level: error
-    message: "presenter/ ne contient que des .presenter.ts et leurs tests"
-    select: "src/features/**/presenter"
-    allow: ["*.presenter.ts", "*.presenter.spec.ts"]
-
   - id: presenter-teste
     kind: file_graph
     level: error
@@ -453,13 +307,6 @@ rules:
         to: "$1.spec.ts"
     require: no_dangling
 
-  - id: sections
-    kind: dir_only_contains
-    level: error
-    message: "ui/sections/ ne contient que des composants .tsx et leurs stories"
-    select: "src/features/**/ui/sections"
-    allow: ["*.tsx"]
-
   - id: categorie-dans-son-dossier
     kind: file_absent
     level: error
@@ -468,20 +315,15 @@ rules:
       - "src/**/*.{presenter,key,action,email,provider}.{ts,tsx}"
       - "src/**/*.page.tsx"
       - "src/**/*.layout.tsx"
-      - "!src/features/**/presenter/*.presenter.ts"
       - "!src/features/**/ui/presenters/**/*.presenter.{ts,wc.ts}"
-      - "!src/features/**/injection/*.key.ts"
       - "!src/features/**/action/*.key.ts"
       - "!src/shared/injection/keys/*.key.ts"
       - "!src/libraries/**/*.key.ts"
       - "!src/configuration/**/*.key.ts"
       - "!src/web-components/injection/*.key.ts"
       - "!src/app/_actions/*/*.action.ts"
-      - "!src/features/**/implementations/*.email.tsx"
       - "!src/features/**/implementations/email/*.email.tsx"
       - "!src/shared/injection/providers/*.provider.tsx"
-      - "!src/features/*/abilities/*/ui/*.page.tsx"
-      - "!src/features/*/abilities/*/ui/pages/*.page.tsx"
       - "!src/web-components/pages/*.page.tsx"
       - "!src/web-components/layouts/*.layout.tsx"
       - "!src/app/**/client.layout.tsx"
@@ -546,7 +388,6 @@ rules:
     level: error
     message: "Une page de feature a sa story à côté d'elle"
     select:
-      - "src/features/**/*.page.tsx"
       - "src/features/**/ui/pages/*Page.tsx"
     require:
       - kind: file_exists

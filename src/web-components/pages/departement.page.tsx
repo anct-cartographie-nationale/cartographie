@@ -2,7 +2,7 @@ import { Page as toPage, PageSize as toPageSize } from '@arckit/resultset';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { useParams, useSearch } from '@tanstack/react-router';
 import { type FC, useMemo } from 'react';
-import { DepartementLieuxPage } from '@/features/lieux-inclusion-numerique';
+import { DepartementLieuxPage } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/pages/DepartementLieuxPage';
 import {
   type Departement,
   departementMatchingSlug,

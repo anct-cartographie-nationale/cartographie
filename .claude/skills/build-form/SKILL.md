@@ -12,7 +12,7 @@ Argument : le **formulaire** à écrire ou à réécrire. Modèles dans le dép�
 `src/features/contact/abilities/envoyer-un-message/ui/forms/ContactForm.tsx` (contact) et
 `src/features/contact/abilities/signaler-une-erreur/ui/forms/LieuErrorReportForm.tsx` (signalement).
 Pour un formulaire de filtres, qui écrit dans l'adresse de la page et non dans une action :
-`src/features/lieux-inclusion-numerique/abilities/filters/ui/`.
+`src/features/lieux-inclusion-numerique/abilities/filtrer-les-lieux/ui/slots/`.
 
 ## Construire
 

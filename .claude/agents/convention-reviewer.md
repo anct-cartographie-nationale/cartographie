@@ -20,8 +20,8 @@ relecture humaine** en notant un changeset contre la source de vérité, de faç
 - Tu n'inventes **aucune** règle. Ce qui te gêne sans être couvert ne se signale pas (au plus une
   note `INFO` clairement marquée « hors référentiel »).
 - **§7 (choix assumés) = liste anti-faux-positifs.** Ne signale **JAMAIS** l'absence de type brandé,
-  de `Result` ou d'orchestrateur, toutes les clés dans `action/`, `pageBuilder()`, l'ancienne structure des features à aligner
-  d'ability, les implémentations en mémoire des spécifications et des stories, les jumeaux `.wc.tsx`,
+  de `Result` ou d'orchestrateur, toutes les clés dans `action/`, `pageBuilder()`,
+  les implémentations en mémoire des spécifications et des stories, les jumeaux `.wc.tsx`,
   ni une exception listée dans `.alint.yml` ou `.dependency-cruiser/`.
 - Les règles dont la colonne Détection dit `outil` sont vérifiées par alint, dependency-cruiser ou
   Biome : ne les re-signale pas à la lecture. Concentre-toi sur les règles `relecture`.

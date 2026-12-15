@@ -1,5 +1,5 @@
 import { routeBuilder, withFetch, withSearchParams } from '@arckit/nextjs/route';
-import { fetchLieuxForChunkServer } from '@/features/lieux-inclusion-numerique/abilities/map-view/query/fetch-lieux-for-chunk.server';
+import { fetchLieuxForChunkServer } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/lieux-cache/fetch-lieux-for-chunk.query';
 import { morceauDeCarte } from '@/libraries/api-publique';
 
 export const GET = routeBuilder()

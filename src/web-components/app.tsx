@@ -12,8 +12,10 @@ import { GEOLOCALISATION } from '@/features/cartographie/abilities/se-geolocalis
 import { geolocalisationDuNavigateur } from '@/features/cartographie/abilities/se-geolocaliser/implementations/navigateur/geolocalisation.query';
 import { ContactAction } from '@/features/contact/abilities/envoyer-un-message/ui/slots/ContactAction.slot';
 import { EditLieuAction } from '@/features/contact/abilities/signaler-une-erreur/ui/slots/EditLieuAction.slot';
-import { fetchLieuxForChunk, lieuxCache } from '@/features/lieux-inclusion-numerique';
-import { LIEUX_CACHE, LIEUX_FOR_CHUNK } from '@/features/lieux-inclusion-numerique/injection';
+import { LIEUX_SUR_LA_CARTE } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/action/lieux-sur-la-carte.key';
+import { fetchLieuxForChunk } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api/lieux-for-chunk.query';
+import { lieuxWithHighlight } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/rxjs/lieux.stream';
+import { creerSupercluster } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/supercluster/supercluster.adapter';
 import { provide } from '@/libraries/injection';
 import { invalidateMapLocationIfChanged, THEME_COLORS } from '@/libraries/map';
 import { API_BASE_URL } from '@/shared/injection/keys/api-base-url.key';
@@ -26,6 +28,11 @@ import { TERRITOIRE_FILTER } from '@/shared/injection/keys/territoire-filter.key
 import { getThemeColors } from '@/shared/ui';
 import { type Attributs, configurationDepuisAttributs } from './configuration';
 import { createAppRouter } from './router';
+
+const lieuxSurLaCarte = {
+  creerSupercluster,
+  lieuxWithHighlight$: lieuxWithHighlight(fetchLieuxForChunk)
+};
 
 export const App: FC<Attributs> = (attributs) => {
   const configuration = configurationDepuisAttributs(attributs);
@@ -40,8 +47,7 @@ export const App: FC<Attributs> = (attributs) => {
   provide(EVENT_TRACKER_CONFIG, configuration.suiviDAudience);
   provide(THEME_COLORS, getThemeColors);
   provide(MAP_STYLE, carteFacileMapStyle);
-  provide(LIEUX_CACHE, lieuxCache);
-  provide(LIEUX_FOR_CHUNK, fetchLieuxForChunk);
+  provide(LIEUX_SUR_LA_CARTE, lieuxSurLaCarte);
   provide(SEARCH_SOURCES, searchSources);
   provide(GEOLOCALISATION, geolocalisationDuNavigateur);
   provide(CONTACT_ACTION, ContactAction);

@@ -14,20 +14,31 @@ const LazyMap = dynamic(
       { MAP_STYLE },
       { carteFacileMapStyle },
       { Cartographie },
-      { fetchLieuxForChunk, LieuxOnMap, lieuxCache },
-      { LIEUX_CACHE, LIEUX_FOR_CHUNK }
+      { LIEUX_SUR_LA_CARTE },
+      { fetchLieuxForChunk },
+      { lieuxWithHighlight },
+      { creerSupercluster },
+      { LieuxOnMap }
     ] = await Promise.all([
       import('react-map-gl/maplibre'),
       import('@/features/cartographie/abilities/explorer-la-carte/action/map-style.key'),
       import('@/features/cartographie/abilities/explorer-la-carte/implementations/carte-facile/map-style.adapter'),
       import('@/features/cartographie/abilities/explorer-la-carte/ui/slots/Cartographie.slot'),
-      import('@/features/lieux-inclusion-numerique'),
-      import('@/features/lieux-inclusion-numerique/injection')
+      import('@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/action/lieux-sur-la-carte.key'),
+      import(
+        '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api/lieux-for-chunk.query'
+      ),
+      import(
+        '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/rxjs/lieux.stream'
+      ),
+      import(
+        '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/supercluster/supercluster.adapter'
+      ),
+      import('@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/ui/slots/LieuxOnMap.slot')
     ]);
 
     provide(MAP_STYLE, carteFacileMapStyle);
-    provide(LIEUX_CACHE, lieuxCache);
-    provide(LIEUX_FOR_CHUNK, fetchLieuxForChunk);
+    provide(LIEUX_SUR_LA_CARTE, { creerSupercluster, lieuxWithHighlight$: lieuxWithHighlight(fetchLieuxForChunk) });
 
     return ({
       regions,

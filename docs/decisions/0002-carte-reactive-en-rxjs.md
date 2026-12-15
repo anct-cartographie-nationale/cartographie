@@ -83,7 +83,7 @@ tout le code qui s'en sert : actions, réducteurs ou fournisseurs.
 ### Où trouver le détail
 
 - [Flux de la carte](../../src/libraries/map/streams)
-- [Flux des lieux](../../src/features/lieux-inclusion-numerique/abilities/map-view/query)
+- [Flux des lieux](../../src/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/rxjs)
 - [Abonnement dans les composants](../../src/libraries/reactivity)
 
 ### Références

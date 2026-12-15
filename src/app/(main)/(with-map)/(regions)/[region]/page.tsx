@@ -6,7 +6,7 @@ import { pageBuilder } from '@/configuration/nextjs';
 import { clientEnv } from '@/env.client';
 import { DepartementsPage } from '@/features/cartographie/abilities/explorer-la-carte/ui/pages/DepartementsPage';
 import { withRegion } from '@/features/collectivites-territoriales/middlewares/with-region';
-import { countLieux } from '@/features/lieux-inclusion-numerique/abilities/count/count-lieux';
+import { countLieux } from '@/features/lieux-inclusion-numerique/abilities/compter-les-lieux/implementations/lieux-cache/count-lieux.query';
 import {
   filterDepartementsByTerritoire,
   matchingDepartementsFrom,

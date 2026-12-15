@@ -2,7 +2,7 @@ import { Page as toPage, PageSize as toPageSize } from '@arckit/resultset';
 import { useQuery } from '@tanstack/react-query';
 import { useSearch } from '@tanstack/react-router';
 import { type FC, useMemo } from 'react';
-import { LieuxPage } from '@/features/lieux-inclusion-numerique';
+import { LieuxPage } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/pages/LieuxPage';
 import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { useFilteredSearchParams } from '@/shared/hooks';

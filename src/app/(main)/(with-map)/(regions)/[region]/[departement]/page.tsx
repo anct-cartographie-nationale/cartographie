@@ -7,8 +7,8 @@ import { clientEnv } from '@/env.client';
 import { appendCollectivites } from '@/features/collectivites-territoriales/abilities/rattacher-un-lieu-a-son-territoire/domain/append-collectivites';
 import { withDepartement } from '@/features/collectivites-territoriales/middlewares/with-departement';
 import { withRegion } from '@/features/collectivites-territoriales/middlewares/with-region';
-import { DepartementLieuxPage } from '@/features/lieux-inclusion-numerique';
-import { fetchLieux } from '@/features/lieux-inclusion-numerique/abilities/list-view/query/fetch-lieux';
+import { fetchLieux } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/implementations/lieux-cache/fetch-lieux.query';
+import { DepartementLieuxPage } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/pages/DepartementLieuxPage';
 import {
   type Departement,
   departementMatchingSlug,

@@ -1,5 +1,5 @@
 import { routeBuilder, withFetch, withSearchParams } from '@arckit/nextjs/route';
-import { countLieux } from '@/features/lieux-inclusion-numerique/abilities/count/count-lieux';
+import { countLieux } from '@/features/lieux-inclusion-numerique/abilities/compter-les-lieux/implementations/lieux-cache/count-lieux.query';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
 
 export const GET = routeBuilder()

@@ -22,11 +22,6 @@ const ZONE_PARTAGEE = /^src\/(?:libraries|configuration|shared)\//;
 const PREFIXE_NODE = /^node:/;
 
 const COUCHE_D_UNE_FEATURE =
-  /^src\/features\/([^/]+\/(?:abilities\/[^/]+\/)?(?:domain|query|presenter|injection|implementations|middlewares|ui))\//;
-
-const ABILITY_D_UNE_FEATURE = /^src\/features\/([^/]+\/abilities\/[^/]+)\//;
-
-const COUCHE_ALIGNEE =
   /^src\/features\/([^/]+\/(?:abilities\/[^/]+\/)?(?:(?:implementations|ui)\/[^/]+|domain|action|fixtures|middlewares))\//;
 
 const FIN_DU_NOM_DE_ZONE = 3;
@@ -52,8 +47,6 @@ const NOMS_DE_CIBLE = [
 
 const nomDeLaCible = (cible) => NOMS_DE_CIBLE.find(([concerne]) => concerne(cible))[1](cible);
 
-const dossierDeLaCouche = (source) => source.match(COUCHE_D_UNE_FEATURE)?.[1] ?? source.match(ABILITY_D_UNE_FEATURE)[1];
-
 const premierSegment = (source) => source.split('/')[2];
 
 const depuisLeFichier = ({ from, to }) => [nomDeLaCible(to), from.slice('src/'.length)];
@@ -62,14 +55,9 @@ const depuisLeModule = ({ from, to }) => [nomDeLaCible(to), premierSegment(from)
 
 const LIGNES = [
   {
-    regle: /^couches?-alignees?-(?!connue)/,
+    regle: /^couche-(?!connue)/,
     table: 'couches',
-    ligne: ({ from, to }) => [nomDeLaCible(to), from.match(COUCHE_ALIGNEE)[1]]
-  },
-  {
-    regle: /^couches?-(?!alignee|connue)/,
-    table: 'couches',
-    ligne: ({ from, to }) => [nomDeLaCible(to), dossierDeLaCouche(from)]
+    ligne: ({ from, to }) => [nomDeLaCible(to), from.match(COUCHE_D_UNE_FEATURE)[1]]
   },
   { regle: /^imports-d-une-route$/, table: 'routes', ligne: depuisLeFichier },
   { regle: /^imports-d-une-server-action$/, table: 'server-actions', ligne: depuisLeFichier },
