@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { IntegrationRequest } from './integration-request.schema';
+import type { IntegrationRequest } from './integration-request';
 import { flushPending, receiveRequest, THROTTLE_WINDOW_MS, throttleKey } from './integration-request-throttle';
 
 const request: IntegrationRequest = {

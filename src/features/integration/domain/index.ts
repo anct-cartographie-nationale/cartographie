@@ -1,23 +1,17 @@
 export { contrastColor } from './contrast-color';
 export { buildIframeHtml } from './iframe-html';
 export { isIframeMode } from './integration-mode';
-export {
-  emailSchema,
-  type IntegrationRequest,
-  type IntegrationUsage,
-  integrationRequestSchema,
-  integrationRequestSubject,
-  SORTIE_LABELS,
-  type Sortie
-} from './integration-request.schema';
-export { territoireLabel, VUE_LABELS } from './integration-request-labels';
+export type { IntegrationRequest, IntegrationUsage, Sortie, Vue } from './integration-request';
+export { emailSchema, integrationRequestSchema } from './integration-request.schema';
+export { SORTIE_LABELS, territoireLabel, VUE_LABELS } from './integration-request-labels';
+export { integrationRequestSubject } from './integration-request-subject';
 export {
   flushPending,
   receiveRequest,
   type ThrottleEntry,
   throttleKey
 } from './integration-request-throttle';
-export { buildIntegrationUrl, type Vue } from './integration-url';
+export { buildIntegrationUrl } from './integration-url';
 export {
   type Commune,
   type Epci,

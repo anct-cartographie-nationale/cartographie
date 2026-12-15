@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { territoireLabel, VUE_LABELS } from './integration-request-labels';
+import { SORTIE_LABELS, territoireLabel, VUE_LABELS } from './integration-request-labels';
 
 describe('territoireLabel', () => {
   it('should describe a region by its code', () => {
@@ -28,5 +28,16 @@ describe('VUE_LABELS', () => {
 
   it('should describe the centered view', () => {
     expect(VUE_LABELS.centree).toBe('Carte centrée sur le territoire');
+  });
+});
+
+describe('SORTIE_LABELS', () => {
+  it('should name every output', () => {
+    expect(SORTIE_LABELS).toStrictEqual({
+      lien: 'Lien',
+      'qr-code': 'QR code',
+      iframe: 'iframe',
+      'web-component': 'Web component'
+    });
   });
 });

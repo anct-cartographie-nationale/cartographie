@@ -1,4 +1,11 @@
-import type { IntegrationRequest } from './integration-request.schema';
+import type { IntegrationRequest, Sortie, Vue } from './integration-request';
+
+export const SORTIE_LABELS: Record<Sortie, string> = {
+  lien: 'Lien',
+  'qr-code': 'QR code',
+  iframe: 'iframe',
+  'web-component': 'Web component'
+};
 
 const TERRITOIRE_LABELS: Record<IntegrationRequest['territoire']['type'], string> = {
   region: 'Région',
@@ -7,7 +14,7 @@ const TERRITOIRE_LABELS: Record<IntegrationRequest['territoire']['type'], string
   commune: 'Commune'
 };
 
-export const VUE_LABELS: Record<IntegrationRequest['vue'], string> = {
+export const VUE_LABELS: Record<Vue, string> = {
   filtree: 'Uniquement les lieux du territoire',
   centree: 'Carte centrée sur le territoire'
 };

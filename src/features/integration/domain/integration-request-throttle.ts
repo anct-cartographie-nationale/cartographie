@@ -1,4 +1,4 @@
-import type { IntegrationRequest } from './integration-request.schema';
+import type { IntegrationRequest } from './integration-request';
 
 const MILLISECONDES_PAR_SECONDE = 1000;
 

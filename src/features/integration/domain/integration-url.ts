@@ -1,6 +1,5 @@
+import type { Vue } from './integration-request';
 import type { Territoire } from './territoire';
-
-export type Vue = 'filtree' | 'centree';
 
 export type IntegrationParams = {
   siteUrl: string;

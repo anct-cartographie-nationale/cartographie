@@ -1,34 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import {
-  emailSchema,
-  type IntegrationRequest,
-  integrationRequestSchema,
-  integrationRequestSubject,
-  SORTIE_LABELS,
-  type Sortie
-} from './integration-request.schema';
+import type { IntegrationRequest } from './integration-request';
+import { emailSchema, integrationRequestSchema } from './integration-request.schema';
 
 const territoire: IntegrationRequest['territoire'] = { type: 'departement', code: '29', nom: 'Finistère' };
-
-describe('integrationRequestSubject', () => {
-  it('should describe a copied link', () => {
-    expect(integrationRequestSubject({ sortie: 'lien', territoire })).toBe(
-      '[Cartographie] Nouvelle intégration de la cartographie via un copier / coller - Finistère'
-    );
-  });
-
-  it.each<Sortie>(['iframe', 'web-component'])('should describe a copied %s code', (sortie) => {
-    expect(integrationRequestSubject({ sortie, territoire })).toBe(
-      '[Cartographie] Nouvelle intégration de la cartographie via une intégration - Finistère'
-    );
-  });
-
-  it('should describe a downloaded QR code', () => {
-    expect(integrationRequestSubject({ sortie: 'qr-code', territoire })).toBe(
-      '[Cartographie] Nouvelle intégration de la cartographie via le QR Code - Finistère'
-    );
-  });
-});
 
 const demande = {
   email: 'marie@example.fr',
@@ -199,16 +173,5 @@ describe('integrationRequestSchema', () => {
 describe('emailSchema', () => {
   it('should explain an invalid address', () => {
     expect(emailSchema.safeParse('marie').error?.issues[0]?.message).toBe('Adresse e-mail invalide');
-  });
-});
-
-describe('SORTIE_LABELS', () => {
-  it('should name every output', () => {
-    expect(SORTIE_LABELS).toStrictEqual({
-      lien: 'Lien',
-      'qr-code': 'QR code',
-      iframe: 'iframe',
-      'web-component': 'Web component'
-    });
   });
 });

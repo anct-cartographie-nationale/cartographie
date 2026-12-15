@@ -1,17 +1,9 @@
 import { z } from 'zod';
+import { SORTIES, VUES } from './integration-request';
 
 export const emailSchema = z.email('Adresse e-mail invalide');
 
-const sortieSchema = z.enum(['lien', 'qr-code', 'iframe', 'web-component']);
-
-export type Sortie = z.infer<typeof sortieSchema>;
-
-export const SORTIE_LABELS: Record<Sortie, string> = {
-  lien: 'Lien',
-  'qr-code': 'QR code',
-  iframe: 'iframe',
-  'web-component': 'Web component'
-};
+const sortieSchema = z.enum(SORTIES);
 
 const territoireSchema = z.discriminatedUnion('type', [
   z.object({
@@ -49,12 +41,10 @@ const webComponentSchema = z.object({
   })
 });
 
-export type IntegrationUsage = z.infer<typeof lienSchema> | z.infer<typeof iframeSchema> | z.infer<typeof webComponentSchema>;
-
 const demande = {
   email: emailSchema,
   territoire: territoireSchema,
-  vue: z.enum(['filtree', 'centree'])
+  vue: z.enum(VUES)
 };
 
 export const integrationRequestSchema = z.discriminatedUnion('sortie', [
@@ -62,15 +52,3 @@ export const integrationRequestSchema = z.discriminatedUnion('sortie', [
   iframeSchema.extend(demande),
   webComponentSchema.extend(demande)
 ]);
-
-export type IntegrationRequest = z.infer<typeof integrationRequestSchema>;
-
-const SORTIE_SUBJECTS: Record<Sortie, string> = {
-  lien: 'via un copier / coller',
-  'qr-code': 'via le QR Code',
-  iframe: 'via une intégration',
-  'web-component': 'via une intégration'
-};
-
-export const integrationRequestSubject = ({ sortie, territoire }: Pick<IntegrationRequest, 'sortie' | 'territoire'>): string =>
-  `[Cartographie] Nouvelle intégration de la cartographie ${SORTIE_SUBJECTS[sortie]} - ${territoire.nom}`;
