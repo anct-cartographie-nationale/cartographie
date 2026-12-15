@@ -1,3 +1,10 @@
+## [6.38.9](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.8...v6.38.9) (2026-12-15)
+
+
+### Bug Fixes
+
+* **formulaires:** signaler une coupure du réseau au lieu de planter ([#333](https://github.com/anct-cartographie-nationale/cartographie/issues/333)) ([54eac19](https://github.com/anct-cartographie-nationale/cartographie/commit/54eac19ed6df4f9cecb81003a9174edd8a0e92e7))
+
 ## [6.38.8](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.7...v6.38.8) (2026-12-15)
 
 
