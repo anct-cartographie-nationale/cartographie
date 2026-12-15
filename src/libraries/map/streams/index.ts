@@ -1,5 +1,5 @@
 export { hoveredLieu$ } from './hovered-lieu.stream';
-export { endLoad, load$, startLoad } from './load.stream';
+export { endLoad, load$, setRequetesEnCours, startLoad } from './load.stream';
 export { map$, setMap } from './map.stream';
 export { createStyledMapStream } from './styled-map.stream';
 export {

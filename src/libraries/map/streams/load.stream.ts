@@ -1,9 +1,16 @@
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, combineLatest, distinctUntilChanged, map } from 'rxjs';
 
-const loadSubject$ = new BehaviorSubject<boolean>(false);
+const actionSubject$ = new BehaviorSubject<boolean>(false);
 
-export const load$ = loadSubject$.asObservable();
+const requetesEnCoursSubject$ = new BehaviorSubject<number>(0);
 
-export const startLoad = () => loadSubject$.next(true);
+export const load$ = combineLatest([actionSubject$, requetesEnCoursSubject$]).pipe(
+  map(([action, requetesEnCours]) => action || requetesEnCours > 0),
+  distinctUntilChanged()
+);
 
-export const endLoad = () => loadSubject$.next(false);
+export const startLoad = () => actionSubject$.next(true);
+
+export const endLoad = () => actionSubject$.next(false);
+
+export const setRequetesEnCours = (nombre: number) => requetesEnCoursSubject$.next(nombre);
