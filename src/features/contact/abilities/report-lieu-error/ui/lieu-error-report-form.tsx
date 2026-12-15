@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, LoadingButton } from '@arckit/daisyui/primitives';
+import { Button } from '@arckit/daisyui/primitives';
 import { ModalActions } from '@arckit/daisyui/primitives-client';
 import { handleAction, handleSubmit, useAppForm } from '@arckit/form';
 import { toastError } from '@arckit/nextjs/client';
@@ -8,6 +8,7 @@ import toast from 'react-hot-toast';
 import { RiErrorWarningFill } from 'react-icons/ri';
 import { useServerAction } from '@/configuration/nextjs/client';
 import { inject } from '@/libraries/injection';
+import { SubmitButton } from '@/libraries/ui/blocks/submit-button';
 import { INFORMATIONS_INEXACTES, type LieuErrorReport, lieuErrorReportSchema } from '../domain/lieu-error-report.schema';
 import { SEND_LIEU_ERROR_REPORT_ACTION } from '../injection/send-lieu-error-report-action.key';
 
@@ -88,9 +89,9 @@ export const LieuErrorReportForm = ({ titleId, lieuNom, lieuUrl, onBack, onSent 
           <Button type='button' color='btn-primary' kind='btn-outline' onClick={onBack}>
             Retour
           </Button>
-          <LoadingButton type='submit' color='btn-primary' isLoading={isPending}>
+          <SubmitButton color='btn-primary' isLoading={isPending} pendingLabel='Envoi en cours'>
             Envoyer le signalement
-          </LoadingButton>
+          </SubmitButton>
         </ModalActions>
       </form>
     </>

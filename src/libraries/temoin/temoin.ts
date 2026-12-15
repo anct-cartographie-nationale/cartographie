@@ -19,8 +19,16 @@ export const temoin = <TRecu>(...initiaux: TRecu[]): Temoin<TRecu> => {
   };
 };
 
+const repondre = <TReponse>(reponse: TReponse, delaiEnMs: number): Promise<TReponse> =>
+  delaiEnMs === 0
+    ? Promise.resolve(reponse)
+    : new Promise((resolve) => {
+        setTimeout(resolve, delaiEnMs, reponse);
+      });
+
 export const actionTemoin = <TSaisie, TReponse>(
-  reponse: TReponse
+  reponse: TReponse,
+  delaiEnMs = 0
 ): Temoin<TSaisie> & { action: (saisie: TSaisie) => Promise<TReponse> } => {
   const { recevoir, recus$, dernier$ } = temoin<TSaisie>();
 
@@ -30,7 +38,7 @@ export const actionTemoin = <TSaisie, TReponse>(
     dernier$,
     action: (saisie: TSaisie) => {
       recevoir(saisie);
-      return Promise.resolve(reponse);
+      return repondre(reponse, delaiEnMs);
     }
   };
 };

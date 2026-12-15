@@ -12,8 +12,8 @@ const ENVOI_REUSSI: Reponse = { success: true, data: undefined };
 
 const ENVOI_EN_ECHEC: Reponse = { success: false, error: 'internal-error' };
 
-const ContactTemoin = ({ reponse }: { reponse: Reponse }) => {
-  const envoi = useMemo(() => actionTemoin<unknown, Reponse>(reponse), [reponse]);
+const ContactTemoin = ({ reponse, delaiEnMs }: { reponse: Reponse; delaiEnMs?: number }) => {
+  const envoi = useMemo(() => actionTemoin<unknown, Reponse>(reponse, delaiEnMs), [reponse, delaiEnMs]);
   provide(SEND_CONTACT_MESSAGE_ACTION, envoi.action);
 
   return (
@@ -92,6 +92,20 @@ export const ChampsObligatoires: Story = {
     await expect(await screen.findByText('Le champ prénom est obligatoire')).toBeVisible();
     await expect(screen.getByText('Adresse e-mail invalide')).toBeVisible();
     await expect(recus(scenario.canvas, 'Messages envoyés')).toEqual([]);
+  }
+};
+
+export const EnvoiEnCours: Story = {
+  name: 'Pendant l’envoi du message, le bouton dit que l’envoi est en cours',
+  tags: ['interaction'],
+  args: { delaiEnMs: 1000 },
+  play: async (scenario) => {
+    await ouvrirLeFormulaire(scenario);
+    await remplirLeFormulaire(scenario);
+    await envoyer(scenario);
+
+    await expect(await screen.findByRole('button', { name: 'Envoi en cours' })).toBeDisabled();
+    await expect(await screen.findByText('Votre message a bien été envoyé.', undefined, { timeout: 5000 })).toBeVisible();
   }
 };
 

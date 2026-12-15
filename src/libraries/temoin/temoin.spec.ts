@@ -27,6 +27,22 @@ describe('actionTemoin', () => {
     expect(await envoi.action('Bonjour')).toStrictEqual({ succes: true });
     expect(await firstValueFrom(envoi.dernier$)).toBe('Bonjour');
   });
+
+  it('should answer at once without delay', async () => {
+    const { action } = actionTemoin<string, string>('envoyé');
+
+    expect(await Promise.race([action('Bonjour'), Promise.resolve('en cours')])).toBe('envoyé');
+  });
+
+  it('should keep the sender waiting before a delayed answer', async () => {
+    const { action } = actionTemoin<string, string>('envoyé', 10);
+
+    expect(await Promise.race([action('Bonjour'), Promise.resolve('en cours')])).toBe('en cours');
+  });
+
+  it('should give the response after the delay', async () => {
+    expect(await actionTemoin<string, string>('envoyé', 10).action('Bonjour')).toBe('envoyé');
+  });
 });
 
 describe('recus', () => {
