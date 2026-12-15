@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { pageBuilder } from '@/configuration/nextjs';
 import { clientEnv } from '@/env.client';
-import { appendCollectivites } from '@/features/collectivites-territoriales';
+import { appendCollectivites } from '@/features/collectivites-territoriales/abilities/rattacher-un-lieu-a-son-territoire/domain/append-collectivites';
 import { LieuxAutourPage } from '@/features/lieux-inclusion-numerique';
 import { fetchLieuxAutour } from '@/features/lieux-inclusion-numerique/abilities/list-view/query/fetch-lieux';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';

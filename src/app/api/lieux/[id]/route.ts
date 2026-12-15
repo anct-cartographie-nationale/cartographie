@@ -1,5 +1,5 @@
 import { routeBuilder, withFetch, withParams, withRequired } from '@arckit/nextjs/route';
-import { appendCollectivites } from '@/features/collectivites-territoriales';
+import { appendCollectivites } from '@/features/collectivites-territoriales/abilities/rattacher-un-lieu-a-son-territoire/domain/append-collectivites';
 import { fetchLieuDetails } from '@/features/lieux-inclusion-numerique/abilities/detail-view/query';
 import { toLieuDetails } from '@/libraries/inclusion-numerique-api/transfer/to-lieu-details';
 

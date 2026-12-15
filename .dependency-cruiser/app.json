@@ -31,17 +31,6 @@
       "app/(main)/(with-map)/(regions)/autour/page.tsx"
     ],
     "env.server.ts": ["app/(integration)/integrer/page.tsx", "app/api/cache/reset/route.ts"],
-    "features/brand/abilities/layout/index.ts": [
-      "app/(integration)/layout.tsx",
-      "app/(legal)/layout.tsx",
-      "app/(main)/layout.tsx"
-    ],
-    "features/collectivites-territoriales/abilities/stats-query/index.ts": [
-      "app/(main)/(with-map)/layout.tsx",
-      "app/api/stats/departements/route.ts",
-      "app/api/stats/regions/route.ts",
-      "app/api/stats/route.ts"
-    ],
     "features/lieux-inclusion-numerique/abilities/count/count-lieux.ts": [
       "app/(main)/(with-map)/(regions)/[region]/page.tsx",
       "app/(main)/(with-map)/(regions)/page.tsx",

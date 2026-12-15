@@ -4,7 +4,9 @@
   "app/_actions/contact/envoyer-un-message.action.ts": ["shared/injection/providers/config.provider.tsx"],
   "app/_actions/integration/send-integration-request.action.ts": ["shared/injection/providers/config.provider.tsx"],
   "configuration/telemetry": ["shared/injection/providers/config.provider.tsx"],
-  "features/brand/injection/index.ts": ["shared/injection/providers/config.provider.tsx"],
+  "features/brand/abilities/presenter-l-en-tete/action/navbar-config.key.ts": [
+    "shared/injection/providers/config.provider.tsx"
+  ],
   "features/cartographie/abilities/controls/implementations/navigateur.geolocalisation.ts": [
     "shared/injection/providers/config.provider.tsx"
   ],

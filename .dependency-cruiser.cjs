@@ -526,6 +526,7 @@ const SOCLES_DES_COUCHES_ALIGNEES = {
   fixtures: ['libraries/inclusion-numerique-api'],
   middlewares: ['next', '@arckit/nextjs', 'libraries/collectivites', 'libraries/nextjs'],
   'implementations/email': ['react-email', 'libraries/email', 'libraries/react-email', 'env.server.ts'],
+  'implementations/lieux-cache': ['libraries/inclusion-numerique-api', 'libraries/lieux-cache'],
   'implementations/rxjs': ['rxjs', 'libraries/reactivity', 'libraries/injection'],
   'ui/pages': SOCLE_D_UN_COMPOSANT,
   'ui/layouts': SOCLE_D_UN_COMPOSANT,

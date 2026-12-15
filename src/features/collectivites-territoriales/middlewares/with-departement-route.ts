@@ -1,19 +1,8 @@
 import { NextResponse } from 'next/server';
-import {
-  type Departement,
-  departementMatchingSlug,
-  departements,
-  regionMatchingDepartement,
-  regionMatchingSlug,
-  regions
-} from '@/libraries/collectivites';
+import { type Departement, departementMatchingSlug, departements } from '@/libraries/collectivites';
+import { departementHorsDeLaRegion } from '../domain/departement-hors-de-la-region';
 
 type ParamsContext = { params: Record<string, string> };
-
-const isOutsideRegion = (departement: Departement, regionSlug: string | undefined): boolean => {
-  const region = regionSlug === undefined ? undefined : regions.find(regionMatchingSlug(regionSlug));
-  return region !== undefined && !regionMatchingDepartement(departement)(region);
-};
 
 const departementOrError = (
   slug: string | undefined,
@@ -29,14 +18,14 @@ const departementOrError = (
     return NextResponse.json({ error: 'Departement not found' }, { status: 404 });
   }
 
-  if (isOutsideRegion(departement, regionSlug)) {
+  if (departementHorsDeLaRegion(departement, regionSlug)) {
     return NextResponse.json({ error: 'Departement not in region' }, { status: 404 });
   }
 
   return { ctx: { departement } };
 };
 
-export const withDepartement =
+export const withDepartementRoute =
   (slugKey = 'departement', regionSlugKey = 'region') =>
   <TContext extends ParamsContext>(ctx: TContext): Promise<{ ctx: { departement: Departement } } | NextResponse> =>
     Promise.resolve(departementOrError(ctx.params[slugKey], ctx.params[regionSlugKey]));

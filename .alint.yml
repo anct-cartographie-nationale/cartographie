@@ -1,7 +1,7 @@
 version: 1
 
 vars: &features-a-aligner
-  features_a_aligner: "{brand,cartographie,collectivites-territoriales,integration,lieux-inclusion-numerique}"
+  features_a_aligner: "{cartographie,integration,lieux-inclusion-numerique}"
 
 templates:
   - id: dossiers-d-une-feature
@@ -351,7 +351,7 @@ rules:
     message: "Toute ability a sa spécification exécutable au nom de son dossier, et ses steps"
     select:
       - "src/features/*/abilities/*"
-      - "!src/features/brand/abilities/layout"
+      - "!src/features/brand/abilities/presenter-l-en-tete"
       - "!src/features/cartographie/abilities/controls"
       - "!src/features/cartographie/abilities/map-view"
       - "!src/features/cartographie/abilities/search"

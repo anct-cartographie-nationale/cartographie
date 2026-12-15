@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import { type DataTable, Then, When } from '@cucumber/cucumber';
-import { appendCollectivites } from './append-collectivites';
+import { appendCollectivites } from './domain/append-collectivites';
 
 type Rattachement = { 'code INSEE': string; département: string; région: string };
 

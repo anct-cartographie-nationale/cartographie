@@ -1,5 +1,5 @@
 import { routeBuilder, withFetch, withMap, withRequired, withSearchParams } from '@arckit/nextjs/route';
-import { appendCollectivites } from '@/features/collectivites-territoriales';
+import { appendCollectivites } from '@/features/collectivites-territoriales/abilities/rattacher-un-lieu-a-son-territoire/domain/append-collectivites';
 import { fetchLieuxAutour } from '@/features/lieux-inclusion-numerique/abilities/list-view/query/fetch-lieux';
 import { listeLocale } from '@/libraries/api-publique';
 import { autourLocalisation, autourSchema } from '@/libraries/inclusion-numerique-api/filters/autour';

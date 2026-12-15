@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-quer
 import { type FC, type ReactNode, useMemo, useState } from 'react';
 import { MapProvider } from 'react-map-gl/maplibre';
 import { EventTracker } from '@/configuration/telemetry/event-tracker';
-import { Navbar } from '@/features/brand/abilities/layout';
+import { Navbar } from '@/features/brand/abilities/presenter-l-en-tete/ui/slots/Navbar.slot';
 import { Geolocate, SearchAddress } from '@/features/cartographie';
 import {
   BesoinsFilters,
