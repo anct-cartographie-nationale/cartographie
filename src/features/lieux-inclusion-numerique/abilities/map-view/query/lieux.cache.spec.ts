@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Lieu } from './lieu';
+import type { Lieu } from '../domain/lieu';
 import { cacheKeyAt, storeInCache, touchCache } from './lieux.cache';
 
 const mediatheque: Lieu = { id: 'mediatheque', nom: 'Médiathèque de Bourges', latitude: 47.081, longitude: 2.398 };

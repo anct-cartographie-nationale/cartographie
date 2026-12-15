@@ -1,10 +1,9 @@
 'use client';
 
-import Supercluster from 'mutable-supercluster';
 import { type MouseEvent, memo, Suspense, useMemo, useState } from 'react';
 import { Popup } from 'react-map-gl/maplibre';
-import type { ClusterFeature, ClusterProperties, PointFeature } from 'supercluster';
 import { withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
+import { inject } from '@/libraries/injection';
 import { map$, type Position2D, type publishMap, spiderifyOffsets } from '@/libraries/map';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { Link, useSearchParams } from '@/libraries/nextjs/shim';
@@ -12,19 +11,13 @@ import { Subscribe, useSubscribe } from '@/libraries/reactivity';
 import { ClusterMarker, LieuMarker } from '@/libraries/ui/map/markers';
 import { useFilteredSearchParams } from '@/shared/hooks/use-filtered-search-params';
 import { useLieuHighlight } from '@/shared/hooks/use-lieu-highlight';
-import type { Lieu } from '../query/lieu';
-import { lieuxWithHighlight$ } from '../query/lieux.stream';
+import { isCluster, isLieu, type PointDuLieu, type Regroupement } from '../domain/lieu';
+import type { Regroupeur } from '../domain/ports';
+import { LIEUX_SUR_LA_CARTE } from '../injection/lieux-sur-la-carte.key';
 
 const HAUTEUR_DU_MARQUEUR_SOUS_LE_NOM = 20;
 
-const isCluster = (
-  feature: PointFeature<Lieu> | ClusterFeature<ClusterProperties>
-): feature is ClusterFeature<ClusterProperties> => 'cluster_id' in feature.properties;
-
-const isLieu = (feature: PointFeature<Lieu> | ClusterFeature<ClusterProperties>): feature is PointFeature<Lieu> =>
-  !isCluster(feature);
-
-const toSpiderifyPoint = ({ properties }: PointFeature<Lieu>) => ({
+const toSpiderifyPoint = ({ properties }: PointDuLieu) => ({
   id: properties.id,
   position: [properties.longitude, properties.latitude] satisfies Position2D
 });
@@ -32,7 +25,7 @@ const toSpiderifyPoint = ({ properties }: PointFeature<Lieu>) => ({
 const NO_OFFSET: Position2D = [0, 0];
 
 const LieuMarkerLink = memo(
-  ({ feature, offset, searchParams }: { feature: PointFeature<Lieu>; offset: Position2D; searchParams: URLSearchParams }) => {
+  ({ feature, offset, searchParams }: { feature: PointDuLieu; offset: Position2D; searchParams: URLSearchParams }) => {
     const [hovered, setHovered] = useState(false);
     const { isHighlighted, handlers } = useLieuHighlight(feature.properties.id);
 
@@ -73,8 +66,8 @@ LieuMarkerLink.displayName = 'LieuMarkerLink';
 type Carte = Parameters<typeof publishMap>[0];
 
 const zoomerSurLeGroupe =
-  (map: Carte | undefined, supercluster: Supercluster<Lieu, ClusterProperties>) =>
-  ({ geometry, properties }: ClusterFeature<ClusterProperties>) =>
+  (map: Carte | undefined, supercluster: Regroupeur) =>
+  ({ geometry, properties }: Regroupement) =>
   ({ nativeEvent }: MouseEvent) =>
     map?.flyTo(
       {
@@ -90,7 +83,7 @@ const ClusterButton = ({
   isHighlighted,
   onClick
 }: {
-  feature: ClusterFeature<ClusterProperties>;
+  feature: Regroupement;
   isHighlighted: boolean;
   onClick: (event: MouseEvent) => void;
 }) => (
@@ -114,19 +107,13 @@ export const LieuxOnMapContent = () => {
 
   const [map] = useSubscribe(map$);
 
-  const supercluster = useMemo(
-    () =>
-      new Supercluster<Lieu, ClusterProperties>({
-        radius: 50,
-        maxZoom: 16,
-        getId: (lieu: Lieu) => lieu.id
-      }),
-    []
-  );
+  const { creerSupercluster, lieuxWithHighlight$ } = inject(LIEUX_SUR_LA_CARTE);
+
+  const supercluster = useMemo(creerSupercluster, [creerSupercluster]);
 
   const lieux$Instance = useMemo(
     () => lieuxWithHighlight$(supercluster, new URLSearchParams(filtres)),
-    [supercluster, filtres]
+    [lieuxWithHighlight$, supercluster, filtres]
   );
 
   const handleSplitCluster = zoomerSurLeGroupe(map, supercluster);

@@ -1,5 +1,5 @@
 import type { Position2D } from '@/libraries/map';
-import type { Lieu } from './lieu';
+import type { Lieu } from '../domain/lieu';
 
 const MAX_CACHE_SIZE = 100;
 

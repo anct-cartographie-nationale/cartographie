@@ -28,7 +28,6 @@
     "^src/features/cartographie/abilities/explorer-la-carte/implementations/carte-facile/map-style[.]adapter[.]ts$"
   ],
   "mutable-supercluster": ["^src/features/lieux-inclusion-numerique/abilities/map-view/"],
-  "supercluster": ["^src/features/lieux-inclusion-numerique/abilities/map-view/"],
   "next": [
     "^next[.]config[.]ts$",
     "^vitest[.]setup[.]mjs$",

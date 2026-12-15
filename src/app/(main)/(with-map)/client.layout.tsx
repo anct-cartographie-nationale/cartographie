@@ -14,20 +14,17 @@ const LazyMap = dynamic(
       { MAP_STYLE },
       { carteFacileMapStyle },
       { Cartographie },
-      { fetchLieuxForChunk, LieuxOnMap, lieuxCache },
-      { LIEUX_CACHE, LIEUX_FOR_CHUNK }
+      { creerSupercluster, fetchLieuxForChunk, LIEUX_SUR_LA_CARTE, LieuxOnMap, lieuxWithHighlight }
     ] = await Promise.all([
       import('react-map-gl/maplibre'),
       import('@/features/cartographie/abilities/explorer-la-carte/action/map-style.key'),
       import('@/features/cartographie/abilities/explorer-la-carte/implementations/carte-facile/map-style.adapter'),
       import('@/features/cartographie/abilities/explorer-la-carte/ui/slots/Cartographie.slot'),
-      import('@/features/lieux-inclusion-numerique'),
-      import('@/features/lieux-inclusion-numerique/injection')
+      import('@/features/lieux-inclusion-numerique')
     ]);
 
     provide(MAP_STYLE, carteFacileMapStyle);
-    provide(LIEUX_CACHE, lieuxCache);
-    provide(LIEUX_FOR_CHUNK, fetchLieuxForChunk);
+    provide(LIEUX_SUR_LA_CARTE, { creerSupercluster, lieuxWithHighlight$: lieuxWithHighlight(fetchLieuxForChunk) });
 
     return ({
       regions,

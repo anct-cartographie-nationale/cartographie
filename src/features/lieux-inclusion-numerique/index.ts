@@ -14,4 +14,10 @@ export {
   LieuxPage,
   withNearestCommune
 } from './abilities/list-view';
-export { fetchLieuxForChunk, LieuxOnMap, lieuxCache } from './abilities/map-view';
+export {
+  creerSupercluster,
+  fetchLieuxForChunk,
+  LIEUX_SUR_LA_CARTE,
+  LieuxOnMap,
+  lieuxWithHighlight
+} from './abilities/map-view';

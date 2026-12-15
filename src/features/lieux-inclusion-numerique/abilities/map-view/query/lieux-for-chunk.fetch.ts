@@ -2,8 +2,8 @@ import { inject } from '@/libraries/injection';
 import type { Position2D } from '@/libraries/map';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { API_BASE_URL, ERROR_REPORTER } from '@/shared/injection';
-import type { LieuxForChunk } from '../../../injection';
-import type { Lieu } from './lieu';
+import type { Lieu } from '../domain/lieu';
+import type { LieuxForChunk } from '../domain/ports';
 
 const DELAI_D_UN_MORCEAU_EN_MS = 15_000;
 

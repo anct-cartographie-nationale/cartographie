@@ -1,13 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import Supercluster from 'mutable-supercluster';
+import { combineLatest, defer, filter, map } from 'rxjs';
 import { expect, waitFor } from 'storybook/test';
 import { provide } from '@/libraries/injection';
-import { hoveredLieu$, isInMapChunk, MAP_CHUNK_OPTIONS, type Position2D } from '@/libraries/map';
+import { hoveredLieu$, niveauDeDetail, vue$ } from '@/libraries/map';
 import { hoverLieu } from '@/libraries/map/streams/hovered-lieu.stream';
 import { Subscribe } from '@/libraries/reactivity';
 import { Recus, recus, temoin } from '@/libraries/temoin';
 import { CarteSansTuiles } from '@/libraries/ui/map/carte-sans-tuiles';
-import { LIEUX_CACHE, LIEUX_FOR_CHUNK } from '../../../injection';
-import type { Lieu } from '../query/lieu';
+import { clusterContainingLieu } from '../domain/cluster-containing-lieu';
+import { type Lieu, toPointFeature } from '../domain/lieu';
+import type { Regroupeur } from '../domain/ports';
+import { LIEUX_SUR_LA_CARTE } from '../injection/lieux-sur-la-carte.key';
 import { LieuxOnMap } from './lieux-on-map';
 
 const lieuxDeBourges: Lieu[] = [
@@ -20,23 +24,30 @@ const lieuxDeBourges: Lieu[] = [
   { id: 'cyber-base-de-la-gare', nom: 'Cyber-base de la gare', latitude: 47.088, longitude: 2.387 }
 ];
 
-const lieuxDeLaZone = (position: Position2D) =>
-  Promise.resolve(lieuxDeBourges.filter(isInMapChunk(position, MAP_CHUNK_OPTIONS)));
+const creerSupercluster = (): Regroupeur => new Supercluster<Lieu>({ radius: 50, maxZoom: 16, getId: ({ id }) => id });
+
+const lieuxEnMemoire = (supercluster: Regroupeur) =>
+  combineLatest([vue$.pipe(filter(({ zoom }) => niveauDeDetail(zoom) === 'lieux')), hoveredLieu$]).pipe(
+    map(([{ zoom, boundingBox }, lieuId]) => {
+      const features = supercluster.load(lieuxDeBourges.map(toPointFeature)).getClusters(boundingBox, zoom);
+      return { features, highlightedClusterId: lieuId ? clusterContainingLieu(supercluster, features, lieuId) : undefined };
+    })
+  );
 
 const filtresRecus = temoin<string>();
 
-const lieuxDeLaZoneSelonLesFiltres = (position: Position2D, filtres: URLSearchParams) => {
-  filtresRecus.recevoir(filtres.toString());
-  return lieuxDeLaZone(position);
-};
+const lieuxSelonLesFiltres = (supercluster: Regroupeur, filtres: URLSearchParams) =>
+  defer(() => {
+    filtresRecus.recevoir(filtres.toString());
+    return lieuxEnMemoire(supercluster);
+  });
 
 const meta: Meta<typeof LieuxOnMap> = {
   title: 'Lieux/Lieux sur la carte',
   component: LieuxOnMap,
   decorators: [
     (Story) => {
-      provide(LIEUX_CACHE, new Map());
-      provide(LIEUX_FOR_CHUNK, lieuxDeLaZone);
+      provide(LIEUX_SUR_LA_CARTE, { creerSupercluster, lieuxWithHighlight$: lieuxEnMemoire });
       return <Story />;
     }
   ],
@@ -156,7 +167,7 @@ export const FiltresDeLaPage: Story = {
   },
   decorators: [
     (Story) => {
-      provide(LIEUX_FOR_CHUNK, lieuxDeLaZoneSelonLesFiltres);
+      provide(LIEUX_SUR_LA_CARTE, { creerSupercluster, lieuxWithHighlight$: lieuxSelonLesFiltres });
       return (
         <>
           <Story />
