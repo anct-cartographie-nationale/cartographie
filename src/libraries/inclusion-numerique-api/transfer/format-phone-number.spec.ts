@@ -26,4 +26,12 @@ describe('formatPhoneNumber', () => {
   it('should handle short numbers', () => {
     expect(formatPhoneNumber('3615')).toBe('36 15');
   });
+
+  it('should drop the spaces around the number', () => {
+    expect(formatPhoneNumber('0612345678 ')).toBe('06 12 34 56 78');
+  });
+
+  it('should only convert the +33 prefix at the start of the number', () => {
+    expect(formatPhoneNumber('3615+33')).toBe('36 15+33');
+  });
 });

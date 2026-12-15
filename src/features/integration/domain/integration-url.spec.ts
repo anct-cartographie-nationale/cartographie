@@ -53,4 +53,10 @@ describe('buildIntegrationUrl', () => {
       /^https:\/\/carto\.test\/bretagne\/finistere\?/
     );
   });
+
+  it('should drop every trailing slash of the site url', () => {
+    expect(buildIntegrationUrl({ siteUrl: 'https://carto.test//', territoire: finistere, vue: 'centree' })).toMatch(
+      /^https:\/\/carto\.test\/bretagne\/finistere\?/
+    );
+  });
 });

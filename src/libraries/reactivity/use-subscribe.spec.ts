@@ -50,4 +50,12 @@ describe('useSubscribe', () => {
 
     expect(ville$.observed).toBe(false);
   });
+
+  it('should follow a new stream given on render', async () => {
+    await afficher(createElement(Valeur, { de$: new BehaviorSubject('Brest') }));
+
+    await afficher(createElement(Valeur, { de$: new BehaviorSubject('Quimper') }));
+
+    expect(conteneur.textContent).toBe('Quimper');
+  });
 });

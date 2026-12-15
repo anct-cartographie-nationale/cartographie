@@ -32,4 +32,12 @@ describe('contrastColor', () => {
   it.each(['#gffffff', '#ffffffg', '#fffffz'])('should fall back to white when %s is not a six digit hex value', (couleur) => {
     expect(contrastColor(couleur)).toBe('#ffffff');
   });
+
+  it('should fall back to white when the hex value has too many digits', () => {
+    expect(contrastColor('#fffffff')).toBe('#ffffff');
+  });
+
+  it('should keep white on a color whose luminance is exactly the threshold', () => {
+    expect(contrastColor('#3d9c29')).toBe('#ffffff');
+  });
 });
