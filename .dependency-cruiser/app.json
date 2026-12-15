@@ -13,9 +13,11 @@
       "app/not-found.tsx"
     ],
     "app/(main)/(with-map)/client.layout.tsx": ["app/(main)/(with-map)/layout.tsx"],
+    "app/(main)/map-position.provider.tsx": ["app/(main)/layout.tsx"],
     "app/(main)/metadata.ts": ["app/(main)/layout.tsx", "app/(main)/manifest.ts"],
+    "app/config.provider.tsx": ["app/layout.tsx"],
     "configuration/app": ["app/(integration)/integrer/page.tsx"],
-    "configuration/telemetry": ["instrumentation-client.ts"],
+    "configuration/telemetry": ["app/config.provider.tsx", "instrumentation-client.ts"],
     "content/legal/accessibilite.mdx": ["app/(legal)/accessibilite/page.tsx"],
     "content/legal/donnees-personnelles.mdx": ["app/(legal)/donnees-personnelles/page.tsx"],
     "content/legal/gestion-des-cookies.mdx": ["app/(legal)/gestion-des-cookies/page.tsx"],
@@ -52,6 +54,7 @@
       "app/(main)/(with-map)/client.layout.tsx",
       "app/api/lieux/departement/[code]/route.ts"
     ],
+    "libraries/filtre-de-territoire": ["app/config.provider.tsx"],
     "libraries/inclusion-numerique-api": [
       "app/(main)/(full-page)/(regions)/[region]/[departement]/lieux/[id]/page.tsx",
       "app/(main)/(full-page)/(regions)/[region]/[departement]/lieux/exporter/route.ts",
@@ -77,9 +80,14 @@
       "app/api/stats/regions/[slug]/route.ts",
       "app/api/stats/regions/route.ts",
       "app/api/stats/route.ts",
-      "app/api/stats/total/route.ts"
+      "app/api/stats/total/route.ts",
+      "app/config.provider.tsx"
     ],
-    "libraries/injection": ["app/(main)/(with-map)/client.layout.tsx"],
+    "libraries/injection": [
+      "app/(main)/(with-map)/client.layout.tsx",
+      "app/(main)/map-position.provider.tsx",
+      "app/config.provider.tsx"
+    ],
     "libraries/lieux-cache": [
       "app/(main)/(full-page)/(regions)/[region]/[departement]/lieux/[id]/page.tsx",
       "app/(main)/layout.tsx",
@@ -88,6 +96,7 @@
       "app/api/sources/route.ts",
       "instrumentation.ts"
     ],
+    "libraries/map": ["app/(main)/map-position.provider.tsx", "app/config.provider.tsx"],
     "libraries/ui": [
       "app/(integration)/layout.tsx",
       "app/(legal)/layout.tsx",
@@ -119,7 +128,6 @@
       "app/(main)/(full-page)/(regions)/lieux/(liste)/loading.tsx"
     ],
     "react-map-gl": ["app/(main)/(with-map)/client.layout.tsx"],
-    "shared/injection": ["app/(main)/layout.tsx", "app/layout.tsx"],
     "styles/globals.css": ["app/layout.tsx"]
   },
   "server-actions": {}

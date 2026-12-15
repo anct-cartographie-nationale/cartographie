@@ -323,7 +323,8 @@ rules:
       - "!src/web-components/injection/*.key.ts"
       - "!src/app/_actions/*/*.action.ts"
       - "!src/features/**/implementations/email/*.email.tsx"
-      - "!src/shared/injection/providers/*.provider.tsx"
+      - "!src/app/config.provider.tsx"
+      - "!src/app/(main)/map-position.provider.tsx"
       - "!src/web-components/pages/*.page.tsx"
       - "!src/web-components/layouts/*.layout.tsx"
       - "!src/app/**/client.layout.tsx"
@@ -492,6 +493,8 @@ rules:
       - "!src/app/**/page.spec.tsx"
       - "!src/app/**/{page,route}.e2e.ts"
       - "!src/app/{favicon.ico,favicon.svg}"
+      - "!src/app/config.provider.tsx"
+      - "!src/app/(main)/map-position.provider.tsx"
       - "!src/app/(main)/metadata.ts"
       - "!src/app/(main)/(with-map)/client.layout.tsx"
 
