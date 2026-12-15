@@ -14,9 +14,9 @@ import { ContactAction } from '@/features/contact/abilities/envoyer-un-message/u
 import { TERRITOIRE_SOURCE } from '@/features/integration/abilities/integrer-la-cartographie/action/territoire-source.key';
 import { geoplateformeTerritoireSource } from '@/features/integration/abilities/integrer-la-cartographie/implementations/geoplateforme/territoire-source.query';
 import { PREVENIR_L_EQUIPE_ACTION } from '@/features/integration/action/prevenir-l-equipe.key';
+import { API_BASE_URL } from '@/libraries/inclusion-numerique-api/api-base-url.key';
 import { provide } from '@/libraries/injection';
 import { getThemeColors, THEME_COLORS } from '@/libraries/map';
-import { API_BASE_URL } from '../keys/api-base-url.key';
 import { CONTACT_ACTION } from '../keys/contact-action.key';
 import { ERROR_REPORTER } from '../keys/error-reporter.key';
 import { TERRITOIRE_FILTER } from '../keys/territoire-filter.key';

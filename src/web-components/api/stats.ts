@@ -1,7 +1,7 @@
 import type { Departement, Region } from '@/libraries/collectivites';
+import { API_BASE_URL } from '@/libraries/inclusion-numerique-api/api-base-url.key';
 import type { LieuDetails, LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { inject } from '@/libraries/injection';
-import { API_BASE_URL } from '@/shared/injection/keys/api-base-url.key';
 
 const INTROUVABLE = 404;
 

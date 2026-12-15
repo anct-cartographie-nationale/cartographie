@@ -2,6 +2,7 @@
   "configuration/app": ["version.ts"],
   "configuration/telemetry": ["event-tracker/register.ts"],
   "libraries/inclusion-numerique-api": [
+    "api-base-url.key.ts",
     "filters/autour.ts",
     "filters/filters.schema.ts",
     "pagination.ts",

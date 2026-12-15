@@ -1,7 +1,7 @@
 import { type Effect, tryPromise } from 'effect/Effect';
 import type { Address } from '@/libraries/geoplateforme';
 import { inject } from '@/libraries/injection';
-import { API_BASE_URL } from '@/shared/injection';
+import { API_BASE_URL } from '../api-base-url.key';
 
 type LieuSearchResult = {
   id: string;

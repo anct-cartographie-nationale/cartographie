@@ -13,6 +13,7 @@
   "configuration/telemetry": ["web-components/app.tsx", "web-components/layout.tsx"],
   "libraries/inclusion-numerique-api": [
     "web-components/api/stats.ts",
+    "web-components/app.tsx",
     "web-components/doublures.tsx",
     "web-components/layouts/with-map.layout.tsx",
     "web-components/pages/autour.page.tsx"
