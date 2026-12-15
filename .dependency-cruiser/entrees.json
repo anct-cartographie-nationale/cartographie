@@ -1,6 +1,6 @@
 {
   "configuration/app": ["version.ts"],
-  "configuration/telemetry": ["event-tracker/register.ts"],
+  "configuration/telemetry": ["error-reporter/error-reporter.key.ts", "event-tracker/register.ts"],
   "libraries/inclusion-numerique-api": [
     "api-base-url.key.ts",
     "filters/autour.ts",

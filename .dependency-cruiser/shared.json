@@ -1,6 +1,5 @@
 {
   "@arckit/daisyui": ["shared/injection/keys/contact-action.key.ts"],
-  "@arckit/telemetry": ["shared/injection/keys/error-reporter.key.ts"],
   "app/_actions/contact/envoyer-un-message.action.ts": ["shared/injection/providers/config.provider.tsx"],
   "app/_actions/integration/prevenir-l-equipe.action.ts": ["shared/injection/providers/config.provider.tsx"],
   "configuration/telemetry": ["shared/injection/providers/config.provider.tsx"],

@@ -7,6 +7,7 @@
   "@gouvfr-anct/lieux-de-mediation-numerique": ["lieux-inclusion-numerique/abilities/exporter-les-lieux/implementations/csv"],
   "carte-facile": ["lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/components"],
   "configuration/nextjs": ["integration/abilities/integrer-la-cartographie/ui/components"],
+  "configuration/telemetry": ["lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api"],
   "date-fns": ["lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/presenters"],
   "date-fns-tz": [
     "lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/presenters",
@@ -113,6 +114,5 @@
     "lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/action",
     "lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/ui/slots",
     "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/hooks"
-  ],
-  "shared/injection": ["lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api"]
+  ]
 }

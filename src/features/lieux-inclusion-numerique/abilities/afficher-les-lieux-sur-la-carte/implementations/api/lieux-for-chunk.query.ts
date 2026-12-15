@@ -1,8 +1,8 @@
+import { ERROR_REPORTER } from '@/configuration/telemetry/error-reporter/error-reporter.key';
 import { API_BASE_URL } from '@/libraries/inclusion-numerique-api/api-base-url.key';
 import { inject } from '@/libraries/injection';
 import type { Position2D } from '@/libraries/map';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
-import { ERROR_REPORTER } from '@/shared/injection';
 import type { Lieu } from '../../domain/lieu';
 import type { LieuxForChunk } from '../../domain/ports';
 

@@ -1,10 +1,6 @@
 {
   "@sentry/nextjs": ["^src/configuration/telemetry/error-reporter/", "^next[.]config[.]ts$"],
-  "@arckit/telemetry": [
-    "^src/configuration/telemetry/",
-    "^src/shared/injection/keys/error-reporter[.]key[.]ts$",
-    "^src/web-components/app[.]tsx$"
-  ],
+  "@arckit/telemetry": ["^src/configuration/telemetry/", "^src/web-components/app[.]tsx$"],
   "pino": ["^src/configuration/telemetry/logger/"],
   "nodemailer": ["^src/libraries/email/"],
   "react-email": ["^src/libraries/react-email/", "/implementations/"],

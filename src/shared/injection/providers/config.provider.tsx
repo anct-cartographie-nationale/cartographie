@@ -4,6 +4,7 @@ import type { FC, PropsWithChildren } from 'react';
 import { envoyerUnMessageAction } from '@/app/_actions/contact/envoyer-un-message.action';
 import { prevenirLEquipeAction } from '@/app/_actions/integration/prevenir-l-equipe.action';
 import { errorReporter } from '@/configuration/telemetry/error-reporter';
+import { ERROR_REPORTER } from '@/configuration/telemetry/error-reporter/error-reporter.key';
 import { NAVBAR_CONFIG } from '@/features/brand/abilities/presenter-l-en-tete/action/navbar-config.key';
 import { SEARCH_SOURCES } from '@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/action/search-sources.key';
 import { searchSources } from '@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/implementations/http/search-sources.query';
@@ -19,7 +20,6 @@ import { API_BASE_URL } from '@/libraries/inclusion-numerique-api/api-base-url.k
 import { provide } from '@/libraries/injection';
 import { getThemeColors, THEME_COLORS } from '@/libraries/map';
 import { CONTACT_ACTION } from '../keys/contact-action.key';
-import { ERROR_REPORTER } from '../keys/error-reporter.key';
 
 export const ConfigProvider: FC<PropsWithChildren> = ({ children }) => {
   provide(API_BASE_URL, '/api');
