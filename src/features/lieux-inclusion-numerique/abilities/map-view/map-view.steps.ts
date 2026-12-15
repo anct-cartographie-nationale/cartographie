@@ -5,7 +5,7 @@ import { debounceTime, firstValueFrom, type OperatorFunction, take } from 'rxjs'
 import type { ClusterFeature, ClusterProperties, PointFeature } from 'supercluster';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
 import { provide } from '@/libraries/injection';
-import { setBoundingBox, setZoom } from '@/libraries/map';
+import { setVue } from '@/libraries/map';
 import { hoverLieu, leaveLieu } from '@/libraries/map/streams/hovered-lieu.stream';
 import { LIEUX_CACHE, LIEUX_FOR_CHUNK } from '../../injection';
 import { filtresDuTableau, lieuxReferences, liste, maintenant } from '../../lieux-inclusion-numerique.cucumber';
@@ -76,10 +76,11 @@ const regarderLaCarte = async (
   [latitudeSud, longitudeOuest, latitudeNord, longitudeEst]: [number, number, number, number],
   affichage: OperatorFunction<LieuxEnEvidence, LieuxEnEvidence>
 ) => {
-  setZoom(zoom);
-  setBoundingBox([longitudeOuest, latitudeSud, longitudeEst, latitudeNord]);
+  setVue({ zoom, boundingBox: [longitudeOuest, latitudeSud, longitudeEst, latitudeNord] });
   const supercluster = new Supercluster<Lieu, ClusterProperties>({ radius: 50, maxZoom: 16, getId: (lieu: Lieu) => lieu.id });
-  const { features, highlightedClusterId } = await firstValueFrom(lieuxWithHighlight$(supercluster).pipe(affichage));
+  const { features, highlightedClusterId } = await firstValueFrom(
+    lieuxWithHighlight$(supercluster, new URLSearchParams()).pipe(affichage)
+  );
   etat.presentation = presentation(supercluster, features);
   etat.miseEnEvidence =
     highlightedClusterId == null

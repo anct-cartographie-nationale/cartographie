@@ -6,4 +6,6 @@ const zoomSubject$ = new BehaviorSubject<number>(ZOOM_INITIAL);
 
 export const zoom$ = zoomSubject$.asObservable();
 
-export const setZoom = (zoom: number) => zoomSubject$.next(Math.round(zoom * 10) / 10);
+export const arrondirLeZoom = (zoom: number): number => Math.round(zoom * 10) / 10;
+
+export const setZoom = (zoom: number) => zoomSubject$.next(arrondirLeZoom(zoom));

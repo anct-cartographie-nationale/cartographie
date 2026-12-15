@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { Map as MapLibre, type ViewStateChangeEvent } from 'react-map-gl/maplibre';
-import { map$, publishBoundingBox, publishMap, publishZoom } from '@/libraries/map';
+import { map$, publishMap, publishVue, publishZoom } from '@/libraries/map';
 import { Subscribe } from '@/libraries/reactivity';
 import { STYLE_SANS_TUILES } from './style-sans-tuiles';
 
@@ -15,7 +15,7 @@ const estAffichee = (carte: ViewStateChangeEvent['target'] | undefined): boolean
 
 const publierLeZoom = ({ target }: ViewStateChangeEvent) => publishZoom(target);
 
-const publierLaZone = ({ target }: ViewStateChangeEvent) => publishBoundingBox(target);
+const publierLaVue = ({ target }: ViewStateChangeEvent) => publishVue(target);
 
 export const CarteSansTuiles = ({ children }: { children: ReactNode }) => (
   <MapLibre
@@ -25,7 +25,7 @@ export const CarteSansTuiles = ({ children }: { children: ReactNode }) => (
     attributionControl={false}
     onLoad={publierLaCarte}
     onZoomEnd={publierLeZoom}
-    onMoveEnd={publierLaZone}
+    onMoveEnd={publierLaVue}
   >
     <Subscribe to$={map$}>{(carte) => estAffichee(carte) && children}</Subscribe>
   </MapLibre>

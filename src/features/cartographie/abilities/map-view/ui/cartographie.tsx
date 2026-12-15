@@ -17,8 +17,8 @@ import {
   isLastUserMapCentre,
   load$,
   niveauDeDetail,
-  publishBoundingBox,
   publishMap,
+  publishVue,
   publishZoom,
   saveMapLocation,
   setUserMapMove,
@@ -59,7 +59,7 @@ const handleZoomEnd = ({ target }: ViewStateChangeEvent) => {
 };
 
 const handleMoveEnd = ({ target, originalEvent }: ViewStateChangeEvent) => {
-  publishBoundingBox(target);
+  publishVue(target);
   saveMapLocation({ zoom: target.getZoom(), lng: target.getCenter().lng, lat: target.getCenter().lat });
   if (originalEvent) {
     setUserMapMove({ lat: target.getCenter().lat, lng: target.getCenter().lng, zoom: target.getZoom() });

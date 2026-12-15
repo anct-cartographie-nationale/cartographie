@@ -1,9 +1,12 @@
 import type { Map as MapLibreMap } from 'maplibre-gl';
-import { setBoundingBox, setMap, setZoom } from './streams';
+import { setMap, setVue, setZoom } from './streams';
 
-export const publishBoundingBox = (map: MapLibreMap) => {
+export const publishVue = (map: MapLibreMap) => {
   const lngLatBounds = map.getBounds();
-  setBoundingBox([lngLatBounds.getWest(), lngLatBounds.getSouth(), lngLatBounds.getEast(), lngLatBounds.getNorth()]);
+  setVue({
+    zoom: map.getZoom(),
+    boundingBox: [lngLatBounds.getWest(), lngLatBounds.getSouth(), lngLatBounds.getEast(), lngLatBounds.getNorth()]
+  });
 };
 
 export const publishZoom = (map: MapLibreMap) => {
@@ -12,5 +15,5 @@ export const publishZoom = (map: MapLibreMap) => {
 
 export const publishMap = (map: MapLibreMap) => {
   setMap(map);
-  publishBoundingBox(map);
+  publishVue(map);
 };

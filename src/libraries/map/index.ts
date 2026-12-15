@@ -15,9 +15,8 @@ export {
   ZOOM_MAXIMAL_DES_DEPARTEMENTS,
   ZOOM_MINIMAL_DES_COMMUNES
 } from './niveau-de-detail';
-export { publishBoundingBox, publishMap, publishZoom } from './publish-map';
+export { publishMap, publishVue, publishZoom } from './publish-map';
 export {
-  boundingBox$,
   createStyledMapStream,
   endLoad,
   forgetUserMapCentre,
@@ -27,11 +26,13 @@ export {
   lastUserMapCentre$,
   load$,
   map$,
-  setBoundingBox,
   setUserMapMove,
+  setVue,
   setZoom,
   startLoad,
   userMapCentre$,
+  type Vue,
+  vue$,
   zoom$
 } from './streams';
 export { THEME_COLORS } from './theme-colors.key';

@@ -456,3 +456,30 @@ test.describe('Survol synchronisé entre la liste et la carte', () => {
     await expectOnSlowRunner(page).toHaveURL(QUIMPER);
   });
 });
+
+test.describe('Lieux demandés par la carte autour d’une adresse', () => {
+  const zonesDemandees = async (page: Page): Promise<URLSearchParams[]> => {
+    const demandes: URLSearchParams[] = [];
+    page.on('request', (request) => {
+      const { pathname, searchParams } = new URL(request.url());
+      if (pathname === '/api/lieux/chunk') {
+        demandes.push(searchParams);
+      }
+    });
+    await page.goto(`${LANDERNEAU}&frais_a_charge=Gratuit`);
+    await expect(page.locator('.maplibregl-marker').first()).toBeVisible({ timeout: 45_000 });
+    return demandes;
+  };
+
+  test('should never be asked without the filters of the page', async ({ page }) => {
+    const demandes = await zonesDemandees(page);
+
+    expect(new Set(demandes.map((demande) => demande.get('frais_a_charge')))).toEqual(new Set(['Gratuit']));
+  });
+
+  test('should only be asked around the address', async ({ page }) => {
+    const demandes = await zonesDemandees(page);
+
+    expect(Math.max(...demandes.map((demande) => Math.abs(Number(demande.get('longitude')) + 4.257_626)))).toBeLessThan(1.2);
+  });
+});
