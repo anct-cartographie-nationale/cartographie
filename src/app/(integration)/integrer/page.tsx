@@ -3,7 +3,7 @@ import { appVersion } from '@/configuration/app/version';
 import { pageBuilder } from '@/configuration/nextjs';
 import { clientEnv } from '@/env.client';
 import { serverEnv } from '@/env.server';
-import { IntegrerPage } from '@/features/integration';
+import { IntegrerPage } from '@/features/integration/abilities/integrer-la-cartographie/ui/pages/IntegrerPage';
 
 const DEFAULT_SITE_URL = 'https://cartographie.societenumerique.gouv.fr';
 

@@ -113,7 +113,7 @@ dependency-cruiser. Elles disparaissent avec la liste.
 
 | ID   | Règle | Sévérité | Détection |
 |------|-------|----------|-----------|
-| DM-1 | **Domaine pur** : il n'importe que lui-même et `zod`, et ne contient pas de JSX. | BLOCKER | outil : dependency-cruiser `couche-domain-*`, alint `domaine` |
+| DM-1 | **Domaine pur** : il n'importe que lui-même, `zod` et, par une ligne de `couches.json`, le référentiel pur `libraries/collectivites`. Il ne contient pas de JSX. | BLOCKER | outil : dependency-cruiser `couche-domain-*`, alint `domaine` |
 | DM-2 | **Horloge en entrée** : l'instant entre par un paramètre (`maintenant: Date`, ou `now: number`) ; ni `new Date()` ni `Date.now()` dans `domain/`. Le point d'entrée lit l'horloge. | BLOCKER | outil : Biome `domaine-pur.grit` |
 | DM-3 | **Ni exception, ni classe, ni valeur par défaut** dans le domaine : ni `throw`, ni `try`, ni `.catch(fonction)`, ni `.then(ok, ko)`, ni paramètre ou déstructuration par défaut. Une issue prévue est une valeur de retour (union discriminée). | BLOCKER | outil : Biome `domaine-pur.grit` |
 | DM-4 | **Un schéma Zod par saisie**, dans `action/<ability>.validation.ts`. Le vocabulaire de la saisie (listes de choix) et son type vivent dans le domaine, que la validation importe. Le même schéma valide le formulaire (`validators.onSubmit`), l'entrée de la server action (`withInput`) et le scénario Cucumber. Pas de seconde validation écrite à la main. | BLOCKER | relecture : validation dupliquée dans un composant ou une action |

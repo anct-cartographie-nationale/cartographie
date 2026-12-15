@@ -2,7 +2,7 @@
   "@arckit/daisyui": ["shared/injection/keys/contact-action.key.ts"],
   "@arckit/telemetry": ["shared/injection/keys/error-reporter.key.ts"],
   "app/_actions/contact/envoyer-un-message.action.ts": ["shared/injection/providers/config.provider.tsx"],
-  "app/_actions/integration/send-integration-request.action.ts": ["shared/injection/providers/config.provider.tsx"],
+  "app/_actions/integration/prevenir-l-equipe.action.ts": ["shared/injection/providers/config.provider.tsx"],
   "configuration/telemetry": ["shared/injection/providers/config.provider.tsx"],
   "features/brand/abilities/presenter-l-en-tete/action/navbar-config.key.ts": [
     "shared/injection/providers/config.provider.tsx"
@@ -21,7 +21,13 @@
   "features/contact/abilities/envoyer-un-message/ui/slots/ContactAction.slot.tsx": [
     "shared/injection/providers/config.provider.tsx"
   ],
-  "features/integration/index.ts": ["shared/injection/providers/config.provider.tsx"],
+  "features/integration/abilities/integrer-la-cartographie/action/territoire-source.key.ts": [
+    "shared/injection/providers/config.provider.tsx"
+  ],
+  "features/integration/abilities/integrer-la-cartographie/implementations/geoplateforme/territoire-source.query.ts": [
+    "shared/injection/providers/config.provider.tsx"
+  ],
+  "features/integration/action/prevenir-l-equipe.key.ts": ["shared/injection/providers/config.provider.tsx"],
   "libraries/injection": [
     "shared/hooks/use-filtered-search-params.ts",
     "shared/injection/providers/config.provider.tsx",

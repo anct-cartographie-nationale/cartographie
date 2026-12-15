@@ -97,7 +97,7 @@ pnpm docs:collect         # seulement son contenu
 
 - une feature n'importe ni une autre feature, ni `src/app` ;
 - une ability n'importe aucune autre ability ;
-- le domaine d'une feature n'importe que lui-même et Zod ;
+- le domaine d'une feature n'importe que lui-même, Zod et, par une ligne de `couches.json`, le référentiel pur `libraries/collectivites` ;
 - l'interface d'une feature n'importe pas ses implémentations ;
 - un point d'entrée importe le fichier qui définit le symbole, pas une entrée de feature ;
 - une bibliothèque n'importe que celles déclarées pour elle dans `.dependency-cruiser.cjs` ;
@@ -139,7 +139,7 @@ src/features/<feature>/
 
 Les features pas encore alignées gardent l'ancienne structure (`index.ts`, `query/`, `presenter/`, `injection/`, `<nom>.page.tsx`) et ses règles. Leur liste est `features_a_aligner`, en tête de `.alint.yml` : en retirer un nom soumet la feature aux règles de la Coop, dans alint et dans dependency-cruiser. Le détail est dans [`.claude/conventions/feature-architecture.md`](./.claude/conventions/feature-architecture.md).
 
-Les imports depuis `src/` passent par l'alias `@/`.
+À l'intérieur d'une feature, les imports sont relatifs. Les autres imports depuis `src/` passent par l'alias `@/`.
 
 ### Web component : substitution ou injection
 
