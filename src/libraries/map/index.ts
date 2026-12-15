@@ -8,12 +8,10 @@ export {
   splitBondingBox
 } from './geo';
 export {
-  addHighlightLayers,
   highlightCommune,
   highlightDepartement,
   highlightRegion,
-  removeHighlightDecoupageAdministratif,
-  removeHighlightLayers
+  removeHighlightDecoupageAdministratif
 } from './layers';
 export { MAP_CONFIG } from './map-config.key';
 export {
