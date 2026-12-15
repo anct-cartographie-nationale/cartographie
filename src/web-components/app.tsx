@@ -12,12 +12,10 @@ import { GEOLOCALISATION } from '@/features/cartographie/abilities/se-geolocalis
 import { geolocalisationDuNavigateur } from '@/features/cartographie/abilities/se-geolocaliser/implementations/navigateur/geolocalisation.query';
 import { ContactAction } from '@/features/contact/abilities/envoyer-un-message/ui/slots/ContactAction.slot';
 import { EditLieuAction } from '@/features/contact/abilities/signaler-une-erreur/ui/slots/EditLieuAction.slot';
-import {
-  creerSupercluster,
-  fetchLieuxForChunk,
-  LIEUX_SUR_LA_CARTE,
-  lieuxWithHighlight
-} from '@/features/lieux-inclusion-numerique';
+import { LIEUX_SUR_LA_CARTE } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/action/lieux-sur-la-carte.key';
+import { fetchLieuxForChunk } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api/lieux-for-chunk.query';
+import { lieuxWithHighlight } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/rxjs/lieux.stream';
+import { creerSupercluster } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/supercluster/supercluster.adapter';
 import { provide } from '@/libraries/injection';
 import { invalidateMapLocationIfChanged, THEME_COLORS } from '@/libraries/map';
 import { API_BASE_URL } from '@/shared/injection/keys/api-base-url.key';

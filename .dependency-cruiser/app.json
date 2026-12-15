@@ -31,12 +31,6 @@
       "app/(main)/(with-map)/(regions)/autour/page.tsx"
     ],
     "env.server.ts": ["app/(integration)/integrer/page.tsx", "app/api/cache/reset/route.ts"],
-    "features/lieux-inclusion-numerique/abilities/count/count-lieux.ts": [
-      "app/(main)/(with-map)/(regions)/[region]/page.tsx",
-      "app/(main)/(with-map)/(regions)/page.tsx",
-      "app/api/stats/regions/[slug]/route.ts",
-      "app/api/stats/total/route.ts"
-    ],
     "libraries/api-publique": [
       "app/api/lieux/autour/route.ts",
       "app/api/lieux/chunk/route.ts",

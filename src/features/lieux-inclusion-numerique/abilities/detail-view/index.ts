@@ -1,1 +1,0 @@
-export { FicheLieuPage } from './ui';

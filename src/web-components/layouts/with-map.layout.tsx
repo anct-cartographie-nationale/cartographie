@@ -5,7 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Outlet, useSearch } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { MapProvider } from 'react-map-gl/maplibre';
-import { LieuxOnMap } from '@/features/lieux-inclusion-numerique';
+import { LieuxOnMap } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/ui/slots/LieuxOnMap.slot';
 import { type Departement, departements, type Region, regions } from '@/libraries/collectivites';
 import { withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
 import { inject } from '@/libraries/injection';

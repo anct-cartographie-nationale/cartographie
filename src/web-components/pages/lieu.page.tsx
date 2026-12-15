@@ -1,7 +1,7 @@
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { useParams, useSearch } from '@tanstack/react-router';
 import type { FC } from 'react';
-import { FicheLieuPage } from '@/features/lieux-inclusion-numerique';
+import { FicheLieuPage } from '@/features/lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/pages/FicheLieuPage';
 import {
   type Departement,
   departementMatchingSlug,

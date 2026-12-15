@@ -1,5 +1,5 @@
 import { routeBuilder, withFetch, withSearchParams } from '@arckit/nextjs/route';
-import { searchMediateursByName } from '@/features/lieux-inclusion-numerique/abilities/mediateurs-search/query/search-mediateurs-by-name';
+import { searchMediateursByName } from '@/features/lieux-inclusion-numerique/abilities/rechercher-un-mediateur-par-son-nom/implementations/lieux-cache/search-mediateurs-by-name.query';
 import { rechercheParNom } from '@/libraries/api-publique';
 
 const HEURES_DE_CACHE = 6;

@@ -1,7 +1,7 @@
 version: 1
 
 vars: &features-a-aligner
-  features_a_aligner: "{lieux-inclusion-numerique}"
+  features_a_aligner: "{}"
 
 templates:
   - id: dossiers-d-une-feature
@@ -110,7 +110,6 @@ templates:
       - "!src/features/*/abilities/*"
       - "!src/features/*/abilities/*/{domain,implementations,injection,presenter,query,ui}"
       - "!src/features/*/abilities/*/ui/{pages,sections}"
-      - "!src/features/lieux-inclusion-numerique/abilities/exporters/to-csv"
 
   - id: racine-d-une-feature-a-aligner
     kind: for_each_dir
@@ -353,7 +352,7 @@ rules:
       - "!src/features/cartographie/abilities/explorer-la-carte"
       - "!src/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse"
       - "!src/features/cartographie/abilities/se-geolocaliser"
-      - "!src/features/lieux-inclusion-numerique/abilities/mediateurs-search"
+      - "!src/features/lieux-inclusion-numerique/abilities/rechercher-un-mediateur-par-son-nom"
     require:
       - kind: file_exists
         paths: "{path}/{basename}.ability.md"

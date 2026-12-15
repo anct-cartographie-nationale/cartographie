@@ -10,9 +10,9 @@ import { withDepartement } from '@/features/collectivites-territoriales/middlewa
 import { withRegion } from '@/features/collectivites-territoriales/middlewares/with-region';
 import { SIGNALER_UNE_ERREUR_ACTION } from '@/features/contact/abilities/signaler-une-erreur/action/signaler-une-erreur.key';
 import { EditLieuAction } from '@/features/contact/abilities/signaler-une-erreur/ui/slots/EditLieuAction.slot';
-import { FicheLieuPage } from '@/features/lieux-inclusion-numerique';
-import { fetchLieuDetails } from '@/features/lieux-inclusion-numerique/abilities/detail-view/query/fetch-lieu-details';
-import { withCanonicalLieuId } from '@/features/lieux-inclusion-numerique/middlewares/page';
+import { fetchLieuDetails } from '@/features/lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/implementations/lieux-cache/fetch-lieu-details.query';
+import { FicheLieuPage } from '@/features/lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/pages/FicheLieuPage';
+import { withCanonicalLieuId } from '@/features/lieux-inclusion-numerique/middlewares/with-canonical-lieu-id';
 import { toLieuDetails } from '@/libraries/inclusion-numerique-api/transfer/to-lieu-details';
 import { getCacheStatus } from '@/libraries/lieux-cache';
 import { hrefWithSearchParams } from '@/libraries/nextjs';

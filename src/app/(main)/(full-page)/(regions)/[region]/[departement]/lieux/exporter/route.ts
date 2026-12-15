@@ -2,8 +2,8 @@ import { csvStreamResponse, routeBuilder, withFetch, withSearchParams } from '@a
 import { withErrorHandler } from '@/configuration/telemetry/error-reporter/server';
 import { withDepartementRoute } from '@/features/collectivites-territoriales/middlewares/with-departement-route';
 import { withRegionRoute } from '@/features/collectivites-territoriales/middlewares/with-region-route';
-import { mediationNumeriqueToCsvLines } from '@/features/lieux-inclusion-numerique';
-import { fetchAllLieux } from '@/features/lieux-inclusion-numerique/abilities/export/query';
+import { mediationNumeriqueToCsvLines } from '@/features/lieux-inclusion-numerique/abilities/exporter-les-lieux/implementations/csv/mediation-numerique.transfer';
+import { fetchAllLieux } from '@/features/lieux-inclusion-numerique/abilities/exporter-les-lieux/implementations/lieux-cache/fetch-all-lieux.query';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
 import { toSchemaLieuMediationNumerique } from '@/libraries/inclusion-numerique-api/transfer/to-schema-lieu-mediation-numerique';
 
