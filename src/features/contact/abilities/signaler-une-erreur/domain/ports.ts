@@ -1,3 +1,7 @@
-import type { Signalement } from './signalement';
+import type { SignalementALEquipe } from './signalement-a-l-equipe';
 
-export type SignalerUneErreur = (signalement: Signalement) => Promise<void>;
+export type EnvoyerLeSignalement = (signalement: SignalementALEquipe) => Promise<void>;
+
+export type SignalerUneErreurPorts = {
+  readonly envoyerLeSignalement: EnvoyerLeSignalement;
+};

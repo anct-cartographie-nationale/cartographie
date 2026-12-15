@@ -80,3 +80,18 @@
 * Et le lien du lieu signalé est "javascript:alert(1)"
 * Quand j'envoie le signalement
 * Alors le signalement est refusé
+
+## Règle: L'équipe sait quel lieu corriger, et peut répondre à qui a laissé son e-mail
+
+### Scénario: Le message reçu nomme le lieu et permet de répondre
+
+* Étant donné un signalement sur le lieu "Bibliothèque de Vienne"
+* Et l'e-mail de la personne est "jeanne@example.org"
+* Quand j'envoie le signalement
+* Alors l'équipe reçoit un signalement "[Cartographie] Erreur signalée — Bibliothèque de Vienne", auquel elle répond à "jeanne@example.org"
+
+### Scénario: Le message d'un signalement sans e-mail n'a pas d'adresse de réponse
+
+* Étant donné un signalement sur le lieu "Bibliothèque de Vienne"
+* Quand j'envoie le signalement
+* Alors l'équipe reçoit un signalement "[Cartographie] Erreur signalée — Bibliothèque de Vienne", auquel elle ne peut pas répondre

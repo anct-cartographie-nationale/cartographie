@@ -1,7 +1,9 @@
 import assert from 'node:assert';
-import { type DataTable, Given, Then, When } from '@cucumber/cucumber';
+import { Before, type DataTable, Given, Then, When } from '@cucumber/cucumber';
 import { signalerUneErreurValidation } from './action/signaler-une-erreur.validation';
 import { coopLieuUrl, monInclusionNumeriqueLieuUrl } from './domain/lieu-edit-links';
+import type { SignalementALEquipe } from './domain/signalement-a-l-equipe';
+import { signalerUneErreur } from './domain/signaler-une-erreur';
 
 type Signalement = {
   lieuNom: string;
@@ -15,7 +17,19 @@ const etat: {
   signalement?: Signalement;
   verdict?: { accepte: boolean; messages: string[] };
   liens: { outil: string; lien: string }[];
-} = { liens: [] };
+  recus: SignalementALEquipe[];
+} = { liens: [], recus: [] };
+
+const signaler = signalerUneErreur({
+  envoyerLeSignalement: (message) => {
+    etat.recus = [...etat.recus, message];
+    return Promise.resolve();
+  }
+});
+
+Before(() => {
+  etat.recus = [];
+});
 
 const signalement = (): Signalement => {
   assert.ok(etat.signalement, 'Aucun signalement');
@@ -65,9 +79,12 @@ Given('le lien du lieu signalé est {string}', (lieuUrl: string) => {
   completer({ lieuUrl });
 });
 
-When("j'envoie le signalement", () => {
-  const { success, error } = signalerUneErreurValidation.safeParse(signalement());
+When("j'envoie le signalement", async () => {
+  const { success, error, data } = signalerUneErreurValidation.safeParse(signalement());
   etat.verdict = { accepte: success, messages: error?.issues.map(({ message }) => message) ?? [] };
+  if (data) {
+    await signaler({ signalement: data });
+  }
 });
 
 Then('les liens de correction sont :', (liens: DataTable) => {
@@ -84,4 +101,18 @@ Then('le signalement est refusé', () => {
 
 Then('le signalement est refusé : {string}', (message: string) => {
   assert.deepStrictEqual(etat.verdict, { accepte: false, messages: [message] });
+});
+
+Then("l'équipe reçoit un signalement {string}, auquel elle répond à {string}", (objet: string, repondreA: string) => {
+  assert.deepStrictEqual(
+    etat.recus.map((message) => [message.objet, message.repondreA]),
+    [[objet, repondreA]]
+  );
+});
+
+Then("l'équipe reçoit un signalement {string}, auquel elle ne peut pas répondre", (objet: string) => {
+  assert.deepStrictEqual(
+    etat.recus.map((message) => [message.objet, message.repondreA]),
+    [[objet, undefined]]
+  );
 });
