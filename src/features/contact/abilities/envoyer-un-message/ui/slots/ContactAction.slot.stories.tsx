@@ -24,6 +24,16 @@ const ContactTemoin = ({ reponse, delaiEnMs }: { reponse: Reponse; delaiEnMs?: n
   );
 };
 
+const ContactHorsLigne = () => {
+  provide(ENVOYER_UN_MESSAGE_ACTION, () => Promise.reject(new TypeError('Failed to fetch')));
+
+  return (
+    <div className='p-4'>
+      <ContactAction color='btn-primary'>Nous contacter</ContactAction>
+    </div>
+  );
+};
+
 const meta: Meta<typeof ContactTemoin> = {
   title: 'Contact/Envoyer un message',
   component: ContactTemoin,
@@ -121,6 +131,22 @@ export const EnvoiEnEchec: Story = {
     await expect(
       await screen.findByText("Une erreur est survenue lors de l'envoi de votre message. Veuillez réessayer.")
     ).toBeVisible();
+  }
+};
+
+export const ReseauCoupe: Story = {
+  name: 'Une coupure du réseau pendant l’envoi est signalée et la saisie est conservée',
+  tags: ['interaction'],
+  render: () => <ContactHorsLigne />,
+  play: async (scenario) => {
+    await ouvrirLeFormulaire(scenario);
+    await remplirLeFormulaire(scenario);
+    await envoyer(scenario);
+
+    await expect(
+      await screen.findByText("Une erreur est survenue lors de l'envoi de votre message. Veuillez réessayer.")
+    ).toBeVisible();
+    await expect(screen.getByLabelText(/Description/)).toHaveValue('Les horaires ont changé.');
   }
 };
 
