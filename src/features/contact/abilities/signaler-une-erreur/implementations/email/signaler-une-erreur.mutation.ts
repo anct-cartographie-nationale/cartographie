@@ -1,10 +1,10 @@
 import { render } from 'react-email';
 import { serverEnv } from '@/env.server';
 import { smtpTransporter } from '@/libraries/email';
-import type { Signalement } from '../../domain/signalement';
+import type { SignalerUneErreur } from '../../domain/ports';
 import { LieuErrorReportEmail } from './lieu-error-report.email';
 
-export const signalerUneErreur = async (signalement: Signalement): Promise<void> => {
+export const signalerUneErreur: SignalerUneErreur = async (signalement) => {
   const transporter = smtpTransporter({
     host: serverEnv.SMTP_HOST,
     port: serverEnv.SMTP_PORT,
