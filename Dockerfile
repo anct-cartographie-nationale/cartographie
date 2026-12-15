@@ -31,7 +31,7 @@ RUN wget -qO /tmp/crowdsec.tgz \
     printf 'ENABLED=true\nAPI_URL=http://127.0.0.1:8080\nAPI_KEY=%s\nMODE=stream\nUPDATE_FREQUENCY=10\nCACHE_EXPIRATION=1\nBOUNCING_ON_TYPE=all\nFALLBACK_REMEDIATION=ban\nREQUEST_TIMEOUT=3000\nBAN_TEMPLATE_PATH=/var/lib/crowdsec/lua/templates/ban.html\nSSL_VERIFY=false\n' "$BOUNCER_KEY" > /etc/crowdsec/bouncers/crowdsec-openresty-bouncer.conf && \
     sed -i '/online_client/,/credentials_path/d' /etc/crowdsec/config.yaml && \
     rm -rf /tmp/crowdsec* /tmp/bouncer* /usr/local/lib/crowdsec/plugins /usr/local/include /usr/local/bin/cscli && \
-    apk del --no-cache bash gettext
+    apk del --no-cache gettext
 
 COPY infrastructure/nginx/entrypoint.sh /app/entrypoint.sh
 COPY infrastructure/nginx/nginx.conf /etc/nginx/nginx.conf
