@@ -32,7 +32,7 @@ import { Subscribe, useTap } from '@/libraries/reactivity';
 import { DropdownControls } from '@/libraries/ui/map/DropdownControls';
 import { InternalButtonLink } from '@/libraries/ui/primitives/InternalButtonLink';
 import { cn } from '@/libraries/utils';
-import { ClientOnly } from '@/libraries/utils/client-only';
+import { ClientOnly } from '@/libraries/utils/ClientOnly';
 import { MAP_STYLE, type MapLibreStyle } from '../../action/map-style.key';
 import { DepartementsOnMap } from '../components/DepartementsOnMap';
 import { FragiliteNumeriqueLayers } from '../components/FragiliteNumeriqueLayers';

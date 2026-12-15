@@ -46,5 +46,5 @@
     "primitives/Tooltip.tsx",
     "primitives/debounced-suggestions.ts"
   ],
-  "libraries/utils": ["client-only.tsx", "fetch-api.ts", "use-transition-with-callback.ts"]
+  "libraries/utils": ["ClientOnly.tsx", "fetch-api.ts", "use-transition-with-callback.ts"]
 }
