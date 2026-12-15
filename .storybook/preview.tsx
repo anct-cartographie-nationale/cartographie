@@ -8,11 +8,10 @@ import { type ReactNode, useMemo } from 'react';
 import { toast } from 'react-hot-toast';
 import { configure } from 'storybook/test';
 import { provide } from '@/libraries/injection';
-import { THEME_COLORS } from '@/libraries/map';
+import { getThemeColors, THEME_COLORS } from '@/libraries/map';
 import { Dernier, temoin } from '@/libraries/temoin';
 import { ERROR_REPORTER } from '@/shared/injection/keys/error-reporter.key';
 import { TERRITOIRE_FILTER } from '@/shared/injection/keys/territoire-filter.key';
-import { getThemeColors } from '@/shared/ui';
 
 configure({ asyncUtilTimeout: 5000 });
 

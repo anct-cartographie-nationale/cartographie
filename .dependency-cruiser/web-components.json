@@ -17,7 +17,7 @@
     "web-components/layouts/with-map.layout.tsx",
     "web-components/pages/autour.page.tsx"
   ],
-  "libraries/map": ["web-components/app.tsx", "web-components/layout.tsx"],
+  "libraries/map": ["web-components/app.tsx", "web-components/doublures.tsx", "web-components/layout.tsx"],
   "libraries/reactivity": ["web-components/layout.tsx"],
   "libraries/utils": ["web-components/layouts/with-map.layout.tsx"],
   "piqure": ["web-components/injection/carte.key.ts", "web-components/injection/cartographie-api.key.ts"],
@@ -33,7 +33,6 @@
     "web-components/pages/region-lieux.page.tsx",
     "web-components/pages/regions.page.tsx"
   ],
-  "shared/ui": ["web-components/app.tsx"],
   "styles/globals.css": ["web-components/index.ts"],
   "zod": ["web-components/search-params.schema.ts"]
 }

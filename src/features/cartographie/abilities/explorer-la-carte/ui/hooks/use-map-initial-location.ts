@@ -2,10 +2,8 @@
 
 import { france } from '@/libraries/collectivites';
 import { inject } from '@/libraries/injection';
-import { cadrage, map$, setZoom } from '@/libraries/map';
+import { cadrage, MAP_CONFIG, map$, removeHighlightDecoupageAdministratif, setZoom } from '@/libraries/map';
 import { useTap } from '@/libraries/reactivity';
-import { MAP_CONFIG } from '@/shared/injection';
-import { removeHighlightDecoupageAdministratif } from '@/shared/ui/highlight-decoupage-administratif';
 
 const defaultConfig = france.find(({ nom }): boolean => nom === 'France métropolitaine');
 

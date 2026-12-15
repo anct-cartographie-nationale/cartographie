@@ -2,10 +2,9 @@
 
 import type { FC, PropsWithChildren } from 'react';
 import { provide } from '@/libraries/injection';
-import { invalidateMapLocationIfChanged } from '@/libraries/map';
+import { invalidateMapLocationIfChanged, MAP_CONFIG } from '@/libraries/map';
+import { mapPositionSchema } from '@/libraries/map/map-position.schema';
 import { useSearchParams } from '@/libraries/nextjs/shim';
-import { MAP_CONFIG } from '../keys/map-config.key';
-import { mapPositionSchema } from '../keys/map-position.schema';
 
 export const MapPositionProvider: FC<PropsWithChildren> = ({ children }) => {
   const searchParams = useSearchParams();

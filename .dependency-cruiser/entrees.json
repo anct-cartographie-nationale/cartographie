@@ -11,7 +11,7 @@
     "transfer/to-lieu-list-item.ts",
     "transfer/to-schema-lieu-mediation-numerique.ts"
   ],
-  "libraries/map": ["maplibre-worker.ts", "streams/hovered-lieu.stream.ts"],
+  "libraries/map": ["map-position.schema.ts", "maplibre-worker.ts", "streams/hovered-lieu.stream.ts"],
   "libraries/nextjs": ["route/middlewares/with-static-bearer-auth.ts", "shared-across-bundles.ts"],
   "libraries/ui": [
     "backgrounds/ovoid.background.tsx",

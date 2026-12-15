@@ -15,7 +15,7 @@
   "libraries/collectivites": ["inclusion-numerique-api", "lieux-cache"],
   "libraries/geoplateforme": ["inclusion-numerique-api"],
   "libraries/inclusion-numerique-api": ["api-publique", "lieux-cache"],
-  "libraries/injection": ["inclusion-numerique-api", "lieux-cache"],
+  "libraries/injection": ["inclusion-numerique-api", "lieux-cache", "map"],
   "libraries/map": ["ui"],
   "libraries/nextjs": ["lieux-cache", "ui"],
   "libraries/reactivity": ["temoin", "ui"],
@@ -34,6 +34,6 @@
   "sanitize-html": ["inclusion-numerique-api"],
   "shared/injection": ["inclusion-numerique-api"],
   "tailwind-merge": ["utils"],
-  "zod": ["api-publique", "inclusion-numerique-api", "utils"],
+  "zod": ["api-publique", "inclusion-numerique-api", "map", "utils"],
   "zod-openapi": ["api-publique"]
 }

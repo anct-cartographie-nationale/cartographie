@@ -57,8 +57,10 @@
   "libraries/map": [
     "cartographie/abilities/explorer-la-carte/ui/components",
     "cartographie/abilities/explorer-la-carte/ui/hooks",
+    "cartographie/abilities/explorer-la-carte/ui/pages",
     "cartographie/abilities/explorer-la-carte/ui/slots",
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/slots",
+    "cartographie/abilities/se-geolocaliser/ui/slots",
     "lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api",
     "lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/lieux-cache",
     "lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/rxjs",
@@ -105,9 +107,5 @@
     "lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/ui/slots",
     "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/hooks"
   ],
-  "shared/injection": ["lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api"],
-  "shared/ui": [
-    "cartographie/abilities/explorer-la-carte/ui/hooks",
-    "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/hooks"
-  ]
+  "shared/injection": ["lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api"]
 }

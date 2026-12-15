@@ -7,7 +7,15 @@ export {
   spiderifyOffsets,
   splitBondingBox
 } from './geo';
-export { addHighlightLayers, removeHighlightLayers } from './layers';
+export {
+  addHighlightLayers,
+  highlightCommune,
+  highlightDepartement,
+  highlightRegion,
+  removeHighlightDecoupageAdministratif,
+  removeHighlightLayers
+} from './layers';
+export { MAP_CONFIG } from './map-config.key';
 export {
   type Maillage,
   maillage,
@@ -17,6 +25,7 @@ export {
 } from './niveau-de-detail';
 export { publishMap, publishVue, publishZoom } from './publish-map';
 export {
+  clearResultsFocusRequest,
   createStyledMapStream,
   endLoad,
   forgetUserMapCentre,
@@ -26,6 +35,8 @@ export {
   lastUserMapCentre$,
   load$,
   map$,
+  requestResultsFocus,
+  resultsFocusRequest$,
   setRequetesEnCours,
   setUserMapMove,
   setZoom,
@@ -35,5 +46,6 @@ export {
   vue$,
   zoom$
 } from './streams';
+export { getThemeColors } from './theme-colors';
 export { THEME_COLORS } from './theme-colors.key';
 export { invalidateMapLocationIfChanged, saveMapLocation, useMapLocation } from './use-map-location';

@@ -6,14 +6,12 @@ import { RiCloseCircleFill, RiSearchLine } from 'react-icons/ri';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
 import type { Address } from '@/libraries/geoplateforme';
 import { autourHref, autourKey } from '@/libraries/inclusion-numerique-api/filters/autour';
-import { map$ } from '@/libraries/map';
+import { highlightCommune, map$, removeHighlightDecoupageAdministratif, requestResultsFocus } from '@/libraries/map';
 import { usePathname, useRouter, useSearchParams } from '@/libraries/nextjs/shim';
 import { useSubscribe } from '@/libraries/reactivity';
 import { ComboBox } from '@/libraries/ui/primitives/combobox';
 import { Options } from '@/libraries/ui/primitives/options';
 import { cn } from '@/libraries/utils';
-import { highlightCommune, removeHighlightDecoupageAdministratif } from '@/shared/ui/highlight-decoupage-administratif';
-import { requestResultsFocus } from '@/shared/ui/results-focus.stream';
 import { AddressComboBox, AddressOptions } from '../forms/AddressComboBox';
 import { hrefApresEffacement, natureDeLAdresse } from '../presenters/search-address.presenter';
 

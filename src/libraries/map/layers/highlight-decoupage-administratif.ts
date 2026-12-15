@@ -1,6 +1,7 @@
 import type { Map as MapLibreMap } from 'maplibre-gl';
 import { inject } from '@/libraries/injection';
-import { addHighlightLayers, removeHighlightLayers, THEME_COLORS } from '@/libraries/map';
+import { THEME_COLORS } from '../theme-colors.key';
+import { addHighlightLayers, removeHighlightLayers } from './highlight-layer';
 
 const SOURCE = 'decoupage-administratif';
 

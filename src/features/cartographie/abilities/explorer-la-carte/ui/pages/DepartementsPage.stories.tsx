@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import type { Departement, Region } from '@/libraries/collectivites';
 import { provide } from '@/libraries/injection';
-import { MAP_CONFIG } from '@/shared/injection';
+import { MAP_CONFIG } from '@/libraries/map';
 import { DepartementsPage } from './DepartementsPage';
 
 const localisation = { longitude: 1.685_278, latitude: 47.480_556 };

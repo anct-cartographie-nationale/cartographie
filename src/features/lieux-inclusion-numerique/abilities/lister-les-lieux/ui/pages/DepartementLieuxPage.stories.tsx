@@ -4,10 +4,9 @@ import { expect } from 'storybook/test';
 import type { Departement, Region } from '@/libraries/collectivites';
 import type { LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { provide } from '@/libraries/injection';
-import { hoveredLieu$ } from '@/libraries/map';
+import { hoveredLieu$, MAP_CONFIG } from '@/libraries/map';
 import { hoverLieu } from '@/libraries/map/streams/hovered-lieu.stream';
 import { Subscribe } from '@/libraries/reactivity';
-import { MAP_CONFIG } from '@/shared/injection';
 import { DepartementLieuxPage } from './DepartementLieuxPage';
 
 const maintenant = new Date('2026-06-15T10:00:00.000+02:00');

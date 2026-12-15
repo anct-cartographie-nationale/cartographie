@@ -15,8 +15,7 @@ import { TERRITOIRE_SOURCE } from '@/features/integration/abilities/integrer-la-
 import { geoplateformeTerritoireSource } from '@/features/integration/abilities/integrer-la-cartographie/implementations/geoplateforme/territoire-source.query';
 import { PREVENIR_L_EQUIPE_ACTION } from '@/features/integration/action/prevenir-l-equipe.key';
 import { provide } from '@/libraries/injection';
-import { THEME_COLORS } from '@/libraries/map';
-import { getThemeColors } from '@/shared/ui';
+import { getThemeColors, THEME_COLORS } from '@/libraries/map';
 import { API_BASE_URL } from '../keys/api-base-url.key';
 import { CONTACT_ACTION } from '../keys/contact-action.key';
 import { ERROR_REPORTER } from '../keys/error-reporter.key';

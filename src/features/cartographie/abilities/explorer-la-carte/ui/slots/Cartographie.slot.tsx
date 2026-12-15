@@ -16,6 +16,7 @@ import {
   createStyledMapStream,
   isLastUserMapCentre,
   load$,
+  MAP_CONFIG,
   niveauDeDetail,
   publishMap,
   publishVue,
@@ -32,7 +33,6 @@ import { DropdownControls } from '@/libraries/ui/map/dropdown-controls';
 import { InternalButtonLink } from '@/libraries/ui/primitives/internal-link';
 import { cn } from '@/libraries/utils';
 import { ClientOnly } from '@/libraries/utils/client-only';
-import { MAP_CONFIG } from '@/shared/injection';
 import { MAP_STYLE, type MapLibreStyle } from '../../action/map-style.key';
 import { DepartementsOnMap } from '../components/DepartementsOnMap';
 import { FragiliteNumeriqueLayers } from '../components/FragiliteNumeriqueLayers';

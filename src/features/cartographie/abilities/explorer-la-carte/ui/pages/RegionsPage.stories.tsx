@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { regions } from '@/libraries/collectivites';
 import { provide } from '@/libraries/injection';
-import { MAP_CONFIG } from '@/shared/injection';
+import { MAP_CONFIG } from '@/libraries/map';
 import { RegionsPage } from './RegionsPage';
 
 const meta: Meta<typeof RegionsPage> = {
