@@ -58,12 +58,15 @@ RUN set -eu; \
     mkdir -p /usr/share/GeoIP; \
     mv /tmp/dbip-country-lite.mmdb /usr/share/GeoIP/dbip-country-lite.mmdb
 
-RUN chown -R node:node /etc/crowdsec /var/lib/crowdsec /var/cache/nginx /var/lib/nginx /var/log /run/nginx
+RUN chown -R node:node /var/lib/crowdsec/data /var/cache/nginx /var/lib/nginx /var/log /run/nginx && \
+    chgrp -R node /etc/crowdsec && \
+    chmod -R g+rX,g-w /etc/crowdsec
 
 WORKDIR /app
 
-COPY --chown=node:node public ./public
-COPY --chown=node:node .next/standalone ./
+COPY public ./public
+COPY .next/standalone ./
+RUN install -d -o node -g node .next/cache
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1

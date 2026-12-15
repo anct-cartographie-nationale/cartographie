@@ -110,6 +110,16 @@ describe('Nginx reverse proxy', () => {
 
       expect(output.trim()).toBe('node');
     });
+
+    it('ne laisse modifier ni l’application ni la configuration de CrowdSec', async () => {
+      const { output } = await container.exec([
+        'sh',
+        '-c',
+        'find /app /etc/crowdsec /etc/nginx -not -type l -not -path "/app/.next/cache*" \\( -user node -o -perm -o+w \\)'
+      ]);
+
+      expect(output.trim()).toBe('');
+    });
   });
 
   describe('health check', () => {

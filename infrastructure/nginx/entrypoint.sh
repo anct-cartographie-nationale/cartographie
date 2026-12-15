@@ -14,9 +14,11 @@ CROWDSEC_PID=$!
 
 stop() {
     nginx -s quit
+    wait "$NGINX_PID"
+    STATUT=$?
     kill "$CROWDSEC_PID" "$NODE_PID" 2>/dev/null
     wait "$CROWDSEC_PID" "$NODE_PID" 2>/dev/null
-    exit 0
+    exit "$STATUT"
 }
 
 trap stop TERM INT
