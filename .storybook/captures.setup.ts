@@ -27,8 +27,13 @@ const pageCalme = async (echeance: number): Promise<void> => {
   }
 };
 
+const imagesAffichees = (racine: Document | ShadowRoot): HTMLImageElement[] => [
+  ...racine.querySelectorAll('img'),
+  ...[...racine.querySelectorAll('*')].flatMap(({ shadowRoot }) => (shadowRoot ? imagesAffichees(shadowRoot) : []))
+];
+
 const imagesChargees = () =>
-  Promise.race([Promise.allSettled([...document.images].map((image) => image.decode())), pause(ATTENTE_MAXIMALE_EN_MS)]);
+  Promise.race([Promise.allSettled(imagesAffichees(document).map((image) => image.decode())), pause(ATTENTE_MAXIMALE_EN_MS)]);
 
 const pagePrete = () => pageCalme(performance.now() + ATTENTE_MAXIMALE_EN_MS);
 

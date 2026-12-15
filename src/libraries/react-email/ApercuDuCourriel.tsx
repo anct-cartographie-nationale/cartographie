@@ -8,8 +8,15 @@ const corpsDuCourriel = (courriel: Document): HTMLDivElement => {
   return corps;
 };
 
+const servirLesImagesEnLocal = (courriel: Document) => {
+  for (const image of courriel.images) {
+    image.setAttribute('src', new URL(image.src).pathname.slice(1));
+  }
+};
+
 const afficher = (racine: ShadowRoot, html: string) => {
   const courriel = new DOMParser().parseFromString(html, 'text/html');
+  servirLesImagesEnLocal(courriel);
   racine.replaceChildren(...courriel.head.querySelectorAll('style'), corpsDuCourriel(courriel));
 };
 
