@@ -1,8 +1,8 @@
 import { Badge } from '@arckit/daisyui/primitives';
 import { RiCheckboxCircleFill, RiCloseCircleFill, RiInformationLine } from 'react-icons/ri';
-import { openingState } from '../../presenter/opening-hours.presenter';
+import { fermetureAffichee, openingState, ouvertureAffichee } from '../../presenter/opening-hours.presenter';
 
-const days = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+const Mention = ({ texte }: { texte: string | undefined }) => (texte ? <span className='font-semibold'>{texte}</span> : null);
 
 type CurrentlyOpenProps = {
   osmOpeningHours?: string;
@@ -34,7 +34,7 @@ export const CurrentlyOpen = ({ osmOpeningHours, maintenant, fuseauHoraire }: Cu
             <RiCheckboxCircleFill size={16} aria-hidden={true} />
             Ouvert
           </Badge>
-          {state.time && <span className='font-semibold'>Ferme à {state.time}</span>}
+          <Mention texte={fermetureAffichee(state)} />
         </>
       ) : (
         <>
@@ -42,12 +42,7 @@ export const CurrentlyOpen = ({ osmOpeningHours, maintenant, fuseauHoraire }: Cu
             <RiCloseCircleFill size={16} aria-hidden={true} />
             Fermé
           </Badge>
-          {state.time && (
-            <span className='font-semibold'>
-              Ouvre {state.today ? 'aujourd’hui' : days[state.day]} à {state.time}
-              {state.comment && ` (${state.comment})`}
-            </span>
-          )}
+          <Mention texte={ouvertureAffichee(state)} />
         </>
       )}
     </div>

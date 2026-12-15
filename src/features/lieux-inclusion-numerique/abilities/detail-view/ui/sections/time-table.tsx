@@ -1,20 +1,38 @@
 import { Fragment } from 'react';
 import {
   getComment,
+  type JourneeAffichee,
   parseWeekOsmOpeningHours,
-  type WeekDay,
-  type WeekOpeingHours
+  semaineAffichee
 } from '../../presenter/opening-hours.presenter';
 
 type TimeTableProps = {
   osmOpeningHours: string;
-  daysOfWeek: Record<string, WeekDay>;
   maintenant: Date;
   fuseauHoraire: string;
 };
 
-export const TimeTable = ({ osmOpeningHours, daysOfWeek, maintenant, fuseauHoraire }: TimeTableProps) => {
-  const weekOpeningHours: WeekOpeingHours | undefined = parseWeekOsmOpeningHours(maintenant, fuseauHoraire)(osmOpeningHours);
+const DemiJournee = ({ horaires }: { horaires: string | undefined }) =>
+  horaires ? <td>{horaires}</td> : <td className='text-neutral'>Fermé</td>;
+
+const Journee = ({ journee }: { journee: JourneeAffichee }) =>
+  journee.type === 'demi-journees' ? (
+    <>
+      <DemiJournee horaires={journee.matin} />
+      <td className='px-4'>/</td>
+      <DemiJournee horaires={journee.apresMidi} />
+    </>
+  ) : (
+    journee.plages.map((plage, index) => (
+      <Fragment key={plage}>
+        {index > 0 && <td className='px-4'>/</td>}
+        <td className='flex gap-1'>{plage}</td>
+      </Fragment>
+    ))
+  );
+
+export const TimeTable = ({ osmOpeningHours, maintenant, fuseauHoraire }: TimeTableProps) => {
+  const weekOpeningHours = parseWeekOsmOpeningHours(maintenant, fuseauHoraire)(osmOpeningHours);
   const comment: string | undefined = getComment(osmOpeningHours);
 
   return (
@@ -22,46 +40,10 @@ export const TimeTable = ({ osmOpeningHours, daysOfWeek, maintenant, fuseauHorai
       <>
         <table className='my-2'>
           <tbody className='flex flex-col gap-2'>
-            {Object.entries(daysOfWeek).map(([dayLabel, dayIndex]) => (
-              <tr key={dayLabel} className='flex'>
-                <td className='font-bold w-24'>{dayLabel}</td>
-                {weekOpeningHours[dayIndex].length === 0 && (
-                  <>
-                    <td className='text-neutral'>Fermé</td>
-                    <td className='px-4'>/</td>
-                    <td className='text-neutral'>Fermé</td>
-                  </>
-                )}
-                {weekOpeningHours[dayIndex].length === 1 && weekOpeningHours[dayIndex][0] != null && (
-                  <>
-                    {weekOpeningHours[dayIndex][0].startAM ? (
-                      <td>
-                        {weekOpeningHours[dayIndex][0].start.replace(':', 'h')} –{' '}
-                        {weekOpeningHours[dayIndex][0].end.replace(':', 'h')}
-                      </td>
-                    ) : (
-                      <td className='text-neutral'>Fermé</td>
-                    )}
-                    <td className='px-4'>/</td>
-                    {weekOpeningHours[dayIndex][0].startAM ? (
-                      <td className='text-neutral'>Fermé</td>
-                    ) : (
-                      <td>
-                        {weekOpeningHours[dayIndex][0].start.replace(':', 'h')} –{' '}
-                        {weekOpeningHours[dayIndex][0].end.replace(':', 'h')}
-                      </td>
-                    )}
-                  </>
-                )}
-                {weekOpeningHours[dayIndex].length > 1 &&
-                  weekOpeningHours[dayIndex].map((period, index) => (
-                    <Fragment key={`${period.start}-${period.end}`}>
-                      {index > 0 && <td className='px-4'>/</td>}
-                      <td className='flex gap-1'>
-                        {period.start.replace(':', 'h')} – {period.end.replace(':', 'h')}
-                      </td>
-                    </Fragment>
-                  ))}
+            {semaineAffichee(weekOpeningHours).map(({ jour, journee }) => (
+              <tr key={jour} className='flex'>
+                <td className='font-bold w-24'>{jour}</td>
+                <Journee journee={journee} />
               </tr>
             ))}
           </tbody>

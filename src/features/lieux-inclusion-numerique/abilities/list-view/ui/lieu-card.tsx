@@ -5,6 +5,7 @@ import type { LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { ConumLogo, FranceServicesLogo } from '@/libraries/ui/logos';
 import { LieuLogo } from '@/libraries/ui/logos/lieu.logo';
 import { cn } from '@/libraries/utils';
+import { adresseComplete } from '../presenter/adresse.presenter';
 import { distanceLabel } from '../presenter/distance.presenter';
 import { OpenBadge } from './open-badge';
 
@@ -62,8 +63,7 @@ export const LieuCard = ({
           )}
           <div className='flex gap-2 items-center'>
             <RiMapPin2Line aria-hidden={true} />
-            {adresse.numero_voie}
-            {adresse.repetition} {adresse.nom_voie}, {adresse.code_postal} {adresse.commune}
+            {adresseComplete(adresse)}
           </div>
         </div>
       )}

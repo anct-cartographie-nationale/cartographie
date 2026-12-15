@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   dateTimeFor,
   dayOfTheWeek,
+  fermetureAffichee,
   firstDayOfTheWeek,
   getComment,
   isOpenNow,
@@ -9,7 +10,9 @@ import {
   lastDayOfTheWeek,
   type OpeningState,
   openingState,
+  ouvertureAffichee,
   parseWeekOsmOpeningHours,
+  semaineAffichee,
   type Time,
   WeekDay
 } from './opening-hours.presenter';
@@ -464,5 +467,69 @@ describe('horaires presenter', (): void => {
     );
 
     expect(isOpenResult).toBe(true);
+  });
+});
+
+const SEMAINE_FERMEE = {
+  [WeekDay.Monday]: [],
+  [WeekDay.Tuesday]: [],
+  [WeekDay.Wednesday]: [],
+  [WeekDay.Thursday]: [],
+  [WeekDay.Friday]: [],
+  [WeekDay.Saturday]: [],
+  [WeekDay.Sunday]: []
+};
+
+describe('affichage des horaires', (): void => {
+  it('should display the morning, the afternoon and the full days of the week from monday', (): void => {
+    expect(
+      semaineAffichee({
+        ...SEMAINE_FERMEE,
+        [WeekDay.Monday]: [{ start: '09:00', end: '12:00', startAM: true }],
+        [WeekDay.Tuesday]: [{ start: '14:00', end: '18:30', startAM: false }],
+        [WeekDay.Wednesday]: [
+          { start: '09:00', end: '12:00', startAM: true },
+          { start: '14:00', end: '18:30', startAM: false }
+        ]
+      })
+    ).toStrictEqual([
+      { jour: 'Lun.', journee: { type: 'demi-journees', matin: '09h00 – 12h00', apresMidi: undefined } },
+      { jour: 'Mar.', journee: { type: 'demi-journees', matin: undefined, apresMidi: '14h00 – 18h30' } },
+      { jour: 'Mer.', journee: { type: 'plages', plages: ['09h00 – 12h00', '14h00 – 18h30'] } },
+      { jour: 'Jeu.', journee: { type: 'demi-journees', matin: undefined, apresMidi: undefined } },
+      { jour: 'Ven.', journee: { type: 'demi-journees', matin: undefined, apresMidi: undefined } },
+      { jour: 'Sam.', journee: { type: 'demi-journees', matin: undefined, apresMidi: undefined } },
+      { jour: 'Dim.', journee: { type: 'demi-journees', matin: undefined, apresMidi: undefined } }
+    ]);
+  });
+
+  it('should display the closing time', (): void => {
+    expect(fermetureAffichee({ isOpen: true, time: '12:00' })).toBe('Ferme à 12:00');
+  });
+
+  it('should not display the closing time when it is unknown', (): void => {
+    expect(fermetureAffichee({ isOpen: true, time: undefined })).toBeUndefined();
+  });
+
+  it('should display an opening later today', (): void => {
+    expect(ouvertureAffichee({ isOpen: false, today: true, day: WeekDay.Monday, time: '14:00' })).toBe(
+      'Ouvre aujourd’hui à 14:00'
+    );
+  });
+
+  it('should display the day of an opening on another day', (): void => {
+    expect(ouvertureAffichee({ isOpen: false, today: false, day: WeekDay.Saturday, time: '09:00' })).toBe(
+      'Ouvre samedi à 09:00'
+    );
+  });
+
+  it('should display the comment of the next opening', (): void => {
+    expect(
+      ouvertureAffichee({ isOpen: false, today: false, day: WeekDay.Sunday, time: '10:00', comment: 'Sur rendez-vous' })
+    ).toBe('Ouvre dimanche à 10:00 (Sur rendez-vous)');
+  });
+
+  it('should not display an opening when it is unknown', (): void => {
+    expect(ouvertureAffichee({ isOpen: false, today: false, day: WeekDay.Sunday, time: undefined })).toBeUndefined();
   });
 });

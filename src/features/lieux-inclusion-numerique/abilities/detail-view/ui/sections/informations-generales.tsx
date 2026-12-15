@@ -6,7 +6,6 @@ import { useState } from 'react';
 import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { ConumLogo, FranceServicesLogo } from '@/libraries/ui/logos';
 import { fraicheurDuLieu, origineDesInformations } from '../../presenter/fraicheur.presenter';
-import { WeekDay } from '../../presenter/opening-hours.presenter';
 import { CurrentlyOpen } from './currently-open';
 import { FraicheurBadge } from './fraicheur-badge';
 import { TimeTable } from './time-table';
@@ -73,20 +72,7 @@ export const InformationsGenerales = ({
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
               >
                 <span className='text-neutral'>Horaires d’ouverture du lieu</span>
-                <TimeTable
-                  osmOpeningHours={osmOpeningHours}
-                  maintenant={maintenant}
-                  fuseauHoraire={fuseauHoraire}
-                  daysOfWeek={{
-                    'Lun.': WeekDay.Monday,
-                    'Mar.': WeekDay.Tuesday,
-                    'Mer.': WeekDay.Wednesday,
-                    'Jeu.': WeekDay.Thursday,
-                    'Ven.': WeekDay.Friday,
-                    'Sam.': WeekDay.Saturday,
-                    'Dim.': WeekDay.Sunday
-                  }}
-                />
+                <TimeTable osmOpeningHours={osmOpeningHours} maintenant={maintenant} fuseauHoraire={fuseauHoraire} />
               </motion.div>
             )}
           </AnimatePresence>
