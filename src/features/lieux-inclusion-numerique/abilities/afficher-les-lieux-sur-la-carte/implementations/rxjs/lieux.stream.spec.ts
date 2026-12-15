@@ -9,6 +9,7 @@ const mediatheque: Lieu = { id: 'mediatheque', nom: 'Médiathèque de Bourges', 
 const gare: Lieu = { id: 'gare', nom: 'Point numérique de la gare', latitude: 47.088, longitude: 2.387 };
 
 const UNE_ZONE: Vue['boundingBox'] = [2.41, 47.08, 2.43, 47.09];
+const DEUX_ZONES: Vue['boundingBox'] = [2.41, 47.38, 2.43, 47.42];
 const ZONE_DE_LA_VUE = [3, 47.1];
 const CLE_DE_LA_ZONE = '47.1000,3.0000|';
 const CLE_DE_LA_ZONE_SUIVANTE = '47.7000,3.0000|';
@@ -73,7 +74,7 @@ describe('lieux de la carte', () => {
     const { demandes, lieuxForChunk } = source(() => Promise.resolve([mediatheque]));
 
     await etapes(
-      carte({ vues: [{ zoom: 13, boundingBox: UNE_ZONE }] }, lieuxForChunk, new URLSearchParams('prise_en_charge=Surdité'))
+      carte({ vues: [{ zoom: 13, boundingBox: DEUX_ZONES }] }, lieuxForChunk, new URLSearchParams('prise_en_charge=Surdité'))
     );
 
     expect(demandes).toEqual([
@@ -121,7 +122,7 @@ describe('lieux de la carte', () => {
     expect(
       await etapes(
         carte(
-          { vues: [{ zoom: 13, boundingBox: UNE_ZONE }], cache: new Map([[CLE_DE_LA_ZONE_SUIVANTE, [mediatheque]]]) },
+          { vues: [{ zoom: 13, boundingBox: DEUX_ZONES }], cache: new Map([[CLE_DE_LA_ZONE_SUIVANTE, [mediatheque]]]) },
           lieuxForChunk
         )
       )
@@ -136,7 +137,7 @@ describe('lieux de la carte', () => {
 
     expect(
       await etapes(
-        carte({ vues: [{ zoom: 13, boundingBox: UNE_ZONE }], cache }, source(() => Promise.resolve([])).lieuxForChunk)
+        carte({ vues: [{ zoom: 13, boundingBox: DEUX_ZONES }], cache }, source(() => Promise.resolve([])).lieuxForChunk)
       )
     ).toEqual([['Point numérique de la gare', 'Médiathèque de Bourges']]);
   });
@@ -145,7 +146,7 @@ describe('lieux de la carte', () => {
     const cache = new Map<string, Lieu[]>();
 
     await etapes(
-      carte({ vues: [{ zoom: 13, boundingBox: UNE_ZONE }], cache }, source(() => Promise.resolve([gare])).lieuxForChunk)
+      carte({ vues: [{ zoom: 13, boundingBox: DEUX_ZONES }], cache }, source(() => Promise.resolve([gare])).lieuxForChunk)
     );
 
     expect([...cache.keys()]).toEqual([CLE_DE_LA_ZONE_SUIVANTE, CLE_DE_LA_ZONE]);
@@ -156,7 +157,7 @@ describe('lieux de la carte', () => {
       latitude === 47.7 ? Promise.reject(new Error('Zone indisponible')) : Promise.resolve([gare])
     );
 
-    expect(await etapes(carte({ vues: [{ zoom: 13, boundingBox: UNE_ZONE }] }, lieuxForChunk))).toEqual([
+    expect(await etapes(carte({ vues: [{ zoom: 13, boundingBox: DEUX_ZONES }] }, lieuxForChunk))).toEqual([
       [],
       ['Point numérique de la gare']
     ]);

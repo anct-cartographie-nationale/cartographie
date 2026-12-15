@@ -59,19 +59,21 @@ export const boundingBoxCenter = ([minLon, minLat, maxLon, maxLat]: BBox): Posit
   round((maxLat + minLat) / 2, 2)
 ];
 
+const nombreDePas = (debut: number, fin: number, pas: number): number => Math.round((fin - debut) / pas);
+
 export const splitBondingBox = (boundingBox: BBox, mapChunkOptions: Partial<MapChunkOptions> = {}): BBox[] => {
-  const options: MapChunkOptions = { ...DEFAULT_MAP_CHUNK_OPTIONS, ...mapChunkOptions };
-  const chunks: BBox[] = [];
-  const minLon = floor(boundingBox[0], options.horizontalStep);
-  const minLat = floor(boundingBox[1], options.verticalStep);
-  const maxLon = ceil(boundingBox[2], options.horizontalStep);
-  const maxLat = ceil(boundingBox[3], options.verticalStep);
+  const { verticalStep, horizontalStep }: MapChunkOptions = { ...DEFAULT_MAP_CHUNK_OPTIONS, ...mapChunkOptions };
+  const minLon = floor(boundingBox[0], horizontalStep);
+  const minLat = floor(boundingBox[1], verticalStep);
+  const maxLon = ceil(boundingBox[2], horizontalStep);
+  const maxLat = ceil(boundingBox[3], verticalStep);
 
-  for (let lat = maxLat; lat > minLat - options.verticalStep; lat -= options.verticalStep) {
-    for (let lon = minLon; lon < maxLon; lon += options.horizontalStep) {
-      chunks.push([round(lon, 2), round(lat, 2), round(lon + options.horizontalStep, 2), round(lat + options.verticalStep, 2)]);
-    }
-  }
+  return Array.from({ length: nombreDePas(minLat, maxLat, verticalStep) }, (_, rangee) =>
+    Array.from({ length: nombreDePas(minLon, maxLon, horizontalStep) }, (__, colonne): BBox => {
+      const nord = maxLat - rangee * verticalStep;
+      const ouest = minLon + colonne * horizontalStep;
 
-  return chunks;
+      return [round(ouest, 2), round(nord - verticalStep, 2), round(ouest + horizontalStep, 2), round(nord, 2)];
+    })
+  ).flat();
 };
