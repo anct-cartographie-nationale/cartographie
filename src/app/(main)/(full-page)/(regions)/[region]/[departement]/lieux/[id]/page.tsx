@@ -1,13 +1,13 @@
 import { withFetch, withMap } from '@arckit/nextjs/page';
 import { withParams, withRequired, withSearchParams } from '@arckit/nextjs/page/middlewares';
 import type { Metadata } from 'next';
-import { sendLieuErrorReportAction } from '@/app/_actions/contact/signaler-une-erreur.action';
+import { signalerUneErreurAction } from '@/app/_actions/contact/signaler-une-erreur.action';
 import { pageBuilder, withClientBinder } from '@/configuration/nextjs';
 import { logger } from '@/configuration/telemetry/logger/server';
 import { clientEnv } from '@/env.client';
 import { appendCollectivites } from '@/features/collectivites-territoriales';
 import { withDepartement, withRegion } from '@/features/collectivites-territoriales/middlewares/page';
-import { SEND_LIEU_ERROR_REPORT_ACTION } from '@/features/contact/abilities/signaler-une-erreur/action/signaler-une-erreur.key';
+import { SIGNALER_UNE_ERREUR_ACTION } from '@/features/contact/abilities/signaler-une-erreur/action/signaler-une-erreur.key';
 import { EditLieuAction } from '@/features/contact/abilities/signaler-une-erreur/ui/slots/EditLieuAction.slot';
 import { FicheLieuPage } from '@/features/lieux-inclusion-numerique';
 import { fetchLieuDetails } from '@/features/lieux-inclusion-numerique/abilities/detail-view/query/fetch-lieu-details';
@@ -57,7 +57,7 @@ const lieuUrlOf = (lieuPath: string): string => {
 export default pageBuilder()
   .use(
     withClientBinder(EDIT_LIEU_ACTION, EditLieuAction),
-    withClientBinder(SEND_LIEU_ERROR_REPORT_ACTION, sendLieuErrorReportAction)
+    withClientBinder(SIGNALER_UNE_ERREUR_ACTION, signalerUneErreurAction)
   )
   .use(withRegion(), withDepartement(), withParams('id'), withSearchParams())
   .use(

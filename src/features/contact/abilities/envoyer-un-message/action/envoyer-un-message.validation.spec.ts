@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contactFormSchema } from './envoyer-un-message.validation';
+import { envoyerUnMessageValidation } from './envoyer-un-message.validation';
 
 const message = {
   prenom: 'Jeanne',
@@ -11,7 +11,7 @@ const message = {
   description: ''
 };
 
-const issuesOf = (input: unknown) => contactFormSchema.safeParse(input).error?.issues;
+const issuesOf = (input: unknown) => envoyerUnMessageValidation.safeParse(input).error?.issues;
 
 describe('contact form schema', () => {
   it('should accept a message without page url nor description', () => {

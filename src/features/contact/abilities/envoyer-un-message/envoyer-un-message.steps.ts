@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import { type DataTable, Given, Then, When } from '@cucumber/cucumber';
-import { contactFormSchema } from './action/envoyer-un-message.validation';
+import { envoyerUnMessageValidation } from './action/envoyer-un-message.validation';
 
 const etat: {
   demande: Record<string, string>;
@@ -25,7 +25,7 @@ Given('la demande de contact porte :', (champs: DataTable) => {
 });
 
 When("j'envoie la demande de contact", () => {
-  const { success, error } = contactFormSchema.safeParse(etat.demande);
+  const { success, error } = envoyerUnMessageValidation.safeParse(etat.demande);
   etat.verdict = { acceptee: success, messages: error?.issues.map(({ message }) => message) ?? [] };
 });
 

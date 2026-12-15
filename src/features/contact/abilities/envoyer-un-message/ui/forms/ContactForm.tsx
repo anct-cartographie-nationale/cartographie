@@ -9,8 +9,8 @@ import { RiErrorWarningFill } from 'react-icons/ri';
 import { useServerAction } from '@/configuration/nextjs/client';
 import { inject } from '@/libraries/injection';
 import { SubmitButton } from '@/libraries/ui/blocks/submit-button';
-import { SEND_CONTACT_MESSAGE_ACTION } from '../../action/envoyer-un-message.key';
-import { contactFormSchema } from '../../action/envoyer-un-message.validation';
+import { ENVOYER_UN_MESSAGE_ACTION } from '../../action/envoyer-un-message.key';
+import { envoyerUnMessageValidation } from '../../action/envoyer-un-message.validation';
 import { STATUTS, TYPES_DE_DEMANDE } from '../../domain/demande-de-contact';
 
 const STATUT_OPTIONS = STATUTS.map((statut) => ({ label: statut, value: statut }));
@@ -28,7 +28,7 @@ const ERROR_MESSAGES: Record<string, string> = {
 const contactErrorMessage = (code: string): string => ERROR_MESSAGES[code] ?? 'Une erreur est survenue. Veuillez réessayer.';
 
 export const ContactForm = ({ onClose }: ContactFormProps) => {
-  const [sendContactMessage, isPending] = useServerAction(inject(SEND_CONTACT_MESSAGE_ACTION), {
+  const [envoyerUnMessage, isPending] = useServerAction(inject(ENVOYER_UN_MESSAGE_ACTION), {
     onSuccess: () => {
       toast.success('Votre message a bien été envoyé.');
       form.reset();
@@ -48,9 +48,9 @@ export const ContactForm = ({ onClose }: ContactFormProps) => {
       description: ''
     },
     validators: {
-      onSubmit: contactFormSchema
+      onSubmit: envoyerUnMessageValidation
     },
-    onSubmit: handleAction(sendContactMessage)
+    onSubmit: handleAction(envoyerUnMessage)
   });
 
   const handleCancel = () => {

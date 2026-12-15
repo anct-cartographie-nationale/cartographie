@@ -4,7 +4,7 @@ import { smtpTransporter } from '@/libraries/email';
 import type { Signalement } from '../../domain/signalement';
 import { LieuErrorReportEmail } from './lieu-error-report.email';
 
-export const sendLieuErrorReport = async (signalement: Signalement): Promise<void> => {
+export const signalerUneErreur = async (signalement: Signalement): Promise<void> => {
   const transporter = smtpTransporter({
     host: serverEnv.SMTP_HOST,
     port: serverEnv.SMTP_PORT,

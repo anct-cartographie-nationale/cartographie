@@ -1,10 +1,10 @@
 import { render } from 'react-email';
 import { serverEnv } from '@/env.server';
 import { smtpTransporter } from '@/libraries/email';
-import type { SendContactMessage } from '../../domain/ports';
+import type { EnvoyerUnMessage } from '../../domain/ports';
 import { ContactMessageEmail } from './contact-message.email';
 
-export const sendContactMessage: SendContactMessage = async (demande) => {
+export const envoyerUnMessage: EnvoyerUnMessage = async (demande) => {
   const transporter = smtpTransporter({
     host: serverEnv.SMTP_HOST,
     port: serverEnv.SMTP_PORT,

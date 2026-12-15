@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import { type DataTable, Given, Then, When } from '@cucumber/cucumber';
-import { lieuErrorReportSchema } from './action/signaler-une-erreur.validation';
+import { signalerUneErreurValidation } from './action/signaler-une-erreur.validation';
 import { coopLieuUrl, monInclusionNumeriqueLieuUrl } from './domain/lieu-edit-links';
 
 type Signalement = {
@@ -66,7 +66,7 @@ Given('le lien du lieu signalé est {string}', (lieuUrl: string) => {
 });
 
 When("j'envoie le signalement", () => {
-  const { success, error } = lieuErrorReportSchema.safeParse(signalement());
+  const { success, error } = signalerUneErreurValidation.safeParse(signalement());
   etat.verdict = { accepte: success, messages: error?.issues.map(({ message }) => message) ?? [] };
 });
 

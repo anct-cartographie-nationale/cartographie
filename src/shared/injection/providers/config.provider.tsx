@@ -1,7 +1,7 @@
 'use client';
 
 import type { FC, PropsWithChildren } from 'react';
-import { sendContactMessageAction } from '@/app/_actions/contact/envoyer-un-message.action';
+import { envoyerUnMessageAction } from '@/app/_actions/contact/envoyer-un-message.action';
 import { sendIntegrationRequestAction } from '@/app/_actions/integration/send-integration-request.action';
 import { errorReporter } from '@/configuration/telemetry/error-reporter';
 import { NAVBAR_CONFIG } from '@/features/brand/injection';
@@ -9,7 +9,7 @@ import { geolocalisationDuNavigateur } from '@/features/cartographie/abilities/c
 import { GEOLOCALISATION } from '@/features/cartographie/abilities/controls/injection/geolocalisation.key';
 import { SEARCH_SOURCES } from '@/features/cartographie/abilities/search/injection/search-sources.key';
 import { searchSources } from '@/features/cartographie/abilities/search/search-sources';
-import { SEND_CONTACT_MESSAGE_ACTION } from '@/features/contact/abilities/envoyer-un-message/action/envoyer-un-message.key';
+import { ENVOYER_UN_MESSAGE_ACTION } from '@/features/contact/abilities/envoyer-un-message/action/envoyer-un-message.key';
 import { ContactAction } from '@/features/contact/abilities/envoyer-un-message/ui/slots/ContactAction.slot';
 import { geoplateformeTerritoireSource, SEND_INTEGRATION_REQUEST_ACTION, TERRITOIRE_SOURCE } from '@/features/integration';
 import { provide } from '@/libraries/injection';
@@ -33,7 +33,7 @@ export const ConfigProvider: FC<PropsWithChildren> = ({ children }) => {
   provide(SEARCH_SOURCES, searchSources);
   provide(GEOLOCALISATION, geolocalisationDuNavigateur);
   provide(THEME_COLORS, getThemeColors);
-  provide(SEND_CONTACT_MESSAGE_ACTION, sendContactMessageAction);
+  provide(ENVOYER_UN_MESSAGE_ACTION, envoyerUnMessageAction);
   provide(CONTACT_ACTION, ContactAction);
   provide(TERRITOIRE_SOURCE, geoplateformeTerritoireSource);
   provide(SEND_INTEGRATION_REQUEST_ACTION, sendIntegrationRequestAction);

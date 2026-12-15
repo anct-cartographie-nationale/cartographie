@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lieuErrorReportSchema } from './signaler-une-erreur.validation';
+import { signalerUneErreurValidation } from './signaler-une-erreur.validation';
 
 const report = {
   lieuNom: 'Bibliothèque de Vienne',
@@ -9,7 +9,7 @@ const report = {
   email: ''
 };
 
-const issuesOf = (input: unknown) => lieuErrorReportSchema.safeParse(input).error?.issues;
+const issuesOf = (input: unknown) => signalerUneErreurValidation.safeParse(input).error?.issues;
 
 describe('lieu error report schema', () => {
   it('should accept a report without precision nor email', () => {

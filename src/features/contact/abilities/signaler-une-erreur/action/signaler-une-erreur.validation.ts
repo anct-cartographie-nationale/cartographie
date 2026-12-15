@@ -7,7 +7,7 @@ const LONGUEUR_MAXIMALE_DE_LA_PRECISION = 5000;
 
 const isEmptyOrEmail = (value: string): boolean => value === '' || z.email().safeParse(value).success;
 
-export const lieuErrorReportSchema = z.object({
+export const signalerUneErreurValidation = z.object({
   lieuNom: z.string().min(1).max(LONGUEUR_MAXIMALE_DU_NOM),
   lieuUrl: z.url({ protocol: /^https?$/ }),
   informations: z.array(z.enum(INFORMATIONS_INEXACTES)).min(1, 'Sélectionnez au moins une information inexacte'),

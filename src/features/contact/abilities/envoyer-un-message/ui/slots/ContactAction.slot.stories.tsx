@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { expect, screen } from 'storybook/test';
 import { provide } from '@/libraries/injection';
 import { actionTemoin, Recus, recus } from '@/libraries/temoin';
-import { SEND_CONTACT_MESSAGE_ACTION } from '../../action/envoyer-un-message.key';
+import { ENVOYER_UN_MESSAGE_ACTION } from '../../action/envoyer-un-message.key';
 import { ContactAction } from './ContactAction.slot';
 
 type Reponse = { success: true; data: undefined } | { success: false; error: string };
@@ -14,7 +14,7 @@ const ENVOI_EN_ECHEC: Reponse = { success: false, error: 'internal-error' };
 
 const ContactTemoin = ({ reponse, delaiEnMs }: { reponse: Reponse; delaiEnMs?: number }) => {
   const envoi = useMemo(() => actionTemoin<unknown, Reponse>(reponse, delaiEnMs), [reponse, delaiEnMs]);
-  provide(SEND_CONTACT_MESSAGE_ACTION, envoi.action);
+  provide(ENVOYER_UN_MESSAGE_ACTION, envoi.action);
 
   return (
     <div className='p-4'>

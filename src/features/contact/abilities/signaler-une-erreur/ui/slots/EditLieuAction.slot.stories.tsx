@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { expect, screen } from 'storybook/test';
 import { provide } from '@/libraries/injection';
 import { actionTemoin, Recus, recus } from '@/libraries/temoin';
-import { SEND_LIEU_ERROR_REPORT_ACTION } from '../../action/signaler-une-erreur.key';
+import { SIGNALER_UNE_ERREUR_ACTION } from '../../action/signaler-une-erreur.key';
 import { EditLieuAction } from './EditLieuAction.slot';
 
 type Reponse = { success: true; data: undefined } | { success: false; error: string };
@@ -14,7 +14,7 @@ const ENVOI_EN_ECHEC: Reponse = { success: false, error: 'internal-error' };
 
 const SignalementTemoin = ({ reponse, delaiEnMs }: { reponse: Reponse; delaiEnMs?: number }) => {
   const signalement = useMemo(() => actionTemoin<unknown, Reponse>(reponse, delaiEnMs), [reponse, delaiEnMs]);
-  provide(SEND_LIEU_ERROR_REPORT_ACTION, signalement.action);
+  provide(SIGNALER_UNE_ERREUR_ACTION, signalement.action);
 
   return (
     <div className='p-4'>

@@ -9,8 +9,8 @@ import { RiErrorWarningFill } from 'react-icons/ri';
 import { useServerAction } from '@/configuration/nextjs/client';
 import { inject } from '@/libraries/injection';
 import { SubmitButton } from '@/libraries/ui/blocks/submit-button';
-import { SEND_LIEU_ERROR_REPORT_ACTION } from '../../action/signaler-une-erreur.key';
-import { lieuErrorReportSchema } from '../../action/signaler-une-erreur.validation';
+import { SIGNALER_UNE_ERREUR_ACTION } from '../../action/signaler-une-erreur.key';
+import { signalerUneErreurValidation } from '../../action/signaler-une-erreur.validation';
 import { INFORMATIONS_INEXACTES, type Signalement } from '../../domain/signalement';
 
 const INFORMATIONS_OPTIONS = INFORMATIONS_INEXACTES.map((information, index) => ({
@@ -28,7 +28,7 @@ type LieuErrorReportFormProps = {
 };
 
 export const LieuErrorReportForm = ({ titleId, lieuNom, lieuUrl, onBack, onSent }: LieuErrorReportFormProps) => {
-  const [sendReport, isPending] = useServerAction(inject(SEND_LIEU_ERROR_REPORT_ACTION), {
+  const [sendReport, isPending] = useServerAction(inject(SIGNALER_UNE_ERREUR_ACTION), {
     onSuccess: () => {
       toast.success('Votre signalement a bien été envoyé.');
       onSent();
@@ -40,7 +40,7 @@ export const LieuErrorReportForm = ({ titleId, lieuNom, lieuUrl, onBack, onSent 
 
   const form = useAppForm({
     defaultValues,
-    validators: { onSubmit: lieuErrorReportSchema },
+    validators: { onSubmit: signalerUneErreurValidation },
     onSubmit: handleAction(sendReport)
   });
 
