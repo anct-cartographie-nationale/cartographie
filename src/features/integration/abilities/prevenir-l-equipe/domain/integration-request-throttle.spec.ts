@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { IntegrationRequest } from '../../../domain/integration-request';
-import { flushPending, receiveRequest, THROTTLE_WINDOW_MS, throttleKey } from './integration-request-throttle';
+import {
+  flushPending,
+  receiveRequest,
+  THROTTLE_WINDOW_MS,
+  type ThrottleEntry,
+  throttleKey
+} from './integration-request-throttle';
 
 const request: IntegrationRequest = {
   email: 'marie@example.fr',
@@ -11,6 +17,10 @@ const request: IntegrationRequest = {
 };
 
 const changed: IntegrationRequest = { ...request, sortie: 'qr-code' };
+
+const latest: IntegrationRequest = { ...request, sortie: 'iframe', code: '<iframe></iframe>' };
+
+const SENT: ThrottleEntry = { sentAt: 1000, sentFingerprint: JSON.stringify(request) };
 
 describe('throttleKey', () => {
   it('should differ when the territory changes', () => {
@@ -43,83 +53,51 @@ describe('throttleKey', () => {
 
 describe('integration request throttle', () => {
   it('should dispatch the first request immediately', () => {
-    const decision = receiveRequest(undefined, request, 1000);
-
-    expect(decision.dispatch).toBe('now');
-    expect(decision.entry.sentAt).toBe(1000);
-    expect(decision.entry.pending).toBeUndefined();
+    expect(receiveRequest(undefined, request, 1000)).toStrictEqual({ dispatch: 'now', entry: SENT });
   });
 
   it('should dispatch immediately again once the window has elapsed', () => {
-    const { entry } = receiveRequest(undefined, request, 1000);
-
-    const decision = receiveRequest(entry, changed, 1000 + THROTTLE_WINDOW_MS);
-
-    expect(decision.dispatch).toBe('now');
-    expect(decision.entry.sentAt).toBe(1000 + THROTTLE_WINDOW_MS);
+    expect(receiveRequest(SENT, changed, 1000 + THROTTLE_WINDOW_MS)).toStrictEqual({
+      dispatch: 'now',
+      entry: { sentAt: 1000 + THROTTLE_WINDOW_MS, sentFingerprint: JSON.stringify(changed) }
+    });
   });
 
   it('should ignore an identical request inside the window', () => {
-    const { entry } = receiveRequest(undefined, request, 1000);
-
-    const decision = receiveRequest(entry, request, 2000);
-
-    expect(decision.dispatch).toBe('none');
-    expect(decision.entry.pending).toBeUndefined();
+    expect(receiveRequest(SENT, request, 2000)).toStrictEqual({ dispatch: 'none', entry: SENT });
   });
 
   it('should schedule a changed request at the end of the window', () => {
-    const { entry } = receiveRequest(undefined, request, 1000);
-
-    const decision = receiveRequest(entry, changed, 2000);
-
-    expect(decision).toMatchObject({ dispatch: 'later', at: 1000 + THROTTLE_WINDOW_MS });
-    expect(decision.entry.pending).toEqual(changed);
+    expect(receiveRequest(SENT, changed, 2000)).toStrictEqual({
+      dispatch: 'later',
+      entry: { ...SENT, pending: changed },
+      at: 1000 + THROTTLE_WINDOW_MS
+    });
   });
 
   it('should replace the pending request without scheduling twice', () => {
-    const { entry: first } = receiveRequest(undefined, request, 1000);
-    const { entry: scheduled } = receiveRequest(first, changed, 2000);
-    const latest: IntegrationRequest = { ...request, sortie: 'iframe', code: '<iframe></iframe>' };
-
-    const decision = receiveRequest(scheduled, latest, 3000);
-
-    expect(decision.dispatch).toBe('none');
-    expect(decision.entry.pending).toEqual(latest);
+    expect(receiveRequest({ ...SENT, pending: changed }, latest, 3000)).toMatchObject({
+      dispatch: 'none',
+      entry: { ...SENT, pending: latest }
+    });
   });
 
   it('should ignore a request identical to the one already sent even when another is pending', () => {
-    const { entry: first } = receiveRequest(undefined, request, 1000);
-    const { entry: scheduled } = receiveRequest(first, changed, 2000);
-
-    const decision = receiveRequest(scheduled, request, 3000);
-
-    expect(decision.dispatch).toBe('none');
-    expect(decision.entry.pending).toBeUndefined();
+    expect(receiveRequest({ ...SENT, pending: changed }, request, 3000)).toStrictEqual({ dispatch: 'none', entry: SENT });
   });
 
   it('should flush the pending request and open a new window', () => {
-    const { entry: first } = receiveRequest(undefined, request, 1000);
-    const { entry: scheduled } = receiveRequest(first, changed, 2000);
-
-    const flushed = flushPending(scheduled, 1000 + THROTTLE_WINDOW_MS);
-
-    expect(flushed.request).toEqual(changed);
-    expect(flushed.entry.sentAt).toBe(1000 + THROTTLE_WINDOW_MS);
-    expect(flushed.entry.pending).toBeUndefined();
+    expect(flushPending({ ...SENT, pending: changed }, 1000 + THROTTLE_WINDOW_MS)).toStrictEqual({
+      entry: { sentAt: 1000 + THROTTLE_WINDOW_MS, sentFingerprint: JSON.stringify(changed) },
+      request: changed
+    });
   });
 
   it('should flush nothing when no request is pending', () => {
-    const { entry } = receiveRequest(undefined, request, 1000);
-
-    expect(flushPending(entry, 2000)).toEqual({ entry, request: null });
+    expect(flushPending(SENT, 2000)).toStrictEqual({ entry: SENT, request: null });
   });
 
-  it('should keep the window of the sent request when ignoring an identical one', () => {
-    const { entry } = receiveRequest(undefined, request, 1000);
-
-    const decision = receiveRequest(entry, request, 2000);
-
-    expect(decision.entry).toStrictEqual(entry);
+  it('should last one hour', () => {
+    expect(THROTTLE_WINDOW_MS).toBe(3_600_000);
   });
 });
