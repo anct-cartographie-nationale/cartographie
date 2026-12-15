@@ -4,7 +4,7 @@ import { provide } from '@/libraries/injection';
 import { hoveredLieu$, isInMapChunk, MAP_CHUNK_OPTIONS, type Position2D } from '@/libraries/map';
 import { hoverLieu } from '@/libraries/map/streams/hovered-lieu.stream';
 import { Subscribe } from '@/libraries/reactivity';
-import { Dernier, temoin } from '@/libraries/temoin';
+import { Recus, recus, temoin } from '@/libraries/temoin';
 import { CarteSansTuiles } from '@/libraries/ui/map/carte-sans-tuiles';
 import { LIEUX_CACHE, LIEUX_FOR_CHUNK } from '../../../injection';
 import type { Lieu } from '../query/lieu';
@@ -160,7 +160,7 @@ export const FiltresDeLaPage: Story = {
       return (
         <>
           <Story />
-          <Dernier de={filtresRecus} libelle='Filtres reçus par la carte' />
+          <Recus de={filtresRecus} libelle='Filtres reçus par la carte' />
         </>
       );
     }
@@ -170,10 +170,8 @@ export const FiltresDeLaPage: Story = {
       'href',
       '/lieux/tiers-lieu-des-gibjoncs?services=Aide+aux+d%C3%A9marches+administratives'
     );
-    await waitFor(() =>
-      expect(canvas.getByLabelText('Filtres reçus par la carte')).toHaveTextContent(
-        /^services=Aide\+aux\+d%C3%A9marches\+administratives$/
-      )
-    );
+    await expect([...new Set(recus(canvas, 'Filtres reçus par la carte') as string[])]).toEqual([
+      'services=Aide+aux+d%C3%A9marches+administratives'
+    ]);
   }
 };

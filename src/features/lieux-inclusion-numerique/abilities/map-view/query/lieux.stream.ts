@@ -1,7 +1,6 @@
 import type Supercluster from 'mutable-supercluster';
 import {
   catchError,
-  combineLatest,
   distinctUntilChanged,
   EMPTY,
   filter,
@@ -18,20 +17,19 @@ import {
 import type { ClusterFeature, ClusterProperties, PointFeature } from 'supercluster';
 import { inject } from '@/libraries/injection';
 import {
-  boundingBox$,
   boundingBoxCenter,
   hoveredLieu$,
   MAP_CHUNK_OPTIONS,
   niveauDeDetail,
   type Position2D,
   splitBondingBox,
-  zoom$
+  type Vue,
+  vue$
 } from '@/libraries/map';
 import { LIEUX_CACHE, LIEUX_FOR_CHUNK } from '../../../injection';
 import { clusterContainingLieu } from './cluster-containing-lieu';
 import type { Lieu } from './lieu';
 import { cacheKeyAt, storeInCache, touchCache } from './lieux.cache';
-import { searchParams$ } from './search-params.stream';
 
 const MORCEAUX_CHARGES_EN_PARALLELE = 6;
 
@@ -78,23 +76,19 @@ const toPointFeature = <T extends { latitude: number; longitude: number }>(prope
   }
 });
 
+const isSameVue = (previous: Vue, next: Vue): boolean =>
+  previous.zoom === next.zoom && previous.boundingBox.every((limite, index) => limite === next.boundingBox[index]);
+
 const lieux$ = (
-  supercluster: Supercluster<Lieu, ClusterProperties>
+  supercluster: Supercluster<Lieu, ClusterProperties>,
+  searchParams: URLSearchParams
 ): Observable<{
   features: (PointFeature<Lieu> | ClusterFeature<ClusterProperties>)[];
 }> =>
-  combineLatest([zoom$, boundingBox$, searchParams$]).pipe(
-    distinctUntilChanged(
-      ([prevZoom, prevBbox, prevParams], [nextZoom, nextBbox, nextParams]) =>
-        prevZoom === nextZoom &&
-        prevBbox[0] === nextBbox[0] &&
-        prevBbox[1] === nextBbox[1] &&
-        prevBbox[2] === nextBbox[2] &&
-        prevBbox[3] === nextBbox[3] &&
-        prevParams.toString() === nextParams.toString()
-    ),
-    filter(([zoom]) => niveauDeDetail(zoom) === 'lieux'),
-    switchMap(([zoom, boundingBox, searchParams]) => {
+  vue$.pipe(
+    distinctUntilChanged(isSameVue),
+    filter(({ zoom }) => niveauDeDetail(zoom) === 'lieux'),
+    switchMap(({ zoom, boundingBox }) => {
       const centers: Position2D[] = splitBondingBox(boundingBox, MAP_CHUNK_OPTIONS).map(boundingBoxCenter);
 
       return centers.length === 0
@@ -111,12 +105,13 @@ const lieux$ = (
   );
 
 export const lieuxWithHighlight$ = (
-  supercluster: Supercluster<Lieu, ClusterProperties>
+  supercluster: Supercluster<Lieu, ClusterProperties>,
+  searchParams: URLSearchParams
 ): Observable<{
   features: (PointFeature<Lieu> | ClusterFeature<ClusterProperties>)[];
   highlightedClusterId: number | undefined;
 }> =>
-  lieux$(supercluster).pipe(
+  lieux$(supercluster, searchParams).pipe(
     switchMap(({ features }) =>
       hoveredLieu$.pipe(
         map((lieuId) => ({

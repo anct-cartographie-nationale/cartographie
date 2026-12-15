@@ -1,7 +1,7 @@
 'use client';
 
 import Supercluster from 'mutable-supercluster';
-import { type MouseEvent, memo, Suspense, useEffect, useMemo, useState } from 'react';
+import { type MouseEvent, memo, Suspense, useMemo, useState } from 'react';
 import { Popup } from 'react-map-gl/maplibre';
 import type { ClusterFeature, ClusterProperties, PointFeature } from 'supercluster';
 import { withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
@@ -14,7 +14,6 @@ import { useFilteredSearchParams } from '@/shared/hooks/use-filtered-search-para
 import { useLieuHighlight } from '@/shared/hooks/use-lieu-highlight';
 import type { Lieu } from '../query/lieu';
 import { lieuxWithHighlight$ } from '../query/lieux.stream';
-import { setSearchParams } from '../query/search-params.stream';
 
 const HAUTEUR_DU_MARQUEUR_SOUS_LE_NOM = 20;
 
@@ -111,9 +110,7 @@ export const LieuxOnMapContent = () => {
   const baseSearchParams: URLSearchParams = useMemo(() => withoutAutourParams(urlSearchParams), [urlSearchParams]);
   const searchParams = useFilteredSearchParams(baseSearchParams);
 
-  useEffect(() => {
-    setSearchParams(searchParams);
-  }, [searchParams]);
+  const filtres = searchParams.toString();
 
   const [map] = useSubscribe(map$);
 
@@ -127,7 +124,10 @@ export const LieuxOnMapContent = () => {
     []
   );
 
-  const lieux$Instance = useMemo(() => lieuxWithHighlight$(supercluster), [supercluster]);
+  const lieux$Instance = useMemo(
+    () => lieuxWithHighlight$(supercluster, new URLSearchParams(filtres)),
+    [supercluster, filtres]
+  );
 
   const handleSplitCluster = zoomerSurLeGroupe(map, supercluster);
 
