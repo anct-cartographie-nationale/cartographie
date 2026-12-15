@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useClientSnapshot } from './use-client-snapshot';
+import { useClientSnapshot } from '@/libraries/utils';
 
 type ClientOnlyProps = {
   children: ReactNode;

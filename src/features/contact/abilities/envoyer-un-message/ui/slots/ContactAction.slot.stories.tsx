@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { useMemo } from 'react';
 import { expect, screen } from 'storybook/test';
 import { provide } from '@/libraries/injection';
-import { actionTemoin, Recus, recus } from '@/libraries/temoin';
+import { actionTemoin, recus } from '@/libraries/temoin';
+import { Recus } from '@/libraries/temoin/components';
 import { type EchecDEnvoyerUnMessage, ENVOYER_UN_MESSAGE_ACTION } from '../../action/envoyer-un-message.key';
 import { ContactAction } from './ContactAction.slot';
 

@@ -14,9 +14,8 @@ import {
 } from 'react-icons/ri';
 import { Map as MapLibre, NavigationControl } from 'react-map-gl/maplibre';
 import '@/libraries/map/maplibre-worker';
-import { LieuMarker } from '@/libraries/ui/map/markers';
-import { Link } from '@/libraries/ui/primitives/Link';
-import { ClientOnly } from '@/libraries/utils';
+import { LieuMarker } from '@/libraries/ui/map';
+import { ClientOnly, Link } from '@/libraries/ui/primitives';
 import { titreDuContact, valeursDuChamp } from '../presenters/contact.presenter';
 
 type ContactCardProps = {

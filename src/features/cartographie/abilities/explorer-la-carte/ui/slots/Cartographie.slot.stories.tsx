@@ -4,7 +4,7 @@ import { type Departement, departements, type Region, regions } from '@/librarie
 import { API_BASE_URL } from '@/libraries/inclusion-numerique-api/api-base-url.key';
 import { provide } from '@/libraries/injection';
 import { MAP_CONFIG } from '@/libraries/map';
-import { LieuMarker } from '@/libraries/ui/map/markers';
+import { LieuMarker } from '@/libraries/ui/map';
 import { STYLE_SANS_TUILES } from '@/libraries/ui/map/style-sans-tuiles';
 import { MAP_STYLE } from '../../action/map-style.key';
 import { DepartementsPage } from '../pages/DepartementsPage';

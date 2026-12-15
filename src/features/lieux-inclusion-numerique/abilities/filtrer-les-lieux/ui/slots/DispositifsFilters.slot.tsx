@@ -5,7 +5,7 @@ import { Trigger } from '@arckit/daisyui/primitives-client';
 import { useAppForm } from '@arckit/form';
 import { endLoad, startLoad } from '@/libraries/map';
 import { useQueryState, useRouter } from '@/libraries/nextjs/shim';
-import { Popover } from '@/libraries/ui/primitives/Popover';
+import { Popover } from '@/libraries/ui/primitives';
 import { useTransitionWithCallback } from '@/libraries/utils/use-transition-with-callback';
 import {
   filtresInchanges,

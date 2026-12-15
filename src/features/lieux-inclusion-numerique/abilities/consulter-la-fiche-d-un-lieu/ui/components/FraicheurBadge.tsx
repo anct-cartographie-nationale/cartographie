@@ -1,4 +1,4 @@
-import { Tooltip } from '@/libraries/ui/primitives/Tooltip';
+import { Tooltip } from '@/libraries/ui/primitives';
 import { cn } from '@/libraries/utils';
 import type { Fraicheur, NiveauFraicheur } from '../presenters/fraicheur.presenter';
 

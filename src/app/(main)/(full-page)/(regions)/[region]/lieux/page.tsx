@@ -10,7 +10,7 @@ import { fetchLieux } from '@/features/lieux-inclusion-numerique/abilities/liste
 import { LieuxPage } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/pages/LieuxPage';
 import { type Region, regionMatchingSlug, regions } from '@/libraries/collectivites';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
-import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer/to-lieu-list-item';
+import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { appPageTitle, pageSchema } from '@/libraries/utils';
 

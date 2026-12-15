@@ -3,9 +3,9 @@
 import { Button, ButtonLink } from '@arckit/daisyui/primitives';
 import { useEffect } from 'react';
 import { errorReporter } from '@/configuration/telemetry/error-reporter';
-import { OvoidBackground } from '@/libraries/ui/backgrounds/OvoidBackground';
-import { contentId } from '@/libraries/ui/blocks/skip-links/skip-links';
-import { TechnicalErrorIllustration } from '@/libraries/ui/pictograms/system/TechnicalErrorIllustration';
+import { OvoidBackground } from '@/libraries/ui/backgrounds';
+import { contentId } from '@/libraries/ui/blocks';
+import { TechnicalErrorIllustration } from '@/libraries/ui/pictograms';
 
 const ErrorPage = ({ error, reset }: { error: globalThis.Error & { digest?: string }; reset: () => void }) => {
   useEffect(() => {

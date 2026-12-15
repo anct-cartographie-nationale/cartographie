@@ -3,7 +3,7 @@ import { withErrorHandler } from '@/configuration/telemetry/error-reporter/serve
 import { mediationNumeriqueToCsvLines } from '@/features/lieux-inclusion-numerique/abilities/exporter-les-lieux/implementations/csv/mediation-numerique.transfer';
 import { fetchAllLieux } from '@/features/lieux-inclusion-numerique/abilities/exporter-les-lieux/implementations/lieux-cache/fetch-all-lieux.query';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
-import { toSchemaLieuMediationNumerique } from '@/libraries/inclusion-numerique-api/transfer/to-schema-lieu-mediation-numerique';
+import { toSchemaLieuMediationNumerique } from '@/libraries/inclusion-numerique-api/transfer';
 
 const DEFAULT_ERROR_MESSAGE = "Erreur lors de l'export des lieux.";
 

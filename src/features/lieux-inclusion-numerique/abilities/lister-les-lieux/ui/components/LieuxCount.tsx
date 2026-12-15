@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { load$ } from '@/libraries/map';
-import { Subscribe } from '@/libraries/reactivity';
+import { Subscribe } from '@/libraries/reactivity/components';
 
 type LieuxCountProps = {
   totalLieux: number;

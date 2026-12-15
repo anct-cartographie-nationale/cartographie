@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { useMemo } from 'react';
 import { expect } from 'storybook/test';
-import { Recus, temoin } from '@/libraries/temoin';
+import { temoin } from '@/libraries/temoin';
+import { Recus } from '@/libraries/temoin/components';
 import { ExportButton } from './ExportButton';
 
 const ExportTemoin = ({ href }: { href: string }) => {

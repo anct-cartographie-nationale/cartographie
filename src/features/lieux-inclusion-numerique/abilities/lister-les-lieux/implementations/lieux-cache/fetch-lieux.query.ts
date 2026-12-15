@@ -5,7 +5,7 @@ import {
   LIEU_LIST_FIELDS,
   type LieuxRouteResponse
 } from '@/libraries/inclusion-numerique-api';
-import type { Localisation } from '@/libraries/inclusion-numerique-api/transfer/geographic-distance';
+import type { Localisation } from '@/libraries/inclusion-numerique-api/transfer';
 import { filterLieux, type LieuxSource, lieuxSource, nearestLieux } from '@/libraries/lieux-cache';
 
 type PaginationParams = {

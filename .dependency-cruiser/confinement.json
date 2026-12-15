@@ -57,9 +57,10 @@
     "^src/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/hooks/use-(?:map-autour-location|results-focus)[.]ts$"
   ],
   "effect": [
-    "^src/libraries/(?:geoplateforme|inclusion-numerique-api/search|ui/primitives)/",
+    "^src/libraries/(?:geoplateforme|inclusion-numerique-api/search|suggestions)/",
     "^src/features/integration/abilities/integrer-la-cartographie/implementations/geoplateforme/",
     "^src/features/integration/abilities/integrer-la-cartographie/ui/components/TerritoireSearch[.]tsx$",
+    "^src/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/presenters/suggestions-d-adresses[.]presenter[.]spec[.]ts$",
     "^src/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/(?:action/search-sources[.]key|rechercher-un-lieu-ou-une-adresse[.]steps|ui/slots/SearchAddress[.]slot[.]stories)[.]tsx?$"
   ],
   "sanitize-html": ["^src/libraries/inclusion-numerique-api/transfer/to-safe-html[.]ts$"],

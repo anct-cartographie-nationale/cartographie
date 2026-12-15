@@ -3,7 +3,7 @@ import { appendCollectivites } from '@/features/collectivites-territoriales/abil
 import { fetchLieux } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/implementations/lieux-cache/fetch-lieux.query';
 import { listeLocale } from '@/libraries/api-publique';
 import { departementMatchingCode, departements } from '@/libraries/collectivites';
-import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer/to-lieu-list-item';
+import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer';
 
 export const GET = routeBuilder()
   .use(withSearchParams((raw) => listeLocale.parse(raw)))

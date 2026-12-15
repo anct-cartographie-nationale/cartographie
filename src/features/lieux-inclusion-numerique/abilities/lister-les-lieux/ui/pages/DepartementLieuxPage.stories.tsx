@@ -6,7 +6,7 @@ import type { LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { provide } from '@/libraries/injection';
 import { hoveredLieu$, MAP_CONFIG } from '@/libraries/map';
 import { hoverLieu } from '@/libraries/map/streams/hovered-lieu.stream';
-import { Subscribe } from '@/libraries/reactivity';
+import { Subscribe } from '@/libraries/reactivity/components';
 import { DepartementLieuxPage } from './DepartementLieuxPage';
 
 const maintenant = new Date('2026-06-15T10:00:00.000+02:00');

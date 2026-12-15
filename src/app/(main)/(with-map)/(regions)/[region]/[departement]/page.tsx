@@ -18,7 +18,7 @@ import {
   regions
 } from '@/libraries/collectivites';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
-import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer/to-lieu-list-item';
+import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer';
 import { appPageTitle, pageSchema } from '@/libraries/utils';
 
 type PageProps = {

@@ -1,5 +1,5 @@
 import { Column, Hr, Link, Row, Section, Text } from 'react-email';
-import { EmailLayout } from '@/libraries/react-email';
+import { EmailLayout } from '@/libraries/react-email/components';
 import type { DemandeDeContact, TypeDeDemande } from '../../domain/demande-de-contact';
 
 const BADGE_COLORS: Record<TypeDeDemande, { bg: string; text: string }> = {

@@ -1,7 +1,7 @@
 import { Button } from '@arckit/daisyui/primitives';
 import { regions } from '@/libraries/collectivites';
-import { contentId } from '@/libraries/ui/blocks/skip-links/skip-links';
-import { LocationFranceIllustration } from '@/libraries/ui/pictograms/map/LocationFranceIllustration';
+import { contentId } from '@/libraries/ui/blocks';
+import { LocationFranceIllustration } from '@/libraries/ui/pictograms';
 
 export default function Loading() {
   return (

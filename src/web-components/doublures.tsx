@@ -3,7 +3,8 @@ import { type Departement, departements, type Region, regions } from '@/librarie
 import type { LieuDetails, LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { inject, provide } from '@/libraries/injection';
 import { MAP_CONFIG } from '@/libraries/map';
-import { Recus, temoin } from '@/libraries/temoin';
+import { temoin } from '@/libraries/temoin';
+import { Recus } from '@/libraries/temoin/components';
 import type { AllStats, CartographieApi } from './api';
 import { CARTE, CARTOGRAPHIE_API, type CarteProps } from './injection';
 

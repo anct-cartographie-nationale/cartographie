@@ -1,4 +1,4 @@
-import { contentId } from '@/libraries/ui/blocks/skip-links/skip-links';
+import { contentId } from '@/libraries/ui/blocks';
 
 export default function Loading() {
   return (

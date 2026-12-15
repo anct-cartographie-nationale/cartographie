@@ -4,7 +4,7 @@ import { errorReporter } from '@/configuration/telemetry/error-reporter';
 import { logger } from '@/configuration/telemetry/logger/server';
 import { serverEnv } from '@/env.server';
 import { getCacheStatus, invalidateCache } from '@/libraries/lieux-cache';
-import { withStaticBearerAuth } from '@/libraries/nextjs/route/middlewares/with-static-bearer-auth';
+import { withStaticBearerAuth } from '@/libraries/nextjs/route';
 
 export const POST = routeBuilder()
   .use(withStaticBearerAuth(serverEnv.CACHE_RESET_TOKEN))

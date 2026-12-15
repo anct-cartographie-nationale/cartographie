@@ -3,7 +3,7 @@ import { fail, succeed } from 'effect/Effect';
 import { expect } from 'storybook/test';
 import type { Address } from '@/libraries/geoplateforme';
 import { provide } from '@/libraries/injection';
-import type { SuggestionSource } from '@/libraries/ui/primitives/debounced-suggestions';
+import type { SuggestionSource } from '@/libraries/suggestions';
 import { SEARCH_SOURCES } from '../../action/search-sources.key';
 import { SearchAddress } from './SearchAddress.slot';
 

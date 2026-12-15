@@ -15,9 +15,8 @@ import {
   regions
 } from '@/libraries/collectivites';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
-import { SkipLinksPortal } from '@/libraries/ui/blocks/skip-links/SkipLinksPortal';
-import { contentId } from '@/libraries/ui/blocks/skip-links/skip-links';
-import { LocationFranceIllustration } from '@/libraries/ui/pictograms/map/LocationFranceIllustration';
+import { contentId, SkipLinksPortal } from '@/libraries/ui/blocks';
+import { LocationFranceIllustration } from '@/libraries/ui/pictograms';
 import { appPageTitle } from '@/libraries/utils';
 
 type PageProps = {

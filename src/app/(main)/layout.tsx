@@ -11,10 +11,9 @@ import { DispositifsFilters } from '@/features/lieux-inclusion-numerique/abiliti
 import { PublicCibleFilters } from '@/features/lieux-inclusion-numerique/abilities/filtrer-les-lieux/ui/slots/PublicCibleFilters.slot';
 import { TerritoiresPrioritairesFilters } from '@/features/lieux-inclusion-numerique/abilities/filtrer-les-lieux/ui/slots/TerritoiresPrioritairesFilters.slot';
 import { getSources } from '@/libraries/lieux-cache';
-import { Footer, FooterLegal } from '@/libraries/ui/blocks/footer';
-import { footerId, skipLinksId } from '@/libraries/ui/blocks/skip-links/skip-links';
+import { Footer, FooterLegal, footerId, skipLinksId } from '@/libraries/ui/blocks';
 import { RepubliqueFrancaiseLogo } from '@/libraries/ui/logos';
-import { Link } from '@/libraries/ui/primitives/Link';
+import { Link } from '@/libraries/ui/primitives';
 import { MapPositionProvider } from './map-position.provider';
 import { metadata as appMetadata } from './metadata';
 

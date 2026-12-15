@@ -9,7 +9,7 @@ import { fetchLieuxAutour } from '@/features/lieux-inclusion-numerique/abilities
 import { LieuxAutourPage } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/pages/LieuxAutourPage';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
 import { autourLocalisation, autourSchema } from '@/libraries/inclusion-numerique-api/filters/autour';
-import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer/to-lieu-list-item';
+import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer';
 import { appPageTitle, pageSchema } from '@/libraries/utils';
 
 const PAGE_SIZE = 10;
