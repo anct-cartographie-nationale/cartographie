@@ -18,6 +18,7 @@ import {
   publishBoundingBox,
   publishMap,
   publishZoom,
+  saveMapLocation,
   setUserMapMove,
   useMapLocation,
   zoom$
@@ -38,10 +39,6 @@ import { useAutourFromMapMoves } from './use-autour-from-map-moves';
 
 const defaultConfig = france.find(({ nom }) => nom === 'France métropolitaine');
 
-export const saveMapLocation = (zoom: number, lng: number, lat: number) => {
-  sessionStorage.setItem('mapLocation', JSON.stringify({ zoom, lng, lat }));
-};
-
 const publishMapWithOverlays =
   ({ addOverlays }: MapStyle) =>
   (map: ViewStateChangeEvent['target']) => {
@@ -61,7 +58,7 @@ const handleZoomEnd = ({ target }: ViewStateChangeEvent) => {
 
 const handleMoveEnd = ({ target, originalEvent }: ViewStateChangeEvent) => {
   publishBoundingBox(target);
-  saveMapLocation(target.getZoom(), target.getCenter().lng, target.getCenter().lat);
+  saveMapLocation({ zoom: target.getZoom(), lng: target.getCenter().lng, lat: target.getCenter().lat });
   if (originalEvent) {
     setUserMapMove({ lat: target.getCenter().lat, lng: target.getCenter().lng, zoom: target.getZoom() });
   }

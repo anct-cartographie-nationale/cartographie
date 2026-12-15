@@ -19,4 +19,8 @@ export const invalidateMapLocationIfChanged = (config: MapLocationConfig): void 
   }
 };
 
+export const saveMapLocation = (location: MapLocation): void => {
+  sessionStorage.setItem(STORAGE_KEY, JSON.stringify(location));
+};
+
 export const useMapLocation = () => toMapViewState(getStoredLocation());

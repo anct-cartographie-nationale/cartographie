@@ -27,4 +27,4 @@ export {
   zoom$
 } from './streams';
 export { THEME_COLORS } from './theme-colors.key';
-export { invalidateMapLocationIfChanged, useMapLocation } from './use-map-location';
+export { invalidateMapLocationIfChanged, saveMapLocation, useMapLocation } from './use-map-location';
