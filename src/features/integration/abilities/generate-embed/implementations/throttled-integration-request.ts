@@ -5,6 +5,7 @@ import {
   type ThrottleEntry,
   throttleKey
 } from '@/features/integration/domain';
+import { sharedAcrossBundles } from '@/libraries/nextjs/shared-across-bundles';
 
 type Send = (request: IntegrationRequest) => Promise<void>;
 
@@ -17,13 +18,8 @@ export type Scheduler = {
 
 export type ThrottleState = Map<string, { entry: ThrottleEntry; cancel?: Cancel }>;
 
-const STATE_KEY = Symbol.for('cartographie.integration-request-throttle');
-
-const globalState = (): ThrottleState => {
-  const holder = globalThis as typeof globalThis & { [STATE_KEY]?: ThrottleState };
-  holder[STATE_KEY] ??= new Map();
-  return holder[STATE_KEY];
-};
+const globalState = (): ThrottleState =>
+  sharedAcrossBundles<ThrottleState>('cartographie.integration-request-throttle', () => new Map());
 
 const timerScheduler: Scheduler = {
   now: () => Date.now(),

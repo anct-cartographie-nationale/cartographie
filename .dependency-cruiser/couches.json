@@ -89,6 +89,7 @@
     "brand/abilities/layout",
     "cartographie/abilities/controls",
     "cartographie/abilities/search",
+    "integration/abilities/generate-embed/implementations",
     "lieux-inclusion-numerique/abilities/list-view/presenter",
     "lieux-inclusion-numerique/abilities/map-view/query"
   ],
