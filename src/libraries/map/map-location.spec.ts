@@ -62,6 +62,10 @@ describe('parseMapLocation', () => {
     expect(parseMapLocation(null)).toBeNull();
   });
 
+  it('should read nothing from a stored value of another shape', () => {
+    expect(parseMapLocation('{"zoom":12}')).toBeNull();
+  });
+
   it('should read nothing from an empty value', () => {
     expect(parseMapLocation('')).toBeNull();
   });

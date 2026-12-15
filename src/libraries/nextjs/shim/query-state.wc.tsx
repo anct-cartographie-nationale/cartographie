@@ -1,7 +1,8 @@
 'use client';
 
-import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useNavigate } from '@tanstack/react-router';
 import { useCallback, useMemo } from 'react';
+import { useSearchParams } from './navigation';
 
 type UseQueryStateOptions = {
   defaultValue?: string;
@@ -13,31 +14,28 @@ export const useQueryState = (
   key: string,
   options: UseQueryStateOptions = {}
 ): [string, (value: SetQueryStateValue) => Promise<URLSearchParams>] => {
-  const search = useSearch({ strict: false }) as Record<string, string>;
+  const search = useSearchParams();
   const navigate = useNavigate();
 
-  const value = useMemo(() => search?.[key] ?? options.defaultValue ?? '', [search, key, options.defaultValue]);
+  const value = useMemo(() => search.get(key) ?? options.defaultValue ?? '', [search, key, options.defaultValue]);
 
   const setValue = useCallback(
     async (newValue: SetQueryStateValue): Promise<URLSearchParams> => {
       const resolvedValue: string | null = typeof newValue === 'function' ? newValue(value) : newValue;
 
       await navigate({
+        to: '.',
         search: (prev: Record<string, string>) => ({
           ...prev,
           [key]: resolvedValue || undefined
         }),
         replace: true
-      } as Parameters<typeof navigate>[0]);
+      });
 
-      const newParams = new URLSearchParams(search);
-      if (resolvedValue) {
-        newParams.set(key, resolvedValue);
-      } else {
-        newParams.delete(key);
-      }
-
-      return newParams;
+      return new URLSearchParams([
+        ...[...search].filter(([param]) => param !== key),
+        ...(resolvedValue ? [[key, resolvedValue]] : [])
+      ]);
     },
     [navigate, key, value, search]
   );

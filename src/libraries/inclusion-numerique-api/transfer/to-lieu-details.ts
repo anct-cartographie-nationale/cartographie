@@ -1,3 +1,4 @@
+import { ifPresent } from '@/libraries/collections';
 import { fuseauHoraireDuCodeInsee } from '@/libraries/collectivites';
 import type { LieuxRouteResponse } from '../routes';
 import type { LieuDetails } from '../types';
@@ -23,9 +24,6 @@ const toDescription = (presentation = ''): Pick<LieuDetails, 'description'> => {
   const description = toSafeHtml(presentation);
   return description ? { description } : {};
 };
-
-const ifPresent = <K extends string, V>(key: K, value: V | null | undefined): Partial<Record<K, V>> =>
-  value ? ({ [key]: value } as Record<K, V>) : {};
 
 export const toLieuDetails = ({
   id,

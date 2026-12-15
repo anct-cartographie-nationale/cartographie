@@ -16,7 +16,7 @@ export const useMapAutourLocation = ({ lat, lng, commune }: { lat: number; lng: 
         filter(isDefined),
         withLatestFrom(lastUserMapCentre$),
         filter(([, lastUserCentre]) => !isSameCentre(lastUserCentre, { lat, lng })),
-        map(([target]) => ({ target, center: [lng, lat] as [number, number], commune }))
+        map(([target]) => ({ target, center: { lng, lat }, commune }))
       ),
     [lat, lng, commune]
   );

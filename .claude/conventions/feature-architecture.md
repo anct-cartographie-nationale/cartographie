@@ -115,6 +115,15 @@ src/features/<feature>/
 
 ---
 
+## 3 bis. Style du code (CS)
+
+| ID | Règle | Sévérité | Détection |
+|---|---|---|---|
+| CS-1 | **Zéro `let`, zéro `else`, zéro boucle** : une valeur se calcule en `const`, par retour anticipé, ternaire, table, `map`, `filter`, `flatMap`, `reduce` ou `find`. | BLOCKER | outil : Biome `style-declaratif.grit`, sauf les fichiers que `biome.json` exclut : deux boucles qui ne font que produire un effet sur le DOM ou la carte |
+| CS-2 | **Zéro `as`** (sauf `as const`) et **zéro `!`** : annoter la valeur, la lire avec un schéma Zod ou la construire. | BLOCKER | outil : Biome `style-declaratif.grit`, `noNonNullAssertion`, sauf `libraries/collections/object.ts` et `libraries/nextjs/shared-across-bundles.ts`, dont TypeScript ne sait pas suivre les clés |
+| CS-3 | **Aucun commentaire, aucune suppression d'outil** (`biome-ignore`, `@ts-expect-error`) dans `src` : le raisonnement va dans le commit ou un ADR, une exception dans la configuration. | BLOCKER | outil : alint `pas-de-commentaire`, `pas-de-contournement-des-outils` |
+| CS-4 | **Des tables plutôt que des cascades** de conditions ; on extrait une fonction pour **nommer**, pas pour la taille. | INFO | relecture |
+
 ## 4. Interface (UI)
 
 | ID   | Règle | Sévérité | Détection |

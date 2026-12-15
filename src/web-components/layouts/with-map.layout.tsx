@@ -2,24 +2,25 @@
 
 import { Button } from '@arckit/daisyui/primitives';
 import { useQuery } from '@tanstack/react-query';
-import { Outlet, useSearch } from '@tanstack/react-router';
+import { Outlet } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { MapProvider } from 'react-map-gl/maplibre';
 import { LieuxOnMap } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/ui/slots/LieuxOnMap.slot';
-import { type Departement, departements, type Region, regions } from '@/libraries/collectivites';
+import { departements, regions } from '@/libraries/collectivites';
 import { useFilteredSearchParams } from '@/libraries/filtre-de-territoire';
 import { withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
 import { inject } from '@/libraries/injection';
+import { useSearchParams } from '@/libraries/nextjs/shim';
 import { cn } from '@/libraries/utils';
 import type { AllStats, DepartementWithCount, RegionWithCount } from '../api';
 import { CARTE, CARTOGRAPHIE_API } from '../injection';
 
-const defaultRegions: RegionWithCount[] = (regions as Region[]).map((region) => ({
+const defaultRegions: RegionWithCount[] = regions.map((region) => ({
   ...region,
   nombreLieux: 0
 }));
 
-const defaultDepartements: DepartementWithCount[] = (departements as Departement[]).map((departement) => ({
+const defaultDepartements: DepartementWithCount[] = departements.map((departement) => ({
   ...departement,
   nombreLieux: 0
 }));
@@ -28,8 +29,8 @@ export const WithMapLayout = () => {
   const api = inject(CARTOGRAPHIE_API);
   const Carte = inject(CARTE);
   const [showMap, setShowMap] = useState(false);
-  const search = useSearch({ strict: false }) as Record<string, string>;
-  const baseSearchParams = useMemo(() => withoutAutourParams(new URLSearchParams(search)), [search]);
+  const search = useSearchParams();
+  const baseSearchParams = useMemo(() => withoutAutourParams(search), [search]);
   const searchParams = useFilteredSearchParams(baseSearchParams);
 
   const defaultStats: AllStats = { regions: defaultRegions, departements: defaultDepartements };

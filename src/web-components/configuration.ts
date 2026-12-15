@@ -23,6 +23,8 @@ export type Attributs = { [TAttribut in keyof typeof ATTRIBUTS]?: TypeDeL<(typeo
 
 const SITE_PAR_DEFAUT = 'https://cartographie.societenumerique.gouv.fr';
 
+const TYPES_DE_TERRITOIRE: TerritoireType[] = ['regions', 'departements', 'communes'];
+
 const codesDesTerritoires = (territoires: string | undefined): string[] | undefined =>
   territoires
     ?.split(',')
@@ -42,7 +44,7 @@ export const configurationDepuisAttributs = (attributs: Attributs) => ({
   },
   carte: { latitude: attributs.latitude, longitude: attributs.longitude, zoom: attributs.zoom },
   territoires: {
-    type: attributs.territoireType as TerritoireType | undefined,
+    type: TYPES_DE_TERRITOIRE.find((type) => type === attributs.territoireType),
     codes: codesDesTerritoires(attributs.territoires)
   },
   suiviDAudience: { url: attributs.matomoUrl, siteId: attributs.matomoSiteId },

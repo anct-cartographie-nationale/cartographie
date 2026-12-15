@@ -64,6 +64,10 @@ describe('configuration du web component depuis les attributs de sa balise', () 
     expect(configurationDepuisAttributs({}).territoires).toEqual({ type: undefined, codes: undefined });
   });
 
+  it('ignore un type de territoire inconnu', () => {
+    expect(configurationDepuisAttributs({ territoireType: 'planetes' }).territoires.type).toBeUndefined();
+  });
+
   it('restreint aux territoires listés par la balise, sans espaces ni code vide', () => {
     expect(configurationDepuisAttributs({ territoireType: 'departements', territoires: ' 18, 36,,41 ' }).territoires).toEqual({
       type: 'departements',

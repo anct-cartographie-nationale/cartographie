@@ -32,15 +32,10 @@ export type Autour = z.infer<typeof autourSchema>;
 
 export const AUTOUR_PATH = '/autour';
 
-const AUTOUR_PARAMS = ['lat', 'lng', 'adresse', 'commune', 'geolocalise'] as const;
+const AUTOUR_PARAMS = ['lat', 'lng', 'adresse', 'commune', 'geolocalise'];
 
-export const withoutAutourParams = (searchParams: URLSearchParams): URLSearchParams => {
-  const remaining = new URLSearchParams(searchParams);
-  for (const param of AUTOUR_PARAMS) {
-    remaining.delete(param);
-  }
-  return remaining;
-};
+export const withoutAutourParams = (searchParams: URLSearchParams): URLSearchParams =>
+  new URLSearchParams([...searchParams].filter(([param]) => !AUTOUR_PARAMS.includes(param)));
 
 export const autourHref = ({ lat, lng, adresse, commune, geolocalise }: Autour, searchParams: URLSearchParams): string => {
   const params = withoutAutourParams(searchParams);

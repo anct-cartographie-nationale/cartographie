@@ -1,7 +1,7 @@
 import { Page as toPage, PageSize as toPageSize } from '@arckit/resultset';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { useSearch } from '@tanstack/react-router';
-import { type FC, useMemo } from 'react';
+import type { FC } from 'react';
 import { LieuxAutourPage } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/pages/LieuxAutourPage';
 import {
   autourBreadcrumbs,
@@ -10,6 +10,7 @@ import {
 import { useFilteredSearchParams } from '@/libraries/filtre-de-territoire';
 import { autourSchema, withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
 import { inject } from '@/libraries/injection';
+import { useSearchParams } from '@/libraries/nextjs/shim';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
 import { CARTOGRAPHIE_API } from '../injection';
 
@@ -17,10 +18,9 @@ const PAGE_SIZE = 10;
 
 export const Page: FC = () => {
   const api = inject(CARTOGRAPHIE_API);
-  const search = useSearch({ from: '/with-map/autour' });
-  const baseSearchParams = useMemo(() => new URLSearchParams(search as Record<string, string>), [search]);
+  const { page: currentPage } = useSearch({ from: '/with-map/autour' });
+  const baseSearchParams = useSearchParams();
   const searchParams = useFilteredSearchParams(baseSearchParams);
-  const currentPage = search.page;
   const autour = autourSchema.safeParse(Object.fromEntries(baseSearchParams)).data;
 
   const { data } = useQuery({

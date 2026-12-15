@@ -28,7 +28,7 @@ export const Page: FC = () => {
   const searchParams = useFilteredSearchParams(baseSearchParams);
   const currentPage = search.page;
 
-  const region: Region | undefined = (regions as Region[]).find(regionMatchingSlug(regionSlug));
+  const region: Region | undefined = regions.find(regionMatchingSlug(regionSlug));
   const departement: Departement | undefined = departements.find(departementMatchingSlug(departementSlug));
 
   const { data } = useQuery({

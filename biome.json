@@ -280,6 +280,26 @@
   },
   "overrides": [
     {
+      "includes": [
+        "src/**/*.{ts,tsx}",
+        "!src/**/*.{spec,stories,e2e,steps,cucumber}.{ts,tsx}",
+        "!src/**/*.d.ts",
+        "!src/libraries/collections/object.ts",
+        "!src/libraries/nextjs/shared-across-bundles.ts",
+        "!src/libraries/map/layers/highlight-layer.ts",
+        "!src/libraries/react-email/components/ApercuDuCourriel.tsx"
+      ],
+      "plugins": ["./biome/style-declaratif.grit"]
+    },
+    {
+      "includes": ["src/features/brand/abilities/presenter-l-en-tete/ui/slots/Navbar.slot.tsx"],
+      "linter": { "rules": { "performance": { "noImgElement": "off" } } }
+    },
+    {
+      "includes": ["src/libraries/ui/blocks/loading/*.tsx"],
+      "linter": { "rules": { "suspicious": { "noArrayIndexKey": "off" } } }
+    },
+    {
       "includes": ["**/*.ability.md", "**/*.feature.md", "docs/decisions/*.md", "src/libraries/api-publique/openapi.json"],
       "formatter": { "enabled": false }
     },

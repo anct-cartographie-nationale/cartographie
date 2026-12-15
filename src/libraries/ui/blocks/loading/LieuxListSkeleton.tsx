@@ -5,7 +5,4 @@ type LieuxListSkeletonProps = {
 };
 
 export const LieuxListSkeleton = ({ count = 6 }: LieuxListSkeletonProps) =>
-  Array.from({ length: count }).map((_, index) => (
-    // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton list
-    <LieuCardSkeleton key={index} />
-  ));
+  Array.from({ length: count }, (_, rang) => <LieuCardSkeleton key={`lieu-${rang}`} />);

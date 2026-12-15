@@ -11,7 +11,7 @@ export type ComboBoxData<TItem, TPayload> = {
 
 export type ComboBoxProps<TItem, TPayload extends object> = {
   defaultItems?: TItem[];
-  defaultValue?: Partial<TItem>;
+  defaultValue?: TItem;
   clearOnSelect?: boolean;
   onSelectedItemChange?: (item: TItem) => void;
   children: (props: {
@@ -28,7 +28,7 @@ export type ComboBoxProps<TItem, TPayload extends object> = {
     highlightedItem: TItem | null;
     items: TItem[];
     setItems: Dispatch<SetStateAction<TItem[]>>;
-    payload: Omit<TPayload, 'items'>;
+    payload: Partial<TPayload>;
   }) => ReactNode;
 } & ComboBoxData<TItem, TPayload>;
 
@@ -43,7 +43,7 @@ export const ComboBox = <TItem, TPayload extends object>({
   children
 }: ComboBoxProps<TItem, TPayload>) => {
   const [items, setItems] = useState<TItem[]>(defaultItems);
-  const [payload, setPayload] = useState<TPayload>({} as TPayload);
+  const [payload, setPayload] = useState<Partial<TPayload>>({});
 
   const {
     getLabelProps,
@@ -59,10 +59,10 @@ export const ComboBox = <TItem, TPayload extends object>({
     highlightedIndex
   } = useCombobox({
     onInputValueChange: async ({ inputValue }: { inputValue: string }): Promise<void> => {
-      setPayload((prevState: TPayload) => ({ ...prevState, ...beforeLoadSuggestions?.(inputValue) }));
-      const { items: newItems, ...newPayload } = await loadSuggestions(inputValue);
-      setItems(newItems);
-      setPayload(newPayload as TPayload);
+      setPayload((prevState) => ({ ...prevState, ...beforeLoadSuggestions?.(inputValue) }));
+      const suggestions = await loadSuggestions(inputValue);
+      setItems(suggestions.items);
+      setPayload(suggestions);
     },
     items,
     itemToString,
@@ -76,7 +76,7 @@ export const ComboBox = <TItem, TPayload extends object>({
       setInputValue('');
       setItems([]);
     },
-    defaultInputValue: itemToString((defaultValue as TItem) ?? null)
+    defaultInputValue: itemToString(defaultValue ?? null)
   });
 
   return children({

@@ -1,5 +1,5 @@
-import departements from './departements.json';
 import { getDepartementCodeFromInsee } from './get-departement-code';
+import { departements } from './referentiel';
 
 const FUSEAU_HORAIRE_DE_LA_METROPOLE = 'Europe/Paris';
 

@@ -24,7 +24,6 @@ const openEditModal = async (page: Page) => {
 
 test.describe('Lieu detail page', () => {
   test.beforeEach(async ({ page }) => {
-    // Navigate to a lieu detail from the list
     await page.goto('/ile-de-france/seine-et-marne/lieux');
     await Promise.all([page.waitForURL(/\/lieux\/.+/), page.locator('[data-testid="lieu-card"]').first().click()]);
   });

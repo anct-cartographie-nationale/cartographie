@@ -82,9 +82,9 @@ const formatValue = (value: unknown): string => {
     return value.map(formatValue).join(separator.array);
   }
   if (typeof value === 'object') {
-    return Object.keys(value)
-      .filter((key) => (value as Record<string, unknown>)[key] != null)
-      .map((key) => `${key} : ${formatValue((value as Record<string, unknown>)[key])}`)
+    return Object.entries(value)
+      .filter(([, valeur]) => valeur != null)
+      .map(([cle, valeur]) => `${cle} : ${formatValue(valeur)}`)
       .join(separator.field);
   }
   return String(value).replaceAll('"', '');
@@ -106,7 +106,7 @@ const toLieuMediationNumeriqueCsvLine =
       ...extraFields.map(toExtraFieldValueFrom(lieuMediationNumerique))
     ]);
 
-const notInSchemaLieuMediationNumerique = (field: string) => !(HEADERS as string[]).includes(field);
+const notInSchemaLieuMediationNumerique = (field: string) => !HEADERS.some((header) => header === field);
 
 const extraFieldsFor = (lieuxMediationNumerique: SchemaLieuMediationNumerique[]): string[] =>
   Array.from(new Set(lieuxMediationNumerique.flatMap((lieu) => Object.keys(lieu)).filter(notInSchemaLieuMediationNumerique)));
@@ -116,9 +116,7 @@ export function* mediationNumeriqueToCsvLines(lieuxMediationNumerique: SchemaLie
   const toCsvLine = toLieuMediationNumeriqueCsvLine(extraFields);
 
   yield `${csvLineFrom([...HEADERS, ...extraFields])}\n`;
-  for (const lieu of lieuxMediationNumerique) {
-    yield `${toCsvLine(lieu)}\n`;
-  }
+  yield* lieuxMediationNumerique.values().map((lieu) => `${toCsvLine(lieu)}\n`);
 }
 
 export const mediationNumeriqueToCsv = (lieuxMediationNumerique: SchemaLieuMediationNumerique[]): string => {

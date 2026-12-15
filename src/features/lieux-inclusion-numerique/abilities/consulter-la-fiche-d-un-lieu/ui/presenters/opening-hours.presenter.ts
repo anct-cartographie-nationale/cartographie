@@ -2,9 +2,7 @@ import { endOfDay, format, isSameDay, set, setDay, startOfDay } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
 import OpeningHours from 'opening_hours';
 
-type Digit = `${0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9}`;
-
-export type Time = `${0 | 1 | 2}${Digit}:${0 | 1 | 2 | 3 | 4 | 5}${Digit}`;
+export type Time = `${string}:${string}`;
 
 export const WeekDay = {
   Sunday: 0,
@@ -42,7 +40,19 @@ export const dateTimeFor =
   (weekDay: WeekDay, time: Time): Date =>
     set(dayOfTheWeek(startOfDay(date), weekDay), timeParts(time));
 
-const formatHour = (date: Date): Time => format(date, 'HH:mm') as Time;
+const formatHour = (date: Date): Time => `${format(date, 'HH')}:${format(date, 'mm')}`;
+
+const JOURS_OUVRES_ET_SAMEDI = [
+  WeekDay.Monday,
+  WeekDay.Tuesday,
+  WeekDay.Wednesday,
+  WeekDay.Thursday,
+  WeekDay.Friday,
+  WeekDay.Saturday
+];
+
+const weekDayOf = (date: Date | undefined): WeekDay =>
+  JOURS_OUVRES_ET_SAMEDI.find((jour) => jour === date?.getDay()) ?? WeekDay.Sunday;
 
 const appendTimeTableInterval = (
   timeTableOpeningHours: WeekOpeingHours,
@@ -88,7 +98,7 @@ export const parseWeekOsmOpeningHours =
                 timeTableOpeningHours: WeekOpeingHours,
                 [intervalStart, intervalEnd]: [Date, Date, boolean, string | undefined]
               ): WeekOpeingHours =>
-                appendTimeTableInterval(timeTableOpeningHours, intervalStart, intervalEnd, intervalStart.getDay() as WeekDay),
+                appendTimeTableInterval(timeTableOpeningHours, intervalStart, intervalEnd, weekDayOf(intervalStart)),
               initialTimeTableOpeningHours
             )
         : undefined;
@@ -126,7 +136,7 @@ const commentState = (openingHours: OpeningHours, date?: Date): CommentState | u
 const closeState = (openingHours: OpeningHours, date: Date, nextChange?: Date): CloseState => ({
   isOpen: false,
   today: nextChange != null && isSameDay(date, nextChange),
-  day: (nextChange?.getDay() as WeekDay | undefined) ?? WeekDay.Sunday,
+  day: weekDayOf(nextChange),
   time: formatOptionalHour(nextChange),
   ...commentState(openingHours, nextChange)
 });

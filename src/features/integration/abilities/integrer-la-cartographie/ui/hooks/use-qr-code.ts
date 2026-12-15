@@ -14,14 +14,14 @@ export const useQrCode = (value: string): { canvasRef: RefObject<HTMLCanvasEleme
     if (canvas == null) {
       return;
     }
-    let active = true;
+    const abandon = new AbortController();
     toCanvas(canvas, value, { width: QR_CODE_SIZE, margin: 2 }).then(() => {
-      if (active) {
+      if (!abandon.signal.aborted) {
         setDataUrl(canvas.toDataURL('image/png'));
       }
     });
     return () => {
-      active = false;
+      abandon.abort();
     };
   }, [value]);
 

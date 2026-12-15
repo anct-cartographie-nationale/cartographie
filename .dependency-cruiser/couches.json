@@ -22,6 +22,7 @@
   ],
   "framer-motion": ["lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/components"],
   "html-react-parser": ["lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/components"],
+  "libraries/collections": ["lieux-inclusion-numerique/abilities/lister-les-lieux/implementations/lieux-cache"],
   "libraries/collectivites": [
     "cartographie/abilities/explorer-la-carte/ui/components",
     "cartographie/abilities/explorer-la-carte/ui/hooks",

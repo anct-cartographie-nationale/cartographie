@@ -86,12 +86,8 @@ export const territoireFromCommune = (commune: Commune, departements: Departemen
 });
 
 const mostRepresentedDepartementCode = (codesInsee: string[]): string | undefined => {
-  const counts = new Map<string, number>();
-  for (const codeInsee of codesInsee) {
-    const codeDepartement = getDepartementCodeFromInsee(codeInsee);
-    counts.set(codeDepartement, (counts.get(codeDepartement) ?? 0) + 1);
-  }
-  return [...counts.entries()].sort(([, a], [, b]) => b - a)[0]?.[0];
+  const communesParDepartement = Map.groupBy(codesInsee, getDepartementCodeFromInsee);
+  return [...communesParDepartement.entries()].sort(([, a], [, b]) => b.length - a.length)[0]?.[0];
 };
 
 export const territoireFromEpci = (epci: Epci, departements: Departement[], regions: Region[]): Territoire => ({

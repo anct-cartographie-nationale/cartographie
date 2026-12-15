@@ -1,5 +1,4 @@
 import { filterUnion } from '@/libraries/api';
-import type { Region } from '@/libraries/collectivites';
 import { regions } from '@/libraries/collectivites';
 import { codeInseeStartWithFilterTemplate } from '../filter-templates';
 
@@ -15,9 +14,7 @@ const TERRITOIRE_STRATEGIES: Record<
   (territoires: string[]) => { or?: string }
 > = {
   regions: (territoires) => {
-    const departementCodes = territoires.flatMap(
-      (code) => (regions as Region[]).find((r) => r.code === code)?.departements ?? []
-    );
+    const departementCodes = territoires.flatMap((code) => regions.find((r) => r.code === code)?.departements ?? []);
     return departementCodes.length > 0 ? filterUnion(departementCodes)(codeInseeStartWithFilterTemplate) : {};
   },
   departements: (territoires) => filterUnion(territoires)(codeInseeStartWithFilterTemplate),
