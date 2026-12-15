@@ -8,7 +8,6 @@ import {
   buildIframeHtml,
   buildIntegrationUrl,
   buildWebComponentHtml,
-  contrastColor,
   type IntegrationUsage,
   type Sortie,
   type Territoire,
@@ -17,6 +16,13 @@ import {
 import { ClipboardButton } from '@/libraries/ui/blocks/clipboard-button';
 import { Link } from '@/libraries/ui/primitives/link';
 import { cn } from '@/libraries/utils';
+import {
+  defaultTitre,
+  integrationUsage,
+  personnalisation as personnalisationOf,
+  qrCodeFileName,
+  webComponentColors
+} from '../presenter/integration-output.presenter';
 import { useQrCode } from './use-qr-code';
 
 const WEB_COMPONENT_DOC_URL =
@@ -62,9 +68,6 @@ const CodeBlock = ({ children }: { children: string }) => (
     <code>{children}</code>
   </pre>
 );
-
-const qrCodeFileName = (territoire: Territoire): string =>
-  `qr-code-${territoire.path.split('/').filter(Boolean).join('-')}.png`;
 
 const QrCodeOutput = ({
   url,
@@ -281,26 +284,17 @@ const suivreLaSortie = (sortie: Sortie) =>
     name: sortie
   });
 
-const couleursDuWebComponent = (hasCustomColor: boolean, colorPrimary: string) => ({
-  colorPrimary: hasCustomColor ? colorPrimary : undefined,
-  colorPrimaryContent: hasCustomColor ? contrastColor(colorPrimary) : undefined
-});
-
 export const IntegrationOutput = ({ siteUrl, version, territoire, vue, onUse }: IntegrationOutputProps) => {
   const [output, setOutput] = useState<Output>('url');
   const [code, setCode] = useState<Code>('iframe');
-  const [appName, setAppName] = useState(`Lieux d'inclusion numérique - ${territoire.nom}`);
+  const [appName, setAppName] = useState(defaultTitre(territoire));
   const [logoUrl, setLogoUrl] = useState('');
   const [hasCustomColor, setHasCustomColor] = useState(false);
   const [colorPrimary, setColorPrimary] = useState('#000000');
 
   const url = buildIntegrationUrl({ siteUrl, territoire, vue });
   const iframeHtml = buildIframeHtml({ siteUrl, territoire, vue });
-  const personnalisation = {
-    titre: appName || `Lieux d'inclusion numérique - ${territoire.nom}`,
-    logoUrl,
-    ...(hasCustomColor ? { couleurPrincipale: colorPrimary } : {})
-  };
+  const personnalisation = personnalisationOf({ territoire, appName, logoUrl, hasCustomColor, colorPrimary });
   const webComponentHtml = buildWebComponentHtml({
     siteUrl,
     version,
@@ -308,19 +302,12 @@ export const IntegrationOutput = ({ siteUrl, version, territoire, vue, onUse }: 
     vue,
     appName: personnalisation.titre,
     logoUrl,
-    ...couleursDuWebComponent(hasCustomColor, colorPrimary)
+    ...webComponentColors(personnalisation)
   });
-
-  const usages: Record<Sortie, IntegrationUsage> = {
-    lien: { sortie: 'lien', lien: url },
-    'qr-code': { sortie: 'qr-code', lien: url },
-    iframe: { sortie: 'iframe', lien: url, code: iframeHtml },
-    'web-component': { sortie: 'web-component', lien: url, code: webComponentHtml, personnalisation }
-  };
 
   const use = (sortie: Sortie) => () => {
     suivreLaSortie(sortie);
-    onUse(usages[sortie]);
+    onUse(integrationUsage(sortie, { lien: url, iframeHtml, webComponentHtml, personnalisation }));
   };
 
   return (

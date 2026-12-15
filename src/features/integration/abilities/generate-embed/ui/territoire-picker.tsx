@@ -15,6 +15,7 @@ import {
 import { type Departement, departements, type Region, regions } from '@/libraries/collectivites';
 import { inject } from '@/libraries/injection';
 import { TERRITOIRE_SOURCE } from '../injection/territoire-source.key';
+import { sortedByCode, sortedByNom } from '../presenter/territoire-picker.presenter';
 import { TerritoireSearch } from './territoire-search';
 
 const TERRITOIRE_TYPES: { value: TerritoireType; label: string }[] = [
@@ -26,12 +27,8 @@ const TERRITOIRE_TYPES: { value: TerritoireType; label: string }[] = [
 
 const epciDetail = ({ communes }: Epci): string => `${communes.length} communes`;
 
-const byNom = (a: { nom: string }, b: { nom: string }) => a.nom.localeCompare(b.nom, 'fr');
-
-const sortedRegions: Region[] = [...regions].sort(byNom);
-const sortedDepartements: Departement[] = [...departements].sort((a, b) =>
-  a.code.localeCompare(b.code, 'fr', { numeric: true })
-);
+const sortedRegions: Region[] = sortedByNom(regions);
+const sortedDepartements: Departement[] = sortedByCode(departements);
 
 type TerritoirePickerProps = {
   onChange: (territoire: Territoire | null) => void;
