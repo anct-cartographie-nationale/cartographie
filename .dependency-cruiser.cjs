@@ -355,6 +355,7 @@ const SOCLES_DES_COUCHES = {
   middlewares: ['next', '@arckit/nextjs', 'libraries/collectivites', 'libraries/nextjs'],
   'implementations/email': ['react-email', 'libraries/email', 'libraries/react-email', 'env.server.ts'],
   'implementations/lieux-cache': ['libraries/inclusion-numerique-api', 'libraries/lieux-cache'],
+  'implementations/dataspace': ['libraries/inclusion-numerique-api'],
   'implementations/geoplateforme': ['effect', 'libraries/geoplateforme'],
   'implementations/memory': ['libraries/nextjs/shared-across-bundles.ts'],
   'implementations/rxjs': ['rxjs', 'libraries/reactivity', 'libraries/injection'],
