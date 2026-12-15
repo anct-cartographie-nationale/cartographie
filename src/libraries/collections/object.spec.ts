@@ -4,7 +4,7 @@ import { ifPresent, pick } from './object';
 describe('pick', () => {
   it('should keep only the given keys', () => {
     expect(
-      pick<{ id: string; nom?: string; secret?: string }>(['id', 'nom'])({ id: '1', nom: 'Mairie', secret: 'x' })
+      pick<{ id: string; nom: string; secret: string }, 'id' | 'nom'>(['id', 'nom'])({ id: '1', nom: 'Mairie', secret: 'x' })
     ).toStrictEqual({
       id: '1',
       nom: 'Mairie'

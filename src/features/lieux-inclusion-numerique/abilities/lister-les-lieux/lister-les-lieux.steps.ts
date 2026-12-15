@@ -1,14 +1,11 @@
 import assert from 'node:assert';
 import { assertMatchesDataTable } from '@arckit/cucumber';
 import { type DataTable, Then, When } from '@cucumber/cucumber';
-import type { LieuxRouteResponse } from '@/libraries/inclusion-numerique-api';
 import { autourSchema } from '@/libraries/inclusion-numerique-api/filters/autour';
 import { filtresDuTableau, lieuxReferences, liste, maintenant } from '../../lieux-inclusion-numerique.cucumber';
 import { fetchLieuxAutourFrom, fetchLieuxFrom, type PageDeLieux } from './implementations/lieux-cache/fetch-lieux.query';
 import { autourBreadcrumbs, autourStatus, autourTitle } from './ui/presenters/autour.presenter';
 import { distanceLabel } from './ui/presenters/distance.presenter';
-
-type Lieu = LieuxRouteResponse[number];
 
 const etat: {
   liste?: PageDeLieux;
@@ -24,7 +21,8 @@ const listeConsultee = (): PageDeLieux => {
   return etat.liste;
 };
 
-const lieuListe = (nom: string): Lieu | undefined => listeConsultee().items.find((lieu) => lieu.nom === nom);
+const lieuListe = (nom: string): PageDeLieux['items'][number] | undefined =>
+  listeConsultee().items.find((lieu) => lieu.nom === nom);
 
 const PREMIERE_PAGE = { page: 1, limit: 10 };
 
@@ -82,7 +80,9 @@ Then('le lieu listé {string} porte :', (nom: string, informations: DataTable) =
 });
 
 Then('le lieu listé {string} ne porte pas de services', (nom: string) => {
-  assert.strictEqual(lieuListe(nom)?.services, undefined);
+  const lieu = lieuListe(nom);
+  assert.ok(lieu, `${nom} n’est pas dans la liste`);
+  assert.ok(!('services' in lieu));
 });
 
 When('je titre des listes de lieux proches :', (listes: DataTable) => {

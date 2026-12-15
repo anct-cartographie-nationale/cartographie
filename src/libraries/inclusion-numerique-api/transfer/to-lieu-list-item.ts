@@ -1,4 +1,4 @@
-import type { LieuxRouteResponse } from '../routes';
+import type { LieuDeLaListe } from '../routes';
 import type { LieuListItem } from '../types';
 import { formatPhoneNumber } from './format-phone-number';
 import { geographicDistance } from './geographic-distance';
@@ -19,7 +19,7 @@ export const toLieuListItem =
     horaires,
     dispositif_programmes_nationaux,
     modalites_acces
-  }: LieuxRouteResponse[number] & { region: string; departement: string }): LieuListItem => ({
+  }: LieuDeLaListe & { region: string; departement: string }): LieuListItem => ({
     id,
     nom,
     adresse,

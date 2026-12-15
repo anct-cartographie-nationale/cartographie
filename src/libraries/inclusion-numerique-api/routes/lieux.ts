@@ -47,7 +47,7 @@ export type LieuxRouteResponse = {
   mediateurs?: { prenom: string; nom: string; email?: string; telephone?: string; label?: string[] }[];
 }[];
 
-export const LIEU_LIST_FIELDS: (keyof LieuxRouteResponse[number])[] = [
+export const LIEU_LIST_FIELDS = [
   'id',
   'nom',
   'adresse',
@@ -58,4 +58,6 @@ export const LIEU_LIST_FIELDS: (keyof LieuxRouteResponse[number])[] = [
   'dispositif_programmes_nationaux',
   'modalites_acces',
   'telephone'
-];
+] as const satisfies readonly (keyof LieuxRouteResponse[number])[];
+
+export type LieuDeLaListe = Pick<LieuxRouteResponse[number], (typeof LIEU_LIST_FIELDS)[number]>;
