@@ -15,22 +15,25 @@ const etat: {
   suivi?: ThrottleEntry | undefined;
   report?: string | undefined;
   envoyee?: IntegrationRequest | null;
+  saisie?: unknown;
+  refus?: string[];
 } = { territoire: '', objets: [], messages: [] };
 
 const heure = (texte: string): number => new Date(`2026-12-14T${texte}:00Z`).getTime();
 
 const enHeure = (instant: number): string => new Date(instant).toISOString().slice(11, 16);
 
+const saisie = (nom: string, sortie: string) => ({
+  territoire: { type: 'commune', code: nom, nom },
+  vue: 'filtree',
+  sortie,
+  lien: SITE,
+  code: '<cartographie-inclusion-numerique></cartographie-inclusion-numerique>',
+  personnalisation: { titre: nom, logoUrl: '' }
+});
+
 const demande = (email: string, nom: string, sortie: string): IntegrationRequest =>
-  prevenirLEquipeValidation.parse({
-    email,
-    territoire: { type: 'commune', code: nom, nom },
-    vue: 'filtree',
-    sortie,
-    lien: SITE,
-    code: '<cartographie-inclusion-numerique></cartographie-inclusion-numerique>',
-    personnalisation: { titre: nom, logoUrl: '' }
-  });
+  prevenirLEquipeValidation.parse({ ...saisie(nom, sortie), email });
 
 const boiteEnMemoire = () => {
   etat.messages = [];
@@ -60,6 +63,26 @@ When('une intégration de {string} est demandée sous les formes :', (nom: strin
 
 Then('les objets des messages sont :', (objets: DataTable) => {
   assert.deepStrictEqual(etat.objets, objets.raw().flat());
+});
+
+Given("une demande d'intégration sans adresse e-mail", () => {
+  etat.saisie = saisie('Lyon', 'web-component');
+});
+
+Given("une demande d'intégration de {string}", (email: string) => {
+  etat.saisie = { ...saisie('Lyon', 'web-component'), email };
+});
+
+When("la demande d'intégration est envoyée", () => {
+  etat.refus = prevenirLEquipeValidation.safeParse(etat.saisie).error?.issues.map(({ message }) => message) ?? [];
+});
+
+Then("la demande d'intégration est refusée : {string}", (message: string) => {
+  assert.deepStrictEqual(etat.refus, [message]);
+});
+
+Then("la demande d'intégration est acceptée", () => {
+  assert.deepStrictEqual(etat.refus, []);
 });
 
 When(

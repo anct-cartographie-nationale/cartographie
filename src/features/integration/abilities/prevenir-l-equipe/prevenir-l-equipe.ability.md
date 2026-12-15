@@ -19,6 +19,28 @@
   | [Cartographie] Nouvelle intégration de la cartographie via une intégration - Lyon     |
   | [Cartographie] Nouvelle intégration de la cartographie via une intégration - Lyon     |
 
+## Règle: L'équipe peut répondre à la personne qui intègre la cartographie
+
+### Scénario: Une demande sans adresse e-mail est refusée
+
+* Étant donné une demande d'intégration sans adresse e-mail
+* Quand la demande d'intégration est envoyée
+* Alors la demande d'intégration est refusée : "Adresse e-mail invalide"
+
+### Scénario: Une demande avec une adresse e-mail invalide est refusée
+
+* Étant donné une demande d'intégration de "jeanne"
+* Quand la demande d'intégration est envoyée
+* Alors la demande d'intégration est refusée : "Adresse e-mail invalide"
+
+## Règle: La couleur principale du web component est facultative
+
+### Scénario: Un web component sans couleur principale est accepté
+
+* Étant donné une demande d'intégration de "jeanne@example.org"
+* Quand la demande d'intégration est envoyée
+* Alors la demande d'intégration est acceptée
+
 ## Règle: L'équipe n'est prévenue qu'une fois par heure pour une même personne et un même territoire
 
 ### Scénario: La même demande répétée ne prévient l'équipe qu'une fois
