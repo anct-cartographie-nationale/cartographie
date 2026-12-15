@@ -1,11 +1,11 @@
 import { routeBuilder, withFetch, withSearchParams } from '@arckit/nextjs/route';
-import { withRegion } from '@/features/collectivites-territoriales/middlewares/with-region-route';
+import { withRegionRoute } from '@/features/collectivites-territoriales/middlewares/with-region-route';
 import { countLieux } from '@/features/lieux-inclusion-numerique/abilities/count/count-lieux';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
 
 export const GET = routeBuilder()
   .use(
-    withRegion('slug'),
+    withRegionRoute('slug'),
     withSearchParams((raw) => filtersSchema.parse(raw))
   )
   .use(

@@ -6,7 +6,7 @@ const propsWith = (params: Record<string, string>) => ({
   searchParams: Promise.resolve({})
 });
 
-describe('withRegion page middleware', () => {
+describe('withRegion middleware', () => {
   it('should provide the region matching the slug', async () => {
     expect(await withRegion()({}, propsWith({ region: 'bretagne' }))).toMatchObject({ ctx: { region: { code: '53' } } });
   });

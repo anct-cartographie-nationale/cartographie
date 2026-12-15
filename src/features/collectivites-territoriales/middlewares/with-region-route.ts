@@ -17,7 +17,7 @@ const regionOrError = (slug: string | undefined): { ctx: { region: Region } } | 
   return { ctx: { region } };
 };
 
-export const withRegion =
+export const withRegionRoute =
   (slugKey = 'region') =>
   <TContext extends ParamsContext>(ctx: TContext): Promise<{ ctx: { region: Region } } | NextResponse> =>
     Promise.resolve(regionOrError(ctx.params[slugKey]));

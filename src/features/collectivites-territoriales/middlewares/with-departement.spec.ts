@@ -6,7 +6,7 @@ const propsWith = (params: Record<string, string>) => ({
   searchParams: Promise.resolve({})
 });
 
-describe('withDepartement page middleware', () => {
+describe('withDepartement middleware', () => {
   it('should provide the departement matching the slug', async () => {
     expect(await withDepartement()({}, propsWith({ departement: 'finistere' }))).toMatchObject({
       ctx: { departement: { code: '29' } }

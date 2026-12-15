@@ -1,13 +1,13 @@
 import { routeBuilder, withFetch, withSearchParams } from '@arckit/nextjs/route';
 import { appendCollectivites } from '@/features/collectivites-territoriales/abilities/rattacher-un-lieu-a-son-territoire/domain/append-collectivites';
-import { withRegion } from '@/features/collectivites-territoriales/middlewares/with-region-route';
+import { withRegionRoute } from '@/features/collectivites-territoriales/middlewares/with-region-route';
 import { fetchLieux } from '@/features/lieux-inclusion-numerique/abilities/list-view/query/fetch-lieux';
 import { listeNationale } from '@/libraries/api-publique';
 import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer/to-lieu-list-item';
 
 export const GET = routeBuilder()
   .use(
-    withRegion('slug'),
+    withRegionRoute('slug'),
     withSearchParams((raw) => listeNationale.parse(raw))
   )
   .use(

@@ -1,11 +1,11 @@
 import { routeBuilder, withFetch, withSearchParams } from '@arckit/nextjs/route';
-import { fetchAllStats } from '@/features/collectivites-territoriales/abilities/compter-les-lieux-par-territoire/implementations/lieux-cache/lieux-par-territoire.query';
+import { lieuxParTerritoire } from '@/features/collectivites-territoriales/abilities/compter-les-lieux-par-territoire/implementations/lieux-cache/lieux-par-territoire.query';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
 
 export const GET = routeBuilder()
   .use(withSearchParams((raw) => filtersSchema.parse(raw)))
   .use(
-    withFetch('stats', ({ searchParams }) => fetchAllStats(searchParams, new Date()), {
+    withFetch('stats', ({ searchParams }) => lieuxParTerritoire(searchParams, new Date()), {
       cache: { cacheKey: ({ searchParams }) => ['stats', searchParams], revalidate: false, tags: ['lieux'] }
     })
   )

@@ -1,6 +1,6 @@
 import { csvStreamResponse, routeBuilder, withFetch, withSearchParams } from '@arckit/nextjs/route';
 import { withErrorHandler } from '@/configuration/telemetry/error-reporter/server';
-import { withRegion } from '@/features/collectivites-territoriales/middlewares/with-region-route';
+import { withRegionRoute } from '@/features/collectivites-territoriales/middlewares/with-region-route';
 import { mediationNumeriqueToCsvLines } from '@/features/lieux-inclusion-numerique';
 import { fetchAllLieux } from '@/features/lieux-inclusion-numerique/abilities/export/query';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
@@ -14,7 +14,7 @@ const ERROR_MESSAGE_MAP: { [key: number]: string } = {
 
 export const GET = routeBuilder()
   .use(
-    withRegion(),
+    withRegionRoute(),
     withSearchParams((raw) => filtersSchema.parse(raw))
   )
   .use(withFetch('lieux', ({ region, searchParams }) => fetchAllLieux(region)(searchParams, new Date())))

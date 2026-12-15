@@ -7,7 +7,7 @@ import {
   totauxParTerritoire
 } from '../../domain/totaux-par-territoire';
 
-export const fetchAllStatsFrom =
+export const lieuxParTerritoireAvec =
   ({ getAllLieux, getOpeningHoursCache }: LieuxSource) =>
   async (filters: FiltersSchema, maintenant: Date): Promise<TotauxParTerritoire> => {
     const [allLieux, ohCache] = await Promise.all([getAllLieux(), getOpeningHoursCache()]);
@@ -17,10 +17,10 @@ export const fetchAllStatsFrom =
     return totauxParTerritoire(codeInsees, filters);
   };
 
-export const fetchAllStats = fetchAllStatsFrom(lieuxSource);
+export const lieuxParTerritoire = lieuxParTerritoireAvec(lieuxSource);
 
-export const fetchDepartementsStats = async (filters: FiltersSchema, maintenant: Date): Promise<DepartementWithCount[]> =>
-  (await fetchAllStats(filters, maintenant)).departements;
+export const lieuxParDepartement = async (filters: FiltersSchema, maintenant: Date): Promise<DepartementWithCount[]> =>
+  (await lieuxParTerritoire(filters, maintenant)).departements;
 
-export const fetchRegionsStats = async (filters: FiltersSchema, maintenant: Date): Promise<RegionWithCount[]> =>
-  (await fetchAllStats(filters, maintenant)).regions;
+export const lieuxParRegion = async (filters: FiltersSchema, maintenant: Date): Promise<RegionWithCount[]> =>
+  (await lieuxParTerritoire(filters, maintenant)).regions;

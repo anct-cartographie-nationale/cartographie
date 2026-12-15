@@ -3,7 +3,7 @@ import { type DataTable, Given, Then, When } from '@cucumber/cucumber';
 import { filtersSchema, type LieuxRouteResponse } from '@/libraries/inclusion-numerique-api';
 import { inMemoryLieuxSource } from '@/libraries/lieux-cache';
 import type { TotauxParTerritoire } from './domain/totaux-par-territoire';
-import { fetchAllStatsFrom } from './implementations/lieux-cache/lieux-par-territoire.query';
+import { lieuxParTerritoireAvec } from './implementations/lieux-cache/lieux-par-territoire.query';
 
 const MAINTENANT = new Date('2026-12-14T10:00:00Z');
 
@@ -38,7 +38,7 @@ const statistiques = (): TotauxParTerritoire => {
 };
 
 const consulter = async (filtres: Record<string, string>) => {
-  etat.statistiques = await fetchAllStatsFrom(inMemoryLieuxSource(etat.lieux))(filtersSchema.parse(filtres), MAINTENANT);
+  etat.statistiques = await lieuxParTerritoireAvec(inMemoryLieuxSource(etat.lieux))(filtersSchema.parse(filtres), MAINTENANT);
 };
 
 Given('les lieux recensés :', (lieux: DataTable) => {

@@ -25,7 +25,7 @@ const departementOrError = (
   return { ctx: { departement } };
 };
 
-export const withDepartement =
+export const withDepartementRoute =
   (slugKey = 'departement', regionSlugKey = 'region') =>
   <TContext extends ParamsContext>(ctx: TContext): Promise<{ ctx: { departement: Departement } } | NextResponse> =>
     Promise.resolve(departementOrError(ctx.params[slugKey], ctx.params[regionSlugKey]));
