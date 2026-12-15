@@ -1,23 +1,23 @@
-# Pin Alpine: on alpine3.24 the lua-resty-* packages pull in openresty, which
-# conflicts with nginx + its geoip2/lua modules (apk error code 8). 3.23 keeps
-# the nginx-compatible package set. Pinning also makes the build reproducible.
 FROM node:24-alpine3.23@sha256:5628fc5dfc8988bba1d56977ef27a39c4d42e3f33f6cf59c207e19e1379c8b35
 
 RUN apk add --no-cache \
     nginx nginx-mod-http-geoip2 nginx-mod-http-lua nginx-mod-devel-kit lua-resty-http lua-resty-string lua5.1-cjson \
-    bash gettext && \
+    bash gettext dumb-init && \
     mkdir -p /var/cache/nginx /var/log/nginx /etc/systemd/system
 
-# CrowdSec : install agent + bouncer + bootstrap + cleanup en un seul layer
 ARG CROWDSEC_VERSION=1.8.1
+ARG CROWDSEC_EMPREINTE=ae64cdab8ee49534d6c36eab4ce40b5478842a4b4abfe83f7796aace569821eb
 ARG BOUNCER_VERSION=1.2.3
+ARG BOUNCER_EMPREINTE=2a3dceeb166b3fabb450c1c9a5ccd960d1493f5aa52677a9be2be36d6014a0bf
 RUN wget -qO /tmp/crowdsec.tgz \
       "https://github.com/crowdsecurity/crowdsec/releases/download/v${CROWDSEC_VERSION}/crowdsec-release.tgz" && \
+    echo "${CROWDSEC_EMPREINTE}  /tmp/crowdsec.tgz" | sha256sum -c - && \
     tar xzf /tmp/crowdsec.tgz -C /tmp && \
     cd /tmp/crowdsec-v${CROWDSEC_VERSION} && \
     bash ./wizard.sh --bininstall && \
     wget -qO /tmp/bouncer.tgz \
       "https://github.com/crowdsecurity/cs-openresty-bouncer/releases/download/v${BOUNCER_VERSION}/crowdsec-openresty-bouncer.tgz" && \
+    echo "${BOUNCER_EMPREINTE}  /tmp/bouncer.tgz" | sha256sum -c - && \
     tar xzf /tmp/bouncer.tgz -C /tmp && \
     mkdir -p /usr/lib/nginx/lualib/plugins/crowdsec /var/lib/crowdsec/lua/templates /etc/crowdsec/bouncers && \
     cp /tmp/crowdsec-openresty-bouncer-v*/lua/lib/crowdsec.lua /usr/lib/nginx/lualib/ && \
@@ -39,9 +39,6 @@ COPY infrastructure/nginx/403.html /usr/share/nginx/html/403.html
 COPY infrastructure/nginx/acquis.yaml /etc/crowdsec/acquis.yaml
 
 ARG DBIP_DATE
-# DB-IP Lite ne garde en ligne que ~2 mois et publie le mois courant avec parfois
-# un jour de retard. On retente, puis on retombe sur le mois précédent si le mois
-# demandé n'est pas (encore) publié — évite de casser le build au passage de mois.
 RUN set -eu; \
     year=${DBIP_DATE%-*}; month=${DBIP_DATE#*-}; month=${month#0}; \
     prev_month=$((month - 1)); prev_year=$year; \
@@ -61,11 +58,23 @@ RUN set -eu; \
     mkdir -p /usr/share/GeoIP; \
     mv /tmp/dbip-country-lite.mmdb /usr/share/GeoIP/dbip-country-lite.mmdb
 
+RUN chown -R node:node /var/lib/crowdsec/data /var/cache/nginx /var/lib/nginx /var/log /run/nginx && \
+    chgrp -R node /etc/crowdsec && \
+    chmod -R g+rX,g-w /etc/crowdsec
+
 WORKDIR /app
 
 COPY public ./public
 COPY .next/standalone ./
+RUN install -d -o node -g node .next/cache
 
-EXPOSE 80
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+
+USER node
+
+EXPOSE 8000
+
+ENTRYPOINT ["dumb-init", "--single-child", "--"]
 
 CMD ["./entrypoint.sh"]

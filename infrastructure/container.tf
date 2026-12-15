@@ -1,14 +1,12 @@
 locals {
-  environnement_web = merge(local.smtp_environnement, {
-    HOSTNAME                       = "0.0.0.0"
-    NEXT_PUBLIC_APP_NAME           = var.NEXT_PUBLIC_APP_NAME
-    NEXT_ASSET_PREFIX              = local.asset_prefix
-    NEXT_PUBLIC_MATOMO_URL         = var.NEXT_PUBLIC_MATOMO_URL
-    NEXT_PUBLIC_MATOMO_SITE_ID     = var.NEXT_PUBLIC_MATOMO_SITE_ID
-    NEXT_PUBLIC_SENTRY_DSN         = local.is_main ? var.NEXT_PUBLIC_SENTRY_DSN : ""
-    NEXT_PUBLIC_SENTRY_ENVIRONMENT = local.is_main ? var.NEXT_PUBLIC_SENTRY_ENVIRONMENT : ""
-    CONTACT_EMAIL_TO               = "carto@inclusion-numerique.anct.gouv.fr"
-    CONTACT_EMAIL_FROM             = "noreply@coop-numerique.anct.gouv.fr"
+  environnement_web = merge(local.smtp_environnement, local.sentry_environnement, {
+    HOSTNAME                   = "0.0.0.0"
+    NEXT_PUBLIC_APP_NAME       = var.NEXT_PUBLIC_APP_NAME
+    NEXT_ASSET_PREFIX          = local.asset_prefix
+    NEXT_PUBLIC_MATOMO_URL     = var.NEXT_PUBLIC_MATOMO_URL
+    NEXT_PUBLIC_MATOMO_SITE_ID = var.NEXT_PUBLIC_MATOMO_SITE_ID
+    CONTACT_EMAIL_TO           = "carto@inclusion-numerique.anct.gouv.fr"
+    CONTACT_EMAIL_FROM         = "noreply@coop-numerique.anct.gouv.fr"
   })
 
   secrets_web = merge(local.smtp_secrets, {
@@ -44,7 +42,7 @@ resource "scaleway_container" "web" {
   memory_limit_bytes = 4096000000
   min_scale          = local.is_main ? 1 : 0
   max_scale          = local.is_main ? 5 : 1
-  port               = 80
+  port               = 8000
   protocol           = "http1"
 
   environment_variables        = local.environnement_web
