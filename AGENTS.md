@@ -95,7 +95,7 @@ pnpm docs:collect         # seulement son contenu
 `pnpm lint:architecture` les vérifie. Les principales :
 
 - une feature n'importe ni une autre feature, ni `src/app` ;
-- une ability n'importe d'une autre ability de sa feature que son `ui/` ;
+- une ability n'importe aucune autre ability ;
 - le domaine d'une feature n'importe que lui-même, Zod et les bibliothèques ;
 - une bibliothèque n'importe que celles déclarées pour elle dans `.dependency-cruiser.cjs` ;
 - le web component n'importe pas `src/app`.

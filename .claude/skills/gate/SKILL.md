@@ -35,9 +35,8 @@ Avec le Node de `.node-version`.
 - **Indexer des chemins PRÉCIS.** **Jamais `git add -A`.**
 - Vérifier l'index : `git status --short | grep -v '^??'` ; seuls les fichiers voulus sont indexés, les
   changements parallèles de l'humain restent dehors sauf accord.
-- Message en **Commits Conventionnels** (`@commitlint/config-conventional`), en français, sujet sans
-  accents comme le reste de l'historique : `type(portée): description` au présent ; le corps donne le
-  pourquoi, pas la liste des fichiers.
+- Message en **Commits Conventionnels** (`@commitlint/config-conventional`), en français :
+  `type(portée): description` au présent ; le corps donne le pourquoi, pas la liste des fichiers.
 - Sur une branche préfixée (`feat/`, `fix/`, `chore/`…), jamais sur `main` : une fusion sur `main`
   déclenche la release et le déploiement.
 - Les hooks tournent au commit (commitlint, lint-staged avec Biome, `pnpm lint:architecture`,
