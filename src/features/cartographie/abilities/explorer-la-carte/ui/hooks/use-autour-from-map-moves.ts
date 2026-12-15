@@ -1,9 +1,9 @@
 'use client';
 
-import { autourHref, autourNavigation } from '@/libraries/inclusion-numerique-api/filters/autour';
 import { userMapCentre$ } from '@/libraries/map';
 import { usePathname, useRouter, useSearchParams } from '@/libraries/nextjs/shim';
 import { useTap } from '@/libraries/reactivity';
+import { listeAutourDuCentre } from '../presenters/suivi-de-la-carte.presenter';
 
 export const useAutourFromMapMoves = () => {
   const router = useRouter();
@@ -11,7 +11,7 @@ export const useAutourFromMapMoves = () => {
   const searchParams = useSearchParams();
 
   useTap(userMapCentre$, (centre) => {
-    const currentParams = new URLSearchParams(searchParams);
-    router[autourNavigation(pathname, currentParams)](autourHref(centre, currentParams), { scroll: false });
+    const { navigation, chemin } = listeAutourDuCentre(pathname, new URLSearchParams(searchParams), centre);
+    router[navigation](chemin, { scroll: false });
   });
 };

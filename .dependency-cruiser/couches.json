@@ -49,12 +49,11 @@
   ],
   "libraries/inclusion-numerique-api": [
     "cartographie/abilities/explorer-la-carte/ui/components",
-    "cartographie/abilities/explorer-la-carte/ui/hooks",
+    "cartographie/abilities/explorer-la-carte/ui/presenters",
     "cartographie/abilities/explorer-la-carte/ui/slots",
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/implementations/http",
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/presenters",
-    "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/slots",
-    "cartographie/abilities/se-geolocaliser/ui/slots",
+    "cartographie/abilities/se-geolocaliser/ui/presenters",
     "lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api",
     "lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/ui/slots",
     "lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/pages",
@@ -64,9 +63,9 @@
   ],
   "libraries/injection": ["lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api"],
   "libraries/map": [
-    "cartographie/abilities/explorer-la-carte/ui/components",
     "cartographie/abilities/explorer-la-carte/ui/hooks",
     "cartographie/abilities/explorer-la-carte/ui/pages",
+    "cartographie/abilities/explorer-la-carte/ui/presenters",
     "cartographie/abilities/explorer-la-carte/ui/slots",
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/slots",
     "cartographie/abilities/se-geolocaliser/ui/slots",
@@ -82,6 +81,7 @@
     "lieux-inclusion-numerique/ui/hooks"
   ],
   "libraries/nextjs": [
+    "brand/abilities/presenter-l-en-tete/ui/presenters",
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/presenters",
     "lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api",
     "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/presenters"

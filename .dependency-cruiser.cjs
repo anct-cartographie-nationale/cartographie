@@ -449,12 +449,20 @@ const COUCHES_REGLES = [
     name: 'specification-d-une-feature',
     severity: 'error',
     comment:
-      "Les steps et les hooks Cucumber n'importent que leur feature, ses libraries de test et les données du Dataspace en mémoire",
+      "Les steps et les hooks Cucumber n'importent que leur feature, ses libraries de test, les données du Dataspace en mémoire, l'injection et les flux",
     from: { path: '^src/features/([^/]+)/.*[.](?:steps|cucumber)[.]ts$' },
     to: {
       pathNot: [
         '^src/features/$1/',
-        ...['libraries/inclusion-numerique-api', 'libraries/lieux-cache', 'libraries/collectivites', 'rxjs'].map(cible),
+        ...[
+          'libraries/inclusion-numerique-api',
+          'libraries/lieux-cache',
+          'libraries/collectivites',
+          'libraries/injection',
+          'libraries/map',
+          'effect',
+          'rxjs'
+        ].map(cible),
         ...OUTILS_DE_TEST
       ]
     }

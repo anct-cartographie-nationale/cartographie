@@ -7,11 +7,11 @@ import { Suspense } from 'react';
 import { RiCodeBlock, RiMenuLine, RiQuestionFill } from 'react-icons/ri';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
 import { inject } from '@/libraries/injection';
-import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { useSearchParams } from '@/libraries/nextjs/shim';
 import { Link } from '@/libraries/ui/primitives/Link';
 import { CONTACT_ACTION } from '../../action/contact-action.key';
 import { NAVBAR_CONFIG } from '../../action/navbar-config.key';
+import { identiteDeLEnTete, retourALAccueil } from '../presenters/en-tete.presenter';
 
 type NavbarProps = {
   searchSlot?: ReactNode;
@@ -32,7 +32,7 @@ const HomeLink = ({
 
   return (
     <Link
-      href={hrefWithSearchParams(homeUrl)(searchParams, ['page'])}
+      href={retourALAccueil(homeUrl, searchParams)}
       title="Retour à l'accueil"
       className='font-bold text-xl text-base-title flex items-center gap-2'
       kind='link-hover'
@@ -66,20 +66,19 @@ const HomeLinkFallback = ({
 );
 
 export const Navbar = ({ searchSlot, filtersSlot }: NavbarProps) => {
-  const { logoUrl, appName, helpUrl, helpLabel, homeUrl = '/', integrationUrl } = inject(NAVBAR_CONFIG);
+  const config = inject(NAVBAR_CONFIG);
+  const { helpUrl, helpLabel, integrationUrl } = config;
+  const { nom, logo, accueil, affichee } = identiteDeLEnTete(config);
   const ContactAction = inject(CONTACT_ACTION);
-
-  const hasAppName = Boolean(appName);
-  const hasBrand = Boolean(logoUrl) || hasAppName;
 
   return (
     <CollapseController>
       {({ toggle, collapsible }) => (
         <div className='px-8 py-4 shadow z-1'>
           <div className='flex gap-2 justify-between'>
-            {hasBrand && (
-              <Suspense fallback={<HomeLinkFallback homeUrl={homeUrl} logoUrl={logoUrl} appName={appName} />}>
-                <HomeLink homeUrl={homeUrl} logoUrl={logoUrl} appName={appName} />
+            {affichee && (
+              <Suspense fallback={<HomeLinkFallback homeUrl={accueil} logoUrl={logo} appName={nom} />}>
+                <HomeLink homeUrl={accueil} logoUrl={logo} appName={nom} />
               </Suspense>
             )}
             <div className='flex'>

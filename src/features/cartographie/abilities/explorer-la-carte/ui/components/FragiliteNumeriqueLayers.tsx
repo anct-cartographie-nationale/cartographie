@@ -3,7 +3,7 @@
 import { Layer, type LayerProps, Source } from 'react-map-gl/maplibre';
 import { API_BASE_URL } from '@/libraries/inclusion-numerique-api/api-base-url.key';
 import { inject } from '@/libraries/injection';
-import { type Maillage, maillage, ZOOM_MAXIMAL_DES_DEPARTEMENTS, ZOOM_MINIMAL_DES_COMMUNES } from '@/libraries/map';
+import { tuilesDeFragilite } from '../presenters/fragilite-numerique.presenter';
 
 const toAbsoluteUrl = (baseUrl: string): string => {
   if (baseUrl.startsWith('http')) {
@@ -39,29 +39,19 @@ const layerStyle: LayerProps = {
   }
 };
 
-const ZOOM_MAXIMAL_DES_TUILES = 14;
+type Tuiles = NonNullable<ReturnType<typeof tuilesDeFragilite>>;
 
-const TUILES_PAR_MAILLAGE: Record<Maillage, { couche: string; minzoom: number; maxzoom: number }> = {
-  departement: { couche: 'department', minzoom: 0, maxzoom: ZOOM_MAXIMAL_DES_DEPARTEMENTS },
-  epci: { couche: 'epci', minzoom: ZOOM_MAXIMAL_DES_DEPARTEMENTS, maxzoom: ZOOM_MINIMAL_DES_COMMUNES },
-  commune: { couche: 'city', minzoom: ZOOM_MINIMAL_DES_COMMUNES, maxzoom: ZOOM_MAXIMAL_DES_TUILES }
-};
-
-const TuilesDeFragilite = ({ baseUrl, maillage }: { baseUrl: string; maillage: Maillage }) => {
-  const { couche, minzoom, maxzoom } = TUILES_PAR_MAILLAGE[maillage];
-
-  return (
-    <Source
-      id='fragilite'
-      type='vector'
-      minzoom={minzoom}
-      maxzoom={maxzoom}
-      tiles={[`${baseUrl}/fragilite-numerique/${couche}/{z}/{x}/{y}`]}
-    >
-      <Layer {...layerStyle} source-layer={couche} />
-    </Source>
-  );
-};
+const TuilesDeFragilite = ({ baseUrl, tuiles: { couche, minzoom, maxzoom } }: { baseUrl: string; tuiles: Tuiles }) => (
+  <Source
+    id='fragilite'
+    type='vector'
+    minzoom={minzoom}
+    maxzoom={maxzoom}
+    tiles={[`${baseUrl}/fragilite-numerique/${couche}/{z}/{x}/{y}`]}
+  >
+    <Layer {...layerStyle} source-layer={couche} />
+  </Source>
+);
 
 export const FragiliteNumeriqueLayers = ({
   fragiliteNumeriqueLayer,
@@ -69,7 +59,8 @@ export const FragiliteNumeriqueLayers = ({
 }: {
   fragiliteNumeriqueLayer: boolean;
   zoom: number;
-}) =>
-  fragiliteNumeriqueLayer && (
-    <TuilesDeFragilite key={maillage(zoom)} baseUrl={toAbsoluteUrl(inject(API_BASE_URL))} maillage={maillage(zoom)} />
-  );
+}) => {
+  const tuiles = tuilesDeFragilite(fragiliteNumeriqueLayer, zoom);
+
+  return tuiles && <TuilesDeFragilite key={tuiles.couche} baseUrl={toAbsoluteUrl(inject(API_BASE_URL))} tuiles={tuiles} />;
+};

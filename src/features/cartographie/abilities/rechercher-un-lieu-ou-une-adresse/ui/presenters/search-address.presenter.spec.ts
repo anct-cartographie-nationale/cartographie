@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hrefApresEffacement, natureDeLAdresse } from './search-address.presenter';
+import { destinationDeLAdresse, hrefApresEffacement, natureDeLAdresse } from './search-address.presenter';
 
 const RECHERCHE_A_LANDERNEAU = 'lat=48.450798&lng=-4.257626&adresse=59+rue+de+Brest&commune=29103';
 
@@ -14,6 +14,44 @@ describe('natureDeLAdresse', () => {
 
   it('should be an adresse without a commune code', () => {
     expect(natureDeLAdresse({ citycode: '' })).toBe('adresse');
+  });
+});
+
+describe('destinationDeLAdresse', () => {
+  const mairie = { label: '11 rue Jacques Rimbault, Bourges', citycode: '18033', x: 47.081, y: 2.398 };
+
+  it('should open the lieu and centre the map on it', () => {
+    expect(destinationDeLAdresse({ ...mairie, lieuId: 'mediatheque' }, new URLSearchParams('services=Aide'))).toStrictEqual({
+      chemin: '/lieux/mediatheque',
+      recentrage: { commune: '18033', centre: [2.398, 47.081] }
+    });
+  });
+
+  it('should open a lieu without coordinates', () => {
+    expect(
+      destinationDeLAdresse({ lieuId: 'mediatheque', label: 'Bourges', citycode: '18033' }, new URLSearchParams())
+    ).toStrictEqual({ chemin: '/lieux/mediatheque' });
+  });
+
+  it('should list the lieux around the address, filters kept', () => {
+    expect(destinationDeLAdresse(mairie, new URLSearchParams('services=Aide&page=2'))).toStrictEqual({
+      chemin: '/autour?services=Aide&lat=47.081&lng=2.398&adresse=11+rue+Jacques+Rimbault%2C+Bourges&commune=18033',
+      focus: '47.081,2.398'
+    });
+  });
+
+  it('should lead nowhere for an address without coordinates', () => {
+    expect(destinationDeLAdresse({ label: 'Bourges', citycode: '18033' }, new URLSearchParams())).toBeUndefined();
+  });
+
+  it('should lead nowhere for an address without longitude', () => {
+    expect(destinationDeLAdresse({ label: 'Bourges', citycode: '18033', x: 47.081 }, new URLSearchParams())).toBeUndefined();
+  });
+
+  it('should not centre the map on a lieu without longitude', () => {
+    expect(
+      destinationDeLAdresse({ lieuId: 'mediatheque', label: 'Bourges', citycode: '18033', x: 47.081 }, new URLSearchParams())
+    ).toStrictEqual({ chemin: '/lieux/mediatheque' });
   });
 });
 

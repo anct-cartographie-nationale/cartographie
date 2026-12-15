@@ -12,7 +12,6 @@ import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/tele
 import { type Departement, departementMatchingSlug, france, type Region, regionMatchingSlug } from '@/libraries/collectivites';
 import { inject } from '@/libraries/injection';
 import {
-  cadrage,
   createStyledMapStream,
   isLastUserMapCentre,
   load$,
@@ -38,6 +37,7 @@ import { DepartementsOnMap } from '../components/DepartementsOnMap';
 import { FragiliteNumeriqueLayers } from '../components/FragiliteNumeriqueLayers';
 import { RegionsOnMap } from '../components/RegionsOnMap';
 import { useAutourFromMapMoves } from '../hooks/use-autour-from-map-moves';
+import { positionDeLaCarte } from '../presenters/position-de-la-carte.presenter';
 
 const defaultConfig = france.find(({ nom }) => nom === 'France métropolitaine');
 
@@ -66,14 +66,10 @@ const handleMoveEnd = ({ target, originalEvent }: ViewStateChangeEvent) => {
   }
 };
 
-type ConfigurationParDefaut = NonNullable<typeof defaultConfig>;
-
-const configurationInitiale = (
-  defaut: ConfigurationParDefaut,
-  mapConfig: { zoom?: number | undefined; latitude?: number | undefined; longitude?: number | undefined } | undefined,
-  savedLocation: ReturnType<typeof useMapLocation>,
-  isBackOnLastUserMove: boolean
-) => (isBackOnLastUserMove && savedLocation ? savedLocation : cadrage(defaut, mapConfig ?? {}));
+const centreDemande = (searchParams: ReturnType<typeof useSearchParams>) => ({
+  lat: Number(searchParams.get('lat')),
+  lng: Number(searchParams.get('lng'))
+});
 
 const ChargementDeLaCarte = () => (
   <Subscribe to$={load$}>
@@ -176,12 +172,12 @@ export const Cartographie = ({
     return null;
   }
 
-  const config = configurationInitiale(
-    defaultConfig,
-    inject(MAP_CONFIG),
-    savedLocation,
-    isLastUserMapCentre({ lat: Number(searchParams.get('lat')), lng: Number(searchParams.get('lng')) })
-  );
+  const config = positionDeLaCarte({
+    territoire: defaultConfig,
+    positionImposee: inject(MAP_CONFIG),
+    dernierePosition: savedLocation,
+    retourSurLaDernierePosition: isLastUserMapCentre(centreDemande(searchParams))
+  });
 
   return (
     <ClientOnly>

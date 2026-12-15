@@ -49,6 +49,7 @@
   "@r2wc/react-to-web-component": ["^src/web-components/index[.]ts$"],
   "piqure": ["^src/libraries/injection/", "[.]key[.]ts$"],
   "rxjs": [
+    "^src/features/cartographie/abilities/explorer-la-carte/explorer-la-carte[.]steps[.]ts$",
     "^src/libraries/(?:map|reactivity|temoin)/",
     "[.]stream(?:[.]spec)?[.]ts$",
     "/implementations/rxjs/",
@@ -59,7 +60,7 @@
     "^src/libraries/(?:geoplateforme|inclusion-numerique-api/search|ui/primitives)/",
     "^src/features/integration/abilities/integrer-la-cartographie/implementations/geoplateforme/",
     "^src/features/integration/abilities/integrer-la-cartographie/ui/components/TerritoireSearch[.]tsx$",
-    "^src/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/(?:action/search-sources[.]key|ui/slots/SearchAddress[.]slot[.]stories)[.]tsx?$"
+    "^src/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/(?:action/search-sources[.]key|rechercher-un-lieu-ou-une-adresse[.]steps|ui/slots/SearchAddress[.]slot[.]stories)[.]tsx?$"
   ],
   "sanitize-html": ["^src/libraries/inclusion-numerique-api/transfer/to-safe-html[.]ts$"],
   "html-react-parser": [
