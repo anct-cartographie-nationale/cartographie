@@ -342,3 +342,12 @@ export const BaliseAvecPosition: Story = {
     await expect(await canvas.findByLabelText('Position de la carte')).toHaveTextContent('47.08 2.39 9');
   }
 };
+
+export const BaliseAvecAide: Story = {
+  name: 'La balise renvoie le bouton d’aide vers sa page d’aide',
+  tags: ['interaction'],
+  render: () => createElement('cartographie-inclusion-numerique', { 'help-url': 'https://cher.example.fr/aide' }),
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole('link', { name: 'Aide' })).toHaveAttribute('href', 'https://cher.example.fr/aide');
+  }
+};
