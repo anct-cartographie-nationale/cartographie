@@ -44,7 +44,7 @@ resource "scaleway_container" "web" {
   memory_limit_bytes = 4096000000
   min_scale          = local.is_main ? 1 : 0
   max_scale          = local.is_main ? 5 : 1
-  port               = 80
+  port               = 8000
   protocol           = "http1"
 
   environment_variables        = local.environnement_web

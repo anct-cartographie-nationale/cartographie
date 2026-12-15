@@ -8,6 +8,8 @@ const environment = {
   NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME ?? ''
 };
 
+const PORT = 8000;
+
 describe('Nginx reverse proxy', () => {
   let container: StartedTestContainer;
   let baseUrl: string;
@@ -20,12 +22,12 @@ describe('Nginx reverse proxy', () => {
       .build('cartographie-infra-test', { deleteOnExit: false });
 
     container = await image
-      .withExposedPorts(80)
+      .withExposedPorts(PORT)
       .withEnvironment(environment)
-      .withWaitStrategy(Wait.forHttp('/api/health', 80))
+      .withWaitStrategy(Wait.forHttp('/api/health', PORT))
       .start();
 
-    baseUrl = `http://${container.getHost()}:${container.getMappedPort(80)}`;
+    baseUrl = `http://${container.getHost()}:${container.getMappedPort(PORT)}`;
   });
 
   afterAll(async () => {
@@ -99,6 +101,14 @@ describe('Nginx reverse proxy', () => {
 
         expect(response.status).toBe(200);
       });
+    });
+  });
+
+  describe('privilèges', () => {
+    it('ne fait tourner aucun processus en root', async () => {
+      const { output } = await container.exec(['sh', '-c', 'ps -o user | tail -n +2 | sort -u']);
+
+      expect(output.trim()).toBe('node');
     });
   });
 
