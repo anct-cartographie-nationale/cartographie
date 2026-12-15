@@ -3,6 +3,7 @@ import { withDecode, withPagination, withSearchParams } from '@arckit/nextjs/pag
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { pageBuilder } from '@/configuration/nextjs';
+import { clientEnv } from '@/env.client';
 import { appendCollectivites } from '@/features/collectivites-territoriales';
 import { LieuxAutourPage } from '@/features/lieux-inclusion-numerique';
 import { fetchLieuxAutour } from '@/features/lieux-inclusion-numerique/abilities/list-view/query/fetch-lieux';
@@ -14,7 +15,7 @@ import { appPageTitle, pageSchema } from '@/libraries/utils';
 const PAGE_SIZE = 10;
 
 export const metadata: Metadata = {
-  title: appPageTitle('Lieux les plus proches de votre recherche'),
+  title: appPageTitle(clientEnv.NEXT_PUBLIC_APP_NAME)('Lieux les plus proches de votre recherche'),
   description: "Consultez les lieux d'inclusion numérique les plus proches de votre recherche.",
   robots: { index: false, follow: true }
 };

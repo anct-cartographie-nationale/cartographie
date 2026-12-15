@@ -3,6 +3,7 @@ import { withSearchParams } from '@arckit/nextjs/page/middlewares';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { pageBuilder } from '@/configuration/nextjs';
+import { clientEnv } from '@/env.client';
 import { DepartementsPage } from '@/features/cartographie';
 import { withRegion } from '@/features/collectivites-territoriales/middlewares/page';
 import { countLieux } from '@/features/lieux-inclusion-numerique/abilities/count/count-lieux';
@@ -30,7 +31,7 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
   const region: Region | undefined = regions.find(regionMatchingSlug((await params).region));
   return region
     ? {
-        title: appPageTitle(region.nom),
+        title: appPageTitle(clientEnv.NEXT_PUBLIC_APP_NAME)(region.nom),
         description: `Consultez les lieux d'inclusion numérique de la région ${region.nom}.`
       }
     : notFound();
