@@ -1,5 +1,5 @@
 import { pageBuilder } from '@/configuration/nextjs';
-import { withLegacyDepartementOnly } from '@/features/cartographie/middlewares/page';
+import { withLegacyDepartementOnly } from '@/features/cartographie/middlewares/with-legacy-departement';
 
 export default pageBuilder()
   .use(withLegacyDepartementOnly())

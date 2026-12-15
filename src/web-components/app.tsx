@@ -4,14 +4,12 @@ import { RouterProvider } from '@tanstack/react-router';
 import { type FC, useMemo } from 'react';
 import { EVENT_TRACKER_CONFIG } from '@/configuration/telemetry/event-tracker';
 import { NAVBAR_CONFIG } from '@/features/brand/abilities/presenter-l-en-tete/action/navbar-config.key';
-import {
-  carteFacileMapStyle,
-  GEOLOCALISATION,
-  geolocalisationDuNavigateur,
-  MAP_STYLE,
-  SEARCH_SOURCES,
-  searchSources
-} from '@/features/cartographie';
+import { MAP_STYLE } from '@/features/cartographie/abilities/explorer-la-carte/action/map-style.key';
+import { carteFacileMapStyle } from '@/features/cartographie/abilities/explorer-la-carte/implementations/carte-facile/map-style.adapter';
+import { SEARCH_SOURCES } from '@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/action/search-sources.key';
+import { searchSources } from '@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/implementations/http/search-sources.query';
+import { GEOLOCALISATION } from '@/features/cartographie/abilities/se-geolocaliser/action/geolocalisation.key';
+import { geolocalisationDuNavigateur } from '@/features/cartographie/abilities/se-geolocaliser/implementations/navigateur/geolocalisation.query';
 import { ContactAction } from '@/features/contact/abilities/envoyer-un-message/ui/slots/ContactAction.slot';
 import { EditLieuAction } from '@/features/contact/abilities/signaler-une-erreur/ui/slots/EditLieuAction.slot';
 import { fetchLieuxForChunk, lieuxCache } from '@/features/lieux-inclusion-numerique';

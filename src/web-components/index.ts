@@ -1,6 +1,6 @@
 import '@/styles/globals.css';
 import r2wc from '@r2wc/react-to-web-component';
-import { Cartographie } from '@/features/cartographie';
+import { Cartographie } from '@/features/cartographie/abilities/explorer-la-carte/ui/slots/Cartographie.slot';
 import { provide } from '@/libraries/injection';
 import { apiHttp } from './api';
 import { App } from './app';

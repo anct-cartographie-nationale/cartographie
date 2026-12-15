@@ -1,7 +1,7 @@
 version: 1
 
 vars: &features-a-aligner
-  features_a_aligner: "{cartographie,lieux-inclusion-numerique}"
+  features_a_aligner: "{lieux-inclusion-numerique}"
 
 templates:
   - id: dossiers-d-une-feature
@@ -148,8 +148,6 @@ templates:
       - "!src/features/**/ui/pages/*.page.tsx"
       - "!src/features/**/ui/pages/*.page.stories.tsx"
       - "!src/features/**/ui/pages/index.ts"
-      - "!src/features/cartographie/abilities/map-view/ui/pages/use-map-initial-location.ts"
-      - "!src/features/cartographie/abilities/map-view/ui/pages/use-map-region-location.ts"
 
   - id: dossiers-sans-fichier-d-une-feature-a-aligner
     kind: file_absent
@@ -352,9 +350,9 @@ rules:
     select:
       - "src/features/*/abilities/*"
       - "!src/features/brand/abilities/presenter-l-en-tete"
-      - "!src/features/cartographie/abilities/controls"
-      - "!src/features/cartographie/abilities/map-view"
-      - "!src/features/cartographie/abilities/search"
+      - "!src/features/cartographie/abilities/explorer-la-carte"
+      - "!src/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse"
+      - "!src/features/cartographie/abilities/se-geolocaliser"
       - "!src/features/lieux-inclusion-numerique/abilities/mediateurs-search"
     require:
       - kind: file_exists
@@ -384,8 +382,6 @@ rules:
       - "src/features/*/middlewares/*/*"
       - "!src/features/*/middlewares/*/{index,with-*}.ts"
       - "!src/features/*/middlewares/*/with-*.spec.ts"
-      - "!src/features/cartographie/middlewares/page/normalize-legacy-param.ts"
-      - "!src/features/cartographie/middlewares/page/normalize-legacy-param.spec.ts"
 
   - id: fixtures
     kind: dir_only_contains

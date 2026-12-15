@@ -1,5 +1,6 @@
 import { pageBuilder } from '@/configuration/nextjs';
-import { withLegacyDepartement, withLegacyRegion } from '@/features/cartographie/middlewares/page';
+import { withLegacyDepartement } from '@/features/cartographie/middlewares/with-legacy-departement';
+import { withLegacyRegion } from '@/features/cartographie/middlewares/with-legacy-region';
 
 export default pageBuilder()
   .use(withLegacyRegion())

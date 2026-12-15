@@ -1,5 +1,5 @@
 import { pageBuilder } from '@/configuration/nextjs';
-import { withLegacyId } from '@/features/cartographie/middlewares/page';
+import { withLegacyId } from '@/features/cartographie/middlewares/with-legacy-id';
 
 export default pageBuilder()
   .use(withLegacyId())
