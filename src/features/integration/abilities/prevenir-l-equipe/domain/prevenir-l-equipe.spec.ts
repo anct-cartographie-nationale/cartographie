@@ -60,6 +60,15 @@ describe('prévenir l’équipe', () => {
     expect(boite.envoyes).toStrictEqual([request]);
   });
 
+  it('should send a repeated request only once', async () => {
+    const boite = boiteEnMemoire();
+
+    await boite.demander(request, 0);
+    await boite.demander(request, 20);
+
+    expect(boite.envoyes).toStrictEqual([request]);
+  });
+
   it('should not send a changed request before the end of the hour', async () => {
     const boite = boiteEnMemoire();
 
