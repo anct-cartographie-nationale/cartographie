@@ -1,3 +1,10 @@
+## [6.38.8](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.7...v6.38.8) (2026-12-15)
+
+
+### Bug Fixes
+
+* **web-component:** garder le chargement affiche et retirer des effets inutiles ([#330](https://github.com/anct-cartographie-nationale/cartographie/issues/330)) ([bc960e3](https://github.com/anct-cartographie-nationale/cartographie/commit/bc960e390e0ec4af53b449d51c67980fe374a5af))
+
 ## [6.38.7](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.6...v6.38.7) (2026-12-15)
 
 
