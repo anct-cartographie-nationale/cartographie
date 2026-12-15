@@ -1,3 +1,10 @@
+## [6.38.10](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.9...v6.38.10) (2026-12-15)
+
+
+### Bug Fixes
+
+* **carte:** ne plus demander la rangée de zones au-dessus de la vue ([#340](https://github.com/anct-cartographie-nationale/cartographie/issues/340)) ([1b28b3e](https://github.com/anct-cartographie-nationale/cartographie/commit/1b28b3efb6f6b42b97f63bb0f18c957f63e68130))
+
 ## [6.38.9](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.8...v6.38.9) (2026-12-15)
 
 
