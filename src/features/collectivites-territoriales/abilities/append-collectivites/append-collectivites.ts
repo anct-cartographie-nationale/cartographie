@@ -7,7 +7,7 @@ const regionByDepartementCode = new Map<string, Region>(
 );
 
 export const appendCollectivites = <T extends { adresse: { code_insee: string } }>(lieu: T) => {
-  const code = getDepartementCodeFromInsee(lieu.adresse.code_insee ?? '');
+  const code = getDepartementCodeFromInsee(lieu.adresse.code_insee);
 
   return {
     ...lieu,
