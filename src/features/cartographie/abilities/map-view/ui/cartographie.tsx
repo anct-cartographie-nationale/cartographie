@@ -12,6 +12,7 @@ import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/tele
 import { type Departement, departementMatchingSlug, france, type Region, regionMatchingSlug } from '@/libraries/collectivites';
 import { inject } from '@/libraries/injection';
 import {
+  cadrage,
   createStyledMapStream,
   isLastUserMapCentre,
   load$,
@@ -72,19 +73,7 @@ const configurationInitiale = (
   mapConfig: { zoom?: number | undefined; latitude?: number | undefined; longitude?: number | undefined } | undefined,
   savedLocation: ReturnType<typeof useMapLocation>,
   isBackOnLastUserMove: boolean
-) =>
-  isBackOnLastUserMove && savedLocation
-    ? {
-        zoom: savedLocation.zoom,
-        localisation: { latitude: savedLocation.latitude, longitude: savedLocation.longitude }
-      }
-    : {
-        zoom: mapConfig?.zoom ?? defaut?.zoom,
-        localisation: {
-          latitude: mapConfig?.latitude ?? defaut.localisation.latitude,
-          longitude: mapConfig?.longitude ?? defaut.localisation.longitude
-        }
-      };
+) => (isBackOnLastUserMove && savedLocation ? savedLocation : cadrage(defaut, mapConfig ?? {}));
 
 const ChargementDeLaCarte = () => (
   <Subscribe to$={load$}>
@@ -218,7 +207,7 @@ export const Cartographie = ({
               onZoomEnd={handleZoomEnd}
               onMoveEnd={handleMoveEnd}
               onStyleData={({ target }) => publishStyledMap(target)}
-              initialViewState={{ ...config.localisation, zoom }}
+              initialViewState={{ latitude: config.latitude, longitude: config.longitude, zoom }}
               style={{ width: '100%', height: '100%' }}
               mapStyle={mapStyle.style}
             >
