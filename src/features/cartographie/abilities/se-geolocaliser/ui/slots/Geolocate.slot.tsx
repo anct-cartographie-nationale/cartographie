@@ -3,12 +3,11 @@
 import { Button } from '@arckit/daisyui/primitives';
 import toast from 'react-hot-toast';
 import { RiCrosshair2Line } from 'react-icons/ri';
-import { autourHref, autourKey } from '@/libraries/inclusion-numerique-api/filters/autour';
 import { inject } from '@/libraries/injection';
 import { requestResultsFocus } from '@/libraries/map';
 import { useRouter, useSearchParams } from '@/libraries/nextjs/shim';
 import { GEOLOCALISATION } from '../../action/geolocalisation.key';
-import { SE_GEOLOCALISER_ECHECS } from '../labels/se-geolocaliser-echecs.labels';
+import { suiteDeLaGeolocalisation } from '../presenters/position-partagee.presenter';
 
 export const Geolocate = () => {
   const router = useRouter();
@@ -17,17 +16,15 @@ export const Geolocate = () => {
   const geolocaliser = inject(GEOLOCALISATION);
 
   const handleGeolocate = async () => {
-    const resultat = await geolocaliser();
+    const suite = suiteDeLaGeolocalisation(await geolocaliser(), new URLSearchParams(searchParams));
 
-    if (resultat.statut !== 'trouvee') {
-      toast.error(SE_GEOLOCALISER_ECHECS[resultat.statut]);
+    if ('message' in suite) {
+      toast.error(suite.message);
       return;
     }
 
-    const { latitude: lat, longitude: lng } = resultat;
-
-    requestResultsFocus(autourKey({ lat, lng }));
-    router.push(autourHref({ lat, lng, geolocalise: '1' }, new URLSearchParams(searchParams)), { scroll: false });
+    requestResultsFocus(suite.focus);
+    router.push(suite.chemin, { scroll: false });
   };
 
   return (

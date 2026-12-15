@@ -9,9 +9,41 @@
 > Le retour à l'accueil conserve les filtres et oublie seulement la page de la
 > liste consultée.
 
+### Scénario: Revenir à l'accueil depuis la deuxième page d'une liste filtrée
+
+* Étant donné un en-tête dont l'accueil est "/"
+* Quand je reviens à l'accueil avec les filtres "services=Aide&page=2"
+* Alors l'accueil s'ouvre à l'adresse "/?services=Aide"
+
 ## Règle: Une structure qui intègre la carte y met son nom, son logo et son adresse d'accueil
 
 > Ces informations viennent de la configuration de l'intégration : la
 > cartographie nationale garde les siennes par défaut.
 
+### Scénario: Une structure présente la carte de son département
+
+* Étant donné l'en-tête configuré avec :
+  | nom     | Cartographie du Cher        |
+  | logo    | https://example.fr/cher.svg |
+  | accueil | /centre-val-de-loire/cher   |
+* Alors l'en-tête présente :
+  | nom     | Cartographie du Cher        |
+  | logo    | https://example.fr/cher.svg |
+  | accueil | /centre-val-de-loire/cher   |
+
+### Scénario: Sans adresse d'accueil, le logo ramène à la carte de France
+
+* Étant donné l'en-tête configuré avec :
+  | nom | Cartographie du Cher |
+* Quand je reviens à l'accueil sans filtre
+* Alors l'accueil s'ouvre à l'adresse "/"
+
+### Scénario: Une intégration sans nom ni logo n'affiche aucune marque
+
+* Étant donné un en-tête sans nom ni logo
+* Alors l'en-tête n'affiche aucune marque
+
 ## Règle: Sur petit écran, les filtres s'ouvrent depuis le menu de l'en-tête
+
+> Cette règle tient à l'affichage : une story d'interaction de l'application du
+> web component l'exécute dans un navigateur.

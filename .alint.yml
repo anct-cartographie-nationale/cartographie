@@ -224,13 +224,7 @@ rules:
     kind: for_each_dir
     level: error
     message: "Toute ability a sa spécification exécutable au nom de son dossier, et ses steps"
-    select:
-      - "src/features/*/abilities/*"
-      - "!src/features/brand/abilities/presenter-l-en-tete"
-      - "!src/features/cartographie/abilities/explorer-la-carte"
-      - "!src/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse"
-      - "!src/features/cartographie/abilities/se-geolocaliser"
-      - "!src/features/lieux-inclusion-numerique/abilities/rechercher-un-mediateur-par-son-nom"
+    select: "src/features/*/abilities/*"
     require:
       - kind: file_exists
         paths: "{path}/{basename}.ability.md"

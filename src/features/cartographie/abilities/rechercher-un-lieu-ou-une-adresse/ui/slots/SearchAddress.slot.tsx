@@ -5,7 +5,6 @@ import { useId } from 'react';
 import { RiCloseCircleFill, RiSearchLine } from 'react-icons/ri';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
 import type { Address } from '@/libraries/geoplateforme';
-import { autourHref, autourKey } from '@/libraries/inclusion-numerique-api/filters/autour';
 import { highlightCommune, map$, removeHighlightDecoupageAdministratif, requestResultsFocus } from '@/libraries/map';
 import { usePathname, useRouter, useSearchParams } from '@/libraries/nextjs/shim';
 import { useSubscribe } from '@/libraries/reactivity';
@@ -13,7 +12,7 @@ import { ComboBox } from '@/libraries/ui/primitives/ComboBox';
 import { Options } from '@/libraries/ui/primitives/Options';
 import { cn } from '@/libraries/utils';
 import { AddressComboBox, AddressOptions } from '../forms/AddressComboBox';
-import { hrefApresEffacement, natureDeLAdresse } from '../presenters/search-address.presenter';
+import { destinationDeLAdresse, hrefApresEffacement, natureDeLAdresse } from '../presenters/search-address.presenter';
 
 type Navigation = {
   map: Parameters<typeof highlightCommune>[0] | undefined;
@@ -27,24 +26,20 @@ const allerALAdresse = (address: Address, { map, router, searchParams }: Navigat
     action: TrackerAction.SEARCH_SELECT,
     name: natureDeLAdresse(address)
   });
-  if (address.lieuId) {
-    if (address.x && address.y && map) {
-      highlightCommune(map, address.citycode);
-      map.flyTo({ center: [address.y, address.x], zoom: 13, duration: 400 });
-    }
-    router.push(`/lieux/${address.lieuId}`, { scroll: false });
+
+  const destination = destinationDeLAdresse(address, new URLSearchParams(searchParams));
+
+  if (!destination) {
     return;
   }
-  if (address.x && address.y) {
-    requestResultsFocus(autourKey({ lat: address.x, lng: address.y }));
-    router.push(
-      autourHref(
-        { lat: address.x, lng: address.y, adresse: address.label, commune: address.citycode },
-        new URLSearchParams(searchParams)
-      ),
-      { scroll: false }
-    );
+  if (map && destination.recentrage) {
+    highlightCommune(map, destination.recentrage.commune);
+    map.flyTo({ center: destination.recentrage.centre, zoom: 13, duration: 400 });
   }
+  if (destination.focus) {
+    requestResultsFocus(destination.focus);
+  }
+  router.push(destination.chemin, { scroll: false });
 };
 
 export const SearchAddress = ({ className }: { className?: string }) => {
