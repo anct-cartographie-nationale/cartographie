@@ -16,8 +16,8 @@ Pour un formulaire de filtres, qui écrit dans l'adresse de la page et non dans 
 
 ## Construire
 
-- **Schéma** : un schéma Zod dans `domain/<nom>.schema.ts`, avec son type `z.infer` et ses messages
-  en français, et son `.spec.ts` (DM-4, TS-4). Le même schéma sert au formulaire, à l'action et au
+- **Schéma** : un schéma Zod dans `action/<ability>.validation.ts`, avec ses messages en français ; les listes
+  de choix et le type de la saisie dans `domain/`, et son `.spec.ts` (DM-4, TS-4). Le même schéma sert au formulaire, à l'action et au
   scénario.
 - **Formulaire** : `useAppForm({ defaultValues, validators: { onSubmit: schema }, onSubmit: handleAction(action) })`
   et `<form onSubmit={handleSubmit(form)}>`, tous de `@arckit/form`. Valider à la soumission, pas à
@@ -28,12 +28,14 @@ Pour un formulaire de filtres, qui écrit dans l'adresse de la page et non dans 
   l'envoi.
 - **Action** : `const [envoyer, isPending] = useServerAction(inject(KEY), { onSuccess, onError })`,
   avec `useServerAction` de `@/configuration/nextjs/client` et `inject` de `@/libraries/injection`.
-  Succès par `toast.success` de `react-hot-toast`, échec par `toastError` de `@arckit/nextjs/client`.
-- **Clé** : `injection/<nom>-action.key.ts`, `keyFor<(input?: unknown) => Promise<ServerActionResult<…>>>(…)`
-  de `piqure` (ST-3).
-- **Server action** : `src/app/_actions/<feature>/<nom>.action.ts`, `'use server'`, `actionBuilder()`
-  avec `withInput((raw) => schema.parse(raw))`, `withActionLogger('action:<feature>:<nom>')` et
-  `withErrorReporter('<nomDeLAction>')` (AR-5). L'envoi lui-même est dans `implementations/` (ex.
+  Succès par `toast.success` de `react-hot-toast`, échec par `toastError((code) => ECHECS[code])` de `@arckit/nextjs/client`, avec les
+  phrases dans `ui/labels/<ability>-echecs.labels.ts` (UI-7).
+- **Clé** : `action/<ability>.key.ts`, `keyFor<(input?: unknown) => Promise<ServerActionResult<…, Echec>>>(…)`
+  de `piqure`, où `Echec` est la liste fermée des codes d'échec (ST-3, UI-7).
+- **Server action** : `src/app/_actions/<feature>/<ability>.action.ts`, `'use server'`, `actionBuilder()`
+  avec `withInput((raw) => validation.parse(raw))`, `withActionLogger('action:<feature>:<nom>')` et
+  `withErrorReporter('<nomDeLAction>')` (AR-5), et `execute<void, Echec>`. L'envoi lui-même est un
+  `.mutation.ts` dans `implementations/email/` (avec son
   courriel `.email.tsx` et sa story).
 - **Fournir la clé** : dans `config.provider.tsx`, ou par `withClientBinder(KEY, action)` dans la page
   qui l'utilise (AR-6), et dans la story.

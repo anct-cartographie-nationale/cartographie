@@ -18,6 +18,14 @@ export default mergeConfig(
           'src/features/**/presenter/**': {
             100: true,
             perFile: true
+          },
+          'src/features/**/ui/presenters/**': {
+            100: true,
+            perFile: true
+          },
+          'src/features/**/action/**/*.{validation,transfer}.ts': {
+            100: true,
+            perFile: true
           }
         }
       }

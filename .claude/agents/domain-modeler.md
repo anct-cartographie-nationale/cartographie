@@ -26,7 +26,7 @@ Ancre le modèle dans le réel :
 1. **Données du Dataspace** : les types et schémas de `src/libraries/inclusion-numerique-api/`
    (`types/`, `filters/`, `transfer/`) disent ce que l'API rend, ses champs facultatifs et ses
    valeurs. Les lieux sont lus dans `src/libraries/lieux-cache` (`LieuxSource`).
-2. **Code existant** : `domain/` de la feature et de ses abilities, `query/`, `presenter/`, et les
+2. **Code existant** : `domain/` de la feature et de ses abilities, `action/`, `implementations/`, `ui/presenters/`, et les
    scénarios `.ability.md` qui énoncent déjà des règles.
 3. **Usages** : qui lit ou écrit ces valeurs, dans quel état, pour repérer les unions discriminées
    (DM-6) et les instants (DM-2).
@@ -41,10 +41,10 @@ que ce qui peut se tromper : filtrer, trier, calculer, valider une saisie, déci
   React ou à Next.js reste dehors.
 - **DM-2** : chaque fonction qui dépend de l'heure reçoit `maintenant` en paramètre.
 - **DM-3** : chaque issue prévue est une valeur de retour, pas une exception ; aucune valeur par défaut.
-- **DM-4** : chaque saisie a un schéma `<nom>.schema.ts` et son type `z.infer`, partagé par le
+- **DM-4** : chaque saisie a un schéma `action/<ability>.validation.ts`, dont le vocabulaire et le type vivent dans le domaine, partagé par le
   formulaire, la server action et le scénario. Donner les messages d'erreur, en français.
 - **DM-5** : chaque effet ou source dont le domaine a besoin devient un type de port, implémenté dans
-  `implementations/` ou `query/`, et branché par le point d'entrée ou par une clé d'injection.
+  `implementations/`, et branché par le point d'entrée ou par une clé d'injection.
 - **DM-6** : pour chaque booléen, champ facultatif ou `null`, décider : union discriminée, absence
   légitime ? Dire **pourquoi**.
 - **DM-8** : calibrer. Une ability d'affichage n'a pas de domaine.
@@ -77,10 +77,10 @@ Rends EXACTEMENT cette structure :
 
 ### Fonctions pures et ports (DM-3, DM-5)
 - fonctions : signatures, entrées validées, sortie
-- ports : type, qui l'implémente (`implementations/` ou `query/`), qui le branche
+- ports : type, qui l'implémente (`implementations/<technique>/`), qui le branche
 
 ### Fichiers à créer
-- domain/<nom>.ts et domain/<nom>.spec.ts, domain/<nom>.schema.ts et son spec, …
+- domain/<nom>.ts et domain/<nom>.spec.ts, action/<ability>.validation.ts et son spec, …
 - cas de test à écrire (valeurs en entrée, résultat attendu), couverture 100 % visée (TS-5)
 
 ### Questions ouvertes

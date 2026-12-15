@@ -1,4 +1,11 @@
 const { readdirSync, readFileSync } = require('node:fs');
+const { parse } = require('yaml');
+
+const FEATURES_A_ALIGNER = parse(readFileSync('.alint.yml', 'utf8')).vars.features_a_aligner.slice(1, -1).split(',').join('|');
+
+const FEATURE_A_ALIGNER = `(?:${FEATURES_A_ALIGNER})`;
+
+const FEATURE_ALIGNEE = `(?!${FEATURE_A_ALIGNER}/)[^/]+`;
 
 const donnees = (nom) => require(`./.dependency-cruiser/${nom}.json`);
 
@@ -62,7 +69,7 @@ const AVEC_EXTENSION = /[.][a-z]+$/;
 
 const MODULE_DE_SRC = /^(?:app|libraries|configuration|features|shared|web-components|styles|content)\/|^env[.]/;
 
-const DOSSIER_DE_FEATURE = /^([^/]+)(?:\/abilities\/([^/]+))?(?:\/([^/]+))?$/;
+const DOSSIER_DE_FEATURE = /^([^/]+)(?:\/abilities\/([^/]+))?(?:\/([^/]+))?(?:\/([^/]+))?$/;
 
 const MODULE_TYPESCRIPT = /[.]tsx?$/;
 
@@ -218,11 +225,21 @@ const GLOBAL = [
   }))
 ];
 
+const dansUneFeatureAlignee = (...suites) => `^src/features/${FEATURE_ALIGNEE}/(?:|abilities/[^/]+/)(?:${suites.join('|')})`;
+
+const IMPORTS_D_UN_POINT_D_ENTREE = dansUneFeatureAlignee(
+  'ui/(?:pages|layouts|slots|presenters|filtres)/',
+  'action/[^/]+[.]key[.]ts$',
+  'domain/',
+  'implementations/'
+);
+
 const IMPORTS_D_UNE_ROUTE = [
-  '^src/features/[^/]+/index[.]ts$',
+  IMPORTS_D_UN_POINT_D_ENTREE,
+  `^src/features/${FEATURE_A_ALIGNER}/index[.]ts$`,
   '^src/features/[^/]+/middlewares/',
-  '^src/features/[^/]+/(?:domain|injection)/',
-  '^src/features/[^/]+/abilities/[^/]+/(?:domain|query|implementations|injection)/',
+  `^src/features/${FEATURE_A_ALIGNER}/(?:domain|injection)/`,
+  `^src/features/${FEATURE_A_ALIGNER}/abilities/[^/]+/(?:domain|query|implementations|injection)/`,
   '^src/app/_actions/',
   '^src/configuration/nextjs/index[.]ts$',
   '^src/configuration/telemetry/[^/]+/(?:index|server)[.]ts$',
@@ -231,8 +248,10 @@ const IMPORTS_D_UNE_ROUTE = [
 ];
 
 const IMPORTS_D_UNE_SERVER_ACTION = [
-  '^src/features/[^/]+/domain/',
-  '^src/features/[^/]+/abilities/[^/]+/(?:domain|implementations)/',
+  '^src/features/[^/]+/middlewares/',
+  dansUneFeatureAlignee('domain/', 'implementations/', 'action/[^/]+[.](?:validation|errors|transfer)[.]ts$', 'ui/presenters/'),
+  `^src/features/${FEATURE_A_ALIGNER}/domain/`,
+  `^src/features/${FEATURE_A_ALIGNER}/abilities/[^/]+/(?:domain|implementations)/`,
   '^src/configuration/telemetry/[^/]+/server[.]ts$',
   cible('@arckit/nextjs')
 ];
@@ -301,7 +320,8 @@ const FEATURES = [
   {
     name: 'racine-d-une-feature-sans-ses-abilities',
     severity: 'error',
-    comment: "La racine d'une feature n'importe pas ses abilities ; seule son entrée index.ts les réexporte",
+    comment:
+      "La racine d'une feature n'importe pas ses abilities ; seule l'entrée index.ts d'une feature à aligner les réexporte",
     from: {
       path: '^src/features/([^/]+)/',
       pathNot: [
@@ -336,6 +356,13 @@ const FEATURES = [
     comment: "L'entrée d'une ability ne fait que réexporter ses modules",
     from: { path: '^src/features/([^/]+)/abilities/([^/]+)/index[.]ts$' },
     to: { pathNot: '^src/features/$1/abilities/$2/' }
+  },
+  {
+    name: 'test-unitaire-sans-fixture',
+    severity: 'error',
+    comment: "Un test unitaire ou une story n'importe aucune fixture : il écrit ses valeurs",
+    from: { path: `^src/features/${FEATURE_ALIGNEE}/.+[.](?:spec|stories)[.]tsx?$` },
+    to: { path: '/fixtures/' }
   }
 ];
 
@@ -404,15 +431,21 @@ const depuisLaCouche = (racine, couche) =>
 const DOSSIERS_ADMIS = parModule(IMPORTS_ADMIS_DES_COUCHES);
 
 const emplacementDuDossier = (chemin) => {
-  const [, feature, ability, couche] = chemin.match(DOSSIER_DE_FEATURE);
-  return { feature, ability, couche: couche ?? 'racine' };
+  const [, feature, ability, couche, sous] = chemin.match(DOSSIER_DE_FEATURE);
+  return { feature, ability, couche: couche ?? 'racine', sous };
 };
 
-const FEATURE_CAPTUREE = { feature: '([^/]+)' };
+const FEATURE_CAPTUREE = { feature: `(${FEATURES_A_ALIGNER})` };
 
-const ABILITY_CAPTUREE = { feature: '([^/]+)', ability: '([^/]+)' };
+const ABILITY_CAPTUREE = { feature: `(${FEATURES_A_ALIGNER})`, ability: '([^/]+)' };
 
-const DEPUIS_LES_DOSSIERS_ADMIS = cles(DOSSIERS_ADMIS).map((chemin) => ({
+const DOSSIER_A_ALIGNER = new RegExp(`^${FEATURE_A_ALIGNER}/`);
+
+const DOSSIERS_A_ALIGNER = cles(DOSSIERS_ADMIS).filter((chemin) => DOSSIER_A_ALIGNER.test(chemin));
+
+const DOSSIERS_ALIGNES = cles(DOSSIERS_ADMIS).filter((chemin) => !DOSSIER_A_ALIGNER.test(chemin));
+
+const DEPUIS_LES_DOSSIERS_ADMIS = DOSSIERS_A_ALIGNER.map((chemin) => ({
   chemin,
   depuis: depuisLaCouche(racineDe(emplacementDuDossier(chemin)), emplacementDuDossier(chemin).couche)
 }));
@@ -451,7 +484,7 @@ const COUCHES_REGLES = [
     comment:
       "La racine d'une feature ne contient que son entrée, ses abilities, son domaine, ses données de test, ses clés et ses middlewares",
     from: {
-      path: '^src/features/([^/]+)/',
+      path: `^src/features/${FEATURE_A_ALIGNER}/`,
       pathNot: `^src/features/[^/]+/(?:abilities|index[.]ts$|[^/]+${SUPPORT_DE_SPECIFICATION}|${COUCHES_PAR_NIVEAU.feature.join('|')})`
     },
     to: {}
@@ -467,8 +500,176 @@ const COUCHES_REGLES = [
     name: 'ui-sans-jsx-sans-composant',
     severity: 'error',
     comment: "Un fichier de l'UI sans JSX, hors entrée, n'importe aucun composant",
-    from: { path: '^src/features/.+/ui/.+[.]ts$', pathNot: '/index[.]ts$' },
+    from: { path: `^src/features/${FEATURE_A_ALIGNER}/.+/ui/.+[.]ts$`, pathNot: '/index[.]ts$' },
     to: { path: '^src/features/.+/ui/.+[.]tsx$' }
+  }
+];
+
+const SOCLE_D_UN_COMPOSANT = [
+  'react',
+  'react-icons',
+  '@arckit/daisyui',
+  'configuration/telemetry',
+  'libraries/injection',
+  'libraries/nextjs',
+  'libraries/reactivity',
+  'libraries/ui',
+  'libraries/utils',
+  'shared/hooks',
+  'shared/injection',
+  'shared/ui'
+];
+
+const SOCLES_DES_COUCHES_ALIGNEES = {
+  domain: ['zod'],
+  action: ['zod', 'piqure', '@arckit/nextjs'],
+  fixtures: ['libraries/inclusion-numerique-api'],
+  middlewares: ['next', '@arckit/nextjs', 'libraries/collectivites', 'libraries/nextjs'],
+  'implementations/email': ['react-email', 'libraries/email', 'libraries/react-email', 'env.server.ts'],
+  'implementations/rxjs': ['rxjs', 'libraries/reactivity', 'libraries/injection'],
+  'ui/pages': SOCLE_D_UN_COMPOSANT,
+  'ui/layouts': SOCLE_D_UN_COMPOSANT,
+  'ui/components': SOCLE_D_UN_COMPOSANT,
+  'ui/slots': SOCLE_D_UN_COMPOSANT,
+  'ui/forms': [...SOCLE_D_UN_COMPOSANT, '@arckit/form', '@arckit/nextjs', 'configuration/nextjs', 'react-hot-toast', 'zod'],
+  'ui/labels': ['react', 'react-icons', 'libraries/ui'],
+  'ui/filtres': ['libraries/nextjs'],
+  'ui/hooks': ['react', 'libraries/injection', 'libraries/nextjs', 'libraries/reactivity', 'shared/hooks', 'shared/injection'],
+  'ui/columns': ['react', 'react-icons', 'libraries/ui'],
+  'ui/presenters': [],
+  'ui/search-params': []
+};
+
+const sousDossiersDe = (couche) =>
+  cles(SOCLES_DES_COUCHES_ALIGNEES)
+    .filter((nom) => nom.startsWith(`${couche}/`))
+    .map((nom) => nom.slice(`${couche}/`.length));
+
+const TECHNIQUES = sousDossiersDe('implementations');
+
+const ROLES = sousDossiersDe('ui');
+
+const VOISINES_ALIGNEES = {
+  domain: () => ['domain/'],
+  action: () => ['domain/', 'action/'],
+  fixtures: () => ['domain/', 'fixtures/'],
+  middlewares: () => ['domain/', 'implementations/', 'middlewares/'],
+  implementations: (technique) => ['domain/', `implementations/${technique}/`],
+  ui: () => ['domain/', 'action/[^/]+[.](?:key|validation)[.]ts$', 'ui/']
+};
+
+const nomDeCouche = ({ couche, sous }) => [couche, sous].filter(Boolean).join('/');
+
+const admisDansUneFeatureAlignee = ({ feature, ability, couche, sous }, supplementaires) => [
+  ...[racineDe({ feature }), ...(ability ? [racineDe({ feature, ability })] : [])].flatMap((racine) =>
+    VOISINES_ALIGNEES[couche](sous).map((voisine) => `${racine}${voisine}`)
+  ),
+  ...[...(SOCLES_DES_COUCHES_ALIGNEES[nomDeCouche({ couche, sous })] ?? []), ...supplementaires].map(cible),
+  ...OUTILS_DE_TEST
+];
+
+const DEPUIS_LES_DOSSIERS_ALIGNES = DOSSIERS_ALIGNES.map((chemin) => `^src/features/${litteral(chemin)}/`);
+
+const NIVEAUX = [
+  { niveau: 'feature', capturee: { feature: `(${FEATURE_ALIGNEE})` }, referencee: { feature: '$1' }, sousReference: '$2' },
+  {
+    niveau: 'ability',
+    capturee: { feature: `(${FEATURE_ALIGNEE})`, ability: '([^/]+)' },
+    referencee: { feature: '$1', ability: '$2' },
+    sousReference: '$3'
+  }
+];
+
+const COUCHES_DE_LA_FEATURE_SEULE = ['fixtures', 'middlewares'];
+
+const regleDeCoucheAlignee = (nom) =>
+  NIVEAUX.filter(({ niveau }) => niveau === 'feature' || !COUCHES_DE_LA_FEATURE_SEULE.includes(nom)).map(
+    ({ niveau, capturee, referencee }) => {
+      const [couche, sous] = nom.split('/');
+      return {
+        name: `couche-alignee-${nom.replace('/', '-')}-d-une-${niveau}`,
+        severity: 'error',
+        comment: `Ce que ${nom}/ d'une ${niveau} peut importer : ses couches voisines, son socle, et les lignes de sa table`,
+        from: { path: `${racineDe(capturee)}${nom}/`, pathNot: DEPUIS_LES_DOSSIERS_ALIGNES },
+        to: { pathNot: admisDansUneFeatureAlignee({ ...referencee, couche, sous }, []) }
+      };
+    }
+  );
+
+const COUCHES_ALIGNEES_REGLES = [
+  ...cles(SOCLES_DES_COUCHES_ALIGNEES).flatMap(regleDeCoucheAlignee),
+  ...NIVEAUX.map(({ niveau, capturee, referencee, sousReference }) => ({
+    name: `couche-alignee-implementations-autre-d-une-${niveau}`,
+    severity: 'error',
+    comment:
+      "Une technique sans socle n'importe que le domaine, elle-même et les lignes de sa table ; un socle se déclare dans SOCLES_DES_COUCHES_ALIGNEES",
+    from: {
+      path: `${racineDe(capturee)}implementations/([^/]+)/`,
+      pathNot: [...DEPUIS_LES_DOSSIERS_ALIGNES, `/implementations/(?:${TECHNIQUES.join('|')})/`]
+    },
+    to: { pathNot: admisDansUneFeatureAlignee({ ...referencee, couche: 'implementations', sous: sousReference }, []) }
+  })),
+  ...DOSSIERS_ALIGNES.map((chemin) => ({
+    name: `couches-alignees (${chemin})`,
+    severity: 'error',
+    comment: `Exception des couches : ${chemin} importe en plus ${DOSSIERS_ADMIS[chemin].join(', ')}`,
+    from: { path: `^src/features/${litteral(chemin)}/` },
+    to: { pathNot: admisDansUneFeatureAlignee(emplacementDuDossier(chemin), DOSSIERS_ADMIS[chemin]) }
+  })),
+  {
+    name: 'specification-d-une-feature-alignee',
+    severity: 'error',
+    comment:
+      "Les steps et les hooks Cucumber n'importent que leur feature, ses libraries de test et les données du Dataspace en mémoire",
+    from: { path: `^src/features/(${FEATURE_ALIGNEE})/.*[.](?:steps|cucumber)[.]ts$` },
+    to: {
+      pathNot: [
+        '^src/features/$1/',
+        ...['libraries/inclusion-numerique-api', 'libraries/lieux-cache', 'libraries/collectivites', 'rxjs'].map(cible),
+        ...OUTILS_DE_TEST
+      ]
+    }
+  },
+  {
+    name: 'couche-alignee-connue',
+    severity: 'error',
+    comment: "Un module d'une feature vit dans une couche et un rôle connus, ou est une spécification à sa racine",
+    from: {
+      path: `^src/features/${FEATURE_ALIGNEE}/`,
+      pathNot: [
+        dansUneFeatureAlignee(
+          'domain/',
+          'action/',
+          'implementations/[^/]+/',
+          `ui/(?:${ROLES.join('|')})/`,
+          '[^/]+[.](?:steps|cucumber)[.]ts$'
+        ),
+        `^src/features/[^/]+/(?:${COUCHES_DE_LA_FEATURE_SEULE.join('|')})/`
+      ]
+    },
+    to: {}
+  },
+  {
+    name: 'ui-alignee-sans-jsx-sans-composant',
+    severity: 'error',
+    comment: "Un fichier de l'UI sans JSX (présentateur, filtre, libellés, état d'URL, colonnes) n'importe aucun composant",
+    from: { path: `^src/features/${FEATURE_ALIGNEE}/(?:|.+/)ui/.+[.]ts$` },
+    to: { path: '^src/features/.+/ui/(?:pages|layouts|slots|components|forms)/.+[.]tsx$' }
+  },
+  {
+    name: 'slot-injecte-par-un-point-d-entree',
+    severity: 'error',
+    comment:
+      "Un slot est injecté par app/ ou par le web component : ni une page, ni un layout, ni un composant, ni un formulaire ne l'importe",
+    from: { path: '^src/features/.+/ui/(?:pages|layouts|components|forms)/', pathNot: '[.]stories[.]tsx$' },
+    to: { path: '^src/features/.+/ui/slots/' }
+  },
+  {
+    name: 'cle-sans-story',
+    severity: 'error',
+    comment: "Une clé d'injection est fournie par au moins une story, qui montre l'écran qui la lit",
+    from: { path: '[.]stories[.]tsx$' },
+    module: { path: '^src/features/.+/action/.+[.]key[.]ts$', numberOfDependentsLessThan: 1 }
   }
 ];
 
@@ -588,7 +789,8 @@ const WEB_COMPONENTS_REGLES = [
     pathNot: [],
     socle: [
       '^src/web-components/',
-      '^src/features/[^/]+/index[.]ts$',
+      IMPORTS_D_UN_POINT_D_ENTREE,
+      `^src/features/${FEATURE_A_ALIGNER}/index[.]ts$`,
       ...[
         'react',
         '@tanstack/react-query',
@@ -678,6 +880,7 @@ module.exports = {
     ...APP,
     ...FEATURES,
     ...COUCHES_REGLES,
+    ...COUCHES_ALIGNEES_REGLES,
     ...LIBRARIES_REGLES,
     ...CONFIGURATION_REGLES,
     ...SHARED_REGLES,

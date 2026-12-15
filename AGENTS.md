@@ -97,7 +97,9 @@ pnpm docs:collect         # seulement son contenu
 
 - une feature n'importe ni une autre feature, ni `src/app` ;
 - une ability n'importe aucune autre ability ;
-- le domaine d'une feature n'importe que lui-même, Zod et les bibliothèques ;
+- le domaine d'une feature n'importe que lui-même et Zod ;
+- l'interface d'une feature n'importe pas ses implémentations ;
+- un point d'entrée importe le fichier qui définit le symbole, pas une entrée de feature ;
 - une bibliothèque n'importe que celles déclarées pour elle dans `.dependency-cruiser.cjs` ;
 - le web component n'importe pas `src/app`.
 
@@ -107,27 +109,35 @@ pnpm docs:collect         # seulement son contenu
 
 ### Structure d'une feature
 
+Elle suit celle de la Coop de la médiation numérique :
+
 ```text
 src/features/<feature>/
-├── index.ts            # ce que la feature expose
 ├── domain/             # facultatif : modèle pur
-├── injection/          # facultatif : clés d'injection
 ├── middlewares/        # facultatif : middlewares de pages et de routes
+├── action/ ui/ implementations/  # facultatifs : code commun à plusieurs abilities
 └── abilities/<ability>/
-    ├── query/          # lecture des données, flux RxJS
-    ├── presenter/      # mise en forme
-    └── ui/             # composants, avec sections/ et pages/ au besoin
+    ├── action/         # clés d'injection, validation des saisies
+    ├── domain/         # modèle et ports de l'ability
+    ├── implementations/<technique>/  # email/, rxjs/…
+    └── ui/             # pages, layouts, slots, components, forms, hooks, labels, presenters…
 ```
 
 | Type | Nom | Exemple |
 |------|-----|---------|
-| Page | `<nom>.page.tsx` | `lieux-autour.page.tsx` |
-| Presenter | `<nom>.presenter.ts` | `opening-hours.presenter.ts` |
-| Flux RxJS | `<nom>.stream.ts` | `lieux.stream.ts` |
-| Clé d'injection | `<nom>.key.ts` | `lieux-cache.key.ts` |
+| Page | `ui/pages/<Nom>Page.tsx` | `LieuxAutourPage.tsx` |
+| Formulaire | `ui/forms/<Nom>Form.tsx` | `ContactForm.tsx` |
+| Composant injecté par un point d'entrée | `ui/slots/<Nom>.slot.tsx` | `ContactAction.slot.tsx` |
+| Presenter | `ui/presenters/<nom>.presenter.ts` | `contact-mailto.presenter.ts` |
+| Libellés | `ui/labels/<nom>.labels.ts` | `envoyer-un-message-echecs.labels.ts` |
+| Clé d'injection | `action/<nom>.key.ts` | `envoyer-un-message.key.ts` |
+| Saisie validée | `action/<nom>.validation.ts` | `envoyer-un-message.validation.ts` |
+| Envoi, lecture, flux | `implementations/<technique>/<nom>.{mutation,query,stream}.ts` | `envoyer-un-message.mutation.ts` |
 | Test unitaire | `<nom>.spec.ts` | `filter-lieux.spec.ts` |
-| Story | `<nom>.stories.tsx` | `lieux.page.stories.tsx` |
+| Story | `<nom>.stories.tsx` | `ContactAction.slot.stories.tsx` |
 | Test de bout en bout | `<nom>.e2e.ts` | `page.e2e.ts` |
+
+Les features pas encore alignées gardent l'ancienne structure (`index.ts`, `query/`, `presenter/`, `injection/`, `<nom>.page.tsx`) et ses règles. Leur liste est `features_a_aligner`, en tête de `.alint.yml` : en retirer un nom soumet la feature aux règles de la Coop, dans alint et dans dependency-cruiser. Le détail est dans [`.claude/conventions/feature-architecture.md`](./.claude/conventions/feature-architecture.md).
 
 Les imports depuis `src/` passent par l'alias `@/`.
 
@@ -155,7 +165,7 @@ provide(API_BASE_URL, '/api');
 const baseUrl = inject(API_BASE_URL);
 ```
 
-Les clés partagées sont dans `src/shared/injection/keys/`, celles d'une feature dans son dossier `injection/`. Le site fournit les valeurs dans `ConfigProvider`, le web component dans `src/web-components/app.tsx`, depuis les attributs de sa balise. Une clé ajoutée se fournit des deux côtés, sauf les clés propres au web component, dans `src/web-components/injection/`.
+Les clés partagées sont dans `src/shared/injection/keys/`, celles d'une feature dans `action/` (`injection/` pour une feature à aligner). Le site fournit les valeurs dans `ConfigProvider`, le web component dans `src/web-components/app.tsx`, depuis les attributs de sa balise. Une clé ajoutée se fournit des deux côtés, sauf les clés propres au web component, dans `src/web-components/injection/`.
 
 ### Carte réactive
 
@@ -177,7 +187,7 @@ La logique est extraite dans des fonctions pures, et ce sont elles qui sont test
 
 ### Stories
 
-Chaque page d'une feature (`*.page.tsx`) et chaque composant de `src/libraries/ui` a sa story à côté de lui. Voir [l'ADR des stories](./docs/decisions/0014-stories-executees-et-comparees-dans-la-ci.md).
+Chaque page d'une feature et chaque composant de `src/libraries/ui` a sa story à côté de lui. Voir [l'ADR des stories](./docs/decisions/0014-stories-executees-et-comparees-dans-la-ci.md).
 
 - Une page s'affiche entièrement dans le navigateur. Ses données lui sont passées en exemple, ses dépendances lui sont fournies par `provide` dans un décorateur, avec des implémentations en mémoire : jamais de `vi.mock`, de `vi.fn`, de `vi.spyOn` ni de `fn()` de Storybook.
 - La carte MapLibre n'est pas rendue dans les pages : ses tuiles viennent du réseau. Les marqueurs et les contrôles s'affichent sur `CarteSansTuiles`, au style en mémoire.

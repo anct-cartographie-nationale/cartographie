@@ -2,7 +2,14 @@ import { existsSync, globSync } from 'node:fs';
 
 const EXTENSION_TS = /\.ts$/;
 
-const codePurTeste = globSync(['src/**/domain/**/*.ts', 'src/**/presenter/**/*.ts', 'src/libraries/**/*.ts'])
+const codePurTeste = globSync([
+  'src/**/domain/**/*.ts',
+  'src/**/presenter/**/*.ts',
+  'src/features/**/action/**/*.ts',
+  'src/features/**/implementations/*/**/*.ts',
+  'src/features/**/ui/*/**/*.ts',
+  'src/libraries/**/*.ts'
+])
   .filter((fichier) => !fichier.endsWith('.spec.ts'))
   .filter((fichier) => existsSync(fichier.replace(EXTENSION_TS, '.spec.ts')))
   .sort();

@@ -8,6 +8,7 @@ const FICHIERS_EXCLUS = [
   'src/**/*.cucumber.ts',
   'src/**/*.e2e.ts',
   'src/**/*.email.tsx',
+  'src/**/*.email-fragment.tsx',
   'src/**/*.stories.tsx',
   'src/**/*.exemples.ts',
   'src/**/*.d.ts',

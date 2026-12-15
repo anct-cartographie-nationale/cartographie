@@ -63,7 +63,7 @@ Les tests se relancent automatiquement à chaque modification.
 
 ### `pnpm test:mutation`
 
-Lance les tests de mutation de [Stryker](https://stryker-mutator.io/) sur le code pur testé : `domain/`, `presenter/` et `src/libraries`. Le score doit rester au-dessus du seuil de `stryker.config.mjs`. Avec `MUTATION_FICHIERS` (une liste de fichiers, un par ligne), seuls ces fichiers sont mutés.
+Lance les tests de mutation de [Stryker](https://stryker-mutator.io/) sur le code pur testé : `domain/`, `action/`, les presenters et `src/libraries`. Le score doit rester au-dessus du seuil de `stryker.config.mjs`. Avec `MUTATION_FICHIERS` (une liste de fichiers, un par ligne), seuls ces fichiers sont mutés.
 
 ### `pnpm coverage:merge`
 

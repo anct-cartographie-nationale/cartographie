@@ -43,7 +43,9 @@
     "^src/configuration/",
     "/middlewares/",
     "/injection/[^/]+[.]key[.]ts$",
-    "/ui/[^/]+-form(?:-modal)?[.]tsx$"
+    "/action/[^/]+[.]key[.]ts$",
+    "/ui/[^/]+-form(?:-modal)?[.]tsx$",
+    "/ui/forms/[^/]+Form[.]tsx$"
   ],
   "@tanstack/react-query": ["^src/web-components/"],
   "@tanstack/react-router": ["^src/web-components/", "[.]wc[.]tsx$"],
@@ -53,6 +55,7 @@
   "rxjs": [
     "^src/libraries/(?:map|reactivity|temoin)/",
     "[.]stream(?:[.]spec)?[.]ts$",
+    "/implementations/rxjs/",
     "^src/features/lieux-inclusion-numerique/abilities/(?:list|map)-view/"
   ],
   "effect": [
@@ -83,7 +86,12 @@
     "^src/libraries/inclusion-numerique-api/inclusion-numerique[.]fetch-api[.]ts$",
     "/implementations/"
   ],
-  "configuration/nextjs": ["^src/app/.+/page[.]tsx$", "/ui/[^/]+[.]tsx$", "^src/configuration/nextjs/"],
+  "configuration/nextjs": [
+    "^src/app/.+/page[.]tsx$",
+    "/ui/[^/]+[.]tsx$",
+    "/ui/forms/[^/]+[.]tsx$",
+    "^src/configuration/nextjs/"
+  ],
   "libraries/email": ["/implementations/", "^src/libraries/email/"],
   "libraries/react-email": ["/implementations/", "^src/libraries/react-email/"],
   "libraries/lieux-cache": [

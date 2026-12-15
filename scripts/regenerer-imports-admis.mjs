@@ -26,6 +26,9 @@ const COUCHE_D_UNE_FEATURE =
 
 const ABILITY_D_UNE_FEATURE = /^src\/features\/([^/]+\/abilities\/[^/]+)\//;
 
+const COUCHE_ALIGNEE =
+  /^src\/features\/([^/]+\/(?:abilities\/[^/]+\/)?(?:(?:implementations|ui)\/[^/]+|domain|action|fixtures|middlewares))\//;
+
 const FIN_DU_NOM_DE_ZONE = 3;
 
 const OCTETS_PAR_MO = 1_048_576;
@@ -58,7 +61,16 @@ const depuisLeFichier = ({ from, to }) => [nomDeLaCible(to), from.slice('src/'.l
 const depuisLeModule = ({ from, to }) => [nomDeLaCible(to), premierSegment(from)];
 
 const LIGNES = [
-  { regle: /^couche/, table: 'couches', ligne: ({ from, to }) => [nomDeLaCible(to), dossierDeLaCouche(from)] },
+  {
+    regle: /^couches?-alignees?-(?!connue)/,
+    table: 'couches',
+    ligne: ({ from, to }) => [nomDeLaCible(to), from.match(COUCHE_ALIGNEE)[1]]
+  },
+  {
+    regle: /^couches?-(?!alignee|connue)/,
+    table: 'couches',
+    ligne: ({ from, to }) => [nomDeLaCible(to), dossierDeLaCouche(from)]
+  },
   { regle: /^imports-d-une-route$/, table: 'routes', ligne: depuisLeFichier },
   { regle: /^imports-d-une-server-action$/, table: 'server-actions', ligne: depuisLeFichier },
   { regle: /^imports-d-une-library$/, table: 'libraries', ligne: depuisLeModule },
