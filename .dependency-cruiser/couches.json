@@ -29,6 +29,9 @@
     "integration/abilities/generate-embed/implementations",
     "integration/abilities/generate-embed/ui"
   ],
+  "features/cartographie/abilities/controls/injection/geolocalisation.key.ts": [
+    "cartographie/abilities/controls/implementations"
+  ],
   "features/cartographie/abilities/map-view/injection/index.ts": ["cartographie/abilities/map-view/implementations"],
   "features/lieux-inclusion-numerique/abilities/map-view/query/lieu.ts": ["lieux-inclusion-numerique/injection"],
   "framer-motion": ["lieux-inclusion-numerique/abilities/detail-view/ui"],
@@ -70,6 +73,7 @@
   ],
   "libraries/injection": [
     "brand/abilities/layout",
+    "cartographie/abilities/controls",
     "cartographie/abilities/search",
     "lieux-inclusion-numerique/abilities/map-view",
     "lieux-inclusion-numerique/abilities/map-view/query"

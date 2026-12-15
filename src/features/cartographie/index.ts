@@ -1,4 +1,4 @@
-export { Geolocate } from './abilities/controls';
+export { GEOLOCALISATION, Geolocate, geolocalisationDuNavigateur } from './abilities/controls';
 export {
   Cartographie,
   carteFacileMapStyle,

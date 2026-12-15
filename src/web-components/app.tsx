@@ -4,7 +4,14 @@ import { RouterProvider } from '@tanstack/react-router';
 import { type FC, useMemo } from 'react';
 import { EVENT_TRACKER_CONFIG } from '@/configuration/telemetry/event-tracker';
 import { NAVBAR_CONFIG } from '@/features/brand/injection';
-import { carteFacileMapStyle, MAP_STYLE, SEARCH_SOURCES, searchSources } from '@/features/cartographie';
+import {
+  carteFacileMapStyle,
+  GEOLOCALISATION,
+  geolocalisationDuNavigateur,
+  MAP_STYLE,
+  SEARCH_SOURCES,
+  searchSources
+} from '@/features/cartographie';
 import { ContactAction, EditLieuAction } from '@/features/contact';
 import { fetchLieuxForChunk, lieuxCache } from '@/features/lieux-inclusion-numerique';
 import { LIEUX_CACHE, LIEUX_FOR_CHUNK } from '@/features/lieux-inclusion-numerique/injection';
@@ -37,6 +44,7 @@ export const App: FC<Attributs> = (attributs) => {
   provide(LIEUX_CACHE, lieuxCache);
   provide(LIEUX_FOR_CHUNK, fetchLieuxForChunk);
   provide(SEARCH_SOURCES, searchSources);
+  provide(GEOLOCALISATION, geolocalisationDuNavigateur);
   provide(CONTACT_ACTION, ContactAction);
   provide(EDIT_LIEU_ACTION, EditLieuAction);
 
