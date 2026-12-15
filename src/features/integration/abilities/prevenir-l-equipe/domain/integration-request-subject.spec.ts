@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { CodeDeTerritoire } from '../../../domain/code-de-territoire';
 import type { IntegrationRequest, Sortie } from '../../../domain/integration-request';
 import { integrationRequestSubject } from './integration-request-subject';
 
-const territoire: IntegrationRequest['territoire'] = { type: 'departement', code: '29', nom: 'Finistère' };
+const territoire: IntegrationRequest['territoire'] = { type: 'departement', code: CodeDeTerritoire('29'), nom: 'Finistère' };
 
 describe('integrationRequestSubject', () => {
   it('should describe a copied link', () => {

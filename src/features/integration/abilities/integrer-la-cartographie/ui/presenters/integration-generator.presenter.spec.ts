@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { Courriel } from '../../../../domain/courriel';
 import type { Territoire } from '../../domain/territoire';
 import { integrationRequest, missingHint } from './integration-generator.presenter';
 
@@ -45,9 +46,14 @@ describe('missingHint', () => {
 describe('integrationRequest', () => {
   it('should describe a commune by its code and its name', () => {
     expect(
-      integrationRequest({ email: 'camille@lyon.fr', territoire: lyon, vue: 'filtree', usage: { sortie: 'lien', lien } })
+      integrationRequest({
+        email: Courriel('camille@lyon.fr'),
+        territoire: lyon,
+        vue: 'filtree',
+        usage: { sortie: 'lien', lien }
+      })
     ).toStrictEqual({
-      email: 'camille@lyon.fr',
+      email: Courriel('camille@lyon.fr'),
       territoire: { type: 'commune', code: '69123', nom: 'Lyon' },
       vue: 'filtree',
       sortie: 'lien',
@@ -58,13 +64,13 @@ describe('integrationRequest', () => {
   it('should count the communes of an EPCI', () => {
     expect(
       integrationRequest({
-        email: 'camille@lyon.fr',
+        email: Courriel('camille@lyon.fr'),
         territoire: metropole,
         vue: 'centree',
         usage: { sortie: 'iframe', lien, code: '<iframe></iframe>' }
       })
     ).toStrictEqual({
-      email: 'camille@lyon.fr',
+      email: Courriel('camille@lyon.fr'),
       territoire: { type: 'epci', code: '200046977', nom: 'Métropole de Lyon', nombreCommunes: 2 },
       vue: 'centree',
       sortie: 'iframe',

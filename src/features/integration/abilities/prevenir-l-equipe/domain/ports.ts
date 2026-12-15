@@ -1,19 +1,21 @@
-import type { IntegrationRequest } from '../../../domain/integration-request';
+import type { DemandeTransmise } from './demande-transmise';
 import type { ThrottleEntry } from './integration-request-throttle';
 
-export type EnvoyerLaDemande = (request: IntegrationRequest) => Promise<void>;
+export type EnvoyerLaDemande = (demande: DemandeTransmise) => Promise<void>;
 
 type AnnulerLEnvoi = () => void;
 
-export type ProgrammerUnEnvoi = (envoi: () => Promise<void>, delai: number) => AnnulerLEnvoi;
+export type ProgrammerUnEnvoi = (envoi: (maintenant: Date) => Promise<void>, delai: number) => AnnulerLEnvoi;
 
-type LireLHeure = () => number;
+export type SuiviDUneDemande = { readonly entry: ThrottleEntry; readonly cancel?: AnnulerLEnvoi };
 
-export type SuivisDesDemandes = Map<string, { readonly entry: ThrottleEntry; readonly cancel?: AnnulerLEnvoi }>;
+export type LireLeSuivi = (cle: string) => SuiviDUneDemande | undefined;
+
+export type EnregistrerLeSuivi = (cle: string, suivi: SuiviDUneDemande) => void;
 
 export type PrevenirLEquipePorts = {
   readonly envoyerLaDemande: EnvoyerLaDemande;
   readonly programmerUnEnvoi: ProgrammerUnEnvoi;
-  readonly lireLHeure: LireLHeure;
-  readonly suivis: SuivisDesDemandes;
+  readonly lireLeSuivi: LireLeSuivi;
+  readonly enregistrerLeSuivi: EnregistrerLeSuivi;
 };

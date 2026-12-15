@@ -1,23 +1,31 @@
 import { describe, expect, it } from 'vitest';
+import { CodeDeTerritoire } from '../../../domain/code-de-territoire';
 import { SORTIE_LABELS, territoireLabel, VUE_LABELS } from './integration-request-labels';
 
 describe('territoireLabel', () => {
   it('should describe a region by its code', () => {
-    expect(territoireLabel({ type: 'region', code: '53', nom: 'Bretagne' })).toBe('Région Bretagne (53)');
+    expect(territoireLabel({ type: 'region', code: CodeDeTerritoire('53'), nom: 'Bretagne' })).toBe('Région Bretagne (53)');
   });
 
   it('should describe a departement by its code', () => {
-    expect(territoireLabel({ type: 'departement', code: '29', nom: 'Finistère' })).toBe('Département Finistère (29)');
+    expect(territoireLabel({ type: 'departement', code: CodeDeTerritoire('29'), nom: 'Finistère' })).toBe(
+      'Département Finistère (29)'
+    );
   });
 
   it('should describe a commune by its code', () => {
-    expect(territoireLabel({ type: 'commune', code: '29019', nom: 'Brest' })).toBe('Commune Brest (29019)');
+    expect(territoireLabel({ type: 'commune', code: CodeDeTerritoire('29019'), nom: 'Brest' })).toBe('Commune Brest (29019)');
   });
 
   it('should describe an EPCI by its number of communes', () => {
-    expect(territoireLabel({ type: 'epci', code: 'EPCI____0000002150236789', nom: 'Brest Métropole', nombreCommunes: 8 })).toBe(
-      'Intercommunalité Brest Métropole (8 communes)'
-    );
+    expect(
+      territoireLabel({
+        type: 'epci',
+        code: CodeDeTerritoire('EPCI____0000002150236789'),
+        nom: 'Brest Métropole',
+        nombreCommunes: 8
+      })
+    ).toBe('Intercommunalité Brest Métropole (8 communes)');
   });
 });
 

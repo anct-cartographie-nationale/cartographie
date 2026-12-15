@@ -1,12 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { courrielEnHtml } from '@/libraries/react-email';
 import { ApercuDuCourriel } from '@/libraries/react-email/components';
+import { CodeDeTerritoire } from '../../../../domain/code-de-territoire';
+import { Courriel } from '../../../../domain/courriel';
 import type { IntegrationRequest } from '../../../../domain/integration-request';
 import { IntegrationRequestEmail } from './integration-request.email';
 
 const DEMANDE: IntegrationRequest = {
-  email: 'marie.dupont@example.fr',
-  territoire: { type: 'departement', code: '29', nom: 'Finistère' },
+  email: Courriel('marie.dupont@example.fr'),
+  territoire: { type: 'departement', code: CodeDeTerritoire('29'), nom: 'Finistère' },
   vue: 'filtree',
   sortie: 'iframe',
   lien: 'https://cartographie.societenumerique.gouv.fr/bretagne/finistere?territoire_type=departements&territoires=29',
@@ -49,8 +51,8 @@ export const LienDUneIntercommunalite: Story = {
   loaders: [
     courrielEnHtml(() => (
       <IntegrationRequestEmail
-        email='marie.dupont@example.fr'
-        territoire={{ type: 'epci', code: '242900314', nom: 'Brest Métropole', nombreCommunes: 8 }}
+        email={Courriel('marie.dupont@example.fr')}
+        territoire={{ type: 'epci', code: CodeDeTerritoire('242900314'), nom: 'Brest Métropole', nombreCommunes: 8 }}
         vue='centree'
         sortie='lien'
         lien='https://cartographie.societenumerique.gouv.fr/bretagne/finistere?territoire_type=epcis&territoires=242900314'

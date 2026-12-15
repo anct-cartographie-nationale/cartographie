@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest';
+import { CodeDeTerritoire } from '../../../domain/code-de-territoire';
+import { Courriel } from '../../../domain/courriel';
 import type { IntegrationRequest } from '../../../domain/integration-request';
-import type { SuivisDesDemandes } from './ports';
+import type { SuiviDUneDemande } from './ports';
 import { prevenirLEquipe } from './prevenir-l-equipe';
 
 const MINUTE = 60 * 1000;
 
+const aLaMinute = (minutes: number): Date => new Date(minutes * MINUTE);
+
 const request: IntegrationRequest = {
-  email: 'marie@example.fr',
-  territoire: { type: 'departement', code: '29', nom: 'Finistère' },
+  email: Courriel('marie@example.fr'),
+  territoire: { type: 'departement', code: CodeDeTerritoire('29'), nom: 'Finistère' },
   vue: 'filtree',
   sortie: 'lien',
   lien: 'https://carto.test/bretagne/finistere'
@@ -19,12 +23,11 @@ const iframe: IntegrationRequest = { ...request, sortie: 'iframe', code: '<ifram
 
 const boiteEnMemoire = () => {
   const envoyes: IntegrationRequest[] = [];
-  const instant = { courant: 0 };
-  const taches = new Map<number, { envoi: () => Promise<void>; delai: number }>();
-  const suivis: SuivisDesDemandes = new Map();
+  const taches = new Map<number, { envoi: (maintenant: Date) => Promise<void>; delai: number }>();
+  const suivis = new Map<string, SuiviDUneDemande>();
   const prevenir = prevenirLEquipe({
-    envoyerLaDemande: (message) => {
-      envoyes.push(message);
+    envoyerLaDemande: ({ demande }) => {
+      envoyes.push(demande);
       return Promise.resolve();
     },
     programmerUnEnvoi: (envoi, delai) => {
@@ -32,21 +35,20 @@ const boiteEnMemoire = () => {
       taches.set(id, { envoi, delai });
       return () => taches.delete(id);
     },
-    lireLHeure: () => instant.courant,
-    suivis
+    lireLeSuivi: (cle) => suivis.get(cle),
+    enregistrerLeSuivi: (cle, suivi) => {
+      suivis.set(cle, suivi);
+    }
   });
 
   return {
     envoyes,
     delais: () => Array.from(taches.values(), ({ delai }) => delai),
     oublier: () => suivis.clear(),
-    demander: async (demande: IntegrationRequest, minutes: number) => {
-      instant.courant = minutes * MINUTE;
-      await prevenir(demande);
-    },
+    demander: async (demande: IntegrationRequest, minutes: number) =>
+      (await prevenir({ demande, maintenant: aLaMinute(minutes) })).data,
     finDeLHeure: async () => {
-      instant.courant = 60 * MINUTE;
-      await Promise.all(Array.from(taches.values(), ({ envoi }) => envoi()));
+      await Promise.all(Array.from(taches.values(), ({ envoi }) => envoi(aLaMinute(60))));
     }
   };
 };
@@ -169,5 +171,44 @@ describe('prévenir l’équipe', () => {
     await boite.demander(qrCode, 70);
 
     expect(boite.envoyes).toStrictEqual([request, qrCode]);
+  });
+
+  it('should tell which message was sent', async () => {
+    const boite = boiteEnMemoire();
+
+    await expect(boite.demander(request, 0)).resolves.toStrictEqual({
+      suite: 'envoyee',
+      message: {
+        objet: '[Cartographie] Nouvelle intégration de la cartographie via un copier / coller - Finistère',
+        repondreA: 'marie@example.fr',
+        demande: request,
+        envoyeeLe: aLaMinute(0)
+      }
+    });
+  });
+
+  it('should tell when a changed request will be sent', async () => {
+    const boite = boiteEnMemoire();
+
+    await boite.demander(request, 0);
+
+    await expect(boite.demander(qrCode, 20)).resolves.toStrictEqual({ suite: 'programmee', le: aLaMinute(60) });
+  });
+
+  it('should tell the same time for a request changed again', async () => {
+    const boite = boiteEnMemoire();
+
+    await boite.demander(request, 0);
+    await boite.demander(qrCode, 20);
+
+    await expect(boite.demander(iframe, 40)).resolves.toStrictEqual({ suite: 'programmee', le: aLaMinute(60) });
+  });
+
+  it('should tell that a repeated request is ignored', async () => {
+    const boite = boiteEnMemoire();
+
+    await boite.demander(request, 0);
+
+    await expect(boite.demander(request, 20)).resolves.toStrictEqual({ suite: 'ignoree' });
   });
 });

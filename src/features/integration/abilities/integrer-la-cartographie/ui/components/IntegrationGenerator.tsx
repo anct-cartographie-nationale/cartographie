@@ -132,12 +132,12 @@ export const IntegrationGenerator = ({ siteUrl, version }: IntegrationGeneratorP
   };
 
   const use = (usage: IntegrationUsage) => {
-    if (!(territoire && hasEmail)) {
+    if (!(territoire && emailResult.success)) {
       return;
     }
     trackEvent({ category: TrackerCategory.EMBED, action: TrackerAction.EMBED_REQUEST_SEND, name: usage.sortie });
     startTransition(() => {
-      prevenirLEquipe(integrationRequest({ email, territoire, vue, usage }));
+      prevenirLEquipe(integrationRequest({ email: emailResult.data, territoire, vue, usage }));
     });
   };
 

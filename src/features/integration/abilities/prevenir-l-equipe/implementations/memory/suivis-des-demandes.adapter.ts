@@ -1,5 +1,11 @@
 import { sharedAcrossBundles } from '@/libraries/nextjs/shared-across-bundles';
-import type { SuivisDesDemandes } from '../../domain/ports';
+import type { EnregistrerLeSuivi, LireLeSuivi, SuiviDUneDemande } from '../../domain/ports';
 
-export const suivisDesDemandes = (): SuivisDesDemandes =>
-  sharedAcrossBundles<SuivisDesDemandes>('cartographie.integration-request-throttle', () => new Map());
+const suivis = (): Map<string, SuiviDUneDemande> =>
+  sharedAcrossBundles<Map<string, SuiviDUneDemande>>('cartographie.integration-request-throttle', () => new Map());
+
+export const lireLeSuivi: LireLeSuivi = (cle) => suivis().get(cle);
+
+export const enregistrerLeSuivi: EnregistrerLeSuivi = (cle, suivi) => {
+  suivis().set(cle, suivi);
+};
