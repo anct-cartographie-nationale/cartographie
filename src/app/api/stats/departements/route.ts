@@ -1,5 +1,5 @@
 import { routeBuilder, withFetch, withSearchParams } from '@arckit/nextjs/route';
-import { fetchDepartementsStats } from '@/features/collectivites-territoriales/abilities/stats-query';
+import { fetchDepartementsStats } from '@/features/collectivites-territoriales/abilities/compter-les-lieux-par-territoire/implementations/lieux-cache/lieux-par-territoire.query';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
 
 export const GET = routeBuilder()

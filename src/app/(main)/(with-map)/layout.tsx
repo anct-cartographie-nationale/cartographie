@@ -1,5 +1,5 @@
 import { layoutBuilder, withFetch, withSearchParamsFromHeaders } from '@arckit/nextjs/layout';
-import { fetchAllStats } from '@/features/collectivites-territoriales/abilities/stats-query';
+import { fetchAllStats } from '@/features/collectivites-territoriales/abilities/compter-les-lieux-par-territoire/implementations/lieux-cache/lieux-par-territoire.query';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
 import { ClientLayout } from './client.layout';
 

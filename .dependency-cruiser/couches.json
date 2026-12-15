@@ -30,8 +30,8 @@
   "libraries/collectivites": [
     "cartographie/abilities/map-view/ui",
     "cartographie/abilities/search/presenter",
-    "collectivites-territoriales/abilities/append-collectivites",
-    "collectivites-territoriales/abilities/stats-query/domain",
+    "collectivites-territoriales/abilities/compter-les-lieux-par-territoire/domain",
+    "collectivites-territoriales/abilities/rattacher-un-lieu-a-son-territoire/domain",
     "collectivites-territoriales/domain",
     "integration/abilities/generate-embed",
     "integration/abilities/generate-embed/ui",
@@ -52,7 +52,6 @@
     "cartographie/abilities/map-view/ui",
     "cartographie/abilities/search",
     "cartographie/abilities/search/presenter",
-    "collectivites-territoriales/abilities/stats-query",
     "lieux-inclusion-numerique/abilities/count",
     "lieux-inclusion-numerique/abilities/detail-view",
     "lieux-inclusion-numerique/abilities/detail-view/ui",
@@ -69,7 +68,7 @@
     "lieux-inclusion-numerique/abilities/map-view",
     "lieux-inclusion-numerique/abilities/map-view/query"
   ],
-  "libraries/lieux-cache": ["collectivites-territoriales/abilities/stats-query", "lieux-inclusion-numerique/abilities/count"],
+  "libraries/lieux-cache": ["lieux-inclusion-numerique/abilities/count"],
   "libraries/map": [
     "cartographie/abilities/map-view/ui",
     "cartographie/abilities/search",

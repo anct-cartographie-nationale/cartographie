@@ -5,8 +5,9 @@ import { signalerUneErreurAction } from '@/app/_actions/contact/signaler-une-err
 import { pageBuilder, withClientBinder } from '@/configuration/nextjs';
 import { logger } from '@/configuration/telemetry/logger/server';
 import { clientEnv } from '@/env.client';
-import { appendCollectivites } from '@/features/collectivites-territoriales';
-import { withDepartement, withRegion } from '@/features/collectivites-territoriales/middlewares/page';
+import { appendCollectivites } from '@/features/collectivites-territoriales/abilities/rattacher-un-lieu-a-son-territoire/domain/append-collectivites';
+import { withDepartement } from '@/features/collectivites-territoriales/middlewares/with-departement';
+import { withRegion } from '@/features/collectivites-territoriales/middlewares/with-region';
 import { SIGNALER_UNE_ERREUR_ACTION } from '@/features/contact/abilities/signaler-une-erreur/action/signaler-une-erreur.key';
 import { EditLieuAction } from '@/features/contact/abilities/signaler-une-erreur/ui/slots/EditLieuAction.slot';
 import { FicheLieuPage } from '@/features/lieux-inclusion-numerique';

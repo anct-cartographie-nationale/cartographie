@@ -1,7 +1,7 @@
 version: 1
 
 vars: &features-a-aligner
-  features_a_aligner: "{cartographie,collectivites-territoriales,integration,lieux-inclusion-numerique}"
+  features_a_aligner: "{cartographie,integration,lieux-inclusion-numerique}"
 
 templates:
   - id: dossiers-d-une-feature

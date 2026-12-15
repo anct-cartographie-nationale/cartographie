@@ -4,8 +4,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { pageBuilder } from '@/configuration/nextjs';
 import { clientEnv } from '@/env.client';
-import { appendCollectivites } from '@/features/collectivites-territoriales';
-import { withDepartement, withRegion } from '@/features/collectivites-territoriales/middlewares/page';
+import { appendCollectivites } from '@/features/collectivites-territoriales/abilities/rattacher-un-lieu-a-son-territoire/domain/append-collectivites';
+import { withDepartement } from '@/features/collectivites-territoriales/middlewares/with-departement';
+import { withRegion } from '@/features/collectivites-territoriales/middlewares/with-region';
 import { LieuxPage } from '@/features/lieux-inclusion-numerique';
 import { fetchLieux } from '@/features/lieux-inclusion-numerique/abilities/list-view/query/fetch-lieux';
 import {

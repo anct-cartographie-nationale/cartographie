@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { withRegion } from './with-region';
+import { withRegion } from './with-region-route';
 
 describe('withRegion route middleware', () => {
   it('should provide the region matching the slug', async () => {

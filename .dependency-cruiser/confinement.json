@@ -98,7 +98,9 @@
     "^src/app/",
     "^src/instrumentation[.]ts$",
     "/query/",
-    "/abilities/(?:count|stats-query)/",
+    "/abilities/count/",
+    "/implementations/lieux-cache/",
+    "^src/features/collectivites-territoriales/abilities/compter-les-lieux-par-territoire/[^/]+[.]steps[.]ts$",
     "^src/features/lieux-inclusion-numerique/lieux-inclusion-numerique[.]cucumber[.]ts$",
     "^src/libraries/lieux-cache/"
   ]

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { type Departement, departementMatchingSlug, departements } from '@/libraries/collectivites';
-import { departementHorsDeLaRegion } from '../../domain/departement-hors-de-la-region';
+import { departementHorsDeLaRegion } from '../domain/departement-hors-de-la-region';
 
 type ParamsContext = { params: Record<string, string> };
 

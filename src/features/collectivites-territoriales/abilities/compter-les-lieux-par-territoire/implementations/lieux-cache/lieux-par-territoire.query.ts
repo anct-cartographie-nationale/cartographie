@@ -5,7 +5,7 @@ import {
   type RegionWithCount,
   type TotauxParTerritoire,
   totauxParTerritoire
-} from './domain/totaux-par-territoire';
+} from '../../domain/totaux-par-territoire';
 
 export const fetchAllStatsFrom =
   ({ getAllLieux, getOpeningHoursCache }: LieuxSource) =>

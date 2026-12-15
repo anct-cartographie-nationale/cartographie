@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { withDepartement } from './with-departement';
+import { withDepartement } from './with-departement-route';
 
 describe('withDepartement route middleware', () => {
   it('should provide the departement matching the slug', async () => {

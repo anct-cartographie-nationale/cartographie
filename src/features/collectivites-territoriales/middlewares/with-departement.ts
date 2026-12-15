@@ -1,7 +1,7 @@
 import type { PageProps } from '@arckit/nextjs/page';
 import { notFound } from 'next/navigation';
 import { type Departement, departementMatchingSlug, departements } from '@/libraries/collectivites';
-import { departementHorsDeLaRegion } from '../../domain/departement-hors-de-la-region';
+import { departementHorsDeLaRegion } from '../domain/departement-hors-de-la-region';
 
 export const withDepartement =
   (slugKey = 'departement', regionSlugKey = 'region') =>
