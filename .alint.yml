@@ -62,7 +62,6 @@ rules:
       - "!src/features/cartographie/abilities/controls"
       - "!src/features/cartographie/abilities/map-view"
       - "!src/features/cartographie/abilities/search"
-      - "!src/features/lieux-inclusion-numerique/abilities/filters"
       - "!src/features/lieux-inclusion-numerique/abilities/mediateurs-search"
     require:
       - kind: file_exists
