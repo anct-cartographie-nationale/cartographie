@@ -1,7 +1,7 @@
 version: 1
 
 vars: &features-a-aligner
-  features_a_aligner: "{brand,cartographie,collectivites-territoriales,contact,integration,lieux-inclusion-numerique}"
+  features_a_aligner: "{brand,cartographie,collectivites-territoriales,integration,lieux-inclusion-numerique}"
 
 templates:
   - id: dossiers-d-une-feature
@@ -413,7 +413,6 @@ rules:
       - "src/features/**/domain/**/*.ts"
       - "!src/features/**/domain/**/*.spec.ts"
       - "!src/features/**/domain/**/{index,ports}.ts"
-      - "!src/features/contact/abilities/send-message/domain/send-contact-message.ts"
       - "!src/features/integration/domain/territoire-source.ts"
     require:
       - kind: file_exists
