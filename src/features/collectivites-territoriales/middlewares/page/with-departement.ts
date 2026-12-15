@@ -1,13 +1,7 @@
 import type { PageProps } from '@arckit/nextjs/page';
 import { notFound } from 'next/navigation';
-import {
-  type Departement,
-  departementMatchingSlug,
-  departements,
-  regionMatchingDepartement,
-  regionMatchingSlug,
-  regions
-} from '@/libraries/collectivites';
+import { type Departement, departementMatchingSlug, departements } from '@/libraries/collectivites';
+import { departementHorsDeLaRegion } from '../../domain/departement-hors-de-la-region';
 
 export const withDepartement =
   (slugKey = 'departement', regionSlugKey = 'region') =>
@@ -25,13 +19,5 @@ export const withDepartement =
       return notFound();
     }
 
-    const regionSlug = params[regionSlugKey];
-    if (regionSlug !== undefined) {
-      const region = regions.find(regionMatchingSlug(regionSlug));
-      if (region && !regionMatchingDepartement(departement)(region)) {
-        return notFound();
-      }
-    }
-
-    return { ctx: { departement } };
+    return departementHorsDeLaRegion(departement, params[regionSlugKey]) ? notFound() : { ctx: { departement } };
   };

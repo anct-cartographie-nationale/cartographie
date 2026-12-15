@@ -2,11 +2,12 @@ import assert from 'node:assert';
 import { type DataTable, Given, Then, When } from '@cucumber/cucumber';
 import { filtersSchema, type LieuxRouteResponse } from '@/libraries/inclusion-numerique-api';
 import { inMemoryLieuxSource } from '@/libraries/lieux-cache';
-import { type AllStats, fetchAllStatsFrom } from './stats';
+import type { TotauxParTerritoire } from './domain/totaux-par-territoire';
+import { fetchAllStatsFrom } from './stats';
 
 const MAINTENANT = new Date('2026-12-14T10:00:00Z');
 
-const etat: { lieux: LieuxRouteResponse; statistiques?: AllStats } = { lieux: [] };
+const etat: { lieux: LieuxRouteResponse; statistiques?: TotauxParTerritoire } = { lieux: [] };
 
 const liste = (valeur: string | undefined): string[] =>
   (valeur ?? '')
@@ -31,7 +32,7 @@ const lieuDuTableau = (ligne: Record<string, string>, index: number): LieuxRoute
   services: liste(ligne['services'])
 });
 
-const statistiques = (): AllStats => {
+const statistiques = (): TotauxParTerritoire => {
   assert.ok(etat.statistiques, 'Aucune statistique consultée');
   return etat.statistiques;
 };
