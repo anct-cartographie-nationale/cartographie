@@ -1,3 +1,10 @@
+## [6.38.5](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.4...v6.38.5) (2026-12-15)
+
+
+### Bug Fixes
+
+* nommer le bouton pendant l'envoi et rediriger /lieux/<id> depuis le serveur ([#328](https://github.com/anct-cartographie-nationale/cartographie/issues/328)) ([8cb8ffe](https://github.com/anct-cartographie-nationale/cartographie/commit/8cb8ffe182804dc4e7b133efb63061d85d2c77e8))
+
 ## [6.38.4](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.3...v6.38.4) (2026-12-15)
 
 
