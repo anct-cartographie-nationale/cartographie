@@ -8,14 +8,7 @@ import { inject } from '@/libraries/injection';
 import { useRouter, useSearchParams } from '@/libraries/nextjs/shim';
 import { requestResultsFocus } from '@/shared/ui/results-focus.stream';
 import { GEOLOCALISATION } from '../../action/geolocalisation.key';
-import type { ResultatDeLaGeolocalisation } from '../../domain/ports';
-
-type Echec = Exclude<ResultatDeLaGeolocalisation['statut'], 'trouvee'>;
-
-const MESSAGES_D_ECHEC: Record<Echec, string> = {
-  introuvable: 'Impossible de vous géolocaliser.',
-  'non-supportee': 'La géolocalisation n’est pas supportée par ce navigateur.'
-};
+import { SE_GEOLOCALISER_ECHECS } from '../labels/se-geolocaliser-echecs.labels';
 
 export const Geolocate = () => {
   const router = useRouter();
@@ -27,7 +20,7 @@ export const Geolocate = () => {
     const resultat = await geolocaliser();
 
     if (resultat.statut !== 'trouvee') {
-      toast.error(MESSAGES_D_ECHEC[resultat.statut]);
+      toast.error(SE_GEOLOCALISER_ECHECS[resultat.statut]);
       return;
     }
 
