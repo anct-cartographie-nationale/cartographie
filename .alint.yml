@@ -402,6 +402,17 @@ rules:
       - kind: file_exists
         paths: "{dir}/{stem}.stories.tsx"
 
+  - id: composant-de-librairie-en-pascal-case
+    kind: filename_regex
+    level: error
+    message: "Dans une library, un .tsx porte le nom du composant qu'il exporte, en PascalCase et sans autre suffixe que .stories, .spec ou .wc (ST-4)"
+    paths:
+      - "src/libraries/**/*.tsx"
+      - "!src/libraries/nextjs/shim/{link,navigation,query-state}.{tsx,wc.tsx}"
+      - "!src/libraries/temoin/affichage.tsx"
+      - "!src/libraries/ui/blocks/pagination-links.{tsx,stories.tsx}"
+    pattern: '^[A-Z][A-Za-z0-9]*(\.(stories|spec|wc))?\.tsx$'
+
   - id: composant-de-librairie-avec-story
     kind: for_each_file
     level: error
