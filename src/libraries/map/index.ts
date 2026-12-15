@@ -1,3 +1,4 @@
+export { cadrage } from './cadrage';
 export {
   boundingBoxCenter,
   isInMapChunk,
