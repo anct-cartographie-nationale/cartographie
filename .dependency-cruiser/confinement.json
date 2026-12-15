@@ -58,7 +58,7 @@
     "[.]stream(?:[.]spec)?[.]ts$",
     "/implementations/rxjs/",
     "^src/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/(?:action/lieux-sur-la-carte[.]key|afficher-les-lieux-sur-la-carte[.]steps|ui/slots/LieuxOnMap[.]slot[.]stories)[.]tsx?$",
-    "^src/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/(?:hooks/use-map-autour-location[.]ts|pages/LieuxAutourPage[.]tsx)$"
+    "^src/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/hooks/use-(?:map-autour-location|results-focus)[.]ts$"
   ],
   "effect": [
     "^src/libraries/(?:geoplateforme|inclusion-numerique-api/search|ui/primitives)/",

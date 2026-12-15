@@ -103,8 +103,7 @@
   "rxjs": [
     "lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/action",
     "lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/ui/slots",
-    "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/hooks",
-    "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/pages"
+    "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/hooks"
   ],
   "shared/injection": ["lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api"],
   "shared/ui": [
