@@ -351,3 +351,15 @@ export const BaliseAvecAide: Story = {
     await expect(await canvas.findByRole('link', { name: 'Aide' })).toHaveAttribute('href', 'https://cher.example.fr/aide');
   }
 };
+
+export const BaliseSansAide: Story = {
+  name: 'Sans page d’aide, le bouton d’aide écrit à l’équipe de la cartographie',
+  tags: ['interaction'],
+  render: () => createElement('cartographie-inclusion-numerique', { 'app-name': 'Cartographie du Cher' }),
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole('link', { name: 'Aide' })).toHaveAttribute(
+      'href',
+      'mailto:carto@inclusion-numerique.anct.gouv.fr?subject=Demande%20de%20contact'
+    );
+  }
+};
