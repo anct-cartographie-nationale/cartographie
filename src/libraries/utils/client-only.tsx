@@ -1,19 +1,12 @@
 'use client';
 
-import { type ReactNode, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
+import { useClientSnapshot } from './use-client-snapshot';
 
 type ClientOnlyProps = {
   children: ReactNode;
 };
 
-export const ClientOnly = ({ children }: ClientOnlyProps) => {
-  const [hasMounted, setHasMounted] = useState(false);
+const dansLeNavigateur = () => true;
 
-  useEffect(() => setHasMounted(true), []);
-
-  if (!hasMounted) {
-    return null;
-  }
-
-  return <>{children}</>;
-};
+export const ClientOnly = ({ children }: ClientOnlyProps) => (useClientSnapshot(dansLeNavigateur) ? children : null);
