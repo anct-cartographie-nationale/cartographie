@@ -10,3 +10,5 @@
 > lecteur d'écran.
 
 ## Règle: Un navigateur sans géolocalisation le dit, sans quitter la page
+
+## Règle: Une position refusée ou introuvable le dit, sans quitter la page

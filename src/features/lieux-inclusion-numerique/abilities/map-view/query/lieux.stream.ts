@@ -22,6 +22,7 @@ import {
   boundingBoxCenter,
   hoveredLieu$,
   MAP_CHUNK_OPTIONS,
+  niveauDeDetail,
   type Position2D,
   splitBondingBox,
   zoom$
@@ -33,8 +34,6 @@ import { cacheKeyAt, storeInCache, touchCache } from './lieux.cache';
 import { searchParams$ } from './search-params.stream';
 
 const MORCEAUX_CHARGES_EN_PARALLELE = 6;
-
-const ZOOM_MINIMAL_DES_LIEUX = 9;
 
 type PositionsWithCache = { lieux: Lieu[]; positions: Position2D[] };
 
@@ -94,7 +93,7 @@ const lieux$ = (
         prevBbox[3] === nextBbox[3] &&
         prevParams.toString() === nextParams.toString()
     ),
-    filter(([zoom]) => zoom > ZOOM_MINIMAL_DES_LIEUX),
+    filter(([zoom]) => niveauDeDetail(zoom) === 'lieux'),
     switchMap(([zoom, boundingBox, searchParams]) => {
       const centers: Position2D[] = splitBondingBox(boundingBox, MAP_CHUNK_OPTIONS).map(boundingBoxCenter);
 

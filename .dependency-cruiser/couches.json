@@ -29,13 +29,16 @@
     "integration/abilities/generate-embed/implementations",
     "integration/abilities/generate-embed/ui"
   ],
+  "features/cartographie/abilities/controls/injection/geolocalisation.key.ts": [
+    "cartographie/abilities/controls/implementations"
+  ],
   "features/cartographie/abilities/map-view/injection/index.ts": ["cartographie/abilities/map-view/implementations"],
   "features/lieux-inclusion-numerique/abilities/map-view/query/lieu.ts": ["lieux-inclusion-numerique/injection"],
   "framer-motion": ["lieux-inclusion-numerique/abilities/detail-view/ui"],
   "html-react-parser": ["lieux-inclusion-numerique/abilities/detail-view/ui"],
   "libraries/collectivites": [
     "cartographie/abilities/map-view/ui",
-    "cartographie/abilities/search",
+    "cartographie/abilities/search/presenter",
     "collectivites-territoriales/abilities/append-collectivites",
     "collectivites-territoriales/abilities/stats-query",
     "integration/abilities/generate-embed",
@@ -56,6 +59,7 @@
     "cartographie/abilities/controls",
     "cartographie/abilities/map-view/ui",
     "cartographie/abilities/search",
+    "cartographie/abilities/search/presenter",
     "collectivites-territoriales/abilities/stats-query",
     "lieux-inclusion-numerique/abilities/count",
     "lieux-inclusion-numerique/abilities/detail-view",
@@ -69,6 +73,7 @@
   ],
   "libraries/injection": [
     "brand/abilities/layout",
+    "cartographie/abilities/controls",
     "cartographie/abilities/search",
     "lieux-inclusion-numerique/abilities/map-view",
     "lieux-inclusion-numerique/abilities/map-view/query"
@@ -89,6 +94,7 @@
     "brand/abilities/layout",
     "cartographie/abilities/controls",
     "cartographie/abilities/search",
+    "cartographie/abilities/search/presenter",
     "integration/abilities/generate-embed/implementations",
     "lieux-inclusion-numerique/abilities/list-view/presenter",
     "lieux-inclusion-numerique/abilities/map-view/query"
@@ -126,11 +132,7 @@
     "lieux-inclusion-numerique/abilities/map-view/ui"
   ],
   "rxjs": ["lieux-inclusion-numerique/abilities/list-view/ui", "lieux-inclusion-numerique/abilities/map-view"],
-  "shared/injection": [
-    "brand/abilities/layout",
-    "cartographie/injection",
-    "lieux-inclusion-numerique/abilities/map-view/query"
-  ],
+  "shared/injection": ["brand/abilities/layout", "lieux-inclusion-numerique/abilities/map-view/query"],
   "shared/ui": ["cartographie/abilities/controls", "cartographie/abilities/search"],
   "supercluster": [
     "lieux-inclusion-numerique/abilities/map-view",

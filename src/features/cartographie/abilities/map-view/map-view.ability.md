@@ -8,7 +8,7 @@
 > Jusqu'au zoom 7, la carte montre le nombre de lieux de chaque région ; entre
 > 7 et 9, celui de chaque département ; au-delà de 9, les lieux.
 
-## Règle: La page d'une région ou d'un département cadre la carte sur son territoire
+## Règle: La carte se cadre sur la France, ou sur la région ou le département de la page
 
 > Une intégration peut imposer un zoom plus rapproché ou un autre centre : le
 > zoom imposé n'est retenu que s'il est plus proche que celui du territoire.

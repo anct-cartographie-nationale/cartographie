@@ -5,6 +5,12 @@
   "app/_actions/integration/send-integration-request.action.ts": ["shared/injection/providers/config.provider.tsx"],
   "configuration/telemetry": ["shared/injection/providers/config.provider.tsx"],
   "features/brand/injection/index.ts": ["shared/injection/providers/config.provider.tsx"],
+  "features/cartographie/abilities/controls/implementations/navigateur.geolocalisation.ts": [
+    "shared/injection/providers/config.provider.tsx"
+  ],
+  "features/cartographie/abilities/controls/injection/geolocalisation.key.ts": [
+    "shared/injection/providers/config.provider.tsx"
+  ],
   "features/cartographie/abilities/search/injection/search-sources.key.ts": ["shared/injection/providers/config.provider.tsx"],
   "features/cartographie/abilities/search/search-sources.ts": ["shared/injection/providers/config.provider.tsx"],
   "features/contact/abilities/send-message/injection/send-contact-message-action.key.ts": [

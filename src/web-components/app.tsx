@@ -4,8 +4,14 @@ import { RouterProvider } from '@tanstack/react-router';
 import { type FC, useMemo } from 'react';
 import { EVENT_TRACKER_CONFIG } from '@/configuration/telemetry/event-tracker';
 import { NAVBAR_CONFIG } from '@/features/brand/injection';
-import { carteFacileMapStyle, MAP_STYLE, SEARCH_SOURCES, searchSources } from '@/features/cartographie';
-import { MAP_CONFIG } from '@/features/cartographie/injection';
+import {
+  carteFacileMapStyle,
+  GEOLOCALISATION,
+  geolocalisationDuNavigateur,
+  MAP_STYLE,
+  SEARCH_SOURCES,
+  searchSources
+} from '@/features/cartographie';
 import { ContactAction, EditLieuAction } from '@/features/contact';
 import { fetchLieuxForChunk, lieuxCache } from '@/features/lieux-inclusion-numerique';
 import { LIEUX_CACHE, LIEUX_FOR_CHUNK } from '@/features/lieux-inclusion-numerique/injection';
@@ -15,6 +21,7 @@ import { API_BASE_URL } from '@/shared/injection/keys/api-base-url.key';
 import { CONTACT_ACTION } from '@/shared/injection/keys/contact-action.key';
 import { EDIT_LIEU_ACTION } from '@/shared/injection/keys/edit-lieu-action.key';
 import { ERROR_REPORTER } from '@/shared/injection/keys/error-reporter.key';
+import { MAP_CONFIG } from '@/shared/injection/keys/map-config.key';
 import { SITE_URL } from '@/shared/injection/keys/site-url.key';
 import { TERRITOIRE_FILTER } from '@/shared/injection/keys/territoire-filter.key';
 import { getThemeColors } from '@/shared/ui';
@@ -37,6 +44,7 @@ export const App: FC<Attributs> = (attributs) => {
   provide(LIEUX_CACHE, lieuxCache);
   provide(LIEUX_FOR_CHUNK, fetchLieuxForChunk);
   provide(SEARCH_SOURCES, searchSources);
+  provide(GEOLOCALISATION, geolocalisationDuNavigateur);
   provide(CONTACT_ACTION, ContactAction);
   provide(EDIT_LIEU_ACTION, EditLieuAction);
 

@@ -2,6 +2,7 @@
 
 import { Layer, type LayerProps, Source } from 'react-map-gl/maplibre';
 import { inject } from '@/libraries/injection';
+import { type Maillage, maillage, ZOOM_MAXIMAL_DES_DEPARTEMENTS, ZOOM_MINIMAL_DES_COMMUNES } from '@/libraries/map';
 import { API_BASE_URL } from '@/shared/injection';
 
 const toAbsoluteUrl = (baseUrl: string): string => {
@@ -13,10 +14,6 @@ const toAbsoluteUrl = (baseUrl: string): string => {
   }
   return baseUrl;
 };
-
-const ZOOM_MAXIMAL_DES_DEPARTEMENTS = 9;
-
-const ZOOM_MINIMAL_DES_COMMUNES = 12;
 
 const COULEURS_PAR_SCORE: readonly { score: number; couleur: string }[] = [
   { score: 0, couleur: '#4a6bae' },
@@ -42,19 +39,28 @@ const layerStyle: LayerProps = {
   }
 };
 
-const departementLayerStyle: LayerProps = {
-  ...layerStyle,
-  'source-layer': 'department'
+const ZOOM_MAXIMAL_DES_TUILES = 14;
+
+const TUILES_PAR_MAILLAGE: Record<Maillage, { couche: string; minzoom: number; maxzoom: number }> = {
+  departement: { couche: 'department', minzoom: 0, maxzoom: ZOOM_MAXIMAL_DES_DEPARTEMENTS },
+  epci: { couche: 'epci', minzoom: ZOOM_MAXIMAL_DES_DEPARTEMENTS, maxzoom: ZOOM_MINIMAL_DES_COMMUNES },
+  commune: { couche: 'city', minzoom: ZOOM_MINIMAL_DES_COMMUNES, maxzoom: ZOOM_MAXIMAL_DES_TUILES }
 };
 
-const epciLayerStyle: LayerProps = {
-  ...layerStyle,
-  'source-layer': 'epci'
-};
+const TuilesDeFragilite = ({ baseUrl, maillage }: { baseUrl: string; maillage: Maillage }) => {
+  const { couche, minzoom, maxzoom } = TUILES_PAR_MAILLAGE[maillage];
 
-const cityLayerStyle: LayerProps = {
-  ...layerStyle,
-  'source-layer': 'city'
+  return (
+    <Source
+      id='fragilite'
+      type='vector'
+      minzoom={minzoom}
+      maxzoom={maxzoom}
+      tiles={[`${baseUrl}/fragilite-numerique/${couche}/{z}/{x}/{y}`]}
+    >
+      <Layer {...layerStyle} source-layer={couche} />
+    </Source>
+  );
 };
 
 export const FragiliteNumeriqueLayers = ({
@@ -63,44 +69,7 @@ export const FragiliteNumeriqueLayers = ({
 }: {
   fragiliteNumeriqueLayer: boolean;
   zoom: number;
-}) => {
-  const baseUrl = toAbsoluteUrl(inject(API_BASE_URL));
-
-  return (
-    <>
-      {fragiliteNumeriqueLayer && zoom <= ZOOM_MAXIMAL_DES_DEPARTEMENTS && (
-        <Source
-          id='fragilite'
-          type='vector'
-          minzoom={0}
-          maxzoom={9}
-          tiles={[`${baseUrl}/fragilite-numerique/department/{z}/{x}/{y}`]}
-        >
-          <Layer {...departementLayerStyle} />
-        </Source>
-      )}
-      {fragiliteNumeriqueLayer && zoom > ZOOM_MAXIMAL_DES_DEPARTEMENTS && zoom < ZOOM_MINIMAL_DES_COMMUNES && (
-        <Source
-          id='fragilite'
-          type='vector'
-          minzoom={9}
-          maxzoom={12}
-          tiles={[`${baseUrl}/fragilite-numerique/epci/{z}/{x}/{y}`]}
-        >
-          <Layer {...epciLayerStyle} />
-        </Source>
-      )}
-      {fragiliteNumeriqueLayer && zoom >= ZOOM_MINIMAL_DES_COMMUNES && (
-        <Source
-          id='fragilite'
-          type='vector'
-          minzoom={12}
-          maxzoom={14}
-          tiles={[`${baseUrl}/fragilite-numerique/city/{z}/{x}/{y}`]}
-        >
-          <Layer {...cityLayerStyle} />
-        </Source>
-      )}
-    </>
+}) =>
+  fragiliteNumeriqueLayer && (
+    <TuilesDeFragilite key={maillage(zoom)} baseUrl={toAbsoluteUrl(inject(API_BASE_URL))} maillage={maillage(zoom)} />
   );
-};

@@ -17,6 +17,8 @@ test.describe('Homepage', () => {
 });
 
 test.describe('Search', () => {
+  test.describe.configure({ timeout: 60_000 });
+
   test('searches and navigates to location', async ({ page }) => {
     await page.goto('/');
 
@@ -27,6 +29,52 @@ test.describe('Search', () => {
     await page.locator('[role="option"]').first().click();
 
     await expect(page).not.toHaveURL(/^\/$/);
+  });
+
+  test('opens the fiche of the chosen lieu', async ({ page, request }) => {
+    const [lieu] = await (await request.get('/api/lieux/search?q=M%C3%A9diath%C3%A8que')).json();
+    await page.goto('/');
+
+    await page.getByRole('combobox', { name: 'Rechercher une adresse' }).fill(lieu.nom);
+    await page
+      .getByRole('option')
+      .filter({ has: page.getByText(lieu.nom, { exact: true }) })
+      .first()
+      .click({ timeout: 15_000 });
+
+    await expect
+      .poll(() => decodeURIComponent(new URL(page.url()).pathname).endsWith(`/lieux/${lieu.id}`), { timeout: 30_000 })
+      .toBe(true);
+  });
+
+  test('leads back to the departement of the searched commune when clearing the search', async ({ page }) => {
+    await page.goto('/');
+
+    await page.getByRole('combobox', { name: 'Rechercher une adresse' }).fill('59 rue de Brest Landerneau');
+    await Promise.all([
+      page.waitForURL(/\/autour\?/),
+      page
+        .getByRole('option', { name: /^59 Rue de Brest 29800 Landerneau$/i })
+        .first()
+        .click({ timeout: 15_000 })
+    ]);
+    await page.getByRole('button', { name: 'Effacer la recherche' }).click();
+
+    await expect(page).toHaveURL('/bretagne/finistere', { timeout: 30_000 });
+  });
+});
+
+test.describe('Fragilité numérique', () => {
+  test('overlays the digital fragility of the departements on demand', async ({ page }) => {
+    await page.goto('/');
+    const tuileDesDepartements = page.waitForResponse((response) =>
+      response.url().includes('/api/fragilite-numerique/department/')
+    );
+
+    await page.getByRole('button', { name: 'Les indicateurs' }).click();
+    await page.getByRole('button', { name: 'Fragilité numérique' }).click();
+
+    expect((await tuileDesDepartements).status()).toBe(200);
   });
 });
 

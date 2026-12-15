@@ -12,9 +12,11 @@ import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/tele
 import { type Departement, departementMatchingSlug, france, type Region, regionMatchingSlug } from '@/libraries/collectivites';
 import { inject } from '@/libraries/injection';
 import {
+  cadrage,
   createStyledMapStream,
   isLastUserMapCentre,
   load$,
+  niveauDeDetail,
   publishBoundingBox,
   publishMap,
   publishZoom,
@@ -36,10 +38,6 @@ import { DepartementsOnMap } from './departements-on-map';
 import { FragiliteNumeriqueLayers } from './fragilite-numerique-layers';
 import { RegionsOnMap } from './regions-on-map';
 import { useAutourFromMapMoves } from './use-autour-from-map-moves';
-
-const ZOOM_MAXIMAL_DES_REGIONS = 7;
-
-const ZOOM_MAXIMAL_DES_DEPARTEMENTS = 9;
 
 const defaultConfig = france.find(({ nom }) => nom === 'France métropolitaine');
 
@@ -75,19 +73,7 @@ const configurationInitiale = (
   mapConfig: { zoom?: number | undefined; latitude?: number | undefined; longitude?: number | undefined } | undefined,
   savedLocation: ReturnType<typeof useMapLocation>,
   isBackOnLastUserMove: boolean
-) =>
-  isBackOnLastUserMove && savedLocation
-    ? {
-        zoom: savedLocation.zoom,
-        localisation: { latitude: savedLocation.latitude, longitude: savedLocation.longitude }
-      }
-    : {
-        zoom: mapConfig?.zoom ?? defaut?.zoom,
-        localisation: {
-          latitude: mapConfig?.latitude ?? defaut.localisation.latitude,
-          longitude: mapConfig?.longitude ?? defaut.localisation.longitude
-        }
-      };
+) => (isBackOnLastUserMove && savedLocation ? savedLocation : cadrage(defaut, mapConfig ?? {}));
 
 const ChargementDeLaCarte = () => (
   <Subscribe to$={load$}>
@@ -221,16 +207,16 @@ export const Cartographie = ({
               onZoomEnd={handleZoomEnd}
               onMoveEnd={handleMoveEnd}
               onStyleData={({ target }) => publishStyledMap(target)}
-              initialViewState={{ ...config.localisation, zoom }}
+              initialViewState={{ latitude: config.latitude, longitude: config.longitude, zoom }}
               style={{ width: '100%', height: '100%' }}
               mapStyle={mapStyle.style}
             >
               <FragiliteNumeriqueLayers fragiliteNumeriqueLayer={fragiliteNumeriqueLayer} zoom={zoom} />
-              {zoom <= ZOOM_MAXIMAL_DES_REGIONS && <RegionsOnMap regions={regions} selectedRegion={selectedRegion} />}
-              {zoom > ZOOM_MAXIMAL_DES_REGIONS && zoom <= ZOOM_MAXIMAL_DES_DEPARTEMENTS && (
+              {niveauDeDetail(zoom) === 'regions' && <RegionsOnMap regions={regions} selectedRegion={selectedRegion} />}
+              {niveauDeDetail(zoom) === 'departements' && (
                 <DepartementsOnMap departements={departements} regions={regions} selectedRegion={selectedRegion} />
               )}
-              {zoom > ZOOM_MAXIMAL_DES_DEPARTEMENTS && lieuxSlot}
+              {niveauDeDetail(zoom) === 'lieux' && lieuxSlot}
               <NavigationControl position='bottom-right' showCompass={false} />
               <IndicateursDeLaCarte
                 fragiliteNumeriqueLayer={fragiliteNumeriqueLayer}
