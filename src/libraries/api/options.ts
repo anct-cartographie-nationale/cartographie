@@ -62,14 +62,11 @@ export const countFromHeaders = (headers: Headers): number => {
   return match?.[1] == null ? 0 : Number.parseInt(match[1], 10);
 };
 
-type OrFilter = { or?: string };
-type AndFilter = { and?: string };
+type Filter = { or?: string; and?: string };
 
-export const buildAndFilter = (...filters: (OrFilter | AndFilter)[]): AndFilter => {
-  const orParts = filters.filter((f): f is { or: string } => 'or' in f && f.or !== undefined).map((f) => `or${f.or}`);
-  const andParts = filters
-    .filter((f): f is { and: string } => 'and' in f && f.and !== undefined)
-    .map((f) => f.and.slice(1, -1));
+export const buildAndFilter = (...filters: Filter[]): { and?: string } => {
+  const orParts = filters.flatMap(({ or }) => (or === undefined ? [] : [`or${or}`]));
+  const andParts = filters.flatMap(({ and }) => (and === undefined ? [] : [and.slice(1, -1)]));
 
   const allParts = [...orParts, ...andParts];
   return allParts.length > 0 ? { and: `(${allParts.join(',')})` } : {};

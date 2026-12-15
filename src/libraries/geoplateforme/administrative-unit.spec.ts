@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { featureToCommune, featureToEpci, municipalityToCommune } from './administrative-unit.source';
+import {
+  administrativeUnitSearchParams,
+  featureToCommune,
+  featureToEpci,
+  isPostcode,
+  municipalitySearchParams,
+  municipalityToCommune
+} from './administrative-unit';
 
 describe('featureToCommune', () => {
   it('should map a commune point of interest', () => {
@@ -82,5 +89,68 @@ describe('municipalityToCommune defaults', () => {
         properties: { citycode: '29019', name: 'Brest', context: '29, Finistère, Bretagne' }
       }).population
     ).toBe(0);
+  });
+});
+
+describe('municipalityToCommune departement', () => {
+  it('should trim the departement read from the context', () => {
+    expect(
+      municipalityToCommune({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [1, 2] },
+        properties: { citycode: '29019', name: 'Brest', context: ' 29 , Finistère, Bretagne' }
+      }).codeDepartement
+    ).toBe('29');
+  });
+});
+
+describe('featureToEpci defaults', () => {
+  it('should default a missing identifier', () => {
+    expect(
+      featureToEpci({ type: 'Feature', geometry: { type: 'Point', coordinates: [1, 2] }, properties: { toponym: 'X' } }).id
+    ).toBe('');
+  });
+});
+
+describe('isPostcode', () => {
+  it('should recognize a postcode', () => {
+    expect(isPostcode('29200')).toBe(true);
+  });
+
+  it('should refuse a commune name', () => {
+    expect(isPostcode('Brest')).toBe(false);
+  });
+
+  it('should refuse a postcode preceded by other characters', () => {
+    expect(isPostcode('F29200')).toBe(false);
+  });
+
+  it('should refuse a postcode followed by other characters', () => {
+    expect(isPostcode('29200 Brest')).toBe(false);
+  });
+
+  it('should refuse a too short number', () => {
+    expect(isPostcode('2920')).toBe(false);
+  });
+
+  it('should refuse a single digit', () => {
+    expect(isPostcode('2')).toBe(false);
+  });
+});
+
+describe('administrativeUnitSearchParams', () => {
+  it('should search the points of interest of a category', () => {
+    expect(administrativeUnitSearchParams('epci', 'Brest')).toStrictEqual({
+      q: 'Brest',
+      index: 'poi',
+      category: 'epci',
+      limit: '8'
+    });
+  });
+});
+
+describe('municipalitySearchParams', () => {
+  it('should search the municipalities of a postcode', () => {
+    expect(municipalitySearchParams('29200')).toStrictEqual({ q: '29200', type: 'municipality', limit: '8' });
   });
 });
