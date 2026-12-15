@@ -12,8 +12,8 @@ const ENVOI_REUSSI: Reponse = { success: true, data: undefined };
 
 const ENVOI_EN_ECHEC: Reponse = { success: false, error: 'internal-error' };
 
-const SignalementTemoin = ({ reponse }: { reponse: Reponse }) => {
-  const signalement = useMemo(() => actionTemoin<unknown, Reponse>(reponse), [reponse]);
+const SignalementTemoin = ({ reponse, delaiEnMs }: { reponse: Reponse; delaiEnMs?: number }) => {
+  const signalement = useMemo(() => actionTemoin<unknown, Reponse>(reponse, delaiEnMs), [reponse, delaiEnMs]);
   provide(SEND_LIEU_ERROR_REPORT_ACTION, signalement.action);
 
   return (
@@ -91,6 +91,20 @@ export const SansInformation: Story = {
 
     await expect(await screen.findByText('Sélectionnez au moins une information inexacte')).toBeVisible();
     await expect(recus(scenario.canvas, 'Signalements envoyés')).toEqual([]);
+  }
+};
+
+export const EnvoiEnCours: Story = {
+  name: 'Pendant l’envoi du signalement, le bouton dit que l’envoi est en cours',
+  tags: ['interaction'],
+  args: { delaiEnMs: 1000 },
+  play: async (scenario) => {
+    await ouvrirLeSignalement(scenario);
+    await remplirLeSignalement(scenario);
+    await envoyer(scenario);
+
+    await expect(await screen.findByRole('button', { name: 'Envoi en cours' })).toBeDisabled();
+    await expect(await screen.findByText('Votre signalement a bien été envoyé.', undefined, { timeout: 5000 })).toBeVisible();
   }
 };
 

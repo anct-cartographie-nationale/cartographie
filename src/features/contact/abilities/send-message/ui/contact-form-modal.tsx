@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, LoadingButton } from '@arckit/daisyui/primitives';
+import { Button } from '@arckit/daisyui/primitives';
 import { Modal, ModalActions, ModalBox, ModalCloseButton } from '@arckit/daisyui/primitives-client';
 import { handleAction, handleSubmit, useAppForm } from '@arckit/form';
 import { toastError } from '@arckit/nextjs/client';
@@ -8,6 +8,7 @@ import toast from 'react-hot-toast';
 import { RiErrorWarningFill } from 'react-icons/ri';
 import { useServerAction } from '@/configuration/nextjs/client';
 import { inject } from '@/libraries/injection';
+import { SubmitButton } from '@/libraries/ui/blocks/submit-button';
 import { Link } from '@/libraries/ui/primitives/link';
 import { contactFormSchema, STATUTS, TYPES_DEMANDE } from '../domain/contact-form.schema';
 import { SEND_CONTACT_MESSAGE_ACTION } from '../injection/send-contact-message-action.key';
@@ -183,9 +184,9 @@ export const ContactFormModal = ({ open, onClose }: ContactFormModalProps) => {
             <Button type='button' color='btn-primary' kind='btn-outline' onClick={handleCancel}>
               Annuler
             </Button>
-            <LoadingButton type='submit' color='btn-primary' isLoading={isPending}>
+            <SubmitButton color='btn-primary' isLoading={isPending} pendingLabel='Envoi en cours'>
               Envoyer
-            </LoadingButton>
+            </SubmitButton>
           </ModalActions>
         </form>
       </ModalBox>
