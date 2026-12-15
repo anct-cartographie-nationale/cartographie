@@ -1,4 +1,5 @@
 import { Page, PageSize, type Paginated, paginate } from '@arckit/resultset';
+import { pick } from '@/libraries/collections';
 import {
   type Collectivite,
   type FiltersSchema,
@@ -17,12 +18,11 @@ export type PageDeLieux = Paginated<LieuxRouteResponse[number]>;
 
 const LIEUX_AUTOUR_LIMIT = 200;
 
-const pick = (lieu: LieuxRouteResponse[number]): LieuxRouteResponse[number] =>
-  Object.fromEntries(LIEU_LIST_FIELDS.map((key) => [key, lieu[key]])) as LieuxRouteResponse[number];
+const avecLesChampsDeLaListe = pick<LieuxRouteResponse[number]>(LIEU_LIST_FIELDS);
 
 const toPaginatedListItems = (lieux: LieuxRouteResponse, { page, limit }: PaginationParams): PageDeLieux => {
   const paginated = paginate(lieux, { page: Page(page), pageSize: PageSize(limit) });
-  return { ...paginated, items: paginated.items.map(pick) };
+  return { ...paginated, items: paginated.items.map(avecLesChampsDeLaListe) };
 };
 
 export const fetchLieuxFrom =

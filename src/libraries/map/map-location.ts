@@ -1,4 +1,8 @@
-export type MapLocation = { zoom: number; lng: number; lat: number };
+import { z } from 'zod';
+
+const mapLocationSchema = z.object({ zoom: z.number(), lng: z.number(), lat: z.number() });
+
+export type MapLocation = z.infer<typeof mapLocationSchema>;
 
 export type MapLocationConfig = {
   zoom?: number | undefined;
@@ -8,7 +12,8 @@ export type MapLocationConfig = {
 
 export type MapViewState = { zoom: number; longitude: number; latitude: number };
 
-export const parseMapLocation = (raw: string | null): MapLocation | null => (raw ? (JSON.parse(raw) as MapLocation) : null);
+export const parseMapLocation = (raw: string | null): MapLocation | null =>
+  (raw ? mapLocationSchema.safeParse(JSON.parse(raw)).data : undefined) ?? null;
 
 export const toMapViewState = (location: MapLocation | null): MapViewState | null =>
   location ? { zoom: location.zoom, longitude: location.lng, latitude: location.lat } : null;

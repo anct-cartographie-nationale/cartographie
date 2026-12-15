@@ -1,5 +1,5 @@
 import { type ReactNode, useMemo } from 'react';
-import { type Departement, departements, type Region, regions } from '@/libraries/collectivites';
+import { departements, regions } from '@/libraries/collectivites';
 import type { LieuDetails, LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { inject, provide } from '@/libraries/injection';
 import { MAP_CONFIG } from '@/libraries/map';
@@ -71,10 +71,10 @@ const fiches = new Map([
 ]);
 
 const statistiques: AllStats = {
-  regions: (regions as Region[])
+  regions: regions
     .filter(({ slug }) => slug === 'centre-val-de-loire')
     .map((region) => ({ ...region, nombreLieux: lieux.length })),
-  departements: (departements as Departement[])
+  departements: departements
     .filter(({ code }) => code === '18')
     .map((departement) => ({ ...departement, nombreLieux: lieux.length }))
 };

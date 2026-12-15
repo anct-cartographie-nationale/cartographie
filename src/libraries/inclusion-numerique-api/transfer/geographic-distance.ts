@@ -11,9 +11,6 @@ const EARTH_DIAMETER_M: number = 12_742_000;
 
 const HALF: number = 0.5;
 
-/**
- * https://en.wikipedia.org/wiki/Haversine_formula (optimized with cos)
- */
 const usingHaversineFormula = (
   latitudeARadian: number,
   latitudeBRadian: number,

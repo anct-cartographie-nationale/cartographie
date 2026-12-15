@@ -1,8 +1,7 @@
 import type { Departement } from './departement';
-import departements from './departements.json';
 import { getDepartementCodeFromInsee } from './get-departement-code';
+import { departements, regions } from './referentiel';
 import type { Region } from './region';
-import regions from './regions.json';
 
 type TerritoireParams = {
   territoire_type?: 'regions' | 'departements' | 'communes' | undefined;

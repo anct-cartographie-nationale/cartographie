@@ -1,6 +1,5 @@
 import { endOfDay, nextSaturday, nextSunday, startOfDay } from 'date-fns';
 import { toZonedTime } from 'date-fns-tz';
-import type { Region } from '@/libraries/collectivites';
 import { fuseauHoraireDuCodeInsee, regions } from '@/libraries/collectivites';
 import type { Collectivite, FiltersSchema, LieuxRouteResponse } from '@/libraries/inclusion-numerique-api';
 import type { OpeningHoursCache } from './opening-hours-cache';
@@ -16,7 +15,7 @@ const codeInseeStartsWith =
     codes.some((code) => codeInseeOf(lieu).startsWith(code));
 
 const regionToDeptCodes = (regionCodes: string[]): string[] =>
-  regionCodes.flatMap((code) => (regions as Region[]).find((r) => r.code === code)?.departements ?? []);
+  regionCodes.flatMap((code) => regions.find((r) => r.code === code)?.departements ?? []);
 
 const collectiviteCodes = (collectivite: Collectivite): string[] =>
   'departements' in collectivite ? collectivite.departements : [collectivite.code];

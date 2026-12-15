@@ -740,3 +740,17 @@ rules:
     paths:
       - "src/features/**/domain/fixtures.ts"
       - "src/features/**/domain/**/fixtures.ts"
+
+  - id: pas-de-commentaire
+    kind: file_content_forbidden
+    level: error
+    message: "Aucun commentaire dans le code : le raisonnement va dans le message de commit ou dans un ADR (AGENTS.md)"
+    paths: [ "src/**/*.{ts,tsx,css}" ]
+    pattern: '(?m)^\s*(//|/\*)|\{\s*/\*|[;,{})\]]\s+//\s'
+
+  - id: pas-de-contournement-des-outils
+    kind: file_content_forbidden
+    level: error
+    message: "Aucune suppression d'outil dans le code : une exception s'écrit dans la configuration, où elle est relue"
+    paths: [ "src/**/*.{ts,tsx,css}" ]
+    pattern: "(biome-ignore|@ts-ignore|@ts-expect-error|@ts-nocheck|eslint-disable)"

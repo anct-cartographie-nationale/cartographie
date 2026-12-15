@@ -1,30 +1,28 @@
 import { useQuery } from '@tanstack/react-query';
-import { useParams, useSearch } from '@tanstack/react-router';
-import { type FC, useMemo } from 'react';
+import { useParams } from '@tanstack/react-router';
+import type { FC } from 'react';
 import { DepartementsPage } from '@/features/cartographie/abilities/explorer-la-carte/ui/pages/DepartementsPage';
 import {
   departements,
   filterDepartementsByTerritoire,
   matchingDepartementsFrom,
-  type Region,
   regionMatchingSlug,
   regions
 } from '@/libraries/collectivites';
 import { TERRITOIRE_FILTER, useFilteredSearchParams } from '@/libraries/filtre-de-territoire';
 import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
+import { useSearchParams } from '@/libraries/nextjs/shim';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
 import { CARTOGRAPHIE_API } from '../injection';
 
 export const Page: FC = () => {
   const api = inject(CARTOGRAPHIE_API);
   const { region: regionSlug } = useParams({ from: '/with-map/$region' });
-  const search = useSearch({ strict: false }) as Record<string, string>;
-  const baseSearchParams = useMemo(() => new URLSearchParams(search), [search]);
-  const searchParams = useFilteredSearchParams(baseSearchParams);
+  const searchParams = useFilteredSearchParams(useSearchParams());
   const territoireFilter = inject(TERRITOIRE_FILTER);
 
-  const region = (regions as Region[]).find(regionMatchingSlug(regionSlug));
+  const region = regions.find(regionMatchingSlug(regionSlug));
 
   const { data: totalLieux = 0 } = useQuery({
     queryKey: ['stats', 'region', regionSlug, searchParams.toString()],

@@ -1,6 +1,6 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
-import { type Departement, departements, type Region, regions } from '@/libraries/collectivites';
+import { departements, type Region, regions } from '@/libraries/collectivites';
 import { API_BASE_URL } from '@/libraries/inclusion-numerique-api/api-base-url.key';
 import { provide } from '@/libraries/injection';
 import { MAP_CONFIG } from '@/libraries/map';
@@ -11,15 +11,13 @@ import { DepartementsPage } from '../pages/DepartementsPage';
 import { RegionsPage } from '../pages/RegionsPage';
 import { Cartographie } from './Cartographie.slot';
 
-const centreValDeLoire = (regions as Region[]).find(({ slug }) => slug === 'centre-val-de-loire') as Region;
+const centreValDeLoire = regions.find(({ slug }) => slug === 'centre-val-de-loire') as Region;
 
-const regionsAvecLieux = (regions as Region[]).map((region) => ({ ...region, nombreLieux: 120 }));
+const regionsAvecLieux = regions.map((region) => ({ ...region, nombreLieux: 120 }));
 
-const departementsAvecLieux = (departements as Departement[]).map((departement) => ({ ...departement, nombreLieux: 40 }));
+const departementsAvecLieux = departements.map((departement) => ({ ...departement, nombreLieux: 40 }));
 
-const departementsDuCentreValDeLoire = (departements as Departement[]).filter(({ code }) =>
-  centreValDeLoire.departements.includes(code)
-);
+const departementsDuCentreValDeLoire = departements.filter(({ code }) => centreValDeLoire.departements.includes(code));
 
 const styleSansTuilesAvecDecoupageAdministratif = {
   ...STYLE_SANS_TUILES,

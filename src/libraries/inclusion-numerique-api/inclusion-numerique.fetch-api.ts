@@ -40,16 +40,19 @@ const withStripNullsHeader = (headers: Headers): Headers => {
   return headers;
 };
 
-const withRequiredCodeInsee = <TRoute extends InclusionNumeriqueApiRoute>(
-  route: TRoute,
-  options?: InclusionNumeriqueApiOptions[TRoute]
-): InclusionNumeriqueApiOptions[TRoute] | undefined =>
-  route === LIEUX_ROUTE
-    ? ({
-        ...options,
-        filter: { 'adresse->>code_insee': 'not.is.null', ...options?.filter }
-      } as InclusionNumeriqueApiOptions[TRoute])
-    : options;
+const withRequiredOptions: {
+  [TRoute in InclusionNumeriqueApiRoute]: (
+    options?: InclusionNumeriqueApiOptions[TRoute]
+  ) => InclusionNumeriqueApiOptions[TRoute] | undefined;
+} = {
+  [LIEUX_ROUTE]: (options) => ({ ...options, filter: { 'adresse->>code_insee': 'not.is.null', ...options?.filter } }),
+  [MEDIATEURS_ROUTE]: (options) => options
+};
+
+const emptyResponse: { [TRoute in InclusionNumeriqueApiRoute]: () => InclusionNumeriqueApiResponse[TRoute] } = {
+  [LIEUX_ROUTE]: () => [],
+  [MEDIATEURS_ROUTE]: () => []
+};
 
 export const inclusionNumeriqueFetchApi = async <TRoute extends InclusionNumeriqueApiRoute>(
   route: TRoute,
@@ -57,7 +60,7 @@ export const inclusionNumeriqueFetchApi = async <TRoute extends InclusionNumeriq
   headers?: Headers,
   fetchOptions?: { noCache?: boolean }
 ): Promise<[InclusionNumeriqueApiResponse[TRoute], Headers]> => {
-  const finalOptions = withRequiredCodeInsee(route, options);
+  const finalOptions = withRequiredOptions[route](options);
   const res = await fetchApi(
     {
       baseUrl: 'https://api.inclusion-numerique.anct.gouv.fr',
@@ -69,7 +72,7 @@ export const inclusionNumeriqueFetchApi = async <TRoute extends InclusionNumeriq
   )(route, finalOptions ? toQueryParams(finalOptions, separators[route]) : undefined);
 
   if (res.status === PLAGE_NON_SATISFAISABLE) {
-    return [[] as InclusionNumeriqueApiResponse[TRoute], res.headers];
+    return [emptyResponse[route](), res.headers];
   }
 
   if (!res.ok) {

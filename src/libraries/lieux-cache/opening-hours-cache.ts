@@ -7,12 +7,7 @@ export class OpeningHoursCache {
   private readonly invalid = new Set<string>();
 
   constructor(data: LieuxRouteResponse) {
-    this.raw = new Map();
-    for (const lieu of data) {
-      if (lieu.horaires) {
-        this.raw.set(lieu.id, lieu.horaires);
-      }
-    }
+    this.raw = new Map(data.flatMap(({ id, horaires }) => (horaires ? [[id, horaires]] : [])));
   }
 
   get(id: string): OpeningHours | undefined {

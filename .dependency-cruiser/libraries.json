@@ -12,6 +12,7 @@
   "env.server.ts": ["inclusion-numerique-api"],
   "geojson": ["geoplateforme", "map"],
   "libraries/api": ["inclusion-numerique-api"],
+  "libraries/collections": ["inclusion-numerique-api"],
   "libraries/collectivites": ["inclusion-numerique-api", "lieux-cache"],
   "libraries/geoplateforme": ["inclusion-numerique-api"],
   "libraries/inclusion-numerique-api": ["api-publique", "lieux-cache"],

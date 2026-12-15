@@ -1,17 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
-import { useSearch } from '@tanstack/react-router';
-import { type FC, useMemo } from 'react';
+import type { FC } from 'react';
 import { RegionsPage } from '@/features/cartographie/abilities/explorer-la-carte/ui/pages/RegionsPage';
 import { filterRegionsByTerritoire } from '@/libraries/collectivites';
 import { TERRITOIRE_FILTER, useFilteredSearchParams } from '@/libraries/filtre-de-territoire';
 import { inject } from '@/libraries/injection';
+import { useSearchParams } from '@/libraries/nextjs/shim';
 import { CARTOGRAPHIE_API } from '../injection';
 
 export const Page: FC = () => {
   const api = inject(CARTOGRAPHIE_API);
-  const search = useSearch({ strict: false }) as Record<string, string>;
-  const baseSearchParams = useMemo(() => new URLSearchParams(search), [search]);
-  const searchParams = useFilteredSearchParams(baseSearchParams);
+  const searchParams = useFilteredSearchParams(useSearchParams());
   const territoireFilter = inject(TERRITOIRE_FILTER);
 
   const filteredRegions = filterRegionsByTerritoire({
