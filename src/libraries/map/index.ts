@@ -8,6 +8,13 @@ export {
   splitBondingBox
 } from './geo';
 export { addHighlightLayers, removeHighlightLayers } from './layers';
+export {
+  type Maillage,
+  maillage,
+  niveauDeDetail,
+  ZOOM_MAXIMAL_DES_DEPARTEMENTS,
+  ZOOM_MINIMAL_DES_COMMUNES
+} from './niveau-de-detail';
 export { publishBoundingBox, publishMap, publishZoom } from './publish-map';
 export {
   boundingBox$,

@@ -15,6 +15,7 @@ import {
   createStyledMapStream,
   isLastUserMapCentre,
   load$,
+  niveauDeDetail,
   publishBoundingBox,
   publishMap,
   publishZoom,
@@ -36,10 +37,6 @@ import { DepartementsOnMap } from './departements-on-map';
 import { FragiliteNumeriqueLayers } from './fragilite-numerique-layers';
 import { RegionsOnMap } from './regions-on-map';
 import { useAutourFromMapMoves } from './use-autour-from-map-moves';
-
-const ZOOM_MAXIMAL_DES_REGIONS = 7;
-
-const ZOOM_MAXIMAL_DES_DEPARTEMENTS = 9;
 
 const defaultConfig = france.find(({ nom }) => nom === 'France métropolitaine');
 
@@ -226,11 +223,11 @@ export const Cartographie = ({
               mapStyle={mapStyle.style}
             >
               <FragiliteNumeriqueLayers fragiliteNumeriqueLayer={fragiliteNumeriqueLayer} zoom={zoom} />
-              {zoom <= ZOOM_MAXIMAL_DES_REGIONS && <RegionsOnMap regions={regions} selectedRegion={selectedRegion} />}
-              {zoom > ZOOM_MAXIMAL_DES_REGIONS && zoom <= ZOOM_MAXIMAL_DES_DEPARTEMENTS && (
+              {niveauDeDetail(zoom) === 'regions' && <RegionsOnMap regions={regions} selectedRegion={selectedRegion} />}
+              {niveauDeDetail(zoom) === 'departements' && (
                 <DepartementsOnMap departements={departements} regions={regions} selectedRegion={selectedRegion} />
               )}
-              {zoom > ZOOM_MAXIMAL_DES_DEPARTEMENTS && lieuxSlot}
+              {niveauDeDetail(zoom) === 'lieux' && lieuxSlot}
               <NavigationControl position='bottom-right' showCompass={false} />
               <IndicateursDeLaCarte
                 fragiliteNumeriqueLayer={fragiliteNumeriqueLayer}
