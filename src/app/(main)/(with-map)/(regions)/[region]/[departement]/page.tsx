@@ -1,4 +1,4 @@
-import { withFetch } from '@arckit/nextjs/page';
+import { withFetch, withMap } from '@arckit/nextjs/page';
 import { withPagination, withSearchParams } from '@arckit/nextjs/page/middlewares';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -50,10 +50,12 @@ export default pageBuilder()
     withSearchParams((raw) => filtersSchema.parse(raw))
   )
   .use(withPagination((value) => pageSchema.parse(value)))
+  .use(withMap('maintenant', () => new Date()))
   .use(
     withFetch(
       'lieuxData',
-      ({ departement, searchParams, page }) => fetchLieux(departement)(searchParams, { page, limit: PAGE_SIZE }, new Date()),
+      ({ departement, searchParams, page, maintenant }) =>
+        fetchLieux(departement)(searchParams, { page, limit: PAGE_SIZE }, maintenant),
       {
         cache: {
           cacheKey: ({ departement, searchParams, page }) => [
@@ -70,8 +72,9 @@ export default pageBuilder()
       }
     )
   )
-  .render(async ({ region, departement, lieuxData }) => (
+  .render(async ({ region, departement, lieuxData, maintenant }) => (
     <DepartementLieuxPage
+      maintenant={maintenant}
       paginated={{ ...lieuxData, items: lieuxData.items.map((lieu) => toLieuListItem()(appendCollectivites(lieu))) }}
       region={region}
       departement={departement}

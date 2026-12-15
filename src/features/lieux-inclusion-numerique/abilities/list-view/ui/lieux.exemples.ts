@@ -2,6 +2,8 @@ import { Page, PageSize, type Paginated, paginate } from '@arckit/resultset';
 import type { Departement, Region } from '@/libraries/collectivites';
 import type { LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 
+export const maintenantDesExemples = new Date('2026-06-15T10:00:00.000+02:00');
+
 const adresseABourges = {
   numero_voie: '12',
   repetition: '',

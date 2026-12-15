@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
-import { lieuxExemples, plusieursPages, premierePage } from './lieux.exemples';
+import { lieuxExemples, maintenantDesExemples, plusieursPages, premierePage } from './lieux.exemples';
 import { LieuxPage } from './lieux.page';
 
 const meta: Meta<typeof LieuxPage> = {
@@ -10,7 +10,8 @@ const meta: Meta<typeof LieuxPage> = {
     breadcrumbsItems: [{ label: 'France', href: '/' }, { label: 'Liste des lieux' }],
     mapHref: '/',
     exportHref: 'data:text/csv,nom%0AM%C3%A9diath%C3%A8que',
-    searchParams: new URLSearchParams()
+    searchParams: new URLSearchParams(),
+    maintenant: maintenantDesExemples
   }
 };
 

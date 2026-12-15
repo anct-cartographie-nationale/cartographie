@@ -17,6 +17,8 @@
 * Alors la fiche présente le lieu "Médiathèque de Lyon"
 * Quand j'ouvre la fiche du lieu "6403"
 * Alors la fiche présente le lieu "Médiathèque de Lyon"
+* Quand j'ouvre la fiche du lieu "inconnu"
+* Alors aucune fiche n'est trouvée
 
 ## Règle: Les horaires de la semaine se lisent jour par jour
 

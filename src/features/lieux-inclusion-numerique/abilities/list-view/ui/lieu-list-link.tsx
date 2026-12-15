@@ -9,11 +9,12 @@ import { LieuCard } from './lieu-card';
 type LieuListLinkProps = {
   id: string;
   href: string;
-  lieu: Omit<ComponentProps<typeof LieuCard>, 'size' | 'className'>;
+  lieu: Omit<ComponentProps<typeof LieuCard>, 'size' | 'className' | 'maintenant'>;
   size: 'md' | 'lg';
+  maintenant: Date;
 };
 
-export const LieuListLink = ({ id, href, lieu, size }: LieuListLinkProps): ReactNode => {
+export const LieuListLink = ({ id, href, lieu, size, maintenant }: LieuListLinkProps): ReactNode => {
   const { isHighlighted, handlers } = useLieuHighlight(id);
 
   return (
@@ -22,6 +23,7 @@ export const LieuListLink = ({ id, href, lieu, size }: LieuListLinkProps): React
         className={cn('hover:bg-base-300 h-full', isHighlighted && 'bg-base-300 ring-2 ring-primary')}
         {...lieu}
         size={size}
+        maintenant={maintenant}
       />
     </Link>
   );

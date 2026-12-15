@@ -1,4 +1,4 @@
-import { withFetch } from '@arckit/nextjs/page';
+import { withFetch, withMap } from '@arckit/nextjs/page';
 import { withPagination, withSearchParams } from '@arckit/nextjs/page/middlewares';
 import type { Metadata } from 'next';
 import { pageBuilder } from '@/configuration/nextjs';
@@ -21,17 +21,23 @@ const PAGE_SIZE = 24;
 export default pageBuilder()
   .use(withSearchParams((raw) => filtersSchema.parse(raw)))
   .use(withPagination((value) => pageSchema.parse(value)))
+  .use(withMap('maintenant', () => new Date()))
   .use(
-    withFetch('lieuxData', ({ searchParams, page }) => fetchLieux()(searchParams, { page, limit: PAGE_SIZE }, new Date()), {
-      cache: {
-        cacheKey: ({ searchParams, page }) => ['lieuxData', searchParams, page, PAGE_SIZE],
-        revalidate: false,
-        tags: ['lieux']
+    withFetch(
+      'lieuxData',
+      ({ searchParams, page, maintenant }) => fetchLieux()(searchParams, { page, limit: PAGE_SIZE }, maintenant),
+      {
+        cache: {
+          cacheKey: ({ searchParams, page }) => ['lieuxData', searchParams, page, PAGE_SIZE],
+          revalidate: false,
+          tags: ['lieux']
+        }
       }
-    })
+    )
   )
-  .render(async ({ lieuxData, urlSearchParams }) => (
+  .render(async ({ lieuxData, urlSearchParams, maintenant }) => (
     <LieuxPage
+      maintenant={maintenant}
       paginated={{ ...lieuxData, items: lieuxData.items.map((lieu) => toLieuListItem()(appendCollectivites(lieu))) }}
       searchParams={urlSearchParams}
       mapHref={hrefWithSearchParams('/')(urlSearchParams, ['page'])}

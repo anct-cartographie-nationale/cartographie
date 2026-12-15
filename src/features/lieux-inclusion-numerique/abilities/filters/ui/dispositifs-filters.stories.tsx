@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect, screen, waitFor } from 'storybook/test';
 import { DispositifsFilters } from './dispositifs-filters';
 
 const meta: Meta<typeof DispositifsFilters> = {
@@ -17,5 +18,32 @@ export const Ouvert: Story = {
   name: 'Ouvert',
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Dispositifs' }));
+  }
+};
+
+export const Choisir: Story = {
+  name: 'Choisir un dispositif puis fermer filtre la liste',
+  tags: ['interaction'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Dispositifs' }));
+    await userEvent.click(await screen.findByRole('checkbox', { name: 'France Services' }));
+    await userEvent.keyboard('{Escape}');
+
+    await waitFor(() =>
+      expect(canvas.getByLabelText('Adresse de la page').textContent).toBe('?dispositif_programmes_nationaux=France+Services')
+    );
+  }
+};
+
+export const Retirer: Story = {
+  name: 'Décocher la dernière valeur retire le filtre',
+  tags: ['interaction'],
+  parameters: { adresses: '?dispositif_programmes_nationaux=France Services' },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /Dispositifs/ }));
+    await userEvent.click(await screen.findByRole('checkbox', { name: 'France Services' }));
+    await userEvent.keyboard('{Escape}');
+
+    await waitFor(() => expect(canvas.getByLabelText('Adresse de la page').textContent).toBe(''));
   }
 };

@@ -17,6 +17,7 @@ import '@/libraries/map/maplibre-worker';
 import { LieuMarker } from '@/libraries/ui/map/markers';
 import { Link } from '@/libraries/ui/primitives/link';
 import { ClientOnly } from '@/libraries/utils';
+import { titreDuContact, valeursDuChamp } from '../../presenter/contact.presenter';
 
 type ContactCardProps = {
   nom: string;
@@ -44,16 +45,8 @@ export const ContactCard = ({
   isFranceServices = false
 }: ContactCardProps) => {
   const { theme } = useTheme();
-  const siteInternetUrls =
-    siteInternet
-      ?.split('|')
-      .map((url) => url.trim())
-      .filter(Boolean) ?? [];
-  const courriels =
-    courriel
-      ?.split('|')
-      .map((email) => email.trim())
-      .filter(Boolean) ?? [];
+  const siteInternetUrls = valeursDuChamp(siteInternet);
+  const courriels = valeursDuChamp(courriel);
 
   return (
     <Card kind='card-border' className='rounded-xl overflow-hidden'>
@@ -120,9 +113,7 @@ export const ContactCard = ({
           <>
             <hr className='border-base-200' />
             <div className='card-body p-8'>
-              <h3 className='font-bold uppercase text-xs text-base-title mb-2'>
-                {isFranceServices ? 'Contactez un conseiller France Services' : 'Contactez le lieu'}
-              </h3>
+              <h3 className='font-bold uppercase text-xs text-base-title mb-2'>{titreDuContact(isFranceServices)}</h3>
               <ul className='text-base leading-7'>
                 {telephone && (
                   <li className='flex items-center gap-2'>

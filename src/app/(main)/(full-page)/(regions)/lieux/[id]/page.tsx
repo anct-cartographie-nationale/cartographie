@@ -1,7 +1,7 @@
 import { withFetch, withMap } from '@arckit/nextjs/page';
 import { withParams, withRequired, withSearchParams } from '@arckit/nextjs/page/middlewares';
 import { pageBuilder } from '@/configuration/nextjs';
-import { fetchLieuById } from '@/features/lieux-inclusion-numerique/abilities/list-view/query/fetch-lieu-by-id';
+import { fetchLieuDetails } from '@/features/lieux-inclusion-numerique/abilities/detail-view/query';
 import {
   departementMatchingCode,
   departements,
@@ -14,7 +14,7 @@ import { hrefWithSearchParams } from '@/libraries/nextjs';
 export default pageBuilder()
   .use(withParams('id'), withSearchParams())
   .use(
-    withFetch('lieu', ({ id }) => fetchLieuById(id), {
+    withFetch('lieu', ({ id }) => fetchLieuDetails(id), {
       cache: { cacheKey: ({ id }) => ['lieu-redirect', id], revalidate: false, tags: ['lieux'] }
     })
   )

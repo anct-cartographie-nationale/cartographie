@@ -97,12 +97,12 @@ export const parseWeekOsmOpeningHours =
     }
   };
 
-type OpenState = {
+export type OpenState = {
   isOpen: true;
   time: Time | undefined;
 };
 
-type CloseState = {
+export type CloseState = {
   isOpen: false;
   today: boolean;
   day: WeekDay;
@@ -189,3 +189,46 @@ export const getComment = (horairesOSM: string): string | undefined => {
     return;
   }
 };
+
+const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'] as const;
+
+const JOURS_DE_LA_SEMAINE: readonly [string, WeekDay][] = [
+  ['Lun.', WeekDay.Monday],
+  ['Mar.', WeekDay.Tuesday],
+  ['Mer.', WeekDay.Wednesday],
+  ['Jeu.', WeekDay.Thursday],
+  ['Ven.', WeekDay.Friday],
+  ['Sam.', WeekDay.Saturday],
+  ['Dim.', WeekDay.Sunday]
+];
+
+type Creneau = WeekOpeingHours[WeekDay][number];
+
+export type JourneeAffichee =
+  | { type: 'demi-journees'; matin: string | undefined; apresMidi: string | undefined }
+  | { type: 'plages'; plages: string[] };
+
+export type JourAffiche = { jour: string; journee: JourneeAffichee };
+
+const heureAffichee = (time: Time): string => time.replace(':', 'h');
+
+const plageAffichee = ({ start, end }: Creneau): string => `${heureAffichee(start)} – ${heureAffichee(end)}`;
+
+const demiJournees = (creneau: Creneau | undefined): JourneeAffichee => ({
+  type: 'demi-journees',
+  matin: creneau?.startAM ? plageAffichee(creneau) : undefined,
+  apresMidi: creneau && !creneau.startAM ? plageAffichee(creneau) : undefined
+});
+
+const journeeAffichee = (creneaux: readonly Creneau[]): JourneeAffichee =>
+  creneaux.length > 1 ? { type: 'plages', plages: creneaux.map(plageAffichee) } : demiJournees(creneaux[0]);
+
+export const semaineAffichee = (semaine: WeekOpeingHours): JourAffiche[] =>
+  JOURS_DE_LA_SEMAINE.map(([jour, weekDay]) => ({ jour, journee: journeeAffichee(semaine[weekDay]) }));
+
+export const fermetureAffichee = ({ time }: OpenState): string | undefined => (time ? `Ferme à ${time}` : undefined);
+
+const precision = (comment: string | undefined): string => (comment ? ` (${comment})` : '');
+
+export const ouvertureAffichee = ({ time, today, day, comment }: CloseState): string | undefined =>
+  time ? `Ouvre ${today ? 'aujourd’hui' : JOURS[day]} à ${time}${precision(comment)}` : undefined;

@@ -61,6 +61,7 @@ export const Page: FC = () => {
 
   return (
     <FicheLieuPage
+      maintenant={new Date()}
       lieu={lieu}
       breadcrumbsItems={breadcrumbsItems}
       listHref={hrefWithSearchParams(`/${region.slug}/${departement.slug}`)(searchParams, ['page'])}

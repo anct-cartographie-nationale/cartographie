@@ -52,3 +52,19 @@ export const RetirerUnBesoin: Story = {
     await waitFor(() => expect(canvas.getByLabelText('Adresse de la page').textContent).toBe(''));
   }
 };
+
+export const ValiderSansChangement: Story = {
+  name: 'Valider des besoins inchangés ne recharge pas la page',
+  tags: ['interaction'],
+  parameters: { adresses: '?services=Aide aux démarches administratives' },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /Besoins/ }));
+    await userEvent.click(await screen.findByRole('checkbox', { name: 'Utilisation sécurisée du numérique' }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Utilisation sécurisée du numérique' }));
+    await userEvent.keyboard('{Escape}');
+
+    await waitFor(() =>
+      expect(canvas.getByLabelText('Adresse de la page').textContent).toBe('?services=Aide aux démarches administratives')
+    );
+  }
+};

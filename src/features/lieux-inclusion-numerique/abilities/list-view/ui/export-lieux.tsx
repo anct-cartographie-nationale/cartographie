@@ -4,8 +4,7 @@ import toast from 'react-hot-toast';
 import { RiCloseCircleLine, RiDownloadFill } from 'react-icons/ri';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
 import { ExportButton } from '@/libraries/ui/blocks/export-button';
-
-const SEUIL_D_UN_EXPORT_LONG = 2000;
+import { lignesDuMessageDErreur, messageDExport } from '../presenter/export.presenter';
 
 type ExportLieuxProps = {
   href: string;
@@ -24,25 +23,17 @@ export const ExportLieux = ({ href, lieuxCount }: ExportLieuxProps) => (
         action: TrackerAction.EXPORT_START,
         name: String(lieuxCount)
       });
-      toast.success(
-        `Export de ${lieuxCount} lieux en cours…${lieuxCount > SEUIL_D_UN_EXPORT_LONG ? ' Cela peut prendre un peu de temps.' : ''}`,
-        { icon: <RiDownloadFill size='1.25rem' />, duration: 6000 }
-      );
+      toast.success(messageDExport(lieuxCount), { icon: <RiDownloadFill size='1.25rem' />, duration: 6000 });
     }}
     onExportError={async (response: Response) => {
-      const message = await response.text();
-      const parts = message.split('. ');
+      const lignes = lignesDuMessageDErreur(await response.text());
 
       return toast.error(
         <div>
-          {parts.map((line, i) => (
-            <span key={line}>
-              {line}
-              {i < parts.length - 1 && (
-                <>
-                  .<br />
-                </>
-              )}
+          {lignes.map(({ texte, retourALaLigne }) => (
+            <span key={texte}>
+              {texte}
+              {retourALaLigne && <br />}
             </span>
           ))}
         </div>,

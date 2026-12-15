@@ -19,6 +19,7 @@ type LieuxPageProps = {
   exportHref: string;
   paginated: Paginated<LieuListItem>;
   searchParams: URLSearchParams;
+  maintenant: Date;
 };
 
 export const LieuxPage = ({
@@ -26,7 +27,8 @@ export const LieuxPage = ({
   mapHref,
   exportHref,
   paginated: { items, totalItems, currentPage, pageSize },
-  searchParams
+  searchParams,
+  maintenant
 }: LieuxPageProps): ReactNode => (
   <>
     <SkipLinksPortal />
@@ -44,6 +46,7 @@ export const LieuxPage = ({
       </div>
       <LieuxList
         searchParams={searchParams}
+        maintenant={maintenant}
         lieux={items}
         size='lg'
         className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2'

@@ -34,11 +34,13 @@ const useResultsFocus = (key: string) => {
 export const LieuxAutourPage = ({
   paginated: { items, totalItems, currentPage, pageSize },
   autour,
-  breadcrumbsItems
+  breadcrumbsItems,
+  maintenant
 }: {
   paginated: Paginated<LieuListItem>;
   autour: Autour;
   breadcrumbsItems?: { label: string; href?: string }[];
+  maintenant: Date;
 }): ReactNode => {
   const searchParams = useSearchParams();
   const filters = withoutAutourParams(searchParams);
@@ -67,7 +69,12 @@ export const LieuxAutourPage = ({
             </Link>
           )}
         </div>
-        <LieuxList searchParams={new URLSearchParams(filters)} lieux={items} className='flex flex-col gap-2' />
+        <LieuxList
+          searchParams={new URLSearchParams(filters)}
+          maintenant={maintenant}
+          lieux={items}
+          className='flex flex-col gap-2'
+        />
         <div className='text-center mt-10'>
           <Pagination
             currentPage={currentPage}

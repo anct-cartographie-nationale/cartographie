@@ -6,9 +6,8 @@ import { useAppForm } from '@arckit/form';
 import { endLoad, startLoad } from '@/libraries/map';
 import { useQueryState, useRouter } from '@/libraries/nextjs/shim';
 import { Popover } from '@/libraries/ui/primitives/popover';
-import { arraysEqual } from '@/libraries/utils/array';
-import { noEmptyString } from '@/libraries/utils/string';
 import { useTransitionWithCallback } from '@/libraries/utils/use-transition-with-callback';
+import { filtresInchanges, listeDuParametre, nombreDeFiltresChoisis, parametreDeLaListe } from '../presenter/filtres.presenter';
 
 const dispositifsOptions = [
   { label: 'Conseillers numériques', value: 'Conseillers numériques', id: 'conseillers-numeriques' },
@@ -24,20 +23,20 @@ export const DispositifsFilters = () => {
   });
 
   const defaultValues = {
-    dispositifProgrammesNationaux: dispositifProgrammesNationaux.split(',').filter(noEmptyString)
+    dispositifProgrammesNationaux: listeDuParametre(dispositifProgrammesNationaux)
   };
 
-  const selectedFiltersCount = defaultValues.dispositifProgrammesNationaux.length;
+  const selectedFiltersCount = nombreDeFiltresChoisis(defaultValues);
 
   const form = useAppForm({
     defaultValues,
     onSubmit: ({ value }) => {
-      if (arraysEqual(defaultValues.dispositifProgrammesNationaux)(value.dispositifProgrammesNationaux)) {
+      if (filtresInchanges(defaultValues, value)) {
         return;
       }
 
       startTransition(async () => {
-        await setDispositifProgrammesNationaux(value.dispositifProgrammesNationaux.filter(noEmptyString).join(','));
+        await setDispositifProgrammesNationaux(parametreDeLaListe(value.dispositifProgrammesNationaux));
         startLoad();
         router.refresh();
       });

@@ -25,6 +25,7 @@ export const Page: FC = () => {
 
   return (
     <LieuxPage
+      maintenant={new Date()}
       paginated={{
         items: data?.lieux ?? [],
         totalItems: data?.totalLieux ?? 0,

@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { lieuxExemples, premierePage } from './lieux.exemples';
+import { lieuxExemples, maintenantDesExemples, premierePage } from './lieux.exemples';
 import { LieuxAutourPage } from './lieux-autour.page';
 
 const meta: Meta<typeof LieuxAutourPage> = {
   title: 'Pages/Lieux/Lieux autour d’une adresse',
   component: LieuxAutourPage,
-  args: { paginated: premierePage(lieuxExemples) }
+  args: { paginated: premierePage(lieuxExemples), maintenant: maintenantDesExemples }
 };
 
 export default meta;
