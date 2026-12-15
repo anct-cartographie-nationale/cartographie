@@ -6,9 +6,8 @@ import { useAppForm } from '@arckit/form';
 import { endLoad, startLoad } from '@/libraries/map';
 import { useQueryState, useRouter } from '@/libraries/nextjs/shim';
 import { Popover } from '@/libraries/ui/primitives/popover';
-import { arraysEqual } from '@/libraries/utils/array';
-import { noEmptyString } from '@/libraries/utils/string';
 import { useTransitionWithCallback } from '@/libraries/utils/use-transition-with-callback';
+import { filtresInchanges, listeDuParametre, nombreDeFiltresChoisis, parametreDeLaListe } from '../presenter/filtres.presenter';
 
 const territoiresOptions = [
   { label: 'QPV', value: 'QPV', hint: 'Quartier prioritaire de la ville', id: 'qpv' },
@@ -22,20 +21,20 @@ export const TerritoiresPrioritairesFilters = () => {
   const [autresFormationsLabels, setAutresFormationsLabels] = useQueryState('autres_formations_labels', { defaultValue: '' });
 
   const defaultValues = {
-    autresFormationsLabels: autresFormationsLabels.split(',').filter(noEmptyString)
+    autresFormationsLabels: listeDuParametre(autresFormationsLabels)
   };
 
-  const selectedFiltersCount = defaultValues.autresFormationsLabels.length;
+  const selectedFiltersCount = nombreDeFiltresChoisis(defaultValues);
 
   const form = useAppForm({
     defaultValues,
     onSubmit: ({ value }) => {
-      if (arraysEqual(defaultValues.autresFormationsLabels)(value.autresFormationsLabels)) {
+      if (filtresInchanges(defaultValues, value)) {
         return;
       }
 
       startTransition(async () => {
-        await setAutresFormationsLabels(value.autresFormationsLabels.filter(noEmptyString).join(','));
+        await setAutresFormationsLabels(parametreDeLaListe(value.autresFormationsLabels));
         startLoad();
         router.refresh();
       });

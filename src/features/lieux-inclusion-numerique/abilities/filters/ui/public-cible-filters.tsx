@@ -6,9 +6,8 @@ import { useAppForm } from '@arckit/form';
 import { endLoad, startLoad } from '@/libraries/map';
 import { useQueryState, useRouter } from '@/libraries/nextjs/shim';
 import { Popover } from '@/libraries/ui/primitives/popover';
-import { arraysEqual } from '@/libraries/utils/array';
-import { noEmptyString } from '@/libraries/utils/string';
 import { useTransitionWithCallback } from '@/libraries/utils/use-transition-with-callback';
+import { filtresInchanges, listeDuParametre, nombreDeFiltresChoisis, parametreDeLaListe } from '../presenter/filtres.presenter';
 
 const publicsSpecifiquementAdressesTrancheAgeOptions = [
   { label: 'Jeunes', value: 'Jeunes', id: 'jeunes' },
@@ -45,27 +44,23 @@ export const PublicCibleFilters = () => {
   });
 
   const defaultValues = {
-    publicsSpecifiquementAdresses: publicsSpecifiquementAdresses.split(',').filter(noEmptyString),
-    priseEnChargeSpecifique: priseEnChargeSpecifique.split(',').filter(noEmptyString)
+    publicsSpecifiquementAdresses: listeDuParametre(publicsSpecifiquementAdresses),
+    priseEnChargeSpecifique: listeDuParametre(priseEnChargeSpecifique)
   };
 
-  const selectedFiltersCount =
-    defaultValues.publicsSpecifiquementAdresses.length + defaultValues.priseEnChargeSpecifique.length;
+  const selectedFiltersCount = nombreDeFiltresChoisis(defaultValues);
 
   const form = useAppForm({
     defaultValues,
     onSubmit: ({ value }) => {
-      if (
-        arraysEqual(defaultValues.publicsSpecifiquementAdresses)(value.publicsSpecifiquementAdresses) &&
-        arraysEqual(defaultValues.priseEnChargeSpecifique)(value.priseEnChargeSpecifique)
-      ) {
+      if (filtresInchanges(defaultValues, value)) {
         return;
       }
 
       startTransition(async () => {
         await Promise.all([
-          setPublicsSpecifiquementAdresses(value.publicsSpecifiquementAdresses.filter(noEmptyString).join(',')),
-          setPriseEnChargeSpecifique(value.priseEnChargeSpecifique.filter(noEmptyString).join(','))
+          setPublicsSpecifiquementAdresses(parametreDeLaListe(value.publicsSpecifiquementAdresses)),
+          setPriseEnChargeSpecifique(parametreDeLaListe(value.priseEnChargeSpecifique))
         ]);
         startLoad();
         router.refresh();

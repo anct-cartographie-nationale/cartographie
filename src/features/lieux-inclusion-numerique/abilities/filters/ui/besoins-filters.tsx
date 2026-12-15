@@ -6,9 +6,8 @@ import { useAppForm } from '@arckit/form';
 import { endLoad, startLoad } from '@/libraries/map';
 import { useQueryState, useRouter } from '@/libraries/nextjs/shim';
 import { Popover } from '@/libraries/ui/primitives/popover';
-import { arraysEqual } from '@/libraries/utils/array';
-import { noEmptyString } from '@/libraries/utils/string';
 import { useTransitionWithCallback } from '@/libraries/utils/use-transition-with-callback';
+import { filtresInchanges, listeDuParametre, nombreDeFiltresChoisis, parametreDeLaListe } from '../presenter/filtres.presenter';
 
 const apprentissageOptions = [
   {
@@ -67,20 +66,20 @@ export const BesoinsFilters = () => {
   const [services, setServices] = useQueryState('services', { defaultValue: '' });
 
   const defaultValues = {
-    services: services.split(',').filter(noEmptyString)
+    services: listeDuParametre(services)
   };
 
-  const selectedFiltersCount = defaultValues.services.length;
+  const selectedFiltersCount = nombreDeFiltresChoisis(defaultValues);
 
   const form = useAppForm({
     defaultValues,
     onSubmit: ({ value }) => {
-      if (arraysEqual(defaultValues.services)(value.services)) {
+      if (filtresInchanges(defaultValues, value)) {
         return;
       }
 
       startTransition(async () => {
-        await setServices(value.services.filter(noEmptyString).join(','));
+        await setServices(parametreDeLaListe(value.services));
         startLoad();
         router.refresh();
       });
