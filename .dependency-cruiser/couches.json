@@ -8,18 +8,14 @@
   ],
   "@gouvfr-anct/lieux-de-mediation-numerique": ["lieux-inclusion-numerique/abilities/exporters"],
   "carte-facile": ["cartographie/abilities/map-view/implementations", "lieux-inclusion-numerique/abilities/detail-view/ui"],
-  "configuration/nextjs": ["integration/abilities/generate-embed/ui"],
+  "configuration/nextjs": ["integration/abilities/integrer-la-cartographie/ui/components"],
   "configuration/telemetry": ["cartographie/abilities/search"],
   "date-fns": ["lieux-inclusion-numerique/abilities/detail-view/presenter"],
   "date-fns-tz": [
     "lieux-inclusion-numerique/abilities/detail-view/presenter",
     "lieux-inclusion-numerique/abilities/list-view/presenter"
   ],
-  "effect": [
-    "cartographie/abilities/search",
-    "integration/abilities/generate-embed/implementations",
-    "integration/abilities/generate-embed/ui"
-  ],
+  "effect": ["cartographie/abilities/search", "integration/abilities/integrer-la-cartographie/ui/components"],
   "features/cartographie/abilities/controls/injection/geolocalisation.key.ts": [
     "cartographie/abilities/controls/implementations"
   ],
@@ -33,20 +29,15 @@
     "collectivites-territoriales/abilities/compter-les-lieux-par-territoire/domain",
     "collectivites-territoriales/abilities/rattacher-un-lieu-a-son-territoire/domain",
     "collectivites-territoriales/domain",
-    "integration/abilities/generate-embed",
-    "integration/abilities/generate-embed/ui",
-    "integration/domain",
+    "integration/abilities/integrer-la-cartographie/domain",
+    "integration/abilities/integrer-la-cartographie/ui/components",
     "lieux-inclusion-numerique/abilities/count",
     "lieux-inclusion-numerique/abilities/detail-view",
     "lieux-inclusion-numerique/abilities/export",
     "lieux-inclusion-numerique/abilities/list-view/presenter",
     "lieux-inclusion-numerique/abilities/list-view/ui"
   ],
-  "libraries/geoplateforme": [
-    "cartographie/abilities/search",
-    "cartographie/abilities/search/injection",
-    "integration/abilities/generate-embed/implementations"
-  ],
+  "libraries/geoplateforme": ["cartographie/abilities/search", "cartographie/abilities/search/injection"],
   "libraries/inclusion-numerique-api": [
     "cartographie/abilities/controls",
     "cartographie/abilities/map-view/ui",
@@ -84,7 +75,6 @@
     "cartographie/abilities/controls",
     "cartographie/abilities/search",
     "cartographie/abilities/search/presenter",
-    "integration/abilities/generate-embed/implementations",
     "lieux-inclusion-numerique/abilities/list-view/presenter",
     "lieux-inclusion-numerique/abilities/map-view/query"
   ],
@@ -106,7 +96,7 @@
     "lieux-inclusion-numerique/abilities/detail-view/presenter",
     "lieux-inclusion-numerique/abilities/list-view/presenter"
   ],
-  "qrcode": ["integration/abilities/generate-embed/ui"],
+  "qrcode": ["integration/abilities/integrer-la-cartographie/ui/hooks"],
   "react": ["cartographie/abilities/search", "lieux-inclusion-numerique/abilities/detail-view/query"],
   "react-hot-toast": ["cartographie/abilities/controls", "lieux-inclusion-numerique/abilities/list-view/ui"],
   "react-icons": ["cartographie/abilities/controls", "cartographie/abilities/search"],

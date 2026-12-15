@@ -2,7 +2,7 @@
 
 import type { FC, PropsWithChildren } from 'react';
 import { envoyerUnMessageAction } from '@/app/_actions/contact/envoyer-un-message.action';
-import { sendIntegrationRequestAction } from '@/app/_actions/integration/send-integration-request.action';
+import { sendIntegrationRequestAction } from '@/app/_actions/integration/prevenir-l-equipe.action';
 import { errorReporter } from '@/configuration/telemetry/error-reporter';
 import { NAVBAR_CONFIG } from '@/features/brand/abilities/presenter-l-en-tete/action/navbar-config.key';
 import { geolocalisationDuNavigateur } from '@/features/cartographie/abilities/controls/implementations/navigateur.geolocalisation';
@@ -11,7 +11,9 @@ import { SEARCH_SOURCES } from '@/features/cartographie/abilities/search/injecti
 import { searchSources } from '@/features/cartographie/abilities/search/search-sources';
 import { ENVOYER_UN_MESSAGE_ACTION } from '@/features/contact/abilities/envoyer-un-message/action/envoyer-un-message.key';
 import { ContactAction } from '@/features/contact/abilities/envoyer-un-message/ui/slots/ContactAction.slot';
-import { geoplateformeTerritoireSource, SEND_INTEGRATION_REQUEST_ACTION, TERRITOIRE_SOURCE } from '@/features/integration';
+import { TERRITOIRE_SOURCE } from '@/features/integration/abilities/integrer-la-cartographie/action/territoire-source.key';
+import { geoplateformeTerritoireSource } from '@/features/integration/abilities/integrer-la-cartographie/implementations/geoplateforme/territoire-source.query';
+import { SEND_INTEGRATION_REQUEST_ACTION } from '@/features/integration/action/prevenir-l-equipe.key';
 import { provide } from '@/libraries/injection';
 import { THEME_COLORS } from '@/libraries/map';
 import { getThemeColors } from '@/shared/ui';

@@ -1,1 +1,0 @@
-export { IntegrerPage } from './pages';

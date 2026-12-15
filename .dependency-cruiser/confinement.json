@@ -61,7 +61,8 @@
   "effect": [
     "^src/libraries/(?:geoplateforme|inclusion-numerique-api/search|ui/primitives)/",
     "^src/features/cartographie/abilities/search/",
-    "^src/features/integration/abilities/generate-embed/"
+    "^src/features/integration/abilities/integrer-la-cartographie/implementations/geoplateforme/",
+    "^src/features/integration/abilities/integrer-la-cartographie/ui/components/TerritoireSearch[.]tsx$"
   ],
   "sanitize-html": ["^src/libraries/inclusion-numerique-api/transfer/to-safe-html[.]ts$"],
   "html-react-parser": ["^src/features/lieux-inclusion-numerique/abilities/detail-view/ui/sections/description[.]tsx$"],
@@ -70,7 +71,7 @@
     "^src/features/lieux-inclusion-numerique/abilities/detail-view/presenter/",
     "^src/features/lieux-inclusion-numerique/abilities/list-view/presenter/open-badge[.]presenter[.]ts$"
   ],
-  "qrcode": ["^src/features/integration/abilities/generate-embed/ui/"],
+  "qrcode": ["^src/features/integration/abilities/integrer-la-cartographie/ui/hooks/use-qr-code[.]ts$"],
   "framer-motion": ["^src/features/lieux-inclusion-numerique/abilities/detail-view/ui/sections/informations-generales[.]tsx$"],
   "downshift": ["^src/libraries/ui/primitives/"],
   "@radix-ui/react-tooltip": ["^src/libraries/ui/primitives/"],
@@ -90,6 +91,7 @@
     "^src/app/.+/page[.]tsx$",
     "/ui/[^/]+[.]tsx$",
     "/ui/forms/[^/]+[.]tsx$",
+    "^src/features/integration/abilities/integrer-la-cartographie/ui/components/IntegrationGenerator[.]tsx$",
     "^src/configuration/nextjs/"
   ],
   "libraries/email": ["/implementations/", "^src/libraries/email/"],

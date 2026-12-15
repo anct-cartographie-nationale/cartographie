@@ -1,0 +1,51 @@
+# Fonctionnalité: Prévenir l'équipe d'une nouvelle intégration
+
+> L'équipe de la cartographie est prévenue par un message quand une personne
+> récupère une intégration, pour l'accompagner si besoin. Une même personne
+> qui essaie plusieurs formes ne la sollicite pas à chaque essai.
+
+## Règle: L'objet du message à l'équipe dit comment la carte est intégrée
+
+### Scénario: Les objets selon la forme d'intégration
+
+* Quand une intégration de "Lyon" est demandée sous les formes :
+  | lien          |
+  | qr-code       |
+  | iframe        |
+  | web-component |
+* Alors les objets des messages sont :
+  | [Cartographie] Nouvelle intégration de la cartographie via un copier / coller - Lyon |
+  | [Cartographie] Nouvelle intégration de la cartographie via le QR Code - Lyon          |
+  | [Cartographie] Nouvelle intégration de la cartographie via une intégration - Lyon     |
+  | [Cartographie] Nouvelle intégration de la cartographie via une intégration - Lyon     |
+
+## Règle: L'équipe n'est prévenue qu'une fois par heure pour une même personne et un même territoire
+
+### Scénario: La même demande répétée ne prévient l'équipe qu'une fois
+
+* Quand "jeanne@example.org" demande deux fois l'intégration de "Lyon" sous forme de "lien"
+* Alors l'équipe reçoit 1 message
+
+### Scénario: Deux territoires différents préviennent l'équipe deux fois
+
+* Quand "jeanne@example.org" demande l'intégration de "Lyon" puis de "Villeurbanne" sous forme de "lien"
+* Alors l'équipe reçoit 2 messages
+
+### Scénario: Une demande modifiée dans l'heure part à la fin de l'heure, dans sa dernière version
+
+* Étant donné que "jeanne@example.org" a demandé l'intégration de "Lyon" sous forme de "lien" à 10:00
+* Quand elle la redemande sous forme de "qr-code" à 10:20
+* Alors l'envoi est reporté à 11:00
+* Quand elle la redemande sous forme de "iframe" à 10:40
+* Alors aucun nouvel envoi n'est prévu
+* Quand l'heure de 11:00 arrive
+* Alors l'équipe est prévenue de la demande sous forme de "iframe"
+
+### Scénario: Une demande revenue dans l'heure à sa version déjà envoyée n'est pas renvoyée
+
+* Étant donné que "jeanne@example.org" a demandé l'intégration de "Lyon" sous forme de "lien" à 10:00
+* Quand elle la redemande sous forme de "qr-code" à 10:20
+* Alors l'envoi est reporté à 11:00
+* Quand elle la redemande sous forme de "lien" à 10:40
+* Et l'heure de 11:00 arrive
+* Alors l'équipe n'est prévenue d'aucune nouvelle demande
