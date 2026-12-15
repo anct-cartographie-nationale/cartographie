@@ -4,10 +4,16 @@ import { Input } from '@arckit/daisyui/primitives';
 import { startTransition, useId, useState } from 'react';
 import { useServerAction } from '@/configuration/nextjs/client';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
-import { emailSchema, type Territoire, type Vue } from '@/features/integration/domain';
+import {
+  emailSchema,
+  type IntegrationRequest,
+  type IntegrationUsage,
+  type Territoire,
+  type Vue
+} from '@/features/integration/domain';
 import { inject } from '@/libraries/injection';
 import { SEND_INTEGRATION_REQUEST_ACTION } from '../injection/send-integration-request-action.key';
-import { IntegrationOutput, type IntegrationUsage } from './integration-output';
+import { IntegrationOutput } from './integration-output';
 import { TerritoirePicker } from './territoire-picker';
 
 const VUES: { value: Vue; label: string; description: string }[] = [
@@ -153,7 +159,16 @@ export const IntegrationGenerator = ({ siteUrl, version }: IntegrationGeneratorP
     }
     trackEvent({ category: TrackerCategory.EMBED, action: TrackerAction.EMBED_REQUEST_SEND, name: usage.sortie });
     startTransition(() => {
-      sendIntegrationRequest({ email, territoire: territoireDeLaDemande(territoire), vue, ...usage });
+      const request: IntegrationRequest = {
+        email,
+        territoire:
+          territoire.type === 'epci'
+            ? { type: 'epci', code: territoire.code, nom: territoire.nom, nombreCommunes: territoire.filtre.codes.length }
+            : { type: territoire.type, code: territoire.code, nom: territoire.nom },
+        vue,
+        ...usage
+      };
+      sendIntegrationRequest(request);
     });
   };
 

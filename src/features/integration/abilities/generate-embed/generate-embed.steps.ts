@@ -86,13 +86,16 @@ const territoire = (): Territoire => {
   return etat.territoire;
 };
 
-const demande = (email: string, nom: string, sortie: string): IntegrationRequest => ({
-  email,
-  territoire: { type: 'commune', code: nom, nom },
-  vue: 'filtree',
-  sortie: integrationRequestSchema.shape.sortie.parse(sortie),
-  lien: SITE
-});
+const demande = (email: string, nom: string, sortie: string): IntegrationRequest =>
+  integrationRequestSchema.parse({
+    email,
+    territoire: { type: 'commune', code: nom, nom },
+    vue: 'filtree',
+    sortie,
+    lien: SITE,
+    code: '<cartographie-inclusion-numerique></cartographie-inclusion-numerique>',
+    personnalisation: { titre: nom, logoUrl: '' }
+  });
 
 const boiteEnMemoire = () => {
   etat.messages = [];

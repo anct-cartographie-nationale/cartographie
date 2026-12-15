@@ -4,6 +4,7 @@ export { isIframeMode } from './integration-mode';
 export {
   emailSchema,
   type IntegrationRequest,
+  type IntegrationUsage,
   integrationRequestSchema,
   integrationRequestSubject,
   SORTIE_LABELS,

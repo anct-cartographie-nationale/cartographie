@@ -9,7 +9,7 @@ import {
   buildIntegrationUrl,
   buildWebComponentHtml,
   contrastColor,
-  type IntegrationRequest,
+  type IntegrationUsage,
   type Sortie,
   type Territoire,
   type Vue
@@ -46,8 +46,6 @@ const CODES: { value: Code; label: string; description: string }[] = [
       "La carte s'intègre à votre page comme un élément natif et s'adapte à votre charte : titre, logo et couleur principale. Nécessite d'ajouter un script."
   }
 ];
-
-export type IntegrationUsage = Pick<IntegrationRequest, 'sortie' | 'lien' | 'code' | 'personnalisation'>;
 
 type IntegrationOutputProps = {
   siteUrl: string;
@@ -313,14 +311,16 @@ export const IntegrationOutput = ({ siteUrl, version, territoire, vue, onUse }: 
     ...couleursDuWebComponent(hasCustomColor, colorPrimary)
   });
 
+  const usages: Record<Sortie, IntegrationUsage> = {
+    lien: { sortie: 'lien', lien: url },
+    'qr-code': { sortie: 'qr-code', lien: url },
+    iframe: { sortie: 'iframe', lien: url, code: iframeHtml },
+    'web-component': { sortie: 'web-component', lien: url, code: webComponentHtml, personnalisation }
+  };
+
   const use = (sortie: Sortie) => () => {
     suivreLaSortie(sortie);
-    onUse({
-      sortie,
-      lien: url,
-      ...(sortie === 'iframe' ? { code: iframeHtml } : {}),
-      ...(sortie === 'web-component' ? { code: webComponentHtml, personnalisation } : {})
-    });
+    onUse(usages[sortie]);
   };
 
   return (

@@ -30,52 +30,175 @@ describe('integrationRequestSubject', () => {
   });
 });
 
-const demande: IntegrationRequest = {
-  email: 'marie.dupont@example.fr',
-  territoire: { type: 'epci', code: '200046977', nom: 'Métropole de Lyon', nombreCommunes: 59 },
-  vue: 'centree',
-  sortie: 'web-component',
-  personnalisation: { titre: 'Lieux de Lyon', logoUrl: 'https://lyon.fr/logo.png', couleurPrincipale: '#ffde00' },
-  lien: 'https://cartographie.societenumerique.gouv.fr/auvergne-rhone-alpes',
-  code: '<cartographie-inclusion-numerique></cartographie-inclusion-numerique>'
+const demande = {
+  email: 'marie@example.fr',
+  territoire,
+  vue: 'filtree',
+  lien: 'https://carto.test/bretagne/finistere'
 };
 
 describe('integrationRequestSchema', () => {
-  it('should keep every field of a complete request', () => {
-    expect(integrationRequestSchema.parse(demande)).toStrictEqual(demande);
-  });
-
-  it.each<Sortie>(['lien', 'qr-code', 'iframe', 'web-component'])('should accept the %s output', (sortie) => {
-    expect(integrationRequestSchema.safeParse({ ...demande, sortie }).success).toBe(true);
-  });
-
-  it.each<IntegrationRequest['territoire']['type']>(['region', 'departement', 'epci', 'commune'])(
-    'should accept a %s territory',
-    (type) => {
-      expect(integrationRequestSchema.safeParse({ ...demande, territoire: { ...territoire, type } }).success).toBe(true);
-    }
-  );
-
-  it.each<IntegrationRequest['vue']>(['filtree', 'centree'])('should accept the %s view', (vue) => {
-    expect(integrationRequestSchema.safeParse({ ...demande, vue }).success).toBe(true);
-  });
-
-  it('should reject an unknown output', () => {
+  it('should refuse an unknown output', () => {
     expect(integrationRequestSchema.safeParse({ ...demande, sortie: 'pdf' }).success).toBe(false);
   });
 
-  it('should reject a territory without code', () => {
-    expect(integrationRequestSchema.safeParse({ ...demande, territoire: { ...territoire, code: '' } }).success).toBe(false);
+  it('should accept a link without code', () => {
+    expect(integrationRequestSchema.safeParse({ ...demande, sortie: 'lien' }).success).toBe(true);
   });
 
-  it('should reject a territory without name', () => {
-    expect(integrationRequestSchema.safeParse({ ...demande, territoire: { ...territoire, nom: '' } }).success).toBe(false);
+  it('should accept a QR code without code', () => {
+    expect(integrationRequestSchema.safeParse({ ...demande, sortie: 'qr-code' }).success).toBe(true);
+  });
+
+  it('should drop the code of a link', () => {
+    expect(integrationRequestSchema.parse({ ...demande, sortie: 'lien', code: '<iframe></iframe>' })).toStrictEqual({
+      ...demande,
+      sortie: 'lien'
+    });
+  });
+
+  it('should accept an iframe with its code', () => {
+    expect(integrationRequestSchema.safeParse({ ...demande, sortie: 'iframe', code: '<iframe></iframe>' }).success).toBe(true);
+  });
+
+  it('should refuse an iframe without its code', () => {
+    expect(integrationRequestSchema.safeParse({ ...demande, sortie: 'iframe' }).success).toBe(false);
+  });
+
+  it('should accept a web component with its code and its customisation', () => {
+    expect(
+      integrationRequestSchema.safeParse({
+        ...demande,
+        sortie: 'web-component',
+        code: '<cartographie-inclusion-numerique></cartographie-inclusion-numerique>',
+        personnalisation: { titre: 'Lieux du Finistère', logoUrl: '' }
+      }).success
+    ).toBe(true);
+  });
+
+  it('should refuse a web component without its customisation', () => {
+    expect(
+      integrationRequestSchema.safeParse({
+        ...demande,
+        sortie: 'web-component',
+        code: '<cartographie-inclusion-numerique></cartographie-inclusion-numerique>'
+      }).success
+    ).toBe(false);
+  });
+
+  it('should refuse a web component without its code', () => {
+    expect(
+      integrationRequestSchema.safeParse({
+        ...demande,
+        sortie: 'web-component',
+        personnalisation: { titre: 'Lieux du Finistère', logoUrl: '' }
+      }).success
+    ).toBe(false);
+  });
+
+  it('should accept an EPCI with its number of communes', () => {
+    expect(
+      integrationRequestSchema.safeParse({
+        ...demande,
+        sortie: 'lien',
+        territoire: { type: 'epci', code: '242900314', nom: 'Brest Métropole', nombreCommunes: 8 }
+      }).success
+    ).toBe(true);
+  });
+
+  it('should refuse an EPCI without its number of communes', () => {
+    expect(
+      integrationRequestSchema.safeParse({
+        ...demande,
+        sortie: 'lien',
+        territoire: { type: 'epci', code: '242900314', nom: 'Brest Métropole' }
+      }).success
+    ).toBe(false);
+  });
+
+  it('should refuse a territory without name', () => {
+    expect(
+      integrationRequestSchema.safeParse({
+        ...demande,
+        sortie: 'lien',
+        territoire: { type: 'commune', code: '29019', nom: '' }
+      }).success
+    ).toBe(false);
+  });
+
+  it('should refuse a territory without code', () => {
+    expect(
+      integrationRequestSchema.safeParse({
+        ...demande,
+        sortie: 'lien',
+        territoire: { type: 'region', code: '', nom: 'Bretagne' }
+      }).success
+    ).toBe(false);
+  });
+
+  it('should accept a region', () => {
+    expect(
+      integrationRequestSchema.safeParse({
+        ...demande,
+        sortie: 'lien',
+        territoire: { type: 'region', code: '53', nom: 'Bretagne' }
+      }).success
+    ).toBe(true);
+  });
+
+  it('should accept a commune', () => {
+    expect(
+      integrationRequestSchema.safeParse({
+        ...demande,
+        sortie: 'lien',
+        territoire: { type: 'commune', code: '29019', nom: 'Brest' }
+      }).success
+    ).toBe(true);
+  });
+
+  it('should accept a centered view', () => {
+    expect(integrationRequestSchema.safeParse({ ...demande, sortie: 'lien', vue: 'centree' }).success).toBe(true);
+  });
+
+  it('should refuse a link that is not an url', () => {
+    expect(integrationRequestSchema.safeParse({ ...demande, sortie: 'lien', lien: 'finistere' }).success).toBe(false);
+  });
+
+  it('should refuse an EPCI without any commune', () => {
+    expect(
+      integrationRequestSchema.safeParse({
+        ...demande,
+        sortie: 'lien',
+        territoire: { type: 'epci', code: '242900314', nom: 'Brest Métropole', nombreCommunes: 0 }
+      }).success
+    ).toBe(false);
+  });
+
+  it('should refuse a fractional number of communes', () => {
+    expect(
+      integrationRequestSchema.safeParse({
+        ...demande,
+        sortie: 'lien',
+        territoire: { type: 'epci', code: '242900314', nom: 'Brest Métropole', nombreCommunes: 1.5 }
+      }).success
+    ).toBe(false);
+  });
+
+  it('should keep the main color of a web component', () => {
+    expect(
+      integrationRequestSchema.parse({
+        ...demande,
+        sortie: 'web-component',
+        code: '<cartographie-inclusion-numerique></cartographie-inclusion-numerique>',
+        personnalisation: { titre: 'Lieux du Finistère', logoUrl: '', couleurPrincipale: '#e1000f' }
+      })
+    ).toMatchObject({ personnalisation: { couleurPrincipale: '#e1000f' } });
   });
 });
 
 describe('emailSchema', () => {
-  it('should explain why an address is invalid', () => {
-    expect(emailSchema.safeParse('marie.dupont').error?.issues[0]?.message).toBe('Adresse e-mail invalide');
+  it('should explain an invalid address', () => {
+    expect(emailSchema.safeParse('marie').error?.issues[0]?.message).toBe('Adresse e-mail invalide');
   });
 });
 

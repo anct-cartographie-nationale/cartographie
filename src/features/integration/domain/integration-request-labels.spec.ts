@@ -19,12 +19,6 @@ describe('territoireLabel', () => {
       'Intercommunalité Brest Métropole (8 communes)'
     );
   });
-
-  it('should describe an EPCI without its number of communes as having none', () => {
-    expect(territoireLabel({ type: 'epci', code: '242900314', nom: 'Brest Métropole' })).toBe(
-      'Intercommunalité Brest Métropole (0 communes)'
-    );
-  });
 });
 
 describe('VUE_LABELS', () => {

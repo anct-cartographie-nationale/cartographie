@@ -14,7 +14,7 @@ const request: IntegrationRequest = {
 
 const qrCode: IntegrationRequest = { ...request, sortie: 'qr-code' };
 
-const iframe: IntegrationRequest = { ...request, sortie: 'iframe' };
+const iframe: IntegrationRequest = { ...request, sortie: 'iframe', code: '<iframe></iframe>' };
 
 const boiteEnMemoire = () => {
   const envoyes: IntegrationRequest[] = [];

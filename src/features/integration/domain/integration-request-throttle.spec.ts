@@ -80,7 +80,7 @@ describe('integration request throttle', () => {
   it('should replace the pending request without scheduling twice', () => {
     const { entry: first } = receiveRequest(undefined, request, 1000);
     const { entry: scheduled } = receiveRequest(first, changed, 2000);
-    const latest: IntegrationRequest = { ...request, sortie: 'iframe' };
+    const latest: IntegrationRequest = { ...request, sortie: 'iframe', code: '<iframe></iframe>' };
 
     const decision = receiveRequest(scheduled, latest, 3000);
 

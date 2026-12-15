@@ -33,34 +33,25 @@ type IntegrationRequestEmailProps = IntegrationRequest & {
   sentAt?: Date;
 };
 
-export const IntegrationRequestEmail = ({
-  email,
-  territoire,
-  vue,
-  sortie,
-  personnalisation,
-  lien,
-  code,
-  sentAt = new Date()
-}: IntegrationRequestEmailProps) => (
-  <EmailLayout preview={integrationRequestSubject({ sortie, territoire })}>
+export const IntegrationRequestEmail = ({ sentAt = new Date(), ...request }: IntegrationRequestEmailProps) => (
+  <EmailLayout preview={integrationRequestSubject(request)}>
     <Text className='text-lg font-bold mt-6 mb-2'>Nouvelle intégration de la cartographie</Text>
     <Text className='text-sm text-neutral mb-6'>
       Demande de{' '}
-      <Link href={`mailto:${email}`} className='text-primary'>
-        {email}
+      <Link href={`mailto:${request.email}`} className='text-primary'>
+        {request.email}
       </Link>
     </Text>
 
     <Section className='bg-[#f6f6f6] rounded p-5 mb-6'>
-      <Field label='Territoire'>{territoireLabel(territoire)}</Field>
-      <Field label='Vue'>{VUE_LABELS[vue]}</Field>
-      <Field label='Sortie'>{SORTIE_LABELS[sortie]}</Field>
-      {personnalisation && (
+      <Field label='Territoire'>{territoireLabel(request.territoire)}</Field>
+      <Field label='Vue'>{VUE_LABELS[request.vue]}</Field>
+      <Field label='Sortie'>{SORTIE_LABELS[request.sortie]}</Field>
+      {request.sortie === 'web-component' && (
         <>
-          <Field label='Titre'>{personnalisation.titre}</Field>
-          <Field label='Logo'>{personnalisation.logoUrl || 'Non renseigné'}</Field>
-          <Field label='Couleur'>{personnalisation.couleurPrincipale ?? 'Par défaut'}</Field>
+          <Field label='Titre'>{request.personnalisation.titre}</Field>
+          <Field label='Logo'>{request.personnalisation.logoUrl || 'Non renseigné'}</Field>
+          <Field label='Couleur'>{request.personnalisation.couleurPrincipale ?? 'Par défaut'}</Field>
         </>
       )}
       <Field label='Envoyé le'>{formatDate(sentAt)}</Field>
@@ -68,16 +59,16 @@ export const IntegrationRequestEmail = ({
 
     <Section className='mb-6'>
       <Text className='text-xs text-neutral font-bold uppercase mb-2'>Lien</Text>
-      <Link href={lien} className='text-primary text-sm break-all'>
-        {lien}
+      <Link href={request.lien} className='text-primary text-sm break-all'>
+        {request.lien}
       </Link>
     </Section>
 
-    {code && (
+    {(request.sortie === 'iframe' || request.sortie === 'web-component') && (
       <Section className='mb-6'>
         <Hr className='border-base-300 mb-6' />
         <Text className='text-xs text-neutral font-bold uppercase mb-2'>Code</Text>
-        <pre className='bg-[#f6f6f6] rounded p-4 text-xs whitespace-pre-wrap break-all m-0'>{code}</pre>
+        <pre className='bg-[#f6f6f6] rounded p-4 text-xs whitespace-pre-wrap break-all m-0'>{request.code}</pre>
       </Section>
     )}
   </EmailLayout>
