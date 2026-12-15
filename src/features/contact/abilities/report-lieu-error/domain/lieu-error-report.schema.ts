@@ -1,13 +1,5 @@
 import { z } from 'zod';
-
-export const INFORMATIONS_INEXACTES = [
-  'Horaires d’ouverture',
-  'Adresse',
-  'Coordonnées (téléphone, e-mail, site internet)',
-  'Services et types d’accompagnement proposés',
-  'Le lieu est définitivement fermé',
-  'Autre information'
-] as const;
+import { INFORMATIONS_INEXACTES } from './signalement';
 
 const LONGUEUR_MAXIMALE_DU_NOM = 500;
 
@@ -22,5 +14,3 @@ export const lieuErrorReportSchema = z.object({
   precision: z.string().max(LONGUEUR_MAXIMALE_DE_LA_PRECISION, 'La précision ne doit pas dépasser 5 000 caractères'),
   email: z.string().refine(isEmptyOrEmail, 'Adresse e-mail invalide')
 });
-
-export type LieuErrorReport = z.infer<typeof lieuErrorReportSchema>;

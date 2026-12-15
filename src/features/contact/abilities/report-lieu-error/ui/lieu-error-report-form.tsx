@@ -9,7 +9,8 @@ import { RiErrorWarningFill } from 'react-icons/ri';
 import { useServerAction } from '@/configuration/nextjs/client';
 import { inject } from '@/libraries/injection';
 import { SubmitButton } from '@/libraries/ui/blocks/submit-button';
-import { INFORMATIONS_INEXACTES, type LieuErrorReport, lieuErrorReportSchema } from '../domain/lieu-error-report.schema';
+import { lieuErrorReportSchema } from '../domain/lieu-error-report.schema';
+import { INFORMATIONS_INEXACTES, type Signalement } from '../domain/signalement';
 import { SEND_LIEU_ERROR_REPORT_ACTION } from '../injection/send-lieu-error-report-action.key';
 
 const INFORMATIONS_OPTIONS = INFORMATIONS_INEXACTES.map((information, index) => ({
@@ -35,7 +36,7 @@ export const LieuErrorReportForm = ({ titleId, lieuNom, lieuUrl, onBack, onSent 
     onError: toastError(() => 'Une erreur est survenue lors de l’envoi de votre signalement. Veuillez réessayer.')
   });
 
-  const defaultValues: LieuErrorReport = { lieuNom, lieuUrl, informations: [], precision: '', email: '' };
+  const defaultValues: Signalement = { lieuNom, lieuUrl, informations: [], precision: '', email: '' };
 
   const form = useAppForm({
     defaultValues,

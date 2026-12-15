@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { ApercuDuCourriel, courrielEnHtml } from '@/libraries/react-email';
-import type { LieuErrorReport } from '../domain/lieu-error-report.schema';
+import type { Signalement } from '../domain/signalement';
 import { LieuErrorReportEmail } from './lieu-error-report.email';
 
-const SIGNALEMENT: LieuErrorReport = {
+const SIGNALEMENT: Signalement = {
   lieuNom: 'Bibliothèque de Vienne',
   lieuUrl: 'https://cartographie.societenumerique.gouv.fr/auvergne-rhone-alpes/isere/lieux/6403',
   informations: ['Horaires d’ouverture', 'Adresse'],

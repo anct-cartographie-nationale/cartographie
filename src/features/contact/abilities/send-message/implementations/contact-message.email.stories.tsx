@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { ApercuDuCourriel, courrielEnHtml } from '@/libraries/react-email';
-import type { ContactFormData } from '../domain/contact-form.schema';
+import type { DemandeDeContact } from '../domain/demande-de-contact';
 import { ContactMessageEmail } from './contact-message.email';
 
-const MESSAGE: ContactFormData = {
+const MESSAGE: DemandeDeContact = {
   prenom: 'Marie',
   nom: 'Dupont',
   email: 'marie.dupont@example.fr',

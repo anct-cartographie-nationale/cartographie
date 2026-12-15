@@ -1,10 +1,10 @@
 import { render } from 'react-email';
 import { serverEnv } from '@/env.server';
 import { smtpTransporter } from '@/libraries/email';
-import type { LieuErrorReport } from '../domain/lieu-error-report.schema';
+import type { Signalement } from '../domain/signalement';
 import { LieuErrorReportEmail } from './lieu-error-report.email';
 
-export const sendLieuErrorReport = async (report: LieuErrorReport): Promise<void> => {
+export const sendLieuErrorReport = async (signalement: Signalement): Promise<void> => {
   const transporter = smtpTransporter({
     host: serverEnv.SMTP_HOST,
     port: serverEnv.SMTP_PORT,
@@ -15,8 +15,8 @@ export const sendLieuErrorReport = async (report: LieuErrorReport): Promise<void
   await transporter.sendMail({
     from: serverEnv.CONTACT_EMAIL_FROM,
     to: serverEnv.CONTACT_EMAIL_TO,
-    ...(report.email ? { replyTo: report.email } : {}),
-    subject: `[Cartographie] Erreur signalée — ${report.lieuNom}`,
-    html: await render(LieuErrorReportEmail(report))
+    ...(signalement.email ? { replyTo: signalement.email } : {}),
+    subject: `[Cartographie] Erreur signalée — ${signalement.lieuNom}`,
+    html: await render(LieuErrorReportEmail(signalement))
   });
 };

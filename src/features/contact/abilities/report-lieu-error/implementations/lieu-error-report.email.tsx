@@ -1,8 +1,8 @@
 import { Hr, Link, Section, Text } from 'react-email';
 import { EmailLayout } from '@/libraries/react-email';
-import type { LieuErrorReport } from '../domain/lieu-error-report.schema';
+import type { Signalement } from '../domain/signalement';
 
-export const LieuErrorReportEmail = ({ lieuNom, lieuUrl, informations, precision, email }: LieuErrorReport) => (
+export const LieuErrorReportEmail = ({ lieuNom, lieuUrl, informations, precision, email }: Signalement) => (
   <EmailLayout preview={`Erreur signalée sur ${lieuNom}`}>
     <Text className='text-xs text-neutral font-bold uppercase mt-6 mb-1'>Lieu concerné</Text>
     <Text className='text-sm mt-0'>
@@ -47,6 +47,6 @@ LieuErrorReportEmail.PreviewProps = {
   informations: ['Horaires d’ouverture', 'Adresse'],
   precision: 'Le lieu est fermé le samedi depuis septembre.',
   email: 'jeanne@example.org'
-} satisfies LieuErrorReport;
+} satisfies Signalement;
 
 export default LieuErrorReportEmail;

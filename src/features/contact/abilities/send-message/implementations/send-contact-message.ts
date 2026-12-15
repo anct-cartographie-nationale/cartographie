@@ -1,11 +1,10 @@
 import { render } from 'react-email';
 import { serverEnv } from '@/env.server';
 import { smtpTransporter } from '@/libraries/email';
-import type { ContactFormData } from '../domain/contact-form.schema';
 import type { SendContactMessage } from '../domain/send-contact-message';
 import { ContactMessageEmail } from './contact-message.email';
 
-export const sendContactMessage: SendContactMessage = async (data: ContactFormData): Promise<void> => {
+export const sendContactMessage: SendContactMessage = async (demande) => {
   const transporter = smtpTransporter({
     host: serverEnv.SMTP_HOST,
     port: serverEnv.SMTP_PORT,
@@ -13,13 +12,13 @@ export const sendContactMessage: SendContactMessage = async (data: ContactFormDa
     pass: serverEnv.SMTP_PASS
   });
 
-  const html = await render(ContactMessageEmail(data));
+  const html = await render(ContactMessageEmail(demande));
 
   await transporter.sendMail({
     from: serverEnv.CONTACT_EMAIL_FROM,
     to: serverEnv.CONTACT_EMAIL_TO,
-    replyTo: data.email,
-    subject: `[Cartographie] ${data.typeDemande} — ${data.prenom} ${data.nom}`,
+    replyTo: demande.email,
+    subject: `[Cartographie] ${demande.typeDemande} — ${demande.prenom} ${demande.nom}`,
     html
   });
 };

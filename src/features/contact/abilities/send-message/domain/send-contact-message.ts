@@ -1,3 +1,3 @@
-import type { ContactFormData } from './contact-form.schema';
+import type { DemandeDeContact } from './demande-de-contact';
 
-export type SendContactMessage = (data: ContactFormData) => Promise<void>;
+export type SendContactMessage = (demande: DemandeDeContact) => Promise<void>;
