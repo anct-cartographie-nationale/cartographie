@@ -4,7 +4,7 @@ name: Release and publish
 on:
   push:
     branches:
-      - 'main'
+      - "main"
 
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: '.node-version'
+          node-version-file: ".node-version"
 
       - name: Install pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -49,7 +49,7 @@ jobs:
     name: Release and Publish
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    needs: [build-web-component]
+    needs: [ build-web-component ]
     environment: release
     permissions:
       contents: read
@@ -77,8 +77,8 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: '.node-version'
-          registry-url: 'https://registry.npmjs.org'
+          node-version-file: ".node-version"
+          registry-url: "https://registry.npmjs.org"
 
       - name: Install pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -122,7 +122,7 @@ jobs:
 
   build-production:
     name: Build production
-    needs: [release-and-publish]
+    needs: [ release-and-publish ]
     uses: ./.github/workflows/build.reusable.yml
     with:
       namespace: main
@@ -131,7 +131,7 @@ jobs:
 
   plan-production:
     name: Plan production
-    needs: [release-and-publish]
+    needs: [ release-and-publish ]
     uses: ./.github/workflows/infrastructure-plan.reusable.yml
     with:
       namespace: main
@@ -140,7 +140,7 @@ jobs:
 
   approve-production:
     name: Approve production infrastructure
-    needs: [plan-production]
+    needs: [ plan-production ]
     if: needs.plan-production.outputs.changes == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -151,7 +151,7 @@ jobs:
 
   deploy-production:
     name: Deploy production
-    needs: [release-and-publish, build-production, plan-production, approve-production]
+    needs: [ release-and-publish, build-production, plan-production, approve-production ]
     if: >-
       !cancelled()
       && needs.build-production.result == 'success'
@@ -169,7 +169,7 @@ jobs:
 
   prune-registry:
     name: Prune registry
-    needs: [build-production, deploy-production]
+    needs: [ build-production, deploy-production ]
     if: ${{ !cancelled() && needs.deploy-production.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10

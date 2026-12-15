@@ -58,7 +58,7 @@ jobs:
 
   deploy:
     name: Deploy preview
-    needs: [namespace, build]
+    needs: [ namespace, build ]
     uses: ./.github/workflows/deploy.reusable.yml
     with:
       namespace: ${{ needs.namespace.outputs.namespace }}

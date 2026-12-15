@@ -54,6 +54,7 @@ Intégrez la cartographie dans votre site web avec votre logo, vos couleurs et v
 <h2 id="design">🎨 Design & prototype</h2>
 
 Les maquettes et le prototype interactif sont disponibles sur Figma :
+
 - [Lien vers les maquettes Figma](https://www.figma.com/design/IFH80doDOEvJvbMlUnQIOC/%E2%AD%90%EF%B8%8F-Outil-gestionnaire-FNE?node-id=12382-58602&t=fqUCwIdmPZpHHArx-4)
 - [Lien vers le prototype interactif](https://www.figma.com/proto/IFH80doDOEvJvbMlUnQIOC/%E2%AD%90%EF%B8%8F-Outil-gestionnaire-FNE?page-id=10781%3A56285&node-id=12382-58603&viewport=-12465%2C25248%2C0.49&t=b7DcLpZyD3fz353L-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=12382%3A58603&show-proto-sidebar=1)
 

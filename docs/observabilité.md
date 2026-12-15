@@ -19,7 +19,7 @@ Ce document décrit l'observabilité de la Cartographie : la capture d'erreurs (
 Le reporting passe par `@sentry/nextjs`, abstrait derrière `@arckit/telemetry` (reporter vendor-agnostic). Tout le câblage applicatif est dans `src/configuration/telemetry/error-reporter/` :
 
 | Fichier             | Rôle                                                                                                |
-|---------------------|-----------------------------------------------------------------------------------------------------|
+| ------------------- | --------------------------------------------------------------------------------------------------- |
 | `report-error.ts`   | `errorReporter = createSentryReporter()` (isomorphe, client + serveur)                              |
 | `sentry-options.ts` | base partagée de `Sentry.init` : `tracesSampleRate`, `sendDefaultPii`, `environment`, `beforeSend`  |
 | `client.ts`         | `register()` navigateur + `ignoreErrors` / `denyUrls` (bruit)                                       |
@@ -30,21 +30,22 @@ Le reporting passe par `@sentry/nextjs`, abstrait derrière `@arckit/telemetry` 
 `Sentry.init` est **gardé par `NEXT_PUBLIC_SENTRY_DSN`** : sans DSN, l'init est court-circuitée et aucun event n'est émis (no-op propre en local/CI).
 
 L'enregistrement se fait via les points d'entrée Next.js :
+
 - `src/instrumentation.ts` → `register()` serveur + export `onRequestError`
 - `src/instrumentation-client.ts` → `register()` navigateur + `onRouterTransitionStart`
 
 ## Couverture
 
-| Surface                                                       | Mécanisme                                         |
-|---------------------------------------------------------------|---------------------------------------------------|
-| Serveur non rattrapé (RSC, route handlers, actions qui throw) | `onRequestError`                                  |
-| Routes d'export CSV (corps du handler converti en Response)   | `withErrorHandler` (`createWithErrorHandler`)     |
-| Action serveur contact (avalée par `actionBuilder`)           | `withErrorReporter`                               |
-| Rendu client (React)                                          | `error.tsx` + `global-error.tsx`                  |
-| Client non rattrapé (`onerror` / `unhandledrejection`)        | handlers globaux Sentry (auto)                    |
-| Transitions de navigation                                     | `onRouterTransitionStart`                         |
-| Fetch chunk carte (client)                                    | `inject(ERROR_REPORTER).captureMessage`           |
-| Rafraîchissement cache en arrière-plan (`/api/cache/reset`)   | `invalidateCache(onError)` → reporter au boundary |
+| Surface                                                       | Mécanisme                                                             |
+| ------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Serveur non rattrapé (RSC, route handlers, actions qui throw) | `onRequestError`                                                      |
+| Routes d'export CSV (corps du handler converti en Response)   | `withErrorHandler` (`createWithErrorHandler`)                         |
+| Action serveur contact (avalée par `actionBuilder`)           | `withErrorReporter`                                                   |
+| Rendu client (React)                                          | `error.tsx` + `global-error.tsx`                                      |
+| Client non rattrapé (`onerror` / `unhandledrejection`)        | handlers globaux Sentry (auto)                                        |
+| Transitions de navigation                                     | `onRouterTransitionStart`                                             |
+| Fetch chunk carte (client)                                    | `inject(ERROR_REPORTER).captureMessage`                               |
+| Rafraîchissement cache en arrière-plan (`/api/cache/reset`)   | `invalidateCache(onError)` → reporter au boundary                     |
 | Chargement du cache au démarrage (warm-up ANCT)               | `instrumentation.ts` try/catch → `captureException` (`startup.phase`) |
 
 Les emails sont caviardés avant envoi (`beforeSend: scrubEvent`) ; `sendDefaultPii: false` retire cookies/headers/IP.
@@ -60,7 +61,7 @@ Sentry → projet `cartographie` → **Settings → Client Keys (DSN)** (chemin 
 ### 2. GitHub → Settings → Secrets and variables → Actions
 
 | Nom                              | Type       | Valeur                                                                         |
-|----------------------------------|------------|--------------------------------------------------------------------------------|
+| -------------------------------- | ---------- | ------------------------------------------------------------------------------ |
 | `NEXT_PUBLIC_SENTRY_DSN`         | Variable   | le DSN (public, exposé côté client)                                            |
 | `NEXT_PUBLIC_SENTRY_ENVIRONMENT` | Variable   | `production` (ou `preprod`)                                                    |
 | `SENTRY_ORG`                     | Variable   | `sentry`                                                                       |
@@ -77,6 +78,7 @@ Ces valeurs sont injectées au build par `.github/workflows/build.reusable.yml` 
 ### 3. Variables d'environnement (référence)
 
 Voir `.env.example`. Côté Sentry :
+
 - `NEXT_PUBLIC_SENTRY_DSN` — active la capture (client + serveur)
 - `NEXT_PUBLIC_SENTRY_ENVIRONMENT` — tag `environment` (triage prod/preprod)
 - `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` — upload des source maps + création de release (build uniquement)
@@ -94,11 +96,11 @@ Voir `.env.example`. Côté Sentry :
 En complément de Sentry (erreurs), les logs reposent sur **deux couches distinctes**, toutes deux en **JSON sur stdout** → collectées automatiquement par Scaleway Cockpit (Loki), requêtables dans le Grafana intégré avec `| json`, 7 jours de rétention, sans agent :
 
 | Couche          | Source                            | Couvre                                                                                                                                  | Pour                                                                          |
-|-----------------|-----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| --------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | **Edge**        | nginx (`access_log` JSON)         | **toutes** les requêtes (pages, statiques, 403, API) : `status`/`method`/`path`/`request_time`/`upstream_time`/`country`/`cache_status` | **source unique des logs de requêtes** : trafic, erreurs, latence, géo, cache |
 | **Application** | pino (`@arckit/telemetry/logger`) | événements applicatifs **invisibles côté edge** (ex. résultat d'une server action)                                                      | alerting métier                                                               |
 
-> **Pas de log de requête au niveau applicatif.** nginx logge déjà chaque requête (statut, durée *app* via `upstream_time`, etc.) ; le dupliquer côté app (un `withLogger` par route) n'apporterait rien tant qu'on n'a ni tracing ni identité → c'est **nginx la source des logs de requêtes**. Le `logger` pino est réservé aux signaux que l'edge ne voit pas. Sentry reste la source des **erreurs** (stack/contexte).
+> **Pas de log de requête au niveau applicatif.** nginx logge déjà chaque requête (statut, durée _app_ via `upstream_time`, etc.) ; le dupliquer côté app (un `withLogger` par route) n'apporterait rien tant qu'on n'a ni tracing ni identité → c'est **nginx la source des logs de requêtes**. Le `logger` pino est réservé aux signaux que l'edge ne voit pas. Sentry reste la source des **erreurs** (stack/contexte).
 
 **Corrélation logs ↔ Sentry.** nginx génère un `request_id` (`$request_id`), l'inclut dans son log JSON **et** le transmet à l'app (header `X-Request-Id`) ; `onRequestError` (`server.ts`) le pose comme **tag Sentry**. → d'un `500` repéré dans les logs nginx, on retrouve l'event Sentry via `request_id` (et inversement) : `{<selecteur>} | json | request_id = "<id>"`.
 
@@ -111,7 +113,7 @@ En complément de Sentry (erreurs), les logs reposent sur **deux couches distinc
 Câblage dans `src/configuration/telemetry/logger/server.ts` (**server-only**, runtime Node) :
 
 | Export             | Rôle                                                                                            |
-|--------------------|-------------------------------------------------------------------------------------------------|
+| ------------------ | ----------------------------------------------------------------------------------------------- |
 | `logger`           | `createPinoLogger({ getScope, getIdentity, getTrace })` — logs applicatifs ad-hoc (JSON stdout) |
 | `withActionLogger` | `withLogger(logger)` (pilier action) — middleware de **server action**                          |
 

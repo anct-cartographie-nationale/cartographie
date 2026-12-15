@@ -122,19 +122,19 @@ src/features/<feature>/
     └── ui/             # pages, layouts, slots, components, forms, hooks, labels, presenters…
 ```
 
-| Type | Nom | Exemple |
-|------|-----|---------|
-| Page | `ui/pages/<Nom>Page.tsx` | `LieuxAutourPage.tsx` |
-| Formulaire | `ui/forms/<Nom>Form.tsx` | `ContactForm.tsx` |
-| Composant injecté par un point d'entrée | `ui/slots/<Nom>.slot.tsx` | `ContactAction.slot.tsx` |
-| Presenter | `ui/presenters/<nom>.presenter.ts` | `contact-mailto.presenter.ts` |
-| Libellés | `ui/labels/<nom>.labels.ts` | `envoyer-un-message-echecs.labels.ts` |
-| Clé d'injection | `action/<nom>.key.ts` | `envoyer-un-message.key.ts` |
-| Saisie validée | `action/<nom>.validation.ts` | `envoyer-un-message.validation.ts` |
-| Envoi, lecture, flux | `implementations/<technique>/<nom>.{mutation,query,stream}.ts` | `envoyer-un-message.mutation.ts` |
-| Test unitaire | `<nom>.spec.ts` | `filter-lieux.spec.ts` |
-| Story | `<nom>.stories.tsx` | `ContactAction.slot.stories.tsx` |
-| Test de bout en bout | `<nom>.e2e.ts` | `page.e2e.ts` |
+| Type                                    | Nom                                                            | Exemple                               |
+| --------------------------------------- | -------------------------------------------------------------- | ------------------------------------- |
+| Page                                    | `ui/pages/<Nom>Page.tsx`                                       | `LieuxAutourPage.tsx`                 |
+| Formulaire                              | `ui/forms/<Nom>Form.tsx`                                       | `ContactForm.tsx`                     |
+| Composant injecté par un point d'entrée | `ui/slots/<Nom>.slot.tsx`                                      | `ContactAction.slot.tsx`              |
+| Presenter                               | `ui/presenters/<nom>.presenter.ts`                             | `contact-mailto.presenter.ts`         |
+| Libellés                                | `ui/labels/<nom>.labels.ts`                                    | `envoyer-un-message-echecs.labels.ts` |
+| Clé d'injection                         | `action/<nom>.key.ts`                                          | `envoyer-un-message.key.ts`           |
+| Saisie validée                          | `action/<nom>.validation.ts`                                   | `envoyer-un-message.validation.ts`    |
+| Envoi, lecture, flux                    | `implementations/<technique>/<nom>.{mutation,query,stream}.ts` | `envoyer-un-message.mutation.ts`      |
+| Test unitaire                           | `<nom>.spec.ts`                                                | `filter-lieux.spec.ts`                |
+| Story                                   | `<nom>.stories.tsx`                                            | `ContactAction.slot.stories.tsx`      |
+| Test de bout en bout                    | `<nom>.e2e.ts`                                                 | `page.e2e.ts`                         |
 
 Le détail des règles est dans [`.claude/conventions/feature-architecture.md`](./.claude/conventions/feature-architecture.md).
 
@@ -144,11 +144,11 @@ Le détail des règles est dans [`.claude/conventions/feature-architecture.md`](
 
 Quand Vite construit le web component, un fichier `.wc.ts(x)` remplace le fichier du même nom (`vite-plugin-file-replacement.ts`). Par exemple, `navigation.wc.tsx` remplace `navigation.tsx` et utilise TanStack Router au lieu de Next.js.
 
-| Besoin | Moyen |
-|--------|-------|
-| Liens, navigation, paramètres de recherche | substitution, dans `src/libraries/nextjs/shim/` |
-| Variables d'environnement du client | substitution, `src/env.client.wc.ts` |
-| Adresse de l'API, filtre de territoire, position, mesure d'audience | injection |
+| Besoin                                                              | Moyen                                           |
+| ------------------------------------------------------------------- | ----------------------------------------------- |
+| Liens, navigation, paramètres de recherche                          | substitution, dans `src/libraries/nextjs/shim/` |
+| Variables d'environnement du client                                 | substitution, `src/env.client.wc.ts`            |
+| Adresse de l'API, filtre de territoire, position, mesure d'audience | injection                                       |
 
 Ne jamais importer `next/link` ou `next/navigation` depuis une feature : passer par les façades. Ne pas réexporter de code serveur depuis un fichier que le web component importe : il entrerait dans le composant publié, et casserait à son chargement.
 

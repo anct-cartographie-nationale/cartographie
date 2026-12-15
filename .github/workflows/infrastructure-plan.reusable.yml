@@ -5,16 +5,16 @@ on:
   workflow_call:
     inputs:
       namespace:
-        description: 'Environment to plan: main for production'
+        description: "Environment to plan: main for production"
         type: string
         required: true
       ref:
-        description: 'Git reference whose infrastructure to plan'
+        description: "Git reference whose infrastructure to plan"
         type: string
         required: true
     outputs:
       changes:
-        description: 'Whether the infrastructure changes, the deployed image aside'
+        description: "Whether the infrastructure changes, the deployed image aside"
         value: ${{ jobs.plan.outputs.changes }}
 
 permissions:

@@ -5,13 +5,13 @@ on:
   workflow_call:
     inputs:
       branche:
-        description: 'Branch whose preview to remove'
+        description: "Branch whose preview to remove"
         type: string
         required: true
   workflow_dispatch:
     inputs:
       branche:
-        description: 'Branch whose preview to remove'
+        description: "Branch whose preview to remove"
         type: string
         required: true
 
