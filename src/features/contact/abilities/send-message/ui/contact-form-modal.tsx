@@ -37,7 +37,6 @@ const ErrorIcon = () => (
 type ContactFormModalProps = {
   open: boolean;
   onClose: () => void;
-  pageUrl?: string | undefined;
 };
 
 const ERROR_MESSAGES: Record<string, string> = {
@@ -73,7 +72,7 @@ const IntroductionDuContact = () => (
   </>
 );
 
-export const ContactFormModal = ({ open, onClose, pageUrl }: ContactFormModalProps) => {
+export const ContactFormModal = ({ open, onClose }: ContactFormModalProps) => {
   const [sendContactMessage, isPending] = useServerAction(inject(SEND_CONTACT_MESSAGE_ACTION), {
     onSuccess: () => {
       toast.success('Votre message a bien été envoyé.');
@@ -89,7 +88,7 @@ export const ContactFormModal = ({ open, onClose, pageUrl }: ContactFormModalPro
       nom: '',
       email: '',
       statut: '',
-      pageUrl: pageUrl ?? '',
+      pageUrl: '',
       typeDemande: '',
       description: ''
     },

@@ -1,23 +1,11 @@
 'use client';
 
-import { Button, type ButtonClass } from '@arckit/daisyui/primitives';
-import { type ReactNode, useState } from 'react';
+import { Button } from '@arckit/daisyui/primitives';
+import { useState } from 'react';
+import type { ContactActionProps } from '@/shared/injection/keys/contact-action.key';
 import { ContactFormModal } from './contact-form-modal';
 
-type ContactActionProps = ButtonClass & {
-  children: ReactNode;
-  className?: string;
-  pageUrl?: string;
-};
-
-const resolvePageUrl = (pageUrl: string): string => {
-  if (pageUrl.startsWith('http')) {
-    return pageUrl;
-  }
-  return `${window.location.origin}${pageUrl}`;
-};
-
-export const ContactAction = ({ children, className, pageUrl, ...buttonProps }: ContactActionProps) => {
+export const ContactAction = ({ children, className, ...buttonProps }: ContactActionProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -25,13 +13,7 @@ export const ContactAction = ({ children, className, pageUrl, ...buttonProps }: 
       <Button onClick={() => setIsOpen(true)} className={className} {...buttonProps}>
         {children}
       </Button>
-      {isOpen && (
-        <ContactFormModal
-          open
-          onClose={() => setIsOpen(false)}
-          pageUrl={pageUrl == null ? undefined : resolvePageUrl(pageUrl)}
-        />
-      )}
+      {isOpen && <ContactFormModal open onClose={() => setIsOpen(false)} />}
     </>
   );
 };
