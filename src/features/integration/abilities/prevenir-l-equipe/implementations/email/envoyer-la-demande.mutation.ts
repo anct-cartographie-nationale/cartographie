@@ -5,7 +5,7 @@ import { integrationRequestSubject } from '../../domain/integration-request-subj
 import type { EnvoyerLaDemande } from '../../domain/ports';
 import { IntegrationRequestEmail } from './integration-request.email';
 
-export const sendIntegrationRequest: EnvoyerLaDemande = async (request) => {
+export const envoyerLaDemande: EnvoyerLaDemande = async (request) => {
   const transporter = smtpTransporter({
     host: serverEnv.SMTP_HOST,
     port: serverEnv.SMTP_PORT,

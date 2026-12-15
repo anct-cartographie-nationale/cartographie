@@ -1,7 +1,7 @@
 import assert from 'node:assert';
 import { type DataTable, Given, Then, When } from '@cucumber/cucumber';
 import type { IntegrationRequest } from '../../domain/integration-request';
-import { integrationRequestSchema } from './action/prevenir-l-equipe.validation';
+import { prevenirLEquipeValidation } from './action/prevenir-l-equipe.validation';
 import { integrationRequestSubject } from './domain/integration-request-subject';
 import { flushPending, receiveRequest, type ThrottleEntry } from './domain/integration-request-throttle';
 import { prevenirLEquipe } from './domain/prevenir-l-equipe';
@@ -22,7 +22,7 @@ const heure = (texte: string): number => new Date(`2026-12-14T${texte}:00Z`).get
 const enHeure = (instant: number): string => new Date(instant).toISOString().slice(11, 16);
 
 const demande = (email: string, nom: string, sortie: string): IntegrationRequest =>
-  integrationRequestSchema.parse({
+  prevenirLEquipeValidation.parse({
     email,
     territoire: { type: 'commune', code: nom, nom },
     vue: 'filtree',

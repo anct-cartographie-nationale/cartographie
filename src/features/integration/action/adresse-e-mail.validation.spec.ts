@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { emailSchema } from './adresse-e-mail.validation';
+import { adresseEMailValidation } from './adresse-e-mail.validation';
 
-describe('emailSchema', () => {
+describe('adresseEMailValidation', () => {
   it('should accept an address', () => {
-    expect(emailSchema.safeParse('marie@example.fr').success).toBe(true);
+    expect(adresseEMailValidation.safeParse('marie@example.fr').success).toBe(true);
   });
 
   it('should explain an invalid address', () => {
-    expect(emailSchema.safeParse('marie').error?.issues[0]?.message).toBe('Adresse e-mail invalide');
+    expect(adresseEMailValidation.safeParse('marie').error?.issues[0]?.message).toBe('Adresse e-mail invalide');
   });
 });

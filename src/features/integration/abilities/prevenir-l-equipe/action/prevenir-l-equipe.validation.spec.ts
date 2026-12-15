@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { IntegrationRequest } from '../../../domain/integration-request';
-import { integrationRequestSchema } from './prevenir-l-equipe.validation';
+import { prevenirLEquipeValidation } from './prevenir-l-equipe.validation';
 
 const territoire: IntegrationRequest['territoire'] = { type: 'departement', code: '29', nom: 'Finistère' };
 
@@ -11,37 +11,37 @@ const demande = {
   lien: 'https://carto.test/bretagne/finistere'
 };
 
-describe('integrationRequestSchema', () => {
+describe('prevenirLEquipeValidation', () => {
   it('should refuse an unknown output', () => {
-    expect(integrationRequestSchema.safeParse({ ...demande, sortie: 'pdf' }).success).toBe(false);
+    expect(prevenirLEquipeValidation.safeParse({ ...demande, sortie: 'pdf' }).success).toBe(false);
   });
 
   it('should accept a link without code', () => {
-    expect(integrationRequestSchema.safeParse({ ...demande, sortie: 'lien' }).success).toBe(true);
+    expect(prevenirLEquipeValidation.safeParse({ ...demande, sortie: 'lien' }).success).toBe(true);
   });
 
   it('should accept a QR code without code', () => {
-    expect(integrationRequestSchema.safeParse({ ...demande, sortie: 'qr-code' }).success).toBe(true);
+    expect(prevenirLEquipeValidation.safeParse({ ...demande, sortie: 'qr-code' }).success).toBe(true);
   });
 
   it('should drop the code of a link', () => {
-    expect(integrationRequestSchema.parse({ ...demande, sortie: 'lien', code: '<iframe></iframe>' })).toStrictEqual({
+    expect(prevenirLEquipeValidation.parse({ ...demande, sortie: 'lien', code: '<iframe></iframe>' })).toStrictEqual({
       ...demande,
       sortie: 'lien'
     });
   });
 
   it('should accept an iframe with its code', () => {
-    expect(integrationRequestSchema.safeParse({ ...demande, sortie: 'iframe', code: '<iframe></iframe>' }).success).toBe(true);
+    expect(prevenirLEquipeValidation.safeParse({ ...demande, sortie: 'iframe', code: '<iframe></iframe>' }).success).toBe(true);
   });
 
   it('should refuse an iframe without its code', () => {
-    expect(integrationRequestSchema.safeParse({ ...demande, sortie: 'iframe' }).success).toBe(false);
+    expect(prevenirLEquipeValidation.safeParse({ ...demande, sortie: 'iframe' }).success).toBe(false);
   });
 
   it('should accept a web component with its code and its customisation', () => {
     expect(
-      integrationRequestSchema.safeParse({
+      prevenirLEquipeValidation.safeParse({
         ...demande,
         sortie: 'web-component',
         code: '<cartographie-inclusion-numerique></cartographie-inclusion-numerique>',
@@ -52,7 +52,7 @@ describe('integrationRequestSchema', () => {
 
   it('should refuse a web component without its customisation', () => {
     expect(
-      integrationRequestSchema.safeParse({
+      prevenirLEquipeValidation.safeParse({
         ...demande,
         sortie: 'web-component',
         code: '<cartographie-inclusion-numerique></cartographie-inclusion-numerique>'
@@ -62,7 +62,7 @@ describe('integrationRequestSchema', () => {
 
   it('should refuse a web component without its code', () => {
     expect(
-      integrationRequestSchema.safeParse({
+      prevenirLEquipeValidation.safeParse({
         ...demande,
         sortie: 'web-component',
         personnalisation: { titre: 'Lieux du Finistère', logoUrl: '' }
@@ -72,7 +72,7 @@ describe('integrationRequestSchema', () => {
 
   it('should accept an EPCI with its number of communes', () => {
     expect(
-      integrationRequestSchema.safeParse({
+      prevenirLEquipeValidation.safeParse({
         ...demande,
         sortie: 'lien',
         territoire: { type: 'epci', code: '242900314', nom: 'Brest Métropole', nombreCommunes: 8 }
@@ -82,7 +82,7 @@ describe('integrationRequestSchema', () => {
 
   it('should refuse an EPCI without its number of communes', () => {
     expect(
-      integrationRequestSchema.safeParse({
+      prevenirLEquipeValidation.safeParse({
         ...demande,
         sortie: 'lien',
         territoire: { type: 'epci', code: '242900314', nom: 'Brest Métropole' }
@@ -92,7 +92,7 @@ describe('integrationRequestSchema', () => {
 
   it('should refuse a territory without name', () => {
     expect(
-      integrationRequestSchema.safeParse({
+      prevenirLEquipeValidation.safeParse({
         ...demande,
         sortie: 'lien',
         territoire: { type: 'commune', code: '29019', nom: '' }
@@ -102,7 +102,7 @@ describe('integrationRequestSchema', () => {
 
   it('should refuse a territory without code', () => {
     expect(
-      integrationRequestSchema.safeParse({
+      prevenirLEquipeValidation.safeParse({
         ...demande,
         sortie: 'lien',
         territoire: { type: 'region', code: '', nom: 'Bretagne' }
@@ -112,7 +112,7 @@ describe('integrationRequestSchema', () => {
 
   it('should accept a region', () => {
     expect(
-      integrationRequestSchema.safeParse({
+      prevenirLEquipeValidation.safeParse({
         ...demande,
         sortie: 'lien',
         territoire: { type: 'region', code: '53', nom: 'Bretagne' }
@@ -122,7 +122,7 @@ describe('integrationRequestSchema', () => {
 
   it('should accept a commune', () => {
     expect(
-      integrationRequestSchema.safeParse({
+      prevenirLEquipeValidation.safeParse({
         ...demande,
         sortie: 'lien',
         territoire: { type: 'commune', code: '29019', nom: 'Brest' }
@@ -131,16 +131,16 @@ describe('integrationRequestSchema', () => {
   });
 
   it('should accept a centered view', () => {
-    expect(integrationRequestSchema.safeParse({ ...demande, sortie: 'lien', vue: 'centree' }).success).toBe(true);
+    expect(prevenirLEquipeValidation.safeParse({ ...demande, sortie: 'lien', vue: 'centree' }).success).toBe(true);
   });
 
   it('should refuse a link that is not an url', () => {
-    expect(integrationRequestSchema.safeParse({ ...demande, sortie: 'lien', lien: 'finistere' }).success).toBe(false);
+    expect(prevenirLEquipeValidation.safeParse({ ...demande, sortie: 'lien', lien: 'finistere' }).success).toBe(false);
   });
 
   it('should refuse an EPCI without any commune', () => {
     expect(
-      integrationRequestSchema.safeParse({
+      prevenirLEquipeValidation.safeParse({
         ...demande,
         sortie: 'lien',
         territoire: { type: 'epci', code: '242900314', nom: 'Brest Métropole', nombreCommunes: 0 }
@@ -150,7 +150,7 @@ describe('integrationRequestSchema', () => {
 
   it('should refuse a fractional number of communes', () => {
     expect(
-      integrationRequestSchema.safeParse({
+      prevenirLEquipeValidation.safeParse({
         ...demande,
         sortie: 'lien',
         territoire: { type: 'epci', code: '242900314', nom: 'Brest Métropole', nombreCommunes: 1.5 }
@@ -160,7 +160,7 @@ describe('integrationRequestSchema', () => {
 
   it('should keep the main color of a web component', () => {
     expect(
-      integrationRequestSchema.parse({
+      prevenirLEquipeValidation.parse({
         ...demande,
         sortie: 'web-component',
         code: '<cartographie-inclusion-numerique></cartographie-inclusion-numerique>',

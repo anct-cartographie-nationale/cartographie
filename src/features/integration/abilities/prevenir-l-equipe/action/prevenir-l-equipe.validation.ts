@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { emailSchema } from '../../../action/adresse-e-mail.validation';
+import { adresseEMailValidation } from '../../../action/adresse-e-mail.validation';
 import { SORTIES, VUES } from '../../../domain/integration-request';
 
 const sortieSchema = z.enum(SORTIES);
@@ -41,12 +41,12 @@ const webComponentSchema = z.object({
 });
 
 const demande = {
-  email: emailSchema,
+  email: adresseEMailValidation,
   territoire: territoireSchema,
   vue: z.enum(VUES)
 };
 
-export const integrationRequestSchema = z.discriminatedUnion('sortie', [
+export const prevenirLEquipeValidation = z.discriminatedUnion('sortie', [
   lienSchema.extend(demande),
   iframeSchema.extend(demande),
   webComponentSchema.extend(demande)

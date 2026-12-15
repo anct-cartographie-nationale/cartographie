@@ -3,13 +3,13 @@ import { useMemo } from 'react';
 import { expect, fireEvent, screen, waitFor } from 'storybook/test';
 import { provide } from '@/libraries/injection';
 import { actionTemoin, Recus, recus } from '@/libraries/temoin';
-import { SEND_INTEGRATION_REQUEST_ACTION } from '../../../../action/prevenir-l-equipe.key';
+import { type EchecDePrevenirLEquipe, PREVENIR_L_EQUIPE_ACTION } from '../../../../action/prevenir-l-equipe.key';
 import { TERRITOIRE_SOURCE } from '../../action/territoire-source.key';
 import type { TerritoireSource } from '../../domain/ports';
 import type { Commune, Epci } from '../../domain/territoire';
 import { IntegrationGenerator } from './IntegrationGenerator';
 
-type Reponse = { success: true; data: undefined } | { success: false; error: string };
+type Reponse = { success: true; data: undefined } | { success: false; error: EchecDePrevenirLEquipe };
 
 const ENVOI_REUSSI: Reponse = { success: true, data: undefined };
 
@@ -63,7 +63,7 @@ const sourceIndisponible: TerritoireSource = {
 const GenerateurTemoin = ({ reponse, source }: { reponse: Reponse; source: TerritoireSource }) => {
   const envoi = useMemo(() => actionTemoin<unknown, Reponse>(reponse), [reponse]);
   provide(TERRITOIRE_SOURCE, source);
-  provide(SEND_INTEGRATION_REQUEST_ACTION, envoi.action);
+  provide(PREVENIR_L_EQUIPE_ACTION, envoi.action);
 
   return (
     <div className='flex flex-col gap-4 p-4'>

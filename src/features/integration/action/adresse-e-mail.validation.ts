@@ -1,3 +1,3 @@
 import { z } from 'zod';
 
-export const emailSchema = z.email('Adresse e-mail invalide');
+export const adresseEMailValidation = z.email('Adresse e-mail invalide');

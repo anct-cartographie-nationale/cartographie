@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
 import { provide } from '@/libraries/injection';
 import { actionTemoin } from '@/libraries/temoin';
-import { SEND_INTEGRATION_REQUEST_ACTION } from '../../../../action/prevenir-l-equipe.key';
+import { PREVENIR_L_EQUIPE_ACTION } from '../../../../action/prevenir-l-equipe.key';
 import { TERRITOIRE_SOURCE } from '../../action/territoire-source.key';
 import type { TerritoireSource } from '../../domain/ports';
 import { IntegrerPage } from './IntegrerPage';
@@ -17,7 +17,7 @@ const meta: Meta<typeof IntegrerPage> = {
   decorators: [
     (Story) => {
       provide(TERRITOIRE_SOURCE, sourceVide);
-      provide(SEND_INTEGRATION_REQUEST_ACTION, envoi.action);
+      provide(PREVENIR_L_EQUIPE_ACTION, envoi.action);
       return <Story />;
     }
   ],

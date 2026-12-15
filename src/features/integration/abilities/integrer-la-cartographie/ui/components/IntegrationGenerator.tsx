@@ -5,8 +5,8 @@ import { startTransition, useId, useState } from 'react';
 import { useServerAction } from '@/configuration/nextjs/client';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
 import { inject } from '@/libraries/injection';
-import { emailSchema } from '../../../../action/adresse-e-mail.validation';
-import { SEND_INTEGRATION_REQUEST_ACTION } from '../../../../action/prevenir-l-equipe.key';
+import { adresseEMailValidation } from '../../../../action/adresse-e-mail.validation';
+import { PREVENIR_L_EQUIPE_ACTION } from '../../../../action/prevenir-l-equipe.key';
 import type { IntegrationUsage, Vue } from '../../../../domain/integration-request';
 import type { Territoire } from '../../domain/territoire';
 import { integrationRequest, missingHint } from '../presenters/integration-generator.presenter';
@@ -118,9 +118,9 @@ export const IntegrationGenerator = ({ siteUrl, version }: IntegrationGeneratorP
   const [vue, setVue] = useState<Vue>('filtree');
   const emailId = useId();
   const emailErrorId = useId();
-  const [sendIntegrationRequest] = useServerAction(inject(SEND_INTEGRATION_REQUEST_ACTION));
+  const [prevenirLEquipe] = useServerAction(inject(PREVENIR_L_EQUIPE_ACTION));
 
-  const emailResult = emailSchema.safeParse(email);
+  const emailResult = adresseEMailValidation.safeParse(email);
   const hasEmail = emailResult.success;
   const emailError = emailTouched && !hasEmail ? (emailResult.error?.issues[0]?.message ?? 'Adresse e-mail invalide') : null;
 
@@ -137,7 +137,7 @@ export const IntegrationGenerator = ({ siteUrl, version }: IntegrationGeneratorP
     }
     trackEvent({ category: TrackerCategory.EMBED, action: TrackerAction.EMBED_REQUEST_SEND, name: usage.sortie });
     startTransition(() => {
-      sendIntegrationRequest(integrationRequest({ email, territoire, vue, usage }));
+      prevenirLEquipe(integrationRequest({ email, territoire, vue, usage }));
     });
   };
 
