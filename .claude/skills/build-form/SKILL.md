@@ -9,8 +9,8 @@ description: >-
 # /build-form : formulaire avec @arckit/form (UI-3)
 
 Argument : le **formulaire** à écrire ou à réécrire. Modèles dans le dépôt :
-`src/features/contact/abilities/send-message/ui/contact-form-modal.tsx` (contact) et
-`src/features/contact/abilities/report-lieu-error/ui/lieu-error-report-form.tsx` (signalement).
+`src/features/contact/abilities/envoyer-un-message/ui/forms/ContactForm.tsx` (contact) et
+`src/features/contact/abilities/signaler-une-erreur/ui/forms/LieuErrorReportForm.tsx` (signalement).
 Pour un formulaire de filtres, qui écrit dans l'adresse de la page et non dans une action :
 `src/features/lieux-inclusion-numerique/abilities/filters/ui/`.
 

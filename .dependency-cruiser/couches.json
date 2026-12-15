@@ -1,11 +1,6 @@
 {
   "@arckit/daisyui": ["brand/abilities/layout", "cartographie/abilities/controls", "cartographie/abilities/search"],
-  "@arckit/form": [
-    "contact/abilities/report-lieu-error/ui",
-    "contact/abilities/send-message/ui",
-    "lieux-inclusion-numerique/abilities/filters/ui"
-  ],
-  "@arckit/nextjs": ["contact/abilities/report-lieu-error/ui", "contact/abilities/send-message/ui"],
+  "@arckit/form": ["lieux-inclusion-numerique/abilities/filters/ui"],
   "@arckit/resultset": [
     "lieux-inclusion-numerique/abilities/list-view",
     "lieux-inclusion-numerique/abilities/list-view/query",
@@ -13,11 +8,7 @@
   ],
   "@gouvfr-anct/lieux-de-mediation-numerique": ["lieux-inclusion-numerique/abilities/exporters"],
   "carte-facile": ["cartographie/abilities/map-view/implementations", "lieux-inclusion-numerique/abilities/detail-view/ui"],
-  "configuration/nextjs": [
-    "contact/abilities/report-lieu-error/ui",
-    "contact/abilities/send-message/ui",
-    "integration/abilities/generate-embed/ui"
-  ],
+  "configuration/nextjs": ["integration/abilities/generate-embed/ui"],
   "configuration/telemetry": ["brand/abilities/layout", "cartographie/abilities/search"],
   "date-fns": ["lieux-inclusion-numerique/abilities/detail-view/presenter"],
   "date-fns-tz": [
@@ -119,12 +110,7 @@
   ],
   "qrcode": ["integration/abilities/generate-embed/ui"],
   "react": ["brand/abilities/layout", "cartographie/abilities/search", "lieux-inclusion-numerique/abilities/detail-view/query"],
-  "react-hot-toast": [
-    "cartographie/abilities/controls",
-    "contact/abilities/report-lieu-error/ui",
-    "contact/abilities/send-message/ui",
-    "lieux-inclusion-numerique/abilities/list-view/ui"
-  ],
+  "react-hot-toast": ["cartographie/abilities/controls", "lieux-inclusion-numerique/abilities/list-view/ui"],
   "react-icons": ["brand/abilities/layout", "cartographie/abilities/controls", "cartographie/abilities/search"],
   "react-map-gl": [
     "cartographie/abilities/map-view/ui",

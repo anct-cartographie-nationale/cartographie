@@ -12,7 +12,8 @@ import {
   SEARCH_SOURCES,
   searchSources
 } from '@/features/cartographie';
-import { ContactAction, EditLieuAction } from '@/features/contact';
+import { ContactAction } from '@/features/contact/abilities/envoyer-un-message/ui/slots/ContactAction.slot';
+import { EditLieuAction } from '@/features/contact/abilities/signaler-une-erreur/ui/slots/EditLieuAction.slot';
 import { fetchLieuxForChunk, lieuxCache } from '@/features/lieux-inclusion-numerique';
 import { LIEUX_CACHE, LIEUX_FOR_CHUNK } from '@/features/lieux-inclusion-numerique/injection';
 import { provide } from '@/libraries/injection';
