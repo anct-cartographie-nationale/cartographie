@@ -13,5 +13,5 @@ export default {
   plugins: ['@stryker-mutator/vitest-runner'],
   testRunner: 'vitest',
   mutate: fichiersModifies === undefined ? codePurTeste : codePurTeste.filter((fichier) => fichiersModifies.includes(fichier)),
-  thresholds: { high: 90, low: 80, break: 88 }
+  thresholds: { high: 90, low: 80, break: 90 }
 };
