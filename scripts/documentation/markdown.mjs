@@ -44,7 +44,9 @@ const reecrireLesLiens = ({ corps, source, slugs }) =>
     .replace(LIEN, (_, cible) => `](${resoudre({ cible, source, slugs })})`)
     .replace(DEFINITION_DE_LIEN, (_, debut, cible) => `${debut}${resoudre({ cible, source, slugs })}`);
 
-const sansPrefixeGherkin = (titre) => titre.replace(/^Fonctionnalité\s*:\s*/, '');
+const PREFIXE_GHERKIN = /^Fonctionnalité\s*:\s*/;
+
+const sansPrefixeGherkin = (titre) => titre.replace(PREFIXE_GHERKIN, '');
 
 export const pageDuDepot =
   (slugs) =>

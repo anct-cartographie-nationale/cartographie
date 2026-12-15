@@ -3,6 +3,8 @@ import type { LieuDetails, LieuListItem } from '@/libraries/inclusion-numerique-
 import { inject } from '@/libraries/injection';
 import { API_BASE_URL } from '@/shared/injection/keys/api-base-url.key';
 
+const INTROUVABLE = 404;
+
 export type RegionWithCount = Region & { nombreLieux: number };
 export type DepartementWithCount = Departement & { nombreLieux: number };
 
@@ -106,7 +108,7 @@ const fetchRegionLieux = async (slug: string, page = 1, limit = 24, searchParams
 
 const fetchLieu = async (id: string): Promise<LieuDetails | null> => {
   const response = await fetch(buildUrl(`/lieux/${encodeURIComponent(id)}`));
-  if (response.status === 404) {
+  if (response.status === INTROUVABLE) {
     return null;
   }
   if (!response.ok) {

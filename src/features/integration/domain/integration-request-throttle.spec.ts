@@ -35,6 +35,10 @@ describe('throttleKey', () => {
   it('should ignore the case of the email', () => {
     expect(throttleKey({ ...request, email: 'Marie@Example.fr' })).toBe(throttleKey(request));
   });
+
+  it('should key on the lowercased email and the territory', () => {
+    expect(throttleKey({ ...request, email: 'Marie@Example.fr' })).toBe('marie@example.fr|departement:29');
+  });
 });
 
 describe('integration request throttle', () => {
@@ -109,5 +113,13 @@ describe('integration request throttle', () => {
     const { entry } = receiveRequest(undefined, request, 1000);
 
     expect(flushPending(entry, 2000)).toEqual({ entry, request: null });
+  });
+
+  it('should keep the window of the sent request when ignoring an identical one', () => {
+    const { entry } = receiveRequest(undefined, request, 1000);
+
+    const decision = receiveRequest(entry, request, 2000);
+
+    expect(decision.entry).toStrictEqual(entry);
   });
 });

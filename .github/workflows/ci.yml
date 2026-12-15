@@ -40,6 +40,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
       - name: Detect architecture rules changes
         id: changes
@@ -77,6 +78,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
       - name: Biome
@@ -90,6 +93,22 @@ jobs:
       - name: OpenAPI
         run: pnpm --silent lint:api --format=github-actions
 
+  workflows-check:
+    name: Workflows check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: actionlint and zizmor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm --silent lint:workflows
+
   commit-check:
     name: Commit check
     if: github.ref != 'refs/heads/main' && github.event_name != 'merge_group'
@@ -99,6 +118,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
       - name: Setup
         uses: ./.github/actions/setup
@@ -120,6 +140,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
       - name: Check that gitleaks can read the branch commits
         uses: docker://ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f # v8.30.1
@@ -139,6 +160,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Dependency review
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
@@ -153,6 +176,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
       - name: Imports
@@ -167,6 +192,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
       - name: Test
@@ -186,6 +213,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
       - name: Run cucumber with coverage
@@ -216,6 +245,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
       - name: Setup
         uses: ./.github/actions/setup
@@ -244,17 +274,27 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
       - name: 'Create env file'
+        env:
+          HOSTNAME: ${{ vars.HOSTNAME }}
+          NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
+          NEXT_ASSET_PREFIX: ${{ vars.NEXT_ASSET_PREFIX }}
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
+          INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
+          CACHE_RESET_TOKEN: ${{ secrets.CACHE_RESET_TOKEN }}
         run: |
-          touch .env
-          echo HOSTNAME="${{ vars.HOSTNAME }}" >> .env
-          echo NEXT_PUBLIC_APP_NAME="${{ vars.NEXT_PUBLIC_APP_NAME }}" >> .env
-          echo NEXT_ASSET_PREFIX="${{ vars.NEXT_ASSET_PREFIX }}" >> .env
-          echo NEXT_PUBLIC_BASE_PATH="${{ vars.NEXT_PUBLIC_BASE_PATH }}" >> .env
-          echo INCLUSION_NUMERIQUE_API_TOKEN="${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}" >> .env
-          echo CACHE_RESET_TOKEN="${{ secrets.CACHE_RESET_TOKEN }}" >> .env
+          {
+            echo HOSTNAME="$HOSTNAME"
+            echo NEXT_PUBLIC_APP_NAME="$NEXT_PUBLIC_APP_NAME"
+            echo NEXT_ASSET_PREFIX="$NEXT_ASSET_PREFIX"
+            echo NEXT_PUBLIC_BASE_PATH="$NEXT_PUBLIC_BASE_PATH"
+            echo INCLUSION_NUMERIQUE_API_TOKEN="$INCLUSION_NUMERIQUE_API_TOKEN"
+            echo CACHE_RESET_TOKEN="$CACHE_RESET_TOKEN"
+          } >> .env
       - name: Build
         run: pnpm build
 
@@ -265,12 +305,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
       - name: 'Create env file'
-        run: |
-          touch .env
-          echo NEXT_PUBLIC_APP_NAME="${{ vars.NEXT_PUBLIC_APP_NAME }}" >> .env
+        env:
+          NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
+        run: echo NEXT_PUBLIC_APP_NAME="$NEXT_PUBLIC_APP_NAME" >> .env
       - name: Build
         run: pnpm build:wc
       - name: Size budget
@@ -455,17 +497,27 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
       - name: 'Create env file'
+        env:
+          HOSTNAME: ${{ vars.HOSTNAME }}
+          NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
+          NEXT_ASSET_PREFIX: ${{ vars.NEXT_ASSET_PREFIX }}
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
+          INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
+          CACHE_RESET_TOKEN: ${{ secrets.CACHE_RESET_TOKEN }}
         run: |
-          touch .env
-          echo HOSTNAME="${{ vars.HOSTNAME }}" >> .env
-          echo NEXT_PUBLIC_APP_NAME="${{ vars.NEXT_PUBLIC_APP_NAME }}" >> .env
-          echo NEXT_ASSET_PREFIX="${{ vars.NEXT_ASSET_PREFIX }}" >> .env
-          echo NEXT_PUBLIC_BASE_PATH="${{ vars.NEXT_PUBLIC_BASE_PATH }}" >> .env
-          echo INCLUSION_NUMERIQUE_API_TOKEN="${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}" >> .env
-          echo CACHE_RESET_TOKEN="${{ secrets.CACHE_RESET_TOKEN }}" >> .env
+          {
+            echo HOSTNAME="$HOSTNAME"
+            echo NEXT_PUBLIC_APP_NAME="$NEXT_PUBLIC_APP_NAME"
+            echo NEXT_ASSET_PREFIX="$NEXT_ASSET_PREFIX"
+            echo NEXT_PUBLIC_BASE_PATH="$NEXT_PUBLIC_BASE_PATH"
+            echo INCLUSION_NUMERIQUE_API_TOKEN="$INCLUSION_NUMERIQUE_API_TOKEN"
+            echo CACHE_RESET_TOKEN="$CACHE_RESET_TOKEN"
+          } >> .env
       - name: Build
         run: pnpm build
       - name: Test infrastructure
@@ -480,6 +532,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Read version from lockfile
         id: lockfile
         run: |
@@ -540,14 +594,21 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
       - name: 'Create env file'
+        env:
+          NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
+          INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
+          CACHE_RESET_TOKEN: ${{ secrets.CACHE_RESET_TOKEN }}
         run: |
-          touch .env
-          echo NEXT_PUBLIC_APP_NAME="${{ vars.NEXT_PUBLIC_APP_NAME }}" >> .env
-          echo INCLUSION_NUMERIQUE_API_TOKEN="${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}" >> .env
-          echo CACHE_RESET_TOKEN="${{ secrets.CACHE_RESET_TOKEN }}" >> .env
+          {
+            echo NEXT_PUBLIC_APP_NAME="$NEXT_PUBLIC_APP_NAME"
+            echo INCLUSION_NUMERIQUE_API_TOKEN="$INCLUSION_NUMERIQUE_API_TOKEN"
+            echo CACHE_RESET_TOKEN="$CACHE_RESET_TOKEN"
+          } >> .env
       - name: Run E2E tests with coverage
         run: pnpm test:e2e:coverage --shard=${{ matrix.shard }}/4
       - name: Convert coverage
@@ -578,6 +639,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
       - name: Detect infrastructure changes
         id: changes

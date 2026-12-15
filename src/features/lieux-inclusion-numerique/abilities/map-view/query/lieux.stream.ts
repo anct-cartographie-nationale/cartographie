@@ -32,6 +32,10 @@ import type { Lieu } from './lieu';
 import { cacheKeyAt, storeInCache, touchCache } from './lieux.cache';
 import { searchParams$ } from './search-params.stream';
 
+const MORCEAUX_CHARGES_EN_PARALLELE = 6;
+
+const ZOOM_MINIMAL_DES_LIEUX = 9;
+
 type PositionsWithCache = { lieux: Lieu[]; positions: Position2D[] };
 
 const EMPTY_POSITIONS_WITH_CACHE: PositionsWithCache = { lieux: [], positions: [] };
@@ -48,7 +52,10 @@ const resolvePositions = ({ lieux, positions }: PositionsWithCache, searchParams
     : merge(
         of(lieux),
         from(positions).pipe(
-          mergeMap((position: Position2D): Observable<Lieu[]> => lieuxOfChunk(position, searchParams), 6),
+          mergeMap(
+            (position: Position2D): Observable<Lieu[]> => lieuxOfChunk(position, searchParams),
+            MORCEAUX_CHARGES_EN_PARALLELE
+          ),
           scan((accumulated: Lieu[], newLieux: Lieu[]): Lieu[] => [...accumulated, ...newLieux], lieux)
         )
       );
@@ -87,7 +94,7 @@ const lieux$ = (
         prevBbox[3] === nextBbox[3] &&
         prevParams.toString() === nextParams.toString()
     ),
-    filter(([zoom]) => zoom > 9),
+    filter(([zoom]) => zoom > ZOOM_MINIMAL_DES_LIEUX),
     switchMap(([zoom, boundingBox, searchParams]) => {
       const centers: Position2D[] = splitBondingBox(boundingBox, MAP_CHUNK_OPTIONS).map(boundingBoxCenter);
 

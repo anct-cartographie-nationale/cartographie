@@ -1,8 +1,3 @@
-import type { ReactElement } from 'react';
-import { render } from 'react-email';
-
-export const courrielEnHtml = (courriel: () => ReactElement) => async () => ({ html: await render(courriel()) });
-
 const corpsDuCourriel = (courriel: Document): HTMLDivElement => {
   const corps = document.createElement('div');
   corps.lang = courriel.documentElement.lang;

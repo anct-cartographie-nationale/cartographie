@@ -11,6 +11,8 @@ export type IntegrationParams = {
 const MATOMO_CAMPAIGN = 'integrationweb';
 const COORDINATE_PRECISION = 4;
 
+const BARRES_FINALES = /\/+$/;
+
 const compactSlug = (value: string): string =>
   value
     .toLowerCase()
@@ -22,7 +24,7 @@ const roundCoordinate = (value: number): string => String(Number(value.toFixed(C
 
 export const matomoKeyword = ({ nom, type }: Territoire): string => `${compactSlug(nom)}${type}`;
 
-export const withoutTrailingSlash = (url: string): string => url.replace(/\/+$/, '');
+export const withoutTrailingSlash = (url: string): string => url.replace(BARRES_FINALES, '');
 
 const positionParams = ({ localisation, zoom }: Territoire): string[] => [
   `latitude=${roundCoordinate(localisation.latitude)}`,

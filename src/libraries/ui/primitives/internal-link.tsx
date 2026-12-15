@@ -1,11 +1,7 @@
 import type { ButtonClass } from '@arckit/daisyui/primitives';
-import type { HTMLAttributes, ReactNode } from 'react';
+import type { HTMLAttributes } from 'react';
 import { Link, type LinkProps } from '@/libraries/nextjs/shim';
 import { cn } from '@/libraries/utils';
-
-export const renderInternalLink = (props: { href: string; children: ReactNode; className?: string; title?: string }) => (
-  <Link prefetch={false} {...props} />
-);
 
 export type InternalButtonLinkProps = ButtonClass & LinkProps & HTMLAttributes<HTMLAnchorElement>;
 

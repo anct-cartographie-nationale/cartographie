@@ -377,7 +377,7 @@ test.describe('Liste qui suit la carte', () => {
 test.describe('Lieux autour de la position de l’utilisateur', () => {
   test.describe.configure({ timeout: 120_000 });
 
-  test.use({ geolocation: { latitude: 48.450798, longitude: -4.257626 }, permissions: ['geolocation'] });
+  test.use({ geolocation: { latitude: 48.450_798, longitude: -4.257_626 }, permissions: ['geolocation'] });
 
   test('should list the nearest lieux with their distance and take the focus', async ({ page }) => {
     await page.goto('/bretagne/finistere');

@@ -44,7 +44,7 @@ export const LieuCard = ({
         <div className='flex gap-1'>
           {isFranceServices && <FranceServicesLogo />}
           {isConum && <ConumLogo />}
-          {!isFranceServices && !isConum && <LieuLogo />}
+          {!(isFranceServices || isConum) && <LieuLogo />}
         </div>
       </div>
       {size === 'md' && (

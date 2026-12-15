@@ -46,6 +46,33 @@ const ERROR_MESSAGES: Record<string, string> = {
 
 const contactErrorMessage = (code: string): string => ERROR_MESSAGES[code] ?? 'Une erreur est survenue. Veuillez réessayer.';
 
+const IntroductionDuContact = () => (
+  <>
+    <h2 className='text-2xl font-bold mb-2'>Vous avez une question ou besoin d'aide ?</h2>
+    <p className='text-sm mb-2'>
+      Nous lisons tous les messages et nous nous engageons à vous répondre dans un délai maximum de 72 heures.
+    </p>
+    <p className='text-sm mb-2'>
+      Avant de nous écrire, vous trouverez peut-être votre réponse dans{' '}
+      <Link
+        href='https://docs.numerique.gouv.fr/docs/a3fc0175-e136-4e23-8ef7-2fa9b5ef165e/'
+        target='_blank'
+        color='link-primary'
+      >
+        notre documentation
+      </Link>
+      .
+    </p>
+    <p className='text-sm mb-4'>
+      Si vous souhaitez mettre à jour les informations de votre structure sur la COOP de la médiation numérique, une{' '}
+      <Link href='https://www.loom.com/share/93ff67bcc11f4ae981921be6fe865df9' target='_blank' color='link-primary'>
+        vidéo explicative
+      </Link>{' '}
+      est disponible.
+    </p>
+  </>
+);
+
 export const ContactFormModal = ({ open, onClose, pageUrl }: ContactFormModalProps) => {
   const [sendContactMessage, isPending] = useServerAction(inject(SEND_CONTACT_MESSAGE_ACTION), {
     onSuccess: () => {
@@ -81,28 +108,7 @@ export const ContactFormModal = ({ open, onClose, pageUrl }: ContactFormModalPro
     <Modal open={open} onClose={handleCancel} responsive>
       <ModalBox size='max-w-2xl' fullWidth>
         <ModalCloseButton />
-        <h2 className='text-2xl font-bold mb-2'>Vous avez une question ou besoin d'aide ?</h2>
-        <p className='text-sm mb-2'>
-          Nous lisons tous les messages et nous nous engageons à vous répondre dans un délai maximum de 72 heures.
-        </p>
-        <p className='text-sm mb-2'>
-          Avant de nous écrire, vous trouverez peut-être votre réponse dans{' '}
-          <Link
-            href='https://docs.numerique.gouv.fr/docs/a3fc0175-e136-4e23-8ef7-2fa9b5ef165e/'
-            target='_blank'
-            color='link-primary'
-          >
-            notre documentation
-          </Link>
-          .
-        </p>
-        <p className='text-sm mb-4'>
-          Si vous souhaitez mettre à jour les informations de votre structure sur la COOP de la médiation numérique, une{' '}
-          <Link href='https://www.loom.com/share/93ff67bcc11f4ae981921be6fe865df9' target='_blank' color='link-primary'>
-            vidéo explicative
-          </Link>{' '}
-          est disponible.
-        </p>
+        <IntroductionDuContact />
         <form onSubmit={handleSubmit(form)} className='flex flex-col gap-4'>
           <p className='text-xs text-neutral'>
             <span className='text-error-content'>*</span> Champs obligatoires

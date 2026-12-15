@@ -95,7 +95,7 @@ describe('userMapCentreFrom', () => {
     testScheduler().run(({ cold, expectObservable }) => {
       expectObservable(
         userMapCentreFrom(
-          cold('a 400ms b', { a: BREST, b: { ...BREST, lat: 48.390_1 } }),
+          cold('a 400ms b', { a: BREST, b: { ...BREST, lat: 48.3901 } }),
           new BehaviorSubject<MapCentre | undefined>(undefined)
         )
       ).toBe('400ms a', { a: { lat: 48.39, lng: -4.49 } });

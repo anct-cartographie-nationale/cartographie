@@ -5,7 +5,7 @@ import { type MouseEvent, memo, Suspense, useEffect, useMemo, useState } from 'r
 import { Popup } from 'react-map-gl/maplibre';
 import type { ClusterFeature, ClusterProperties, PointFeature } from 'supercluster';
 import { withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
-import { map$, type Position2D, spiderifyOffsets } from '@/libraries/map';
+import { map$, type Position2D, type publishMap, spiderifyOffsets } from '@/libraries/map';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { Link, useSearchParams } from '@/libraries/nextjs/shim';
 import { Subscribe, useSubscribe } from '@/libraries/reactivity';
@@ -15,6 +15,8 @@ import { useLieuHighlight } from '@/shared/hooks/use-lieu-highlight';
 import type { Lieu } from '../query/lieu';
 import { lieuxWithHighlight$ } from '../query/lieux.stream';
 import { setSearchParams } from '../query/search-params.stream';
+
+const HAUTEUR_DU_MARQUEUR_SOUS_LE_NOM = 20;
 
 const isCluster = (
   feature: PointFeature<Lieu> | ClusterFeature<ClusterProperties>
@@ -52,7 +54,12 @@ const LieuMarkerLink = memo(
         }}
       >
         {hovered && (
-          <Popup {...feature.properties} anchor='bottom' offset={[offset[0], offset[1] - 20]} closeButton={false}>
+          <Popup
+            {...feature.properties}
+            anchor='bottom'
+            offset={[offset[0], offset[1] - HAUTEUR_DU_MARQUEUR_SOUS_LE_NOM]}
+            closeButton={false}
+          >
             <h2 className='font-bold uppercase text-center'>{feature.properties.nom}</h2>
           </Popup>
         )}
@@ -63,6 +70,41 @@ const LieuMarkerLink = memo(
 );
 
 LieuMarkerLink.displayName = 'LieuMarkerLink';
+
+type Carte = Parameters<typeof publishMap>[0];
+
+const zoomerSurLeGroupe =
+  (map: Carte | undefined, supercluster: Supercluster<Lieu, ClusterProperties>) =>
+  ({ geometry, properties }: ClusterFeature<ClusterProperties>) =>
+  ({ nativeEvent }: MouseEvent) =>
+    map?.flyTo(
+      {
+        center: [geometry.coordinates?.[0] ?? 0, geometry.coordinates?.[1] ?? 0],
+        zoom: supercluster.getClusterExpansionZoom(properties.cluster_id),
+        duration: 400
+      },
+      { originalEvent: nativeEvent }
+    );
+
+const ClusterButton = ({
+  feature,
+  isHighlighted,
+  onClick
+}: {
+  feature: ClusterFeature<ClusterProperties>;
+  isHighlighted: boolean;
+  onClick: (event: MouseEvent) => void;
+}) => (
+  <button type='button' aria-label={`Zoomer sur ce groupe de ${feature.properties.point_count} lieux`} onClick={onClick}>
+    <ClusterMarker
+      latitude={feature.geometry.coordinates?.[1] ?? 0}
+      longitude={feature.geometry.coordinates?.[0] ?? 0}
+      isHighlighted={isHighlighted}
+    >
+      {feature.properties.point_count}
+    </ClusterMarker>
+  </button>
+);
 
 export const LieuxOnMapContent = () => {
   const urlSearchParams = useSearchParams();
@@ -87,17 +129,7 @@ export const LieuxOnMapContent = () => {
 
   const lieux$Instance = useMemo(() => lieuxWithHighlight$(supercluster), [supercluster]);
 
-  const handleSplitCluster =
-    ({ geometry, properties }: ClusterFeature<ClusterProperties>) =>
-    ({ nativeEvent }: MouseEvent) =>
-      map?.flyTo(
-        {
-          center: [geometry.coordinates?.[0] ?? 0, geometry.coordinates?.[1] ?? 0],
-          zoom: supercluster.getClusterExpansionZoom(properties.cluster_id),
-          duration: 400
-        },
-        { originalEvent: nativeEvent }
-      );
+  const handleSplitCluster = zoomerSurLeGroupe(map, supercluster);
 
   return (
     <Subscribe to$={lieux$Instance}>
@@ -106,20 +138,12 @@ export const LieuxOnMapContent = () => {
 
         return features.map((feature) =>
           isCluster(feature) ? (
-            <button
+            <ClusterButton
               key={feature.id}
-              type='button'
-              aria-label={`Zoomer sur ce groupe de ${feature.properties.point_count} lieux`}
+              feature={feature}
+              isHighlighted={feature.properties.cluster_id === highlightedClusterId}
               onClick={handleSplitCluster(feature)}
-            >
-              <ClusterMarker
-                latitude={feature.geometry.coordinates?.[1] ?? 0}
-                longitude={feature.geometry.coordinates?.[0] ?? 0}
-                isHighlighted={feature.properties.cluster_id === highlightedClusterId}
-              >
-                {feature.properties.point_count}
-              </ClusterMarker>
-            </button>
+            />
           ) : (
             <LieuMarkerLink
               key={feature.properties.id}

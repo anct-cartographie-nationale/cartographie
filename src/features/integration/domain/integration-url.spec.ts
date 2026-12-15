@@ -6,7 +6,7 @@ const finistere: Territoire = {
   type: 'departement',
   code: '29',
   nom: 'Finistère',
-  localisation: { latitude: 48.260000001, longitude: -4.0599999 },
+  localisation: { latitude: 48.260_000_001, longitude: -4.059_999_9 },
   zoom: 9.3,
   path: '/bretagne/finistere',
   filtre: { type: 'departements', codes: ['29'] }
@@ -50,6 +50,12 @@ describe('buildIntegrationUrl', () => {
 
   it('should not double the slash when the site url has a trailing one', () => {
     expect(buildIntegrationUrl({ siteUrl: 'https://carto.test/', territoire: finistere, vue: 'centree' })).toMatch(
+      /^https:\/\/carto\.test\/bretagne\/finistere\?/
+    );
+  });
+
+  it('should drop every trailing slash of the site url', () => {
+    expect(buildIntegrationUrl({ siteUrl: 'https://carto.test//', territoire: finistere, vue: 'centree' })).toMatch(
       /^https:\/\/carto\.test\/bretagne\/finistere\?/
     );
   });

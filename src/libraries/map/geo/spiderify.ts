@@ -10,7 +10,7 @@ const MIN_RADIUS = 24;
 
 const LEAVES_SEPARATION = 40;
 
-const SAME_POSITION_TOLERANCE = 0.00001;
+const SAME_POSITION_TOLERANCE = 0.000_01;
 
 const isSamePosition =
   ([x1, y1]: Position2D) =>

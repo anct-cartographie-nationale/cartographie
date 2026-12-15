@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { nearestLieux } from './nearest-lieux';
 
-const LANDERNEAU = { latitude: 48.450798, longitude: -4.257626 };
+const LANDERNEAU = { latitude: 48.450_798, longitude: -4.257_626 };
 
 const brest = { id: 'brest', latitude: 48.3904, longitude: -4.4861 };
 const quimper = { id: 'quimper', latitude: 47.9975, longitude: -4.0979 };

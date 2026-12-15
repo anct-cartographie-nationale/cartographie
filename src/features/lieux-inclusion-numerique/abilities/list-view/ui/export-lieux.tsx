@@ -5,6 +5,8 @@ import { RiCloseCircleLine, RiDownloadFill } from 'react-icons/ri';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
 import { ExportButton } from '@/libraries/ui/blocks/export-button';
 
+const SEUIL_D_UN_EXPORT_LONG = 2000;
+
 type ExportLieuxProps = {
   href: string;
   lieuxCount: number;
@@ -23,7 +25,7 @@ export const ExportLieux = ({ href, lieuxCount }: ExportLieuxProps) => (
         name: String(lieuxCount)
       });
       toast.success(
-        `Export de ${lieuxCount} lieux en cours…${lieuxCount > 2000 ? ' Cela peut prendre un peu de temps.' : ''}`,
+        `Export de ${lieuxCount} lieux en cours…${lieuxCount > SEUIL_D_UN_EXPORT_LONG ? ' Cela peut prendre un peu de temps.' : ''}`,
         { icon: <RiDownloadFill size='1.25rem' />, duration: 6000 }
       );
     }}
@@ -46,7 +48,7 @@ export const ExportLieux = ({ href, lieuxCount }: ExportLieuxProps) => (
         </div>,
         {
           icon: <RiCloseCircleLine size='1.25rem' />,
-          duration: 10000
+          duration: 10_000
         }
       );
     }}

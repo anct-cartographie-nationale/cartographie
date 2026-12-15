@@ -1,6 +1,8 @@
 import { BehaviorSubject } from 'rxjs';
 
-const zoomSubject$ = new BehaviorSubject<number>(5.5);
+const ZOOM_INITIAL = 5.5;
+
+const zoomSubject$ = new BehaviorSubject<number>(ZOOM_INITIAL);
 
 export const zoom$ = zoomSubject$.asObservable();
 

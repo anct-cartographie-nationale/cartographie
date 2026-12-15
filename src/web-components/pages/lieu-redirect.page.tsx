@@ -29,7 +29,7 @@ export const Page: FC = () => {
     return <div className='flex items-center justify-center h-full'>Lieu non trouvé</div>;
   }
 
-  if (!lieu.region || !lieu.departement) {
+  if (!(lieu.region && lieu.departement)) {
     return <div className='flex items-center justify-center h-full'>Lieu non trouvé</div>;
   }
 

@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import type { Position2D } from './position-2d';
 import { spiderifyOffsets } from './spiderify';
 
-const LANDERNEAU: Position2D = [-4.257626, 48.450798];
-const BREST: Position2D = [-4.486076, 48.390394];
+const LANDERNEAU: Position2D = [-4.257_626, 48.450_798];
+const BREST: Position2D = [-4.486_076, 48.390_394];
 const MARKER_SIZE = 36;
 
 const distance = ([x1, y1]: Position2D, [x2, y2]: Position2D): number => Math.hypot(x2 - x1, y2 - y1);
@@ -40,8 +40,8 @@ describe('spiderify offsets', () => {
 
   it('should spread points whose positions only differ by float precision', () => {
     const offsets = spiderifyOffsets([
-      { id: 'coop', position: [-4.257626, 48.450798] },
-      { id: 'france-travail', position: [-4.257626056671143, 48.45079803466797] }
+      { id: 'coop', position: [-4.257_626, 48.450_798] },
+      { id: 'france-travail', position: [-4.257_626_056_671_143, 48.450_798_034_667_97] }
     ]);
 
     expect(distance(offsets.get('coop') ?? [0, 0], offsets.get('france-travail') ?? [0, 0])).toBeGreaterThanOrEqual(
@@ -76,5 +76,47 @@ describe('spiderify offsets', () => {
     const offsets = spiderifyOffsets([{ id: 'brest', position: BREST }, ...pointsAt(LANDERNEAU, 2)]);
 
     expect(offsets.get('brest')).toEqual([0, 0]);
+  });
+
+  it('should not group points sharing only their longitude', () => {
+    const offsets = spiderifyOffsets([
+      { id: 'nord', position: [0, 1] },
+      { id: 'sud', position: [0, 0] }
+    ]);
+
+    expect(offsets.get('nord')).toEqual([0, 0]);
+  });
+
+  it('should not group points sharing only their latitude', () => {
+    const offsets = spiderifyOffsets([
+      { id: 'est', position: [1, 0] },
+      { id: 'ouest', position: [0, 0] }
+    ]);
+
+    expect(offsets.get('est')).toEqual([0, 0]);
+  });
+
+  it('should not group points whose longitudes differ by exactly the tolerance', () => {
+    const offsets = spiderifyOffsets([
+      { id: 'est', position: [0.000_01, 0] },
+      { id: 'ouest', position: [0, 0] }
+    ]);
+
+    expect(offsets.get('est')).toEqual([0, 0]);
+  });
+
+  it('should not group points whose latitudes differ by exactly the tolerance', () => {
+    const offsets = spiderifyOffsets([
+      { id: 'nord', position: [0, 0.000_01] },
+      { id: 'sud', position: [0, 0] }
+    ]);
+
+    expect(offsets.get('nord')).toEqual([0, 0]);
+  });
+
+  it('should place the first point of a group straight above its position', () => {
+    const [, offsetY] = spiderifyOffsets(pointsAt(LANDERNEAU, 2)).get('lieu-0') ?? [0, 0];
+
+    expect(offsetY).toBeCloseTo(-24);
   });
 });

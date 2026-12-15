@@ -28,10 +28,12 @@ export const storeInCache = (cache: Map<string, Lieu[]>, key: string, lieux: Lie
   cache.set(key, lieux);
 };
 
+const DECIMALES_DE_LA_CLE = 4;
+
 export const cacheKeyAt = ([longitude, latitude]: Position2D, searchParams: URLSearchParams): string => {
   const filters = new URLSearchParams(searchParams);
   filters.delete('page');
   filters.delete('latitude');
   filters.delete('longitude');
-  return `${latitude.toFixed(4)},${longitude.toFixed(4)}|${filters.toString()}`;
+  return `${latitude.toFixed(DECIMALES_DE_LA_CLE)},${longitude.toFixed(DECIMALES_DE_LA_CLE)}|${filters.toString()}`;
 };

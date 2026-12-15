@@ -55,19 +55,18 @@ export const toQueryParams = <T extends Record<string, object>>(options: T, sepa
 export const filterUnion = (values: string[]) => (filterTemplate: (value: string) => string) =>
   values.length > 0 ? { or: `(${values.map(filterTemplate).join(',')})` } : {};
 
+const TOTAL_DU_CONTENT_RANGE = /\/(\d+)$/;
+
 export const countFromHeaders = (headers: Headers): number => {
-  const match = headers.get('content-range')?.match(/\/(\d+)$/);
+  const match = headers.get('content-range')?.match(TOTAL_DU_CONTENT_RANGE);
   return match?.[1] == null ? 0 : Number.parseInt(match[1], 10);
 };
 
-type OrFilter = { or?: string };
-type AndFilter = { and?: string };
+type Filter = { or?: string; and?: string };
 
-export const buildAndFilter = (...filters: (OrFilter | AndFilter)[]): AndFilter => {
-  const orParts = filters.filter((f): f is { or: string } => 'or' in f && f.or !== undefined).map((f) => `or${f.or}`);
-  const andParts = filters
-    .filter((f): f is { and: string } => 'and' in f && f.and !== undefined)
-    .map((f) => f.and.slice(1, -1));
+export const buildAndFilter = (...filters: Filter[]): { and?: string } => {
+  const orParts = filters.flatMap(({ or }) => (or === undefined ? [] : [`or${or}`]));
+  const andParts = filters.flatMap(({ and }) => (and === undefined ? [] : [and.slice(1, -1)]));
 
   const allParts = [...orParts, ...andParts];
   return allParts.length > 0 ? { and: `(${allParts.join(',')})` } : {};

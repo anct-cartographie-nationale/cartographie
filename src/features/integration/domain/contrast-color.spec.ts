@@ -20,4 +20,24 @@ describe('contrastColor', () => {
   it('should fall back to white when the color is not a hex value', () => {
     expect(contrastColor('rouge')).toBe('#ffffff');
   });
+
+  it('should count the blue channel in the luminance', () => {
+    expect(contrastColor('#00abff')).toBe('#1e1e1e');
+  });
+
+  it('should only drop the leading hash', () => {
+    expect(contrastColor('fff#fff')).toBe('#ffffff');
+  });
+
+  it.each(['#gffffff', '#ffffffg', '#fffffz'])('should fall back to white when %s is not a six digit hex value', (couleur) => {
+    expect(contrastColor(couleur)).toBe('#ffffff');
+  });
+
+  it('should fall back to white when the hex value has too many digits', () => {
+    expect(contrastColor('#fffffff')).toBe('#ffffff');
+  });
+
+  it('should keep white on a color whose luminance is exactly the threshold', () => {
+    expect(contrastColor('#3d9c29')).toBe('#ffffff');
+  });
 });

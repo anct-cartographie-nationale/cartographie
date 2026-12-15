@@ -20,7 +20,14 @@ type WebComponentLayoutProps = {
   children: ReactNode;
 };
 
-const nouveauClientDeRequetes = () => new QueryClient({ defaultOptions: { queries: { staleTime: 1000 * 60 * 5, retry: 1 } } });
+const MINUTES_AVANT_PEREMPTION = 5;
+
+const MILLISECONDES_PAR_SECONDE = 1000;
+
+const nouveauClientDeRequetes = () =>
+  new QueryClient({
+    defaultOptions: { queries: { staleTime: MINUTES_AVANT_PEREMPTION * 60 * MILLISECONDES_PAR_SECONDE, retry: 1 } }
+  });
 
 const DisponibiliteFiltersWithSources: FC = () => {
   const { fetchSources } = inject(CARTOGRAPHIE_API);

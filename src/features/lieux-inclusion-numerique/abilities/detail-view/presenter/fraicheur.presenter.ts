@@ -7,7 +7,12 @@ export type Fraicheur = {
   date?: string;
 };
 
-const MILLISECONDES_PAR_MOIS = 1000 * 60 * 60 * 24 * 30.44;
+const MILLISECONDES_PAR_SECONDE = 1000;
+const JOURS_PAR_MOIS_EN_MOYENNE = 30.44;
+const MILLISECONDES_PAR_MOIS = MILLISECONDES_PAR_SECONDE * 60 * 60 * 24 * JOURS_PAR_MOIS_EN_MOYENNE;
+const MOIS_AVANT_DE_SURVEILLER = 6;
+const MOIS_AVANT_DE_VERIFIER = 12;
+const MOIS_AVANT_D_ACTUALISER = 18;
 const PREMIERE_ANNEE_FIABLE = 2000;
 
 const FRAICHEURS: Record<NiveauFraicheur, Omit<Fraicheur, 'date' | 'niveau'>> = {
@@ -34,13 +39,13 @@ const EXPLICATION_DATE_INCONNUE =
   'Date de dernière mise à jour inconnue. Une mise à jour est recommandée pour que les informations restent fiables sur la cartographie.';
 
 const niveauSelonAge = (ageEnMois: number): NiveauFraicheur => {
-  if (ageEnMois < 6) {
+  if (ageEnMois < MOIS_AVANT_DE_SURVEILLER) {
     return 'a-jour';
   }
-  if (ageEnMois < 12) {
+  if (ageEnMois < MOIS_AVANT_DE_VERIFIER) {
     return 'a-surveiller';
   }
-  if (ageEnMois < 18) {
+  if (ageEnMois < MOIS_AVANT_D_ACTUALISER) {
     return 'a-verifier';
   }
   return 'a-actualiser';

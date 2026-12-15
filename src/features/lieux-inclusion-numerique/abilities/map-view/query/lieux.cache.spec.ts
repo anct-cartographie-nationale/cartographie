@@ -46,7 +46,7 @@ describe('lieux cache', () => {
   });
 
   it('should key a zone by its center and its filters', () => {
-    expect(cacheKeyAt([2.39812345, 47.0812345], new URLSearchParams('services=Aide'))).toBe('47.0812,2.3981|services=Aide');
+    expect(cacheKeyAt([2.398_123_45, 47.081_234_5], new URLSearchParams('services=Aide'))).toBe('47.0812,2.3981|services=Aide');
   });
 
   it('should ignore the page and the position of the search in the key of a zone', () => {

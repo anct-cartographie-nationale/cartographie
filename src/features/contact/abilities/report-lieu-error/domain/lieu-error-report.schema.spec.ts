@@ -43,4 +43,16 @@ describe('lieu error report schema', () => {
   it('should refuse a lieu url that is not a web page', () => {
     expect(issuesOf({ ...report, lieuUrl: 'javascript:alert(1)' })).toHaveLength(1);
   });
+
+  it('should accept a lieu url over http', () => {
+    expect(issuesOf({ ...report, lieuUrl: 'http://cartographie.societenumerique.gouv.fr/lieux/6403' })).toBeUndefined();
+  });
+
+  it('should refuse a lieu url whose protocol only ends like http', () => {
+    expect(issuesOf({ ...report, lieuUrl: 'xhttps://cartographie.societenumerique.gouv.fr/lieux/6403' })).toHaveLength(1);
+  });
+
+  it('should refuse a lieu url whose protocol only starts like http', () => {
+    expect(issuesOf({ ...report, lieuUrl: 'httpsx://cartographie.societenumerique.gouv.fr/lieux/6403' })).toHaveLength(1);
+  });
 });

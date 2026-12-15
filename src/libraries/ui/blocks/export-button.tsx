@@ -40,13 +40,15 @@ const defaultFileName = (res: Response) => {
   return `export.${extension}`;
 };
 
+const NOM_DU_FICHIER_JOINT = /filename="(.+?)"/;
+
 const triggerDownload = async (res: Response) => {
   const url = window.URL.createObjectURL(await res.blob());
   const disposition = res.headers.get('Content-Disposition');
 
   const anchorElement = document.createElement('a');
   anchorElement.href = url;
-  anchorElement.download = disposition?.match(/filename="(.+?)"/)?.[1] ?? defaultFileName(res);
+  anchorElement.download = disposition?.match(NOM_DU_FICHIER_JOINT)?.[1] ?? defaultFileName(res);
   anchorElement.click();
   window.URL.revokeObjectURL(url);
 };

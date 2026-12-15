@@ -3,6 +3,8 @@ import type { LieuListItem } from '../types';
 import { formatPhoneNumber } from './format-phone-number';
 import { geographicDistance } from './geographic-distance';
 
+const METRES_PAR_KILOMETRE = 1000;
+
 export const toLieuListItem =
   (localisation?: { latitude: number; longitude: number }) =>
   ({
@@ -24,7 +26,7 @@ export const toLieuListItem =
     departement,
     region,
     ...(localisation && latitude && longitude
-      ? { distance: (geographicDistance({ latitude, longitude }, localisation) / 1000).toFixed(2) }
+      ? { distance: (geographicDistance({ latitude, longitude }, localisation) / METRES_PAR_KILOMETRE).toFixed(2) }
       : {}),
     ...(telephone ? { telephone: formatPhoneNumber(telephone) } : {}),
     ...(horaires ? { horaires } : {}),

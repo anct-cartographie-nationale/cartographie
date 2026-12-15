@@ -44,7 +44,7 @@ const getExcludedLevels = (filter: TerritoireFilter): Set<BreadcrumbLevel> => {
 };
 
 export const filterBreadcrumbItems = (items: BreadcrumbItem[], filter: TerritoireFilter): BreadcrumbItem[] => {
-  if (!filter.type || !filter.codes?.length) {
+  if (!(filter.type && filter.codes?.length)) {
     return items;
   }
 

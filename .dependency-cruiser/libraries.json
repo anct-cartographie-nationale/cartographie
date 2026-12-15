@@ -27,7 +27,7 @@
   "opening_hours": ["lieux-cache"],
   "piqure": ["injection", "lieux-cache", "map"],
   "react": ["nextjs", "react-email", "reactivity", "temoin", "ui", "utils"],
-  "react-dom": ["ui"],
+  "react-dom": ["reactivity", "ui"],
   "react-email": ["react-email"],
   "react-map-gl": ["ui"],
   "rxjs": ["map", "reactivity", "temoin"],

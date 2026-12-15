@@ -19,4 +19,15 @@ describe('smtpTransporter', () => {
       auth: { user: 'carto', pass: 'secret' }
     });
   });
+
+  it('should upgrade the connection with STARTTLS on another port', () => {
+    const transporter = smtpTransporter({ host: 'smtp.example.fr', port: 587, user: 'carto', pass: 'secret' });
+
+    expect(transporter.options).toStrictEqual({
+      host: 'smtp.example.fr',
+      port: 587,
+      secure: false,
+      auth: { user: 'carto', pass: 'secret' }
+    });
+  });
 });

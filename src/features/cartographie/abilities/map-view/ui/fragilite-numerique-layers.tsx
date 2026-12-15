@@ -14,6 +14,19 @@ const toAbsoluteUrl = (baseUrl: string): string => {
   return baseUrl;
 };
 
+const ZOOM_MAXIMAL_DES_DEPARTEMENTS = 9;
+
+const ZOOM_MINIMAL_DES_COMMUNES = 12;
+
+const COULEURS_PAR_SCORE: readonly { score: number; couleur: string }[] = [
+  { score: 0, couleur: '#4a6bae' },
+  { score: 2, couleur: '#5f8ec7' },
+  { score: 4, couleur: '#aac4e6' },
+  { score: 6, couleur: '#ebb5bd' },
+  { score: 8, couleur: '#dd7480' },
+  { score: 10, couleur: '#d95c5e' }
+];
+
 const layerStyle: LayerProps = {
   id: 'fragilite-fill',
   type: 'fill',
@@ -23,7 +36,7 @@ const layerStyle: LayerProps = {
       'interpolate',
       ['linear'],
       ['get', 'score'],
-      ...[0, '#4a6bae', 2, '#5f8ec7', 4, '#aac4e6', 6, '#ebb5bd', 8, '#dd7480', 10, '#d95c5e']
+      ...COULEURS_PAR_SCORE.flatMap(({ score, couleur }) => [score, couleur])
     ],
     'fill-opacity': 0.6
   }
@@ -55,7 +68,7 @@ export const FragiliteNumeriqueLayers = ({
 
   return (
     <>
-      {fragiliteNumeriqueLayer && zoom <= 9 && (
+      {fragiliteNumeriqueLayer && zoom <= ZOOM_MAXIMAL_DES_DEPARTEMENTS && (
         <Source
           id='fragilite'
           type='vector'
@@ -66,7 +79,7 @@ export const FragiliteNumeriqueLayers = ({
           <Layer {...departementLayerStyle} />
         </Source>
       )}
-      {fragiliteNumeriqueLayer && zoom > 9 && zoom < 12 && (
+      {fragiliteNumeriqueLayer && zoom > ZOOM_MAXIMAL_DES_DEPARTEMENTS && zoom < ZOOM_MINIMAL_DES_COMMUNES && (
         <Source
           id='fragilite'
           type='vector'
@@ -77,7 +90,7 @@ export const FragiliteNumeriqueLayers = ({
           <Layer {...epciLayerStyle} />
         </Source>
       )}
-      {fragiliteNumeriqueLayer && zoom >= 12 && (
+      {fragiliteNumeriqueLayer && zoom >= ZOOM_MINIMAL_DES_COMMUNES && (
         <Source
           id='fragilite'
           type='vector'

@@ -140,7 +140,7 @@ instables et une CI qui dépend du réseau.
 - [Commandes des stories](../../AGENTS.md)
 - [Configuration de Storybook](../../.storybook/main.js)
 - [Configuration des trois modes](../../vitest.stories.config.ts)
-- [Doublures qui affichent ce qu'elles reçoivent](../../src/libraries/temoin/temoin.tsx)
+- [Doublures qui affichent ce qu'elles reçoivent](../../src/libraries/temoin/temoin.ts)
 - [Jobs de la CI](../../.github/workflows/ci.yml)
 
 ### Références

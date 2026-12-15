@@ -37,6 +37,10 @@ import { FragiliteNumeriqueLayers } from './fragilite-numerique-layers';
 import { RegionsOnMap } from './regions-on-map';
 import { useAutourFromMapMoves } from './use-autour-from-map-moves';
 
+const ZOOM_MAXIMAL_DES_REGIONS = 7;
+
+const ZOOM_MAXIMAL_DES_DEPARTEMENTS = 9;
+
 const defaultConfig = france.find(({ nom }) => nom === 'France métropolitaine');
 
 const publishMapWithOverlays =
@@ -63,6 +67,101 @@ const handleMoveEnd = ({ target, originalEvent }: ViewStateChangeEvent) => {
     setUserMapMove({ lat: target.getCenter().lat, lng: target.getCenter().lng, zoom: target.getZoom() });
   }
 };
+
+type ConfigurationParDefaut = NonNullable<typeof defaultConfig>;
+
+const configurationInitiale = (
+  defaut: ConfigurationParDefaut,
+  mapConfig: { zoom?: number | undefined; latitude?: number | undefined; longitude?: number | undefined } | undefined,
+  savedLocation: ReturnType<typeof useMapLocation>,
+  isBackOnLastUserMove: boolean
+) =>
+  isBackOnLastUserMove && savedLocation
+    ? {
+        zoom: savedLocation.zoom,
+        localisation: { latitude: savedLocation.latitude, longitude: savedLocation.longitude }
+      }
+    : {
+        zoom: mapConfig?.zoom ?? defaut?.zoom,
+        localisation: {
+          latitude: mapConfig?.latitude ?? defaut.localisation.latitude,
+          longitude: mapConfig?.longitude ?? defaut.localisation.longitude
+        }
+      };
+
+const ChargementDeLaCarte = () => (
+  <Subscribe to$={load$}>
+    {(isLoading) =>
+      isLoading && (
+        <>
+          <div className='absolute z-30 left-0 right-0 top-0 bottom-0 flex justify-center'>
+            <span className='bg-base-100 text-primary text-sm absolute my-8 py-2 px-4 rounded-lg shadow-lg'>
+              <Loading scale='loading-xs' isLoading />
+              &emsp;Chargement
+            </span>
+          </div>
+          <div className='bg-base-100 opacity-40 absolute z-20 left-0 right-0 top-0 bottom-0' />
+        </>
+      )
+    }
+  </Subscribe>
+);
+
+const BoutonPleinEcran = ({ fullScreen, basculer }: { fullScreen: boolean; basculer: () => void }) => (
+  <div className='absolute right-0 bottom-25 z-1 my-6 mx-2 invisible lg:visible'>
+    <Button
+      kind='btn-ghost'
+      className='px-2 bg-base-100 text-primary shadow rounded'
+      aria-label={fullScreen ? 'Quitter le plein écran' : 'Plein écran'}
+      onClick={() => {
+        trackEvent({
+          category: TrackerCategory.MAP,
+          action: TrackerAction.FULLSCREEN_TOGGLE,
+          name: fullScreen ? 'exit' : 'enter'
+        });
+        basculer();
+      }}
+    >
+      {fullScreen ? <RiFullscreenExitLine size={24} aria-hidden /> : <RiFullscreenLine size={24} aria-hidden />}
+    </Button>
+  </div>
+);
+
+const IndicateursDeLaCarte = ({
+  fragiliteNumeriqueLayer,
+  basculer
+}: {
+  fragiliteNumeriqueLayer: boolean;
+  basculer: () => void;
+}) => (
+  <DropdownControls
+    position='bottom-left'
+    trigger={
+      <>
+        <RiStackLine />
+        Les indicateurs
+      </>
+    }
+    items={{
+      fragiliteNumerique: (
+        <Button
+          className='text-start inline'
+          kind='btn-ghost'
+          onClick={() => {
+            trackEvent({
+              category: TrackerCategory.MAP,
+              action: TrackerAction.LAYER_TOGGLE,
+              name: fragiliteNumeriqueLayer ? 'hide' : 'show'
+            });
+            basculer();
+          }}
+        >
+          Fragilité numérique
+        </Button>
+      )
+    }}
+  />
+);
 
 export const Cartographie = ({
   regions,
@@ -91,43 +190,17 @@ export const Cartographie = ({
     return null;
   }
 
-  const mapConfig = inject(MAP_CONFIG);
-  const isBackOnLastUserMove = isLastUserMapCentre({
-    lat: Number(searchParams.get('lat')),
-    lng: Number(searchParams.get('lng'))
-  });
-  const config =
-    isBackOnLastUserMove && savedLocation
-      ? {
-          zoom: savedLocation.zoom,
-          localisation: { latitude: savedLocation.latitude, longitude: savedLocation.longitude }
-        }
-      : {
-          zoom: mapConfig?.zoom ?? defaultConfig?.zoom,
-          localisation: {
-            latitude: mapConfig?.latitude ?? defaultConfig.localisation.latitude,
-            longitude: mapConfig?.longitude ?? defaultConfig.localisation.longitude
-          }
-        };
+  const config = configurationInitiale(
+    defaultConfig,
+    inject(MAP_CONFIG),
+    savedLocation,
+    isLastUserMapCentre({ lat: Number(searchParams.get('lat')), lng: Number(searchParams.get('lng')) })
+  );
 
   return (
     <ClientOnly>
       <div className={cn('w-full h-full relative', fullScreen && 'absolute', theme === 'dark' && 'invert-90')}>
-        <Subscribe to$={load$}>
-          {(isLoading) =>
-            isLoading && (
-              <>
-                <div className='absolute z-30 left-0 right-0 top-0 bottom-0 flex justify-center'>
-                  <span className='bg-base-100 text-primary text-sm absolute my-8 py-2 px-4 rounded-lg shadow-lg'>
-                    <Loading scale='loading-xs' isLoading />
-                    &emsp;Chargement
-                  </span>
-                </div>
-                <div className='bg-base-100 opacity-40 absolute z-20 left-0 right-0 top-0 bottom-0' />
-              </>
-            )
-          }
-        </Subscribe>
+        <ChargementDeLaCarte />
         {selectedRegion && selectedDepartement && (
           <InternalButtonLink
             href={hrefWithSearchParams(`/${selectedRegion.slug}/${selectedDepartement.slug}/lieux`)(
@@ -141,23 +214,7 @@ export const Cartographie = ({
             Afficher la liste
           </InternalButtonLink>
         )}
-        <div className='absolute right-0 bottom-25 z-1 my-6 mx-2 invisible lg:visible'>
-          <Button
-            kind='btn-ghost'
-            className='px-2 bg-base-100 text-primary shadow rounded'
-            aria-label={fullScreen ? 'Quitter le plein écran' : 'Plein écran'}
-            onClick={() => {
-              trackEvent({
-                category: TrackerCategory.MAP,
-                action: TrackerAction.FULLSCREEN_TOGGLE,
-                name: fullScreen ? 'exit' : 'enter'
-              });
-              setFullScreen((prev) => !prev);
-            }}
-          >
-            {fullScreen ? <RiFullscreenExitLine size={24} aria-hidden /> : <RiFullscreenLine size={24} aria-hidden />}
-          </Button>
-        </div>
+        <BoutonPleinEcran fullScreen={fullScreen} basculer={() => setFullScreen((prev) => !prev)} />
         <Subscribe to$={zoom$} startWith={config.zoom}>
           {(zoom) => (
             <MapLibre
@@ -169,38 +226,15 @@ export const Cartographie = ({
               mapStyle={mapStyle.style}
             >
               <FragiliteNumeriqueLayers fragiliteNumeriqueLayer={fragiliteNumeriqueLayer} zoom={zoom} />
-              {zoom <= 7 && <RegionsOnMap regions={regions} selectedRegion={selectedRegion} />}
-              {zoom > 7 && zoom <= 9 && (
+              {zoom <= ZOOM_MAXIMAL_DES_REGIONS && <RegionsOnMap regions={regions} selectedRegion={selectedRegion} />}
+              {zoom > ZOOM_MAXIMAL_DES_REGIONS && zoom <= ZOOM_MAXIMAL_DES_DEPARTEMENTS && (
                 <DepartementsOnMap departements={departements} regions={regions} selectedRegion={selectedRegion} />
               )}
-              {zoom > 9 && lieuxSlot}
+              {zoom > ZOOM_MAXIMAL_DES_DEPARTEMENTS && lieuxSlot}
               <NavigationControl position='bottom-right' showCompass={false} />
-              <DropdownControls
-                position='bottom-left'
-                trigger={
-                  <>
-                    <RiStackLine />
-                    Les indicateurs
-                  </>
-                }
-                items={{
-                  fragiliteNumerique: (
-                    <Button
-                      className='text-start inline'
-                      kind='btn-ghost'
-                      onClick={() => {
-                        trackEvent({
-                          category: TrackerCategory.MAP,
-                          action: TrackerAction.LAYER_TOGGLE,
-                          name: fragiliteNumeriqueLayer ? 'hide' : 'show'
-                        });
-                        setFragiliteNumeriqueLayer((prev) => !prev);
-                      }}
-                    >
-                      Fragilité numérique
-                    </Button>
-                  )
-                }}
+              <IndicateursDeLaCarte
+                fragiliteNumeriqueLayer={fragiliteNumeriqueLayer}
+                basculer={() => setFragiliteNumeriqueLayer((prev) => !prev)}
               />
             </MapLibre>
           )}
