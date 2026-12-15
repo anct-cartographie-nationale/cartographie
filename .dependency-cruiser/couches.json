@@ -35,7 +35,7 @@
   "html-react-parser": ["lieux-inclusion-numerique/abilities/detail-view/ui"],
   "libraries/collectivites": [
     "cartographie/abilities/map-view/ui",
-    "cartographie/abilities/search",
+    "cartographie/abilities/search/presenter",
     "collectivites-territoriales/abilities/append-collectivites",
     "collectivites-territoriales/abilities/stats-query",
     "integration/abilities/generate-embed",
@@ -56,6 +56,7 @@
     "cartographie/abilities/controls",
     "cartographie/abilities/map-view/ui",
     "cartographie/abilities/search",
+    "cartographie/abilities/search/presenter",
     "collectivites-territoriales/abilities/stats-query",
     "lieux-inclusion-numerique/abilities/count",
     "lieux-inclusion-numerique/abilities/detail-view",
@@ -89,6 +90,7 @@
     "brand/abilities/layout",
     "cartographie/abilities/controls",
     "cartographie/abilities/search",
+    "cartographie/abilities/search/presenter",
     "integration/abilities/generate-embed/implementations",
     "lieux-inclusion-numerique/abilities/list-view/presenter",
     "lieux-inclusion-numerique/abilities/map-view/query"

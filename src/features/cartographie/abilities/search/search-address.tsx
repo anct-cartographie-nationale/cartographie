@@ -4,11 +4,9 @@ import { Button, Input } from '@arckit/daisyui/primitives';
 import { useId } from 'react';
 import { RiCloseCircleFill, RiSearchLine } from 'react-icons/ri';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
-import { collectivitesFromInsee } from '@/libraries/collectivites';
 import type { Address } from '@/libraries/geoplateforme';
-import { AUTOUR_PATH, autourHref, autourKey, withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
+import { autourHref, autourKey } from '@/libraries/inclusion-numerique-api/filters/autour';
 import { map$ } from '@/libraries/map';
-import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { usePathname, useRouter, useSearchParams } from '@/libraries/nextjs/shim';
 import { useSubscribe } from '@/libraries/reactivity';
 import { ComboBox } from '@/libraries/ui/primitives/combobox';
@@ -17,19 +15,7 @@ import { cn } from '@/libraries/utils';
 import { highlightCommune, removeHighlightDecoupageAdministratif } from '@/shared/ui/highlight-decoupage-administratif';
 import { requestResultsFocus } from '@/shared/ui/results-focus.stream';
 import { addressCombobox, addressOptions } from './address-combobox';
-
-const territoireHref = (commune: string | undefined, searchParams: URLSearchParams): string => {
-  const collectivites = commune ? collectivitesFromInsee(commune) : undefined;
-  const path = collectivites ? `/${collectivites.region.slug}/${collectivites.departement.slug}` : '/';
-  return hrefWithSearchParams(path)(withoutAutourParams(searchParams), ['page']);
-};
-
-const natureDeLAdresse = (address: Address): string => {
-  if (address.lieuId) {
-    return 'lieu';
-  }
-  return address.citycode ? 'commune' : 'adresse';
-};
+import { hrefApresEffacement, natureDeLAdresse } from './presenter/search-address.presenter';
 
 type Navigation = {
   map: Parameters<typeof highlightCommune>[0] | undefined;
@@ -95,11 +81,15 @@ export const SearchAddress = ({ className }: { className?: string }) => {
                     className='p-0'
                     title='Effacer la recherche'
                     onClick={() => {
-                      const commune = options.selectedItem?.citycode;
+                      const href = hrefApresEffacement(
+                        pathname,
+                        options.selectedItem?.citycode,
+                        new URLSearchParams(searchParams)
+                      );
                       options.reset();
                       map && removeHighlightDecoupageAdministratif(map);
-                      if (pathname === AUTOUR_PATH) {
-                        router.push(territoireHref(commune, new URLSearchParams(searchParams)), { scroll: false });
+                      if (href !== undefined) {
+                        router.push(href, { scroll: false });
                       }
                     }}
                   >
