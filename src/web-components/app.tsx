@@ -23,8 +23,8 @@ import { TERRITOIRE_FILTER } from '@/libraries/filtre-de-territoire';
 import { API_BASE_URL } from '@/libraries/inclusion-numerique-api/api-base-url.key';
 import { provide } from '@/libraries/injection';
 import { getThemeColors, invalidateMapLocationIfChanged, MAP_CONFIG, THEME_COLORS } from '@/libraries/map';
-import { SITE_URL } from '@/shared/injection/keys/site-url.key';
 import { type Attributs, configurationDepuisAttributs } from './configuration';
+import { SITE_URL } from './injection';
 import { createAppRouter } from './router';
 
 const lieuxSurLaCarte = {

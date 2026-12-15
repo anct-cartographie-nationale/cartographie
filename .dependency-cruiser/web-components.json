@@ -35,7 +35,11 @@
   "libraries/map": ["web-components/app.tsx", "web-components/doublures.tsx", "web-components/layout.tsx"],
   "libraries/reactivity": ["web-components/layout.tsx"],
   "libraries/utils": ["web-components/layouts/with-map.layout.tsx"],
-  "piqure": ["web-components/injection/carte.key.ts", "web-components/injection/cartographie-api.key.ts"],
+  "piqure": [
+    "web-components/injection/carte.key.ts",
+    "web-components/injection/cartographie-api.key.ts",
+    "web-components/injection/site-url.key.ts"
+  ],
   "react-map-gl": ["web-components/layout.tsx", "web-components/layouts/with-map.layout.tsx"],
   "rxjs": ["web-components/requetes-en-cours.stream.ts"],
   "styles/globals.css": ["web-components/index.ts"],
