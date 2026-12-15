@@ -64,6 +64,7 @@ pnpm lint:structure       # arborescence et nommage seuls (alint, .alint.yml)
 pnpm lint:adr             # décisions d'architecture (mdbook-lint et markdownlint)
 pnpm lint:commit          # messages de commit depuis main
 pnpm lint:historique      # absence de commits de fusion
+pnpm lint:workflows       # workflows GitHub (actionlint et zizmor), avec Docker
 ```
 
 ```bash

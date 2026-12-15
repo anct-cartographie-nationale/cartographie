@@ -73,6 +73,7 @@
     "doc:architecture": "depcruise src --include-only \"^src\" --output-type dot | dot -T svg > docs/architecture.svg",
     "lint:commit": "commitlint --from origin/main",
     "lint:historique": "test -z \"$(git rev-list --merges origin/main..HEAD)\" || (echo 'La branche contient des commits de fusion : la rebaser sur main' && exit 1)",
+    "lint:workflows": "docker run --rm --volume \"$PWD:/repo:ro\" --workdir /repo rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 && docker run --rm --env GH_TOKEN --volume \"$PWD:/repo:ro\" --workdir /repo ghcr.io/zizmorcore/zizmor:1.33.1@sha256:ecd3ffe6158de1322e05a044ed43749bee12b1dccb7e1a7859bc6ac4b2a1c516 .",
     "api:contrat": "vitest run src/libraries/api-publique --update",
     "tsc": "next typegen && tsc --noEmit",
     "prepare": "husky"
