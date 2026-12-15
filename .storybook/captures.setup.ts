@@ -1,8 +1,9 @@
 import { MotionGlobalConfig } from 'framer-motion';
 import { afterEach, expect } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
+import { SANS_REFERENCE } from './sans-reference';
 
-const SANS_REFERENCE = /No existing reference screenshot found/;
+const REFERENCE_ABSENTE = /No existing reference screenshot found/;
 const CALME_EN_MS = 100;
 const ATTENTE_MAXIMALE_EN_MS = 3000;
 
@@ -43,10 +44,11 @@ const afficherLaPageEntiere = async (): Promise<void> => {
 
 const indicateursDeChargementAnimes = (): Element[] => [...document.querySelectorAll('.loading')];
 
-const ignorerUneNouvelleStory = (erreur: Error) => {
-  if (!SANS_REFERENCE.test(erreur.message)) {
+const noterUneStorySansReference = (meta: object) => (erreur: Error) => {
+  if (!REFERENCE_ABSENTE.test(erreur.message)) {
     throw erreur;
   }
+  Object.assign(meta, { [SANS_REFERENCE]: true });
 };
 
 afterEach(async ({ task }) => {
@@ -63,5 +65,5 @@ afterEach(async ({ task }) => {
     .toMatchScreenshot({
       screenshotOptions: { animations: 'disabled', caret: 'hide', mask: indicateursDeChargementAnimes() }
     })
-    .catch(ignorerUneNouvelleStory);
+    .catch(noterUneStorySansReference(task.meta));
 });
