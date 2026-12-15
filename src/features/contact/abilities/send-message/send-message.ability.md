@@ -22,6 +22,26 @@
   | Le champ prénom est obligatoire          |
   | Le champ type de demande est obligatoire |
 
+## Règle: Le statut et le type de demande se choisissent dans une liste
+
+### Scénario: Un statut hors de la liste est refusé
+
+* Étant donné une demande de contact de "Jeanne Martin"
+* Et la demande de contact porte :
+  | statut | Médiatrice numérique |
+* Quand j'envoie la demande de contact
+* Alors la demande de contact est refusée :
+  | Le champ statut est obligatoire |
+
+### Scénario: Un type de demande hors de la liste est refusé
+
+* Étant donné une demande de contact de "Jeanne Martin"
+* Et la demande de contact porte :
+  | typeDemande | Question |
+* Quand j'envoie la demande de contact
+* Alors la demande de contact est refusée :
+  | Le champ type de demande est obligatoire |
+
 ## Règle: L'équipe répond à une adresse e-mail valide
 
 ### Scénario: Une adresse e-mail invalide est refusée

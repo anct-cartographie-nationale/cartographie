@@ -66,7 +66,7 @@ const HomeLinkFallback = ({
 );
 
 export const Navbar = ({ searchSlot, filtersSlot }: NavbarProps) => {
-  const { logoUrl, appName, helpLabel, homeUrl = '/', integrationUrl } = inject(NAVBAR_CONFIG);
+  const { logoUrl, appName, helpUrl, helpLabel, homeUrl = '/', integrationUrl } = inject(NAVBAR_CONFIG);
   const ContactAction = inject(CONTACT_ACTION);
 
   const hasAppName = Boolean(appName);
@@ -83,10 +83,17 @@ export const Navbar = ({ searchSlot, filtersSlot }: NavbarProps) => {
               </Suspense>
             )}
             <div className='flex'>
-              <ContactAction kind='btn-link' className='no-underline'>
-                <RiQuestionFill size={16} />
-                {helpLabel ?? 'Aide'}
-              </ContactAction>
+              {helpUrl ? (
+                <ButtonLink href={helpUrl} kind='btn-link' className='no-underline'>
+                  <RiQuestionFill size={16} />
+                  {helpLabel ?? 'Aide'}
+                </ButtonLink>
+              ) : (
+                <ContactAction kind='btn-link' className='no-underline'>
+                  <RiQuestionFill size={16} />
+                  {helpLabel ?? 'Aide'}
+                </ContactAction>
+              )}
               {integrationUrl && (
                 <ButtonLink
                   href={integrationUrl}

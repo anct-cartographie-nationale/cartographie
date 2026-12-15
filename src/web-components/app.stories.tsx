@@ -342,3 +342,24 @@ export const BaliseAvecPosition: Story = {
     await expect(await canvas.findByLabelText('Position de la carte')).toHaveTextContent('47.08 2.39 9');
   }
 };
+
+export const BaliseAvecAide: Story = {
+  name: 'La balise renvoie le bouton d’aide vers sa page d’aide',
+  tags: ['interaction'],
+  render: () => createElement('cartographie-inclusion-numerique', { 'help-url': 'https://cher.example.fr/aide' }),
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole('link', { name: 'Aide' })).toHaveAttribute('href', 'https://cher.example.fr/aide');
+  }
+};
+
+export const BaliseSansAide: Story = {
+  name: 'Sans page d’aide, le bouton d’aide écrit à l’équipe de la cartographie',
+  tags: ['interaction'],
+  render: () => createElement('cartographie-inclusion-numerique', { 'app-name': 'Cartographie du Cher' }),
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole('link', { name: 'Aide' })).toHaveAttribute(
+      'href',
+      'mailto:carto@inclusion-numerique.anct.gouv.fr?subject=Demande%20de%20contact'
+    );
+  }
+};

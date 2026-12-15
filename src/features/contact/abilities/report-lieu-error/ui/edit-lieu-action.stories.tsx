@@ -8,6 +8,10 @@ import { EditLieuAction } from './edit-lieu-action';
 
 type Reponse = { success: true; data: undefined } | { success: false; error: string };
 
+const ENVOI_REUSSI: Reponse = { success: true, data: undefined };
+
+const ENVOI_EN_ECHEC: Reponse = { success: false, error: 'internal-error' };
+
 const SignalementTemoin = ({ reponse }: { reponse: Reponse }) => {
   const signalement = useMemo(() => actionTemoin<unknown, Reponse>(reponse), [reponse]);
   provide(SEND_LIEU_ERROR_REPORT_ACTION, signalement.action);
@@ -27,7 +31,7 @@ const SignalementTemoin = ({ reponse }: { reponse: Reponse }) => {
 const meta: Meta<typeof SignalementTemoin> = {
   title: 'Contact/Modifier ou signaler une erreur sur un lieu',
   component: SignalementTemoin,
-  args: { reponse: { success: true, data: undefined } }
+  args: { reponse: ENVOI_REUSSI }
 };
 
 export default meta;
@@ -50,14 +54,20 @@ export const Choix: Story = {
   }
 };
 
+const remplirLeSignalement = async ({ userEvent }: Scenario) => {
+  await userEvent.click(await screen.findByRole('checkbox', { name: 'Horaires d’ouverture' }));
+  await userEvent.type(screen.getByLabelText('Précisez l’erreur'), 'Fermé le samedi depuis septembre.');
+};
+
+const envoyer = ({ userEvent }: Scenario) => userEvent.click(screen.getByRole('button', { name: 'Envoyer le signalement' }));
+
 export const SignalementEnvoye: Story = {
   name: 'Un signalement est envoyé avec le lieu concerné',
   tags: ['interaction'],
   play: async (scenario) => {
     await ouvrirLeSignalement(scenario);
-    await scenario.userEvent.click(await screen.findByRole('checkbox', { name: 'Horaires d’ouverture' }));
-    await scenario.userEvent.type(screen.getByLabelText('Précisez l’erreur'), 'Fermé le samedi depuis septembre.');
-    await scenario.userEvent.click(screen.getByRole('button', { name: 'Envoyer le signalement' }));
+    await remplirLeSignalement(scenario);
+    await envoyer(scenario);
 
     await expect(await screen.findByText('Votre signalement a bien été envoyé.')).toBeVisible();
     await expect(recus(scenario.canvas, 'Signalements envoyés')).toEqual([
@@ -80,6 +90,34 @@ export const SansInformation: Story = {
     await scenario.userEvent.click(await screen.findByRole('button', { name: 'Envoyer le signalement' }));
 
     await expect(await screen.findByText('Sélectionnez au moins une information inexacte')).toBeVisible();
+    await expect(recus(scenario.canvas, 'Signalements envoyés')).toEqual([]);
+  }
+};
+
+export const EnvoiEnEchec: Story = {
+  name: 'Un échec de l’envoi du signalement est signalé',
+  tags: ['interaction'],
+  args: { reponse: ENVOI_EN_ECHEC },
+  play: async (scenario) => {
+    await ouvrirLeSignalement(scenario);
+    await remplirLeSignalement(scenario);
+    await envoyer(scenario);
+
+    await expect(
+      await screen.findByText('Une erreur est survenue lors de l’envoi de votre signalement. Veuillez réessayer.')
+    ).toBeVisible();
+  }
+};
+
+export const Retour: Story = {
+  name: 'Retour revient aux choix sans rien envoyer',
+  tags: ['interaction'],
+  play: async (scenario) => {
+    await ouvrirLeSignalement(scenario);
+    await remplirLeSignalement(scenario);
+    await scenario.userEvent.click(screen.getByRole('button', { name: 'Retour' }));
+
+    await expect(await screen.findByRole('heading', { name: 'Modifier les informations de ce lieu' })).toBeVisible();
     await expect(recus(scenario.canvas, 'Signalements envoyés')).toEqual([]);
   }
 };

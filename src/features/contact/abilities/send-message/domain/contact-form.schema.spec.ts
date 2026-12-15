@@ -5,9 +5,9 @@ const message = {
   prenom: 'Jeanne',
   nom: 'Martin',
   email: 'jeanne@example.org',
-  statut: 'Médiatrice numérique',
+  statut: 'Médiateur numérique',
   pageUrl: '',
-  typeDemande: 'Question',
+  typeDemande: 'Bug',
   description: ''
 };
 
@@ -38,11 +38,23 @@ describe('contact form schema', () => {
     expect(issuesOf({ ...message, statut: '' })).toMatchObject([{ message: 'Le champ statut est obligatoire' }]);
   });
 
+  it('should refuse a statut outside the list', () => {
+    expect(issuesOf({ ...message, statut: 'Médiatrice numérique' })).toMatchObject([
+      { message: 'Le champ statut est obligatoire' }
+    ]);
+  });
+
   it('should refuse an invalid page url', () => {
-    expect(issuesOf({ ...message, pageUrl: 'cartographie' })).toHaveLength(1);
+    expect(issuesOf({ ...message, pageUrl: 'cartographie' })).toMatchObject([{ message: 'URL invalide' }]);
   });
 
   it('should refuse a message without type de demande', () => {
     expect(issuesOf({ ...message, typeDemande: '' })).toMatchObject([{ message: 'Le champ type de demande est obligatoire' }]);
+  });
+
+  it('should refuse a type de demande outside the list', () => {
+    expect(issuesOf({ ...message, typeDemande: 'Question' })).toMatchObject([
+      { message: 'Le champ type de demande est obligatoire' }
+    ]);
   });
 });

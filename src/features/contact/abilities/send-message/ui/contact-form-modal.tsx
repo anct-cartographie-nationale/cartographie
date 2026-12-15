@@ -5,39 +5,20 @@ import { Modal, ModalActions, ModalBox, ModalCloseButton } from '@arckit/daisyui
 import { handleAction, handleSubmit, useAppForm } from '@arckit/form';
 import { toastError } from '@arckit/nextjs/client';
 import toast from 'react-hot-toast';
+import { RiErrorWarningFill } from 'react-icons/ri';
 import { useServerAction } from '@/configuration/nextjs/client';
 import { inject } from '@/libraries/injection';
 import { Link } from '@/libraries/ui/primitives/link';
-import { contactFormSchema } from '../domain/contact-form.schema';
+import { contactFormSchema, STATUTS, TYPES_DEMANDE } from '../domain/contact-form.schema';
 import { SEND_CONTACT_MESSAGE_ACTION } from '../injection/send-contact-message-action.key';
 
-const STATUT_OPTIONS = [
-  { label: "Structure d'inclusion numérique", value: "Structure d'inclusion numérique" },
-  { label: 'Médiateur numérique', value: 'Médiateur numérique' },
-  { label: 'Conseiller numérique', value: 'Conseiller numérique' },
-  { label: 'Coordinateur Conseiller numérique', value: 'Coordinateur Conseiller numérique' },
-  { label: 'Usager', value: 'Usager' },
-  { label: 'Autre', value: 'Autre' }
-];
+const STATUT_OPTIONS = STATUTS.map((statut) => ({ label: statut, value: statut }));
 
-const TYPE_DEMANDE_OPTIONS = [
-  { label: 'Demander de mettre à jour une page', value: 'Demander de mettre à jour une page' },
-  { label: 'Demander de supprimer une information', value: 'Demander de supprimer une information' },
-  { label: 'Renseignements sur un lieu', value: 'Renseignements sur un lieu' },
-  { label: 'Bug', value: 'Bug' }
-];
-
-const ErrorIcon = () => (
-  // biome-ignore lint/a11y/noSvgWithoutTitle: decorative icon, the message conveys the information
-  <svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='currentColor'>
-    <path d='M17.5,2.5h-11L1,12l5.5,9.5h11L23,12L17.5,2.5z M16.2,14.8l-1.4,1.4L12,13.4l-2.8,2.8l-1.4-1.4l2.8-2.8L7.8,9.2l1.4-1.4l2.8,2.8l2.8-2.8l1.4,1.4L13.4,12L16.2,14.8z' />
-  </svg>
-);
+const TYPE_DEMANDE_OPTIONS = TYPES_DEMANDE.map((typeDemande) => ({ label: typeDemande, value: typeDemande }));
 
 type ContactFormModalProps = {
   open: boolean;
   onClose: () => void;
-  pageUrl?: string | undefined;
 };
 
 const ERROR_MESSAGES: Record<string, string> = {
@@ -73,7 +54,7 @@ const IntroductionDuContact = () => (
   </>
 );
 
-export const ContactFormModal = ({ open, onClose, pageUrl }: ContactFormModalProps) => {
+export const ContactFormModal = ({ open, onClose }: ContactFormModalProps) => {
   const [sendContactMessage, isPending] = useServerAction(inject(SEND_CONTACT_MESSAGE_ACTION), {
     onSuccess: () => {
       toast.success('Votre message a bien été envoyé.');
@@ -89,7 +70,7 @@ export const ContactFormModal = ({ open, onClose, pageUrl }: ContactFormModalPro
       nom: '',
       email: '',
       statut: '',
-      pageUrl: pageUrl ?? '',
+      pageUrl: '',
       typeDemande: '',
       description: ''
     },
@@ -118,7 +99,7 @@ export const ContactFormModal = ({ open, onClose, pageUrl }: ContactFormModalPro
               <div>
                 <field.Label required>Prénom</field.Label>
                 <field.Input isPending={isPending} className='w-full' />
-                <field.Error icon={<ErrorIcon />} className='text-error-content text-xs mt-3' />
+                <field.Error icon={<RiErrorWarningFill aria-hidden={true} />} className='text-error-content text-xs mt-3' />
               </div>
             )}
           </form.AppField>
@@ -127,7 +108,7 @@ export const ContactFormModal = ({ open, onClose, pageUrl }: ContactFormModalPro
               <div>
                 <field.Label required>Nom</field.Label>
                 <field.Input isPending={isPending} className='w-full' />
-                <field.Error icon={<ErrorIcon />} className='text-error-content text-xs mt-3' />
+                <field.Error icon={<RiErrorWarningFill aria-hidden={true} />} className='text-error-content text-xs mt-3' />
               </div>
             )}
           </form.AppField>
@@ -136,7 +117,7 @@ export const ContactFormModal = ({ open, onClose, pageUrl }: ContactFormModalPro
               <div>
                 <field.Label required>Adresse e-mail</field.Label>
                 <field.Input isPending={isPending} type='email' placeholder='votre@email.fr' className='w-full' />
-                <field.Error icon={<ErrorIcon />} className='text-error-content text-xs mt-3' />
+                <field.Error icon={<RiErrorWarningFill aria-hidden={true} />} className='text-error-content text-xs mt-3' />
               </div>
             )}
           </form.AppField>
@@ -154,7 +135,7 @@ export const ContactFormModal = ({ open, onClose, pageUrl }: ContactFormModalPro
                     </option>
                   ))}
                 </field.Select>
-                <field.Error icon={<ErrorIcon />} className='text-error-content text-xs mt-3' />
+                <field.Error icon={<RiErrorWarningFill aria-hidden={true} />} className='text-error-content text-xs mt-3' />
               </div>
             )}
           </form.AppField>
@@ -172,7 +153,7 @@ export const ContactFormModal = ({ open, onClose, pageUrl }: ContactFormModalPro
                     </option>
                   ))}
                 </field.Select>
-                <field.Error icon={<ErrorIcon />} className='text-error-content text-xs mt-3' />
+                <field.Error icon={<RiErrorWarningFill aria-hidden={true} />} className='text-error-content text-xs mt-3' />
               </div>
             )}
           </form.AppField>
@@ -181,7 +162,7 @@ export const ContactFormModal = ({ open, onClose, pageUrl }: ContactFormModalPro
               <div>
                 <field.Label>URL de la page concernée</field.Label>
                 <field.Input isPending={isPending} placeholder='https://...' className='w-full' />
-                <field.Error icon={<ErrorIcon />} className='text-error-content text-xs mt-3' />
+                <field.Error icon={<RiErrorWarningFill aria-hidden={true} />} className='text-error-content text-xs mt-3' />
               </div>
             )}
           </form.AppField>

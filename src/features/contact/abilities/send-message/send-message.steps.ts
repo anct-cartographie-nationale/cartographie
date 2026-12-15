@@ -13,9 +13,9 @@ Given('une demande de contact de {string}', (personne: string) => {
     prenom,
     nom,
     email: 'jeanne.martin@example.org',
-    statut: 'Médiatrice numérique',
+    statut: 'Médiateur numérique',
     pageUrl: 'https://cartographie.societenumerique.gouv.fr/auvergne-rhone-alpes/rhone',
-    typeDemande: 'Signaler un problème',
+    typeDemande: 'Bug',
     description: 'La carte ne s’affiche pas.'
   };
 });
