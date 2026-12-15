@@ -137,7 +137,7 @@ src/features/<feature>/
 | Story | `<nom>.stories.tsx` | `ContactAction.slot.stories.tsx` |
 | Test de bout en bout | `<nom>.e2e.ts` | `page.e2e.ts` |
 
-Les features pas encore alignées gardent l'ancienne structure (`index.ts`, `query/`, `presenter/`, `injection/`, `<nom>.page.tsx`) et ses règles. Leur liste est `features_a_aligner`, en tête de `.alint.yml` : en retirer un nom soumet la feature aux règles de la Coop, dans alint et dans dependency-cruiser. Le détail est dans [`.claude/conventions/feature-architecture.md`](./.claude/conventions/feature-architecture.md).
+Le détail des règles est dans [`.claude/conventions/feature-architecture.md`](./.claude/conventions/feature-architecture.md).
 
 À l'intérieur d'une feature, les imports sont relatifs. Les autres imports depuis `src/` passent par l'alias `@/`.
 
@@ -165,7 +165,7 @@ provide(API_BASE_URL, '/api');
 const baseUrl = inject(API_BASE_URL);
 ```
 
-Les clés partagées sont dans `src/shared/injection/keys/`, celles d'une feature dans `action/` (`injection/` pour une feature à aligner). Le site fournit les valeurs dans `ConfigProvider`, le web component dans `src/web-components/app.tsx`, depuis les attributs de sa balise. Une clé ajoutée se fournit des deux côtés, sauf les clés propres au web component, dans `src/web-components/injection/`.
+Les clés partagées sont dans `src/shared/injection/keys/`, celles d'une feature dans `action/`. Le site fournit les valeurs dans `ConfigProvider`, le web component dans `src/web-components/app.tsx`, depuis les attributs de sa balise. Une clé ajoutée se fournit des deux côtés, sauf les clés propres au web component, dans `src/web-components/injection/`.
 
 ### Carte réactive
 

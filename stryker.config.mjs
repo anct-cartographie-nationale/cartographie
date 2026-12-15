@@ -4,7 +4,6 @@ const EXTENSION_TS = /\.ts$/;
 
 const codePurTeste = globSync([
   'src/**/domain/**/*.ts',
-  'src/**/presenter/**/*.ts',
   'src/features/**/action/**/*.ts',
   'src/features/**/implementations/*/**/*.ts',
   'src/features/**/ui/*/**/*.ts',

@@ -45,9 +45,7 @@
     "^src/app/",
     "^src/configuration/",
     "/middlewares/",
-    "/injection/[^/]+[.]key[.]ts$",
     "/action/[^/]+[.]key[.]ts$",
-    "/ui/[^/]+-form(?:-modal)?[.]tsx$",
     "/ui/forms/[^/]+Form[.]tsx$"
   ],
   "@tanstack/react-query": ["^src/web-components/"],
@@ -97,7 +95,6 @@
   ],
   "configuration/nextjs": [
     "^src/app/.+/page[.]tsx$",
-    "/ui/[^/]+[.]tsx$",
     "/ui/forms/[^/]+[.]tsx$",
     "^src/features/integration/abilities/integrer-la-cartographie/ui/components/IntegrationGenerator[.]tsx$",
     "^src/configuration/nextjs/"
