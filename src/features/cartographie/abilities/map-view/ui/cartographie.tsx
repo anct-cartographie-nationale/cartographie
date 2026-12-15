@@ -33,7 +33,7 @@ import { InternalButtonLink } from '@/libraries/ui/primitives/internal-link';
 import { cn } from '@/libraries/utils';
 import { ClientOnly } from '@/libraries/utils/client-only';
 import { MAP_CONFIG } from '@/shared/injection';
-import { MAP_STYLE, type MapStyle } from '../injection';
+import { MAP_STYLE, type MapLibreStyle } from '../injection';
 import { DepartementsOnMap } from './departements-on-map';
 import { FragiliteNumeriqueLayers } from './fragilite-numerique-layers';
 import { RegionsOnMap } from './regions-on-map';
@@ -42,13 +42,13 @@ import { useAutourFromMapMoves } from './use-autour-from-map-moves';
 const defaultConfig = france.find(({ nom }) => nom === 'France métropolitaine');
 
 const publishMapWithOverlays =
-  ({ addOverlays }: MapStyle) =>
+  ({ addOverlays }: MapLibreStyle) =>
   (map: ViewStateChangeEvent['target']) => {
     addOverlays(map);
     publishMap(map);
   };
 
-const usePublishMapOnceStyled = (mapStyle: MapStyle) => {
+const usePublishMapOnceStyled = (mapStyle: MapLibreStyle) => {
   const { styledMap, firstStyledMap$ } = useMemo(createStyledMapStream<ViewStateChangeEvent['target']>, []);
   useTap(firstStyledMap$, publishMapWithOverlays(mapStyle));
   return styledMap;

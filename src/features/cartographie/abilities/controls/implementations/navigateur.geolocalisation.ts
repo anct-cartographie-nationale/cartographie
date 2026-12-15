@@ -1,4 +1,4 @@
-import type { Geolocalisation, ResultatDeLaGeolocalisation } from '../injection/geolocalisation.key';
+import type { Geolocalisation, ResultatDeLaGeolocalisation } from '../domain/ports';
 
 const DELAI_MAXIMAL_EN_MS = 5000;
 

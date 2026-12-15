@@ -1,8 +1,9 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
 import { provide } from '@/libraries/injection';
+import type { ResultatDeLaGeolocalisation } from './domain/ports';
 import { Geolocate } from './geolocate';
-import { GEOLOCALISATION, type ResultatDeLaGeolocalisation } from './injection/geolocalisation.key';
+import { GEOLOCALISATION } from './injection/geolocalisation.key';
 
 const quandLaGeolocalisationRepond =
   (resultat: ResultatDeLaGeolocalisation): Decorator =>

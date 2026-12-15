@@ -384,8 +384,6 @@ rules:
       - "src/features/*/middlewares/*/*"
       - "!src/features/*/middlewares/*/{index,with-*}.ts"
       - "!src/features/*/middlewares/*/with-*.spec.ts"
-      - "!src/features/cartographie/middlewares/page/normalize-legacy-param.ts"
-      - "!src/features/cartographie/middlewares/page/normalize-legacy-param.spec.ts"
 
   - id: fixtures
     kind: dir_only_contains

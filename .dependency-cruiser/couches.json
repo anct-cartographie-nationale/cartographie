@@ -15,11 +15,11 @@
     "lieux-inclusion-numerique/abilities/detail-view/presenter",
     "lieux-inclusion-numerique/abilities/list-view/presenter"
   ],
-  "effect": ["cartographie/abilities/search", "integration/abilities/integrer-la-cartographie/ui/components"],
-  "features/cartographie/abilities/controls/injection/geolocalisation.key.ts": [
-    "cartographie/abilities/controls/implementations"
+  "effect": [
+    "cartographie/abilities/search",
+    "cartographie/abilities/search/injection",
+    "integration/abilities/integrer-la-cartographie/ui/components"
   ],
-  "features/cartographie/abilities/map-view/injection/index.ts": ["cartographie/abilities/map-view/implementations"],
   "features/lieux-inclusion-numerique/abilities/map-view/query/lieu.ts": ["lieux-inclusion-numerique/injection"],
   "framer-motion": ["lieux-inclusion-numerique/abilities/detail-view/ui"],
   "html-react-parser": ["lieux-inclusion-numerique/abilities/detail-view/ui"],
@@ -79,7 +79,7 @@
     "lieux-inclusion-numerique/abilities/map-view/query"
   ],
   "libraries/reactivity": ["cartographie/abilities/search"],
-  "libraries/ui": ["cartographie/abilities/search", "cartographie/abilities/search/injection"],
+  "libraries/ui": ["cartographie/abilities/search"],
   "libraries/utils": ["cartographie/abilities/search"],
   "maplibre-gl": [
     "cartographie/abilities/map-view/injection",

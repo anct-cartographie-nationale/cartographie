@@ -1,1 +1,1 @@
-export { MAP_STYLE, type MapStyle } from './map-style.key';
+export { MAP_STYLE, type MapLibreStyle } from './map-style.key';

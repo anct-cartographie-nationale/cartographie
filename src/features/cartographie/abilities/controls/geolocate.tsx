@@ -7,7 +7,8 @@ import { autourHref, autourKey } from '@/libraries/inclusion-numerique-api/filte
 import { inject } from '@/libraries/injection';
 import { useRouter, useSearchParams } from '@/libraries/nextjs/shim';
 import { requestResultsFocus } from '@/shared/ui/results-focus.stream';
-import { GEOLOCALISATION, type ResultatDeLaGeolocalisation } from './injection/geolocalisation.key';
+import type { ResultatDeLaGeolocalisation } from './domain/ports';
+import { GEOLOCALISATION } from './injection/geolocalisation.key';
 
 type Echec = Exclude<ResultatDeLaGeolocalisation['statut'], 'trouvee'>;
 
