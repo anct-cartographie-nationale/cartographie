@@ -8,9 +8,9 @@ import {
   contrastColor,
   flushPending,
   type IntegrationRequest,
+  integrationRequestSchema,
   integrationRequestSubject,
   receiveRequest,
-  type Sortie,
   type Territoire,
   type ThrottleEntry,
   territoireFromCommune,
@@ -90,7 +90,7 @@ const demande = (email: string, nom: string, sortie: string): IntegrationRequest
   email,
   territoire: { type: 'commune', code: nom, nom },
   vue: 'filtree',
-  sortie: sortie as Sortie,
+  sortie: integrationRequestSchema.shape.sortie.parse(sortie),
   lien: SITE
 });
 
