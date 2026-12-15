@@ -27,7 +27,9 @@ Avec le Node de `.node-version`.
    - web component touché : `pnpm build:wc 2>&1 | grep -E "TS[0-9]+"` doit ne rien afficher (PR-9) ;
    - bout en bout : laissé à la CI. `pnpm test:e2e` réutilise un serveur déjà lancé sur les ports
      3000 et 5173, qui peut être une autre application ; ne le lancer en local qu'après avoir
-     vérifié que ces ports sont libres.
+     vérifié que ces ports sont libres, et comme la CI : `CI=1 pnpm test:e2e` construit le site, le
+     sert avec `next start` et limite à 4 workers. Sous `next dev` avec un worker par cœur, les pages
+     compilent à la demande et beaucoup de tests expirent sans défaut réel.
 5. Tout vert : proposer le commit.
 
 ## Commit (PR-5, PR-6, PR-8)
