@@ -37,8 +37,8 @@ export const bilanDesStories = (dossier: string): Reporter => ({
     const pannes = [...modules.flatMap(pannesDuModule), ...erreursNonRattrapees.map(({ message }) => message)];
 
     mkdirSync(dossier, { recursive: true });
-    writeFileSync(join(dossier, 'pannes.txt'), pannes.join('\n'));
     writeFileSync(join(dossier, 'ecarts.md'), enListe(modules.flatMap(ecartsDuModule)));
     writeFileSync(join(dossier, 'sans-reference.md'), enListe(modules.flatMap(sansReferenceDuModule)));
+    writeFileSync(join(dossier, 'pannes.txt'), pannes.join('\n'));
   }
 });
