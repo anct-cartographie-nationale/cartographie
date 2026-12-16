@@ -1,3 +1,10 @@
+## [6.38.14](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.13...v6.38.14) (2026-12-16)
+
+
+### Bug Fixes
+
+* **ui:** valider le HTML des stories et corriger ses défauts ([#361](https://github.com/anct-cartographie-nationale/cartographie/issues/361)) ([693bbcc](https://github.com/anct-cartographie-nationale/cartographie/commit/693bbcc6cb3c4487e585bdfdfc10af6de0e33766))
+
 ## [6.38.13](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.12...v6.38.13) (2026-12-16)
 
 
