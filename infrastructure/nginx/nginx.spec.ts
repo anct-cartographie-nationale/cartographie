@@ -221,6 +221,37 @@ describe('Nginx reverse proxy', () => {
       expect(server).not.toMatch(/\d+\.\d+/);
     });
 
+    it.each([
+      { reponse: 'une page', chemin: '/', ip: '193.252.19.3', statut: 200 },
+      { reponse: 'une page introuvable', chemin: '/adresse/inconnue/du/site/entier', ip: '193.252.19.3', statut: 404 },
+      { reponse: 'un refus par pays', chemin: '/', ip: '114.114.114.114', statut: 403 },
+      { reponse: 'l’état de santé', chemin: '/api/health', ip: '193.252.19.3', statut: 200 }
+    ])('pose les en-têtes de sécurité sur $reponse', async ({ chemin, ip, statut }) => {
+      const response = await fetch(`${baseUrl}${chemin}`, { headers: { 'X-Forwarded-For': ip } });
+
+      expect(response.status).toBe(statut);
+      expect(Object.fromEntries(response.headers)).toMatchObject({
+        'strict-transport-security': 'max-age=63072000',
+        'x-content-type-options': 'nosniff',
+        'referrer-policy': 'strict-origin-when-cross-origin',
+        'permissions-policy': 'camera=(), microphone=(), payment=(), usb=(), geolocation=(self)'
+      });
+    });
+
+    it('laisse les autres sites afficher la carte en iframe', async () => {
+      const response = await fetch(`${baseUrl}/?integration=iframe`, { headers: { 'X-Forwarded-For': '193.252.19.3' } });
+
+      expect(response.status).toBe(200);
+      expect(response.headers.get('X-Frame-Options')).toBeNull();
+      expect(response.headers.get('Content-Security-Policy') ?? '').not.toContain('frame-ancestors');
+    });
+
+    it('ne dit pas quel logiciel produit les pages', async () => {
+      const response = await fetch(baseUrl, { headers: { 'X-Forwarded-For': '193.252.19.3' } });
+
+      expect(response.headers.get('X-Powered-By')).toBeNull();
+    });
+
     it('limite le débit à 10 req/s par IP (429 au-delà du burst)', async () => {
       const headers = { 'X-Forwarded-For': '193.252.19.3' };
       const requests = Array.from({ length: 50 }, () =>

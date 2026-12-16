@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-04-23
+date: 2026-12-16
 decision-makers:
   - Marc Gavanier
 ---
@@ -51,6 +51,14 @@ Les pages rendues et les réponses des API sont gardées quelques minutes. La
 copie gardée sert aussi quand Node ne répond pas. La durée est courte pour que
 de nouvelles données apparaissent vite.
 
+### Des en-têtes de sécurité
+
+Toutes les réponses, refus compris, imposent HTTPS au navigateur, lui
+interdisent de deviner le type d'un contenu, limitent l'adresse transmise aux
+autres sites et coupent l'accès aux capteurs inutiles. La géolocalisation reste
+permise au site, qui s'en sert. Aucun en-tête n'interdit l'affichage dans une
+iframe : d'autres sites intègrent la carte de cette façon.
+
 ### Consequences
 
 - Good, because le trafic indésirable n'atteint pas Node.
@@ -91,3 +99,4 @@ un conteneur serverless. Les ressources déclarées ont été retirées.
 
 - 2026-12-10, Marc Gavanier : rédaction de l'ADR a posteriori, d'après
   l'historique git.
+- 2026-12-16, Marc Gavanier : révision, en-têtes de sécurité.
