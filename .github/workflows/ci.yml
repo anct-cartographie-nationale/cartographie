@@ -340,6 +340,11 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
       - name: Find reference screenshots
         id: reference
         if: github.ref != 'refs/heads/main'
@@ -373,6 +378,14 @@ jobs:
           if [ ! -f bilan-stories/pannes.txt ] || [ -s bilan-stories/pannes.txt ]; then
             cat bilan-stories/pannes.txt || true
             echo "::error::Des stories ne fonctionnent pas, voir le journal de cette étape"
+            exit 1
+          fi
+      - name: Check that the HTML of every story is valid
+        if: ${{ !cancelled() }}
+        run: |
+          if [ ! -f bilan-stories/html.txt ] || [ -s bilan-stories/html.txt ]; then
+            cat bilan-stories/html.txt || true
+            echo "::error::Des stories produisent du HTML invalide, voir le journal de cette étape"
             exit 1
           fi
       - name: Name report
@@ -438,6 +451,11 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
       - name: Run interaction tests with coverage
         run: pnpm --silent test:interactions --coverage
       - name: Upload coverage

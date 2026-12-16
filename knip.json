@@ -2,9 +2,9 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "entry": ["src/**/*.wc.{ts,tsx,css}!", "scripts/update-doc-version.js", ".storybook/captures.setup.ts"],
+      "entry": ["src/**/*.wc.{ts,tsx,css}!", "scripts/update-doc-version.js", ".storybook/{captures,html}.setup.ts"],
       "project": ["src/**/*.{ts,tsx,css,mdx}!", "scripts/**/*.{js,mjs}", "infrastructure/nginx/**/*.ts"],
-      "ignoreBinaries": ["dot"],
+      "ignoreBinaries": ["dot", "java"],
       "ignoreDependencies": ["@semantic-release/github"],
       "astro": {
         "config": ["docs/astro.config.mjs"]

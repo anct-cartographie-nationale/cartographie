@@ -4,6 +4,7 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig, type ViteUserConfig } from 'vitest/config';
 import { bilanDesStories } from './.storybook/bilan-des-stories.reporter';
+import { validiteDuHtml } from './.storybook/validite-du-html.reporter';
 
 const depuisIci = (chemin: string) => fileURLToPath(new URL(chemin, import.meta.url));
 
@@ -21,6 +22,7 @@ const PRE_OPTIMISATION = {
     '@arckit/resultset',
     '@r2wc/react-to-web-component',
     '@radix-ui/react-popover',
+    '@radix-ui/react-tabs',
     '@radix-ui/react-tooltip',
     '@tanstack/react-query',
     '@tanstack/react-router',
@@ -91,6 +93,11 @@ export default defineConfig(({ mode }) => {
 
   const nom = captures || interactions ? mode : 'stories';
 
+  const validationDuHtml = validiteDuHtml({
+    bilan: depuisIci('./bilan-stories'),
+    javaObligatoire: Boolean(process.env['CI'])
+  });
+
   const projet = (configDir: string, suffixe: string) => ({
     extends: true,
     plugins: [
@@ -112,17 +119,19 @@ export default defineConfig(({ mode }) => {
       isolate: !interactions,
       setupFiles: [
         depuisIci('./.storybook/horloge.setup.ts'),
+        depuisIci('./.storybook/html.setup.ts'),
         ...(captures ? [depuisIci('./.storybook/captures.setup.ts')] : [])
       ],
-      ...(captures ? { api: { allowWrite: true } } : {}),
+      api: { allowWrite: true },
       browser: NAVIGATEUR,
       coverage: COUVERTURE,
       reporters: interactions
-        ? ['default']
+        ? ['default', validationDuHtml]
         : [
             'default',
             ['html', { outputDir: depuisIci('./rapport-stories'), singleFile: true }],
-            bilanDesStories(depuisIci('./bilan-stories'))
+            bilanDesStories(depuisIci('./bilan-stories')),
+            validationDuHtml
           ]
     }
   };

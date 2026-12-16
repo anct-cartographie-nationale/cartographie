@@ -48,12 +48,12 @@ pnpm test:infra           # tests de nginx sur l'image Docker, après pnpm build
 pnpm storybook            # Storybook sur http://localhost:6006
 pnpm build-storybook      # Storybook statique, dans storybook-static/
 pnpm test:storybook-publie  # chaque story du Storybook statique, servi sur le port 6116, après pnpm build-storybook
-pnpm test:stories         # toutes les stories dans Chromium : rendu, interactions et accessibilité
+pnpm test:stories         # toutes les stories dans Chromium : rendu, interactions, accessibilité et validité du HTML
 pnpm test:stories:captures  # les mêmes sans les interactions, avec les captures comparées à captures/
 pnpm test:interactions    # les seules stories étiquetées 'interaction' ; --coverage pour leur couverture
 ```
 
-Les stories demandent Chromium : `pnpm exec playwright install chromium`. `--update` refait les captures de référence ; elles ne vont pas dans git.
+Les stories demandent Chromium : `pnpm exec playwright install chromium`. Le validateur HTML du W3C demande Java ; sans lui, le HTML n'est pas validé en local, et la CI le fait. `--update` refait les captures de référence ; elles ne vont pas dans git.
 
 ```bash
 pnpm code:check           # corrige le style avec Biome, et vérifie la configuration de nginx
@@ -192,6 +192,7 @@ Chaque page d'une feature et chaque composant des libraries a sa story à côté
 - La carte MapLibre n'est pas rendue dans les pages : ses tuiles viennent du réseau. Les marqueurs et les contrôles s'affichent sur `CarteSansTuiles`, au style en mémoire.
 - Une story qui teste un comportement porte l'étiquette `'interaction'` et joue un scénario dans `play`. Une action injectée est remplacée par une doublure de `src/libraries/temoin` (`actionTemoin`, `Recus`, `recus`) qui affiche ce qu'elle reçoit ; le test lit l'écran. Avec `parameters: { adresses: '?…' }`, la story part de cette adresse et affiche l'adresse courante de la page, ce qui permet de lire les filtres appliqués.
 - L'analyse d'axe fait échouer une story en cas de violation. Corriger le composant ; une exception se justifie dans la story, avec `parameters.a11y`.
+- Le HTML de chaque story passe au validateur du W3C, et un défaut fait échouer le lancement. Corriger le composant ; un écart dû à une dépendance s'ajoute à la liste de `.storybook/validite-du-html.reporter.ts`, avec le nom de la dépendance.
 - L'heure est figée au 15 juin 2026, 10 h à Paris.
 - `pnpm test:stories` exécute les stories depuis leurs sources, pas le Storybook publié dans la documentation. `pnpm test:storybook-publie` ouvre chaque story de `storybook-static/` avec Playwright, comme le recommande Storybook à la place de `@storybook/test-runner`, abandonné en version 11. La CI l'exécute sur l'artefact publié, construit sans `.env`.
 - Les stories de `src/web-components` s'exécutent avec `.storybook-wc` : Storybook pour React et Vite, sans Next.js, avec la substitution des fichiers `.wc` du build du web component. Elles rendent l'application et la balise ; l'API et la carte leur sont fournies par injection, avec les doublures de `src/web-components/doublures.tsx`, qui affichent les appels reçus.

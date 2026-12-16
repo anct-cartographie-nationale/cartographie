@@ -46,8 +46,8 @@ export const LieuMarker = ({
           <filter id={filterId} x='.258' y='0' width='36' height='36' filterUnits='userSpaceOnUse'>
             <feOffset dy='2' />
             <feGaussianBlur stdDeviation='2' />
-            <feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.0705882 0 0 0 0.16 0' />
-            <feBlend in='SourceGraphic' />
+            <feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.0705882 0 0 0 0.16 0' result='ombre' />
+            <feBlend in='SourceGraphic' in2='ombre' />
           </filter>
         </defs>
       </svg>
