@@ -6,6 +6,7 @@ const couverture = Boolean(process.env['COUVERTURE_V8']);
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  poweredByHeader: false,
   productionBrowserSourceMaps: couverture,
   experimental: { turbopackMinify: !couverture, turbopackScopeHoisting: !couverture },
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
