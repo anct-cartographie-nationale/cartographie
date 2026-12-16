@@ -1,3 +1,10 @@
+## [6.38.12](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.11...v6.38.12) (2026-12-16)
+
+
+### Bug Fixes
+
+* **image:** passe à Node.js 24.24.0 et le sépare de la version d'Alpine ([#350](https://github.com/anct-cartographie-nationale/cartographie/issues/350)) ([2455da8](https://github.com/anct-cartographie-nationale/cartographie/commit/2455da86fdfa6fcf17c89f6f6b2d69a9a2a61a14))
+
 ## [6.38.11](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.10...v6.38.11) (2026-12-16)
 
 
