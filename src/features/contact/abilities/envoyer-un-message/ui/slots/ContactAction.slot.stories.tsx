@@ -199,3 +199,33 @@ export const EnvoyerRendLeFocus: Story = {
     await waitFor(() => expect(boutonDOuverture(scenario)).toHaveFocus());
   }
 };
+
+export const PremierChampEnErreur: Story = {
+  name: 'Un envoi incomplet mène au premier champ en erreur, décrit par son message',
+  tags: ['interaction'],
+  play: async (scenario) => {
+    await ouvrirLeFormulaire(scenario);
+    await scenario.userEvent.type(screen.getByLabelText(/Prénom/), 'Camille');
+    await envoyer(scenario);
+
+    await waitFor(() => expect(screen.getByLabelText(/^Nom/)).toHaveFocus());
+    await expect(screen.getByLabelText(/^Nom/)).toBeInvalid();
+    await expect(screen.getByLabelText(/^Nom/)).toHaveAccessibleDescription('Le champ nom est obligatoire');
+    await expect(screen.getByLabelText(/Prénom/)).toBeValid();
+  }
+};
+
+export const EchecAnnonce: Story = {
+  name: 'Un échec de l’envoi est annoncé comme une alerte',
+  tags: ['interaction'],
+  args: { reponse: ENVOI_EN_ECHEC },
+  play: async (scenario) => {
+    await ouvrirLeFormulaire(scenario);
+    await remplirLeFormulaire(scenario);
+    await envoyer(scenario);
+
+    await expect(await screen.findByRole('alert')).toHaveTextContent(
+      "Une erreur est survenue lors de l'envoi de votre message. Veuillez réessayer."
+    );
+  }
+};
