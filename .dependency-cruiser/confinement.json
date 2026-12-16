@@ -92,6 +92,7 @@
     "/implementations/"
   ],
   "configuration/nextjs": [
+    "^next[.]config[.]ts$",
     "^src/app/.+/page[.]tsx$",
     "/ui/forms/[^/]+[.]tsx$",
     "^src/features/integration/abilities/integrer-la-cartographie/ui/components/IntegrationGenerator[.]tsx$",

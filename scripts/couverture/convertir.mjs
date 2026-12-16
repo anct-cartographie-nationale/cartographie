@@ -67,7 +67,7 @@ const convertir = async ([url, executions]) => {
   const couverture = await convert({
     code,
     sourceMap,
-    ast: await parseAstAsync(code),
+    ast: await parseAstAsync(code, sourceMap ? {} : { lang: 'ts' }),
     coverage: { url, functions: mergeScriptCovs(executions).functions },
     wrapperLength: 0,
     ignoreNode: (noeud) => (estUneAideDeTsx(noeud) || estUneAideDeTurbopack(noeud) ? 'ignore-this-and-nested-nodes' : undefined)

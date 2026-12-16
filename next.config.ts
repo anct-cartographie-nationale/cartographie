@@ -1,6 +1,7 @@
 import createMDX from '@next/mdx';
 import { withSentryConfig } from '@sentry/nextjs/config';
 import type { NextConfig } from 'next';
+import { contentSecurityPolicy } from './src/configuration/nextjs/content-security-policy';
 
 const couverture = Boolean(process.env['COUVERTURE_V8']);
 
@@ -18,6 +19,24 @@ const nextConfig: NextConfig = {
       ...(assetPrefix ? [{ source: '/:path*', headers: [{ key: 'Link', value: `<${assetPrefix}>; rel=preconnect` }] }] : []),
       ...(process.env['ROBOTS_NOINDEX'] === 'true'
         ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]
+        : []),
+      ...(process.env['NODE_ENV'] === 'production'
+        ? [
+            {
+              source: '/((?!api/|_next/).*)',
+              headers: [
+                {
+                  key: 'Content-Security-Policy-Report-Only',
+                  value: contentSecurityPolicy({
+                    assetPrefix,
+                    matomoUrl: process.env['NEXT_PUBLIC_MATOMO_URL'],
+                    sentryDsn: process.env['NEXT_PUBLIC_SENTRY_DSN'],
+                    sentryEnvironment: process.env['NEXT_PUBLIC_SENTRY_ENVIRONMENT']
+                  })
+                }
+              ]
+            }
+          ]
         : []),
       {
         source: '/api/:path*',

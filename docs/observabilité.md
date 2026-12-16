@@ -9,6 +9,7 @@ Ce document décrit l'observabilité de la Cartographie : la capture d'erreurs (
 - [Configuration requise](#configuration-requise)
 - [⚠️ Ne pas lancer le wizard Sentry](#️-ne-pas-lancer-le-wizard-sentry)
 - [Vérification locale (Bugsink)](#vérification-locale-bugsink)
+- [Rapports de la Content-Security-Policy](#rapports-de-la-content-security-policy)
 - [Logs structurés serveur](#logs-structurés-serveur)
 - [Limitations assumées](#limitations-assumées)
 
@@ -90,6 +91,15 @@ Voir `.env.example`. Côté Sentry :
 ## Vérification locale (Bugsink)
 
 `docker-compose.yml` fournit un service [Bugsink](https://www.bugsink.com/) (compatible protocole Sentry, conteneur unique, SQLite, éphémère) pour vérifier la capture de bout en bout sans toucher au projet Sentry de prod. Pointer `NEXT_PUBLIC_SENTRY_DSN` du `.env` local vers le DSN Bugsink, puis déclencher une erreur.
+
+## Rapports de la Content-Security-Policy
+
+Les pages portent une politique de sécurité en **mode rapport** (`Content-Security-Policy-Report-Only`) : elle ne bloque rien, et le navigateur signale à Sentry ce qu'elle aurait refusé. Elle est construite dans `src/configuration/nextjs/content-security-policy.ts`, à partir des variables `NEXT_ASSET_PREFIX`, `NEXT_PUBLIC_MATOMO_URL` et `NEXT_PUBLIC_SENTRY_DSN`. Sans DSN, aucun rapport ne part.
+
+- Un service ajouté au site (tuiles, mesure d'audience, recherche) s'ajoute à cette politique.
+- Les tests de bout en bout échouent si une page enfreint la politique. Elle n'est posée qu'en production : en local, où ils lancent le serveur de développement, ce contrôle ne voit rien ; la CI le fait.
+- Une extension du navigateur peut provoquer un rapport : regarder l'origine bloquée avant de l'autoriser.
+- Un worker ne signale pas ses violations à la page : avant de passer en mode bloquant, vérifier que la carte s'affiche.
 
 ## Logs structurés serveur
 
