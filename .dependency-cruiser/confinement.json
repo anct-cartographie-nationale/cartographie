@@ -77,6 +77,7 @@
     "^src/features/lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/components/InformationsGenerales[.]tsx$"
   ],
   "downshift": ["^src/libraries/ui/primitives/"],
+  "@radix-ui/react-tabs": ["^src/libraries/ui/primitives/"],
   "@radix-ui/react-tooltip": ["^src/libraries/ui/primitives/"],
   "@gouvfr-anct/lieux-de-mediation-numerique": [
     "^src/libraries/inclusion-numerique-api/transfer/",

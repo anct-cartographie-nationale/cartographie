@@ -69,10 +69,10 @@ export const TerritoiresPrioritairesFilters = () => {
               <field.CheckboxGroup
                 options={territoiresOptions.map(({ label, hint, ...rest }) => ({
                   label: (
-                    <div className='flex flex-col leading-tight'>
+                    <span className='flex flex-col leading-tight'>
                       <span>{label}</span>
                       {hint && <span className='text-xs text-base-500'>{hint}</span>}
-                    </div>
+                    </span>
                   ),
                   ...rest
                 }))}

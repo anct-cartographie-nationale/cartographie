@@ -15,6 +15,7 @@ allowBuilds:
   protobufjs: true
   sharp: true
   ssh2: true
+  vnu-jar: false
 
 overrides:
   postcss-selector-parser@6: ^6.1.5

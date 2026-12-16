@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-12-14
+date: 2026-12-16
 decision-makers:
   - Marc Gavanier
 ---
@@ -56,6 +56,16 @@ fournies par injection, avec des implémentations en mémoire.
 Chaque story s'affiche dans un vrai navigateur et passe l'analyse d'axe. Une
 erreur ou une violation fait échouer la CI. Une exception se justifie dans la
 story qui la porte.
+
+### Un HTML invalide bloque
+
+Le HTML de chaque story passe au validateur du W3C, comme dans la Coop. Axe ne
+vérifie pas la validité du code, et le linter lit chaque fichier seul : aucun
+des deux ne voit un bloc placé dans une étiquette par un autre composant.
+
+Les écarts produits par une dépendance sont écartés par une liste qui la nomme.
+Tout autre écart se corrige. Les courriels, affichés à part de la page, et les
+pages assemblées par les routes ne sont pas validés.
 
 ### Une interaction se teste dans la story
 
@@ -156,3 +166,4 @@ instables et une CI qui dépend du réseau.
 - 2026-12-14, Marc Gavanier : rédaction initiale de l'ADR.
 - 2026-12-14, Marc Gavanier : la carte a ses propres stories, son style et ses
   lieux injectés.
+- 2026-12-16, Marc Gavanier : révision, HTML des stories validé et bloquant.

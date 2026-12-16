@@ -1,12 +1,11 @@
 'use client';
 
-import { Button, ButtonLink, Checkbox, Input } from '@arckit/daisyui/primitives';
-import { useId, useState } from 'react';
+import { ButtonLink, Checkbox, Input } from '@arckit/daisyui/primitives';
+import { type ReactNode, useId, useState } from 'react';
 import { RiDownloadLine, RiExternalLinkLine, RiFileCopyLine } from 'react-icons/ri';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
 import { ClipboardButton } from '@/libraries/ui/blocks';
-import { Link } from '@/libraries/ui/primitives';
-import { cn } from '@/libraries/utils';
+import { Link, Tabs } from '@/libraries/ui/primitives';
 import type { IntegrationUsage, Sortie, Vue } from '../../../../domain/integration-request';
 import { buildIframeHtml } from '../../domain/iframe-html';
 import { buildIntegrationUrl } from '../../domain/integration-url';
@@ -93,23 +92,6 @@ const QrCodeOutput = ({
     </div>
   );
 };
-
-const OngletsDeSortie = ({ output, choisir }: { output: Output; choisir: (output: Output) => void }) => (
-  <div role='tablist' className='tabs tabs-box w-fit'>
-    {OUTPUTS.map(({ value, label }) => (
-      <Button
-        key={value}
-        type='button'
-        role='tab'
-        aria-selected={output === value}
-        className={cn('tab', output === value && 'tab-active')}
-        onClick={() => choisir(value)}
-      >
-        {label}
-      </Button>
-    ))}
-  </div>
-);
 
 const SortieLien = ({ url, copier }: { url: string; copier: () => void }) => (
   <div className='flex flex-col gap-3'>
@@ -273,12 +255,55 @@ const CodeWebComponent = ({
   );
 };
 
+const SortieCode = ({
+  code,
+  choisir,
+  iframe,
+  children
+}: {
+  code: Code;
+  choisir: (code: Code) => void;
+  iframe: ReactNode;
+  children: ReactNode;
+}) => (
+  <div className='flex flex-col gap-4'>
+    <ChoixDuCode code={code} choisir={choisir} />
+    {code === 'iframe' ? iframe : children}
+  </div>
+);
+
 const suivreLaSortie = (sortie: Sortie) =>
   trackEvent({
     category: TrackerCategory.EMBED,
     action: sortie === 'qr-code' ? TrackerAction.EMBED_QR_DOWNLOAD : TrackerAction.EMBED_COPY,
     name: sortie
   });
+
+const OngletsDeSortie = ({
+  output,
+  choisir,
+  contenus
+}: {
+  output: Output;
+  choisir: (output: Output) => void;
+  contenus: Record<Output, ReactNode>;
+}) => (
+  <Tabs
+    label='Forme de l’intégration'
+    value={output}
+    onChange={choisir}
+    tabs={OUTPUTS.map(({ value, label, description }) => ({
+      value,
+      label,
+      content: (
+        <>
+          <p className='text-sm'>{description}</p>
+          {contenus[value]}
+        </>
+      )
+    }))}
+  />
+);
 
 export const IntegrationOutput = ({ siteUrl, version, territoire, vue, onUse }: IntegrationOutputProps) => {
   const [output, setOutput] = useState<Output>('url');
@@ -306,34 +331,28 @@ export const IntegrationOutput = ({ siteUrl, version, territoire, vue, onUse }: 
     onUse(integrationUsage(sortie, { lien: url, iframeHtml, webComponentHtml, personnalisation }));
   };
 
-  return (
-    <div className='flex flex-col gap-4'>
-      <OngletsDeSortie output={output} choisir={setOutput} />
-      <p className='text-sm'>{OUTPUTS.find(({ value }) => value === output)?.description}</p>
-      {output === 'url' && <SortieLien url={url} copier={use('lien')} />}
-      {output === 'qr-code' && (
-        <QrCodeOutput url={url} fileName={qrCodeFileName(territoire)} territoire={territoire} onDownload={use('qr-code')} />
-      )}
-      {output === 'code' && (
-        <div className='flex flex-col gap-4'>
-          <ChoixDuCode code={code} choisir={setCode} />
-          {code === 'iframe' && <CodeIframe iframeHtml={iframeHtml} copier={use('iframe')} />}
-          {code === 'web-component' && (
-            <CodeWebComponent
-              appName={appName}
-              logoUrl={logoUrl}
-              hasCustomColor={hasCustomColor}
-              colorPrimary={colorPrimary}
-              webComponentHtml={webComponentHtml}
-              setAppName={setAppName}
-              setLogoUrl={setLogoUrl}
-              setHasCustomColor={setHasCustomColor}
-              setColorPrimary={setColorPrimary}
-              copier={use('web-component')}
-            />
-          )}
-        </div>
-      )}
-    </div>
-  );
+  const contenus: Record<Output, ReactNode> = {
+    url: <SortieLien url={url} copier={use('lien')} />,
+    'qr-code': (
+      <QrCodeOutput url={url} fileName={qrCodeFileName(territoire)} territoire={territoire} onDownload={use('qr-code')} />
+    ),
+    code: (
+      <SortieCode code={code} choisir={setCode} iframe={<CodeIframe iframeHtml={iframeHtml} copier={use('iframe')} />}>
+        <CodeWebComponent
+          appName={appName}
+          logoUrl={logoUrl}
+          hasCustomColor={hasCustomColor}
+          colorPrimary={colorPrimary}
+          webComponentHtml={webComponentHtml}
+          setAppName={setAppName}
+          setLogoUrl={setLogoUrl}
+          setHasCustomColor={setHasCustomColor}
+          setColorPrimary={setColorPrimary}
+          copier={use('web-component')}
+        />
+      </SortieCode>
+    )
+  };
+
+  return <OngletsDeSortie output={output} choisir={setOutput} contenus={contenus} />;
 };

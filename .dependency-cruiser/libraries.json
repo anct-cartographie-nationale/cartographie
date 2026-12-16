@@ -2,6 +2,7 @@
   "@arckit/daisyui": ["ui"],
   "@gouvfr-anct/lieux-de-mediation-numerique": ["inclusion-numerique-api"],
   "@radix-ui/react-popover": ["ui"],
+  "@radix-ui/react-tabs": ["ui"],
   "@radix-ui/react-tooltip": ["ui"],
   "@tanstack/react-router": ["nextjs"],
   "clsx": ["utils"],
