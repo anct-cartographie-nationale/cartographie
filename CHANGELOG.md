@@ -1,3 +1,11 @@
+## [6.38.13](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.12...v6.38.13) (2026-12-16)
+
+
+### Bug Fixes
+
+* **nginx:** poser les en-têtes de sécurité sur toutes les réponses ([#358](https://github.com/anct-cartographie-nationale/cartographie/issues/358)) ([568cd7b](https://github.com/anct-cartographie-nationale/cartographie/commit/568cd7b411ac65fb7c7d6790592054e3f3e98bbb))
+* **ui:** rendre le focus et annoncer les messages ([#359](https://github.com/anct-cartographie-nationale/cartographie/issues/359)) ([691794d](https://github.com/anct-cartographie-nationale/cartographie/commit/691794dc4c135e2a153ce6c6fd6b39bc8c59b630))
+
 ## [6.38.12](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.11...v6.38.12) (2026-12-16)
 
 
