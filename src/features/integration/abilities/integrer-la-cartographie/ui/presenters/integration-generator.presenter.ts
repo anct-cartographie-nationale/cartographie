@@ -1,3 +1,5 @@
+import { CodeDeTerritoire } from '../../../../domain/code-de-territoire';
+import type { Courriel } from '../../../../domain/courriel';
 import type { IntegrationRequest, IntegrationUsage, Vue } from '../../../../domain/integration-request';
 import type { Territoire } from '../../domain/territoire';
 
@@ -15,8 +17,13 @@ export const missingHint = ({ hasEmail, hasTerritoire }: { hasEmail: boolean; ha
 
 const requestTerritoire = (territoire: Territoire): IntegrationRequest['territoire'] =>
   territoire.type === 'epci'
-    ? { type: 'epci', code: territoire.code, nom: territoire.nom, nombreCommunes: territoire.filtre.codes.length }
-    : { type: territoire.type, code: territoire.code, nom: territoire.nom };
+    ? {
+        type: 'epci',
+        code: CodeDeTerritoire(territoire.code),
+        nom: territoire.nom,
+        nombreCommunes: territoire.filtre.codes.length
+      }
+    : { type: territoire.type, code: CodeDeTerritoire(territoire.code), nom: territoire.nom };
 
 export const integrationRequest = ({
   email,
@@ -24,7 +31,7 @@ export const integrationRequest = ({
   vue,
   usage
 }: {
-  email: string;
+  email: Courriel;
   territoire: Territoire;
   vue: Vue;
   usage: IntegrationUsage;

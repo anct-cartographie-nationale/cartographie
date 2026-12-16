@@ -1,5 +1,7 @@
 import { Column, Hr, Link, Row, Section, Text } from 'react-email';
 import { EmailLayout } from '@/libraries/react-email/components';
+import { CodeDeTerritoire } from '../../../../domain/code-de-territoire';
+import { Courriel } from '../../../../domain/courriel';
 import type { IntegrationRequest } from '../../../../domain/integration-request';
 import { SORTIE_LABELS, territoireLabel, VUE_LABELS } from '../../domain/integration-request-labels';
 import { integrationRequestSubject } from '../../domain/integration-request-subject';
@@ -26,10 +28,10 @@ const formatDate = (date: Date): string =>
   });
 
 type IntegrationRequestEmailProps = IntegrationRequest & {
-  sentAt?: Date;
+  sentAt: Date;
 };
 
-export const IntegrationRequestEmail = ({ sentAt = new Date(), ...request }: IntegrationRequestEmailProps) => (
+export const IntegrationRequestEmail = ({ sentAt, ...request }: IntegrationRequestEmailProps) => (
   <EmailLayout preview={integrationRequestSubject(request)}>
     <Text className='text-lg font-bold mt-6 mb-2'>Nouvelle intégration de la cartographie</Text>
     <Text className='text-sm text-neutral mb-6'>
@@ -71,8 +73,8 @@ export const IntegrationRequestEmail = ({ sentAt = new Date(), ...request }: Int
 );
 
 IntegrationRequestEmail.PreviewProps = {
-  email: 'marie.dupont@example.fr',
-  territoire: { type: 'departement', code: '29', nom: 'Finistère' },
+  email: Courriel('marie.dupont@example.fr'),
+  territoire: { type: 'departement', code: CodeDeTerritoire('29'), nom: 'Finistère' },
   vue: 'filtree',
   sortie: 'iframe',
   lien: 'https://cartographie.societenumerique.gouv.fr/bretagne/finistere?territoire_type=departements&territoires=29',

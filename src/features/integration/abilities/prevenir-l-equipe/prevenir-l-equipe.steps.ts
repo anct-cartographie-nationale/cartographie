@@ -4,6 +4,7 @@ import type { IntegrationRequest } from '../../domain/integration-request';
 import { prevenirLEquipeValidation } from './action/prevenir-l-equipe.validation';
 import { integrationRequestSubject } from './domain/integration-request-subject';
 import { flushPending, receiveRequest, type ThrottleEntry } from './domain/integration-request-throttle';
+import type { SuiviDUneDemande } from './domain/ports';
 import { prevenirLEquipe } from './domain/prevenir-l-equipe';
 
 const SITE = 'https://cartographie.societenumerique.gouv.fr/';
@@ -19,9 +20,9 @@ const etat: {
   refus?: string[];
 } = { territoire: '', objets: [], messages: [] };
 
-const heure = (texte: string): number => new Date(`2026-12-14T${texte}:00Z`).getTime();
+const heure = (texte: string): Date => new Date(`2026-12-14T${texte}:00Z`);
 
-const enHeure = (instant: number): string => new Date(instant).toISOString().slice(11, 16);
+const enHeure = (instant: Date): string => instant.toISOString().slice(11, 16);
 
 const saisie = (nom: string, sortie: string) => ({
   territoire: { type: 'commune', code: nom, nom },
@@ -36,16 +37,20 @@ const demande = (email: string, nom: string, sortie: string): IntegrationRequest
   prevenirLEquipeValidation.parse({ ...saisie(nom, sortie), email });
 
 const boiteEnMemoire = () => {
+  const suivis = new Map<string, SuiviDUneDemande>();
   etat.messages = [];
-  return prevenirLEquipe({
+  const prevenir = prevenirLEquipe({
     envoyerLaDemande: (message) => {
-      etat.messages = [...etat.messages, message];
+      etat.messages = [...etat.messages, message.demande];
       return Promise.resolve();
     },
     programmerUnEnvoi: () => () => undefined,
-    lireLHeure: () => heure('10:00'),
-    suivis: new Map()
+    lireLeSuivi: (cle) => suivis.get(cle),
+    enregistrerLeSuivi: (cle, suivi) => {
+      suivis.set(cle, suivi);
+    }
   });
+  return (requete: IntegrationRequest) => prevenir({ demande: requete, maintenant: heure('10:00') });
 };
 
 const recevoir = (requete: IntegrationRequest, instant: string) => {

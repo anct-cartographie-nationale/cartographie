@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { CodeDeTerritoire } from '../../../domain/code-de-territoire';
 import type { IntegrationRequest } from '../../../domain/integration-request';
 import { prevenirLEquipeValidation } from './prevenir-l-equipe.validation';
 
-const territoire: IntegrationRequest['territoire'] = { type: 'departement', code: '29', nom: 'Finistère' };
+const territoire: IntegrationRequest['territoire'] = { type: 'departement', code: CodeDeTerritoire('29'), nom: 'Finistère' };
 
 const demande = {
   email: 'marie@example.fr',

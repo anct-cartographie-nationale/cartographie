@@ -1,3 +1,3 @@
-import { z } from 'zod';
+import { Courriel } from '../domain/courriel';
 
-export const adresseEMailValidation = z.email('Adresse e-mail invalide');
+export const adresseEMailValidation = Courriel.schema;

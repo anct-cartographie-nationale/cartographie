@@ -1,3 +1,6 @@
+import type { CodeDeTerritoire } from './code-de-territoire';
+import type { Courriel } from './courriel';
+
 export const SORTIES = ['lien', 'qr-code', 'iframe', 'web-component'] as const;
 
 export const VUES = ['filtree', 'centree'] as const;
@@ -9,8 +12,8 @@ export type Sortie = (typeof SORTIES)[number];
 export type Vue = (typeof VUES)[number];
 
 type TerritoireIntegre =
-  | { readonly type: (typeof TERRITOIRES_ADMINISTRATIFS)[number]; readonly code: string; readonly nom: string }
-  | { readonly type: 'epci'; readonly code: string; readonly nom: string; readonly nombreCommunes: number };
+  | { readonly type: (typeof TERRITOIRES_ADMINISTRATIFS)[number]; readonly code: CodeDeTerritoire; readonly nom: string }
+  | { readonly type: 'epci'; readonly code: CodeDeTerritoire; readonly nom: string; readonly nombreCommunes: number };
 
 type Personnalisation = {
   readonly titre: string;
@@ -29,7 +32,7 @@ export type IntegrationUsage =
     };
 
 export type IntegrationRequest = IntegrationUsage & {
-  readonly email: string;
+  readonly email: Courriel;
   readonly territoire: TerritoireIntegre;
   readonly vue: Vue;
 };
