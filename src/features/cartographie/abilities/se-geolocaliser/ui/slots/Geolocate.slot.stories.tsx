@@ -47,3 +47,14 @@ export const PositionIntrouvable: Story = {
     await expect(await canvas.findByText('Impossible de vous géolocaliser.')).toBeVisible();
   }
 };
+
+export const EchecAnnonce: Story = {
+  name: 'Une position introuvable est annoncée comme une alerte',
+  tags: ['interaction'],
+  decorators: [quandLaGeolocalisationRepond({ statut: 'introuvable' })],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Se géolocaliser' }));
+
+    await expect(await canvas.findByRole('alert')).toHaveTextContent('Impossible de vous géolocaliser.');
+  }
+};

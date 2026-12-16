@@ -188,14 +188,14 @@ importers:
   .:
     dependencies:
       '@arckit/daisyui':
-        specifier: ^1.2.2
-        version: 1.2.2(a8445fabd97ac8d3875c6f4a4c83a62d)
+        specifier: ^1.2.3
+        version: 1.2.3(a8445fabd97ac8d3875c6f4a4c83a62d)
       '@arckit/form':
-        specifier: ^2.0.1
-        version: 2.0.1(@arckit/daisyui@1.2.2(a8445fabd97ac8d3875c6f4a4c83a62d))(@tanstack/react-form@1.33.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(effect@4.1.5)(react@19.3.1)
+        specifier: ^2.0.2
+        version: 2.0.2(@arckit/daisyui@1.2.3(a8445fabd97ac8d3875c6f4a4c83a62d))(@tanstack/react-form@1.33.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(effect@4.1.5)(react@19.3.1)
       '@arckit/nextjs':
         specifier: ^2.2.2
-        version: 2.2.2(@arckit/daisyui@1.2.2(a8445fabd97ac8d3875c6f4a4c83a62d))(@arckit/pipeline@1.0.0(react@19.3.1))(@arckit/resultset@2.1.0)(@arckit/telemetry@1.5.0(@opentelemetry/api@1.10.0)(@sentry/nextjs@11.17.0(next@16.4.6(@babel/core@8.0.10)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vite@8.3.8(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))(pino@10.4.0))(effect@4.1.5)(i18next@26.5.10(typescript@6.0.3))(next@16.4.6(@babel/core@8.0.10)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(piqure@2.2.1)(react-dom@19.3.1(react@19.3.1))(react-hot-toast@2.6.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)
+        version: 2.2.2(@arckit/daisyui@1.2.3(a8445fabd97ac8d3875c6f4a4c83a62d))(@arckit/pipeline@1.0.0(react@19.3.1))(@arckit/resultset@2.1.0)(@arckit/telemetry@1.5.0(@opentelemetry/api@1.10.0)(@sentry/nextjs@11.17.0(next@16.4.6(@babel/core@8.0.10)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vite@8.3.8(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))(pino@10.4.0))(effect@4.1.5)(i18next@26.5.10(typescript@6.0.3))(next@16.4.6(@babel/core@8.0.10)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(piqure@2.2.1)(react-dom@19.3.1(react@19.3.1))(react-hot-toast@2.6.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)
       '@arckit/pipeline':
         specifier: ^1.0.0
         version: 1.0.0(react@19.3.1)
@@ -568,8 +568,8 @@ packages:
     peerDependencies:
       '@cucumber/cucumber': '>=12'
 
-  '@arckit/daisyui@1.2.2':
-    resolution: {integrity: sha512-aIOrgsDUOa33BTvoQkKFobiCDqMXQvHDUM6Vi/dqnpAqJ/j4aXqEEJfAlXk6PMzAGTK5oQ7cqArFPMW0ajM7gA==}
+  '@arckit/daisyui@1.2.3':
+    resolution: {integrity: sha512-xMEvVSAggSrSdbd51DyaiZ3/T7JnfprovZAaL+t9J+Obs0AMiUMY9Xo2UOfkGpveTo6ctOVlveeBhflhSfeSBw==}
     engines: {node: '>=22'}
     peerDependencies:
       '@dnd-kit/core': '>=6'
@@ -588,8 +588,8 @@ packages:
       react-icons: '>=5'
       tailwind-merge: '>=3'
 
-  '@arckit/form@2.0.1':
-    resolution: {integrity: sha512-NmIyLCkMLhlGREOTfuxRZnYwesB+6VNNlRdUZv2Z6oOAfV2c/Wq6CaMbTf2QbIs2fuVjqYx2XLTpZSn4o5ehvQ==}
+  '@arckit/form@2.0.2':
+    resolution: {integrity: sha512-1I6USBUsagdZb0ukaIQBbHIxIFIlvFYEsLwa0EGhf8WfzEqJehuI35VTt27nHCA2AFik3VHuKaZOhlXQExZyXQ==}
     engines: {node: '>=22'}
     peerDependencies:
       '@arckit/daisyui': '>=1'
@@ -9709,7 +9709,7 @@ snapshots:
     dependencies:
       '@cucumber/cucumber': 13.3.0
 
-  '@arckit/daisyui@1.2.2(a8445fabd97ac8d3875c6f4a4c83a62d)':
+  '@arckit/daisyui@1.2.3(a8445fabd97ac8d3875c6f4a4c83a62d)':
     dependencies:
       '@dnd-kit/core': 6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@dnd-kit/sortable': 10.0.0(@dnd-kit/core@6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -9727,17 +9727,17 @@ snapshots:
       react-icons: 5.7.0(react@19.3.1)
       tailwind-merge: 3.7.1
 
-  '@arckit/form@2.0.1(@arckit/daisyui@1.2.2(a8445fabd97ac8d3875c6f4a4c83a62d))(@tanstack/react-form@1.33.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(effect@4.1.5)(react@19.3.1)':
+  '@arckit/form@2.0.2(@arckit/daisyui@1.2.3(a8445fabd97ac8d3875c6f4a4c83a62d))(@tanstack/react-form@1.33.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(effect@4.1.5)(react@19.3.1)':
     dependencies:
-      '@arckit/daisyui': 1.2.2(a8445fabd97ac8d3875c6f4a4c83a62d)
+      '@arckit/daisyui': 1.2.3(a8445fabd97ac8d3875c6f4a4c83a62d)
       '@tanstack/react-form': 1.33.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
     optionalDependencies:
       effect: 4.1.5
 
-  '@arckit/nextjs@2.2.2(@arckit/daisyui@1.2.2(a8445fabd97ac8d3875c6f4a4c83a62d))(@arckit/pipeline@1.0.0(react@19.3.1))(@arckit/resultset@2.1.0)(@arckit/telemetry@1.5.0(@opentelemetry/api@1.10.0)(@sentry/nextjs@11.17.0(next@16.4.6(@babel/core@8.0.10)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vite@8.3.8(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))(pino@10.4.0))(effect@4.1.5)(i18next@26.5.10(typescript@6.0.3))(next@16.4.6(@babel/core@8.0.10)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(piqure@2.2.1)(react-dom@19.3.1(react@19.3.1))(react-hot-toast@2.6.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)':
+  '@arckit/nextjs@2.2.2(@arckit/daisyui@1.2.3(a8445fabd97ac8d3875c6f4a4c83a62d))(@arckit/pipeline@1.0.0(react@19.3.1))(@arckit/resultset@2.1.0)(@arckit/telemetry@1.5.0(@opentelemetry/api@1.10.0)(@sentry/nextjs@11.17.0(next@16.4.6(@babel/core@8.0.10)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vite@8.3.8(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))(pino@10.4.0))(effect@4.1.5)(i18next@26.5.10(typescript@6.0.3))(next@16.4.6(@babel/core@8.0.10)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(piqure@2.2.1)(react-dom@19.3.1(react@19.3.1))(react-hot-toast@2.6.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@arckit/daisyui': 1.2.2(a8445fabd97ac8d3875c6f4a4c83a62d)
+      '@arckit/daisyui': 1.2.3(a8445fabd97ac8d3875c6f4a4c83a62d)
       '@arckit/pipeline': 1.0.0(react@19.3.1)
       '@standard-schema/spec': 1.1.0
       next: 16.4.6(@babel/core@8.0.10)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.1)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

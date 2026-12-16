@@ -162,3 +162,17 @@ export const SignalerPlaceLeFocus: Story = {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Signaler une erreur' })).toHaveFocus());
   }
 };
+
+export const PremierChampEnErreur: Story = {
+  name: 'Un signalement incomplet mène à la première information à cocher',
+  tags: ['interaction'],
+  play: async (scenario) => {
+    await ouvrirLeSignalement(scenario);
+    await envoyer(scenario);
+
+    await waitFor(() => expect(screen.getAllByRole('checkbox')[0]).toHaveFocus());
+    await expect(screen.getAllByRole('checkbox')[0]).toHaveAccessibleDescription(
+      'Sélectionnez au moins une information inexacte'
+    );
+  }
+};
