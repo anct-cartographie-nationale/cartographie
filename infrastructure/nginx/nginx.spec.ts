@@ -1,4 +1,4 @@
-import { GenericContainer, type StartedTestContainer, Wait } from 'testcontainers';
+import { GenericContainer, getContainerRuntimeClient, type StartedTestContainer, Wait } from 'testcontainers';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 const environment = {
@@ -10,22 +10,28 @@ const environment = {
 
 const PORT = 8000;
 
+const demarrer = (image: GenericContainer) =>
+  image.withExposedPorts(PORT).withEnvironment(environment).withWaitStrategy(Wait.forHttp('/api/health', PORT)).start();
+
+const codeDeSortie = async (container: StartedTestContainer): Promise<number> => {
+  const { container: runtime } = await getContainerRuntimeClient();
+  const { StatusCode } = await runtime.getById(container.getId()).wait();
+  return StatusCode;
+};
+
 describe('Nginx reverse proxy', () => {
+  let image: GenericContainer;
   let container: StartedTestContainer;
   let baseUrl: string;
 
   beforeAll(async () => {
     const dbipDate = new Date().toISOString().slice(0, 7);
 
-    const image = await GenericContainer.fromDockerfile('./', 'Dockerfile')
+    image = await GenericContainer.fromDockerfile('./', 'Dockerfile')
       .withBuildArgs({ DBIP_DATE: dbipDate })
       .build('cartographie-infra-test', { deleteOnExit: false });
 
-    container = await image
-      .withExposedPorts(PORT)
-      .withEnvironment(environment)
-      .withWaitStrategy(Wait.forHttp('/api/health', PORT))
-      .start();
+    container = await demarrer(image);
 
     baseUrl = `http://${container.getHost()}:${container.getMappedPort(PORT)}`;
   });
@@ -119,6 +125,22 @@ describe('Nginx reverse proxy', () => {
       ]);
 
       expect(output.trim()).toBe('');
+    });
+  });
+
+  describe('supervision', () => {
+    it.each([
+      { processus: 'crowdsec', pid: 'pidof crowdsec' },
+      { processus: 'nginx', pid: 'cat /run/nginx/nginx.pid' },
+      { processus: 'Next.js', pid: "ps -o pid,comm | awk '/next-server/ {print $1}'" }
+    ])('arrête le conteneur en erreur quand $processus tombe', async ({ pid }) => {
+      const surveille = await demarrer(image);
+      const sortie = codeDeSortie(surveille);
+
+      await surveille.exec(['sh', '-c', `kill -9 $(${pid})`]);
+
+      await expect(sortie).resolves.toBe(1);
+      await surveille.stop();
     });
   });
 
