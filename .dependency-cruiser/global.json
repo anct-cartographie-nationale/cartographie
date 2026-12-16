@@ -5,6 +5,7 @@
     "[.]e2e[.]ts$": ["^playwright[.]fixtures[.]ts$"]
   },
   "racine-du-depot-admise": {
+    "^next[.]config[.]ts$": ["^src/configuration/nextjs/content-security-policy[.]ts$"],
     "^vite[.]config[.]wc[.]ts$": ["^vite-plugin-file-replacement[.]ts$"],
     "^vitest[.]domaine[.]config[.]mjs$": ["^vitest[.]config[.]mjs$"]
   },

@@ -59,6 +59,12 @@ autres sites et coupent l'accès aux capteurs inutiles. La géolocalisation rest
 permise au site, qui s'en sert. Aucun en-tête n'interdit l'affichage dans une
 iframe : d'autres sites intègrent la carte de cette façon.
 
+Une politique limite aussi les sources des pages à celles que le site emploie.
+Elle est en mode rapport : elle signale sans bloquer, le temps de vérifier
+qu'elle n'oublie rien. Elle admet les scripts écrits dans la page, parce que les
+pages gardées en cache ne peuvent pas porter un jeton propre à chaque requête.
+L'application la pose, car ses sources dépendent de sa configuration.
+
 ### Consequences
 
 - Good, because le trafic indésirable n'atteint pas Node.
@@ -99,4 +105,5 @@ un conteneur serverless. Les ressources déclarées ont été retirées.
 
 - 2026-12-10, Marc Gavanier : rédaction de l'ADR a posteriori, d'après
   l'historique git.
-- 2026-12-16, Marc Gavanier : révision, en-têtes de sécurité.
+- 2026-12-16, Marc Gavanier : révision, en-têtes de sécurité et politique
+  des sources en mode rapport.

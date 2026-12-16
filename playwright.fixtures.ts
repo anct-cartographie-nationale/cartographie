@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { test as base } from '@playwright/test';
+import { test as base, expect, type Page } from '@playwright/test';
 
 type Script = { url: string; functions: unknown[]; source?: string };
 
@@ -20,15 +20,31 @@ const surLeDisque = ({ url, functions, source }: Script): Script[] => {
   return [];
 };
 
+const SIGNALER_LES_VIOLATIONS = `
+  document.addEventListener('securitypolicyviolation', ({ effectiveDirective, blockedURI }) =>
+    window.signalerUneViolation(effectiveDirective + ' ' + blockedURI)
+  );
+`;
+
+const surveillerLaPolitiqueDeSecurite = async (page: Page): Promise<string[]> => {
+  const violations: string[] = [];
+  await page.exposeFunction('signalerUneViolation', (violation: string) => violations.push(violation));
+  await page.addInitScript(SIGNALER_LES_VIOLATIONS);
+  return violations;
+};
+
 export const test = base.extend<{ couvertureV8: string }>({
   couvertureV8: ['', { option: true }],
   page: async ({ page, couvertureV8 }, use) => {
+    const violations = await surveillerLaPolitiqueDeSecurite(page);
     if (!couvertureV8) {
       await use(page);
+      expect(violations).toEqual([]);
       return;
     }
     await page.coverage.startJSCoverage({ resetOnNavigation: false });
     await use(page);
+    expect(violations).toEqual([]);
     const result = (await page.coverage.stopJSCoverage()).flatMap(surLeDisque);
     await mkdir(couvertureV8, { recursive: true });
     await writeFile(join(couvertureV8, `${randomUUID()}.json`), JSON.stringify({ result }));

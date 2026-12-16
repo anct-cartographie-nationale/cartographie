@@ -1,4 +1,8 @@
-import { z } from 'zod';
+import { config, z } from 'zod';
+
+if (typeof window !== 'undefined') {
+  config({ jitless: true });
+}
 
 const clientEnvSchema = z.object({
   NEXT_PUBLIC_APP_NAME: z.string().min(1, { message: 'NEXT_PUBLIC_APP_NAME must not be empty' }),
