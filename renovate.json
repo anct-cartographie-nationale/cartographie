@@ -93,7 +93,7 @@
     {
       "description": "Les versions mineures et correctives de Node.js portent ses correctifs de sécurité, qu'aucune alerte ne signale à Renovate pour une image Docker : elles montent dans une PR à part, sans attendre la quarantaine ni le samedi, dans tous les fichiers qui portent la version.",
       "matchDepNames": ["node"],
-      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "matchUpdateTypes": ["minor", "patch", "pin"],
       "groupName": "Node.js",
       "schedule": ["at any time"],
       "minimumReleaseAge": null,
