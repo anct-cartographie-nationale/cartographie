@@ -1,3 +1,10 @@
+## [6.38.15](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.14...v6.38.15) (2026-12-16)
+
+
+### Bug Fixes
+
+* **ui:** relier les erreurs aux champs et les annoncer ([#362](https://github.com/anct-cartographie-nationale/cartographie/issues/362)) ([d9af4e8](https://github.com/anct-cartographie-nationale/cartographie/commit/d9af4e8241dc9c27ada82a7436d113d563cdc1e0))
+
 ## [6.38.14](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.13...v6.38.14) (2026-12-16)
 
 
