@@ -1,6 +1,6 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/nextjs-vite';
 import { fail, succeed } from 'effect/Effect';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import type { Address } from '@/libraries/geoplateforme';
 import { provide } from '@/libraries/injection';
 import type { SuggestionSource } from '@/libraries/suggestions';
@@ -104,5 +104,32 @@ export const ChoisirUneSuggestion: Story = {
 
     await expect(canvas.getByRole('combobox', { name: 'Rechercher une adresse' })).toHaveValue('12 rue Moyenne 18000 Bourges');
     await expect(canvas.getByRole('button', { name: 'Effacer la recherche' })).toBeVisible();
+  }
+};
+
+export const EffacerRendLeFocus: Story = {
+  name: 'Effacer la recherche rend le focus au champ',
+  tags: ['interaction'],
+  play: async ({ canvas, userEvent }) => {
+    const champ = canvas.getByRole('combobox', { name: 'Rechercher une adresse' });
+    await userEvent.type(champ, 'Bourges');
+    await userEvent.click(await canvas.findByRole('option', { name: '12 rue Moyenne 18000 Bourges' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Effacer la recherche' }));
+
+    await waitFor(() => expect(champ).toHaveFocus());
+    await expect(champ).toHaveValue('');
+  }
+};
+
+export const IndisponibiliteAnnoncee: Story = {
+  name: 'Une source indisponible est annoncée',
+  tags: ['interaction'],
+  decorators: [avecLesSources([trouve('lieux', [mediathequeDeBourges]), indisponible('adresses')])],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(canvas.getByRole('combobox', { name: 'Rechercher une adresse' }), 'Bourges');
+
+    await waitFor(() =>
+      expect(canvas.getByRole('status')).toHaveTextContent('Recherche momentanément indisponible : adresses')
+    );
   }
 };

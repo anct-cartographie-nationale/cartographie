@@ -43,12 +43,15 @@ export const Options = <T,>({
 
   const isSelected = (item: T) => selectedItem != null && itemToKey(item) === itemToKey(selectedItem);
 
+  const isDisplayed = isOpen && (items.length > 0 || showEmpty || notice != null);
+
   return (
     <div
-      className={cn(
-        'menu bg-input rounded-field border-base-200 absolute z-10 mt-1.5 w-72 flex-nowrap border shadow-lg',
-        !(isOpen && (items.length > 0 || showEmpty || notice != null)) && 'hidden'
-      )}
+      className={
+        isDisplayed
+          ? 'menu bg-input rounded-field border-base-200 absolute z-10 mt-1.5 w-72 flex-nowrap border shadow-lg'
+          : 'sr-only'
+      }
     >
       <ul className='max-h-50 overflow-scroll' {...getMenuProps?.()}>
         {isOpen &&
@@ -64,8 +67,10 @@ export const Options = <T,>({
             )
           )}
       </ul>
-      {isOpen && items.length === 0 && children && <p className='fr-menu-options__item'>{children}</p>}
-      {isOpen && notice != null && <p className='px-3 py-2 text-xs text-base-content/80'>{notice}</p>}
+      <div role='status'>
+        {isOpen && showEmpty && items.length === 0 && children && <p className='fr-menu-options__item'>{children}</p>}
+        {isOpen && notice != null && <p className='px-3 py-2 text-xs text-base-content/80'>{notice}</p>}
+      </div>
     </div>
   );
 };

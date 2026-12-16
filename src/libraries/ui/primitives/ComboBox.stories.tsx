@@ -70,3 +70,34 @@ export const ChoisirUneSuggestion: Story = {
     await expect(canvas.getByRole('combobox', { name: 'Commune' })).toHaveValue('Vierzon');
   }
 };
+
+export const AuClavier: Story = {
+  name: 'Les flèches parcourent les suggestions, Entrée choisit et le focus reste dans le champ',
+  tags: ['interaction'],
+  play: async ({ canvas, userEvent }) => {
+    const champ = canvas.getByRole('combobox', { name: 'Commune' });
+    await userEvent.type(champ, 'vi');
+    const vierzon = await canvas.findByRole('option', { name: 'Vierzon' });
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(champ).toHaveAttribute('aria-activedescendant', vierzon.id);
+    await userEvent.keyboard('{Enter}');
+
+    await expect(canvas.getByLabelText('Communes choisies')).toHaveTextContent('[{"code":"18279","nom":"Vierzon"}]');
+    await expect(champ).toHaveFocus();
+  }
+};
+
+export const EchapReferme: Story = {
+  name: 'Échap referme les suggestions sans rien choisir',
+  tags: ['interaction'],
+  play: async ({ canvas, userEvent }) => {
+    const champ = canvas.getByRole('combobox', { name: 'Commune' });
+    await userEvent.type(champ, 'vi');
+    await canvas.findByRole('option', { name: 'Vierzon' });
+    await userEvent.keyboard('{Escape}');
+
+    await expect(champ).toHaveAttribute('aria-expanded', 'false');
+    await expect(champ).toHaveFocus();
+    await expect(canvas.getByLabelText('Communes choisies')).toHaveTextContent('[]');
+  }
+};

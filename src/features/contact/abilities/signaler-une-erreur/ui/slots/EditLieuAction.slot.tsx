@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { EditLieuModal } from '../components/EditLieuModal';
 import { LieuEditChoices } from '../components/LieuEditChoices';
 import { LieuErrorReportForm } from '../forms/LieuErrorReportForm';
+import { useFocusALaFermeture } from '../hooks/use-focus-a-la-fermeture';
 
 export type EditLieuActionProps = {
   lieuId: string;
@@ -14,6 +15,7 @@ export type EditLieuActionProps = {
 
 export const EditLieuAction = ({ lieuId, lieuNom, lieuUrl }: EditLieuActionProps) => {
   const [isReporting, setIsReporting] = useState(false);
+  const boutonDeSignalement = useFocusALaFermeture<HTMLButtonElement>(isReporting);
 
   return (
     <EditLieuModal onClose={() => setIsReporting(false)}>
@@ -31,7 +33,7 @@ export const EditLieuAction = ({ lieuId, lieuNom, lieuUrl }: EditLieuActionProps
             titleId={titleId}
             lieuId={lieuId}
             reportAction={
-              <Button kind='btn-outline' color='btn-primary' onClick={() => setIsReporting(true)}>
+              <Button ref={boutonDeSignalement} kind='btn-outline' color='btn-primary' onClick={() => setIsReporting(true)}>
                 Signaler une erreur
               </Button>
             }

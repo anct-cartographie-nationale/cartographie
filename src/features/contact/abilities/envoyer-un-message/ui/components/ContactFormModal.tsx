@@ -1,6 +1,7 @@
 'use client';
 
 import { Modal, ModalBox, ModalCloseButton } from '@arckit/daisyui/primitives-client';
+import { useId } from 'react';
 import { Link } from '@/libraries/ui/primitives';
 import { ContactForm } from '../forms/ContactForm';
 
@@ -9,9 +10,11 @@ type ContactFormModalProps = {
   onClose: () => void;
 };
 
-const IntroductionDuContact = () => (
+const IntroductionDuContact = ({ titleId }: { titleId: string }) => (
   <>
-    <h2 className='text-2xl font-bold mb-2'>Vous avez une question ou besoin d'aide ?</h2>
+    <h2 id={titleId} className='text-2xl font-bold mb-2'>
+      Vous avez une question ou besoin d'aide ?
+    </h2>
     <p className='text-sm mb-2'>
       Nous lisons tous les messages et nous nous engageons à vous répondre dans un délai maximum de 72 heures.
     </p>
@@ -36,12 +39,16 @@ const IntroductionDuContact = () => (
   </>
 );
 
-export const ContactFormModal = ({ open, onClose }: ContactFormModalProps) => (
-  <Modal open={open} onClose={onClose} responsive>
-    <ModalBox size='max-w-2xl' fullWidth>
-      <ModalCloseButton />
-      <IntroductionDuContact />
-      <ContactForm onClose={onClose} />
-    </ModalBox>
-  </Modal>
-);
+export const ContactFormModal = ({ open, onClose }: ContactFormModalProps) => {
+  const titleId = useId();
+
+  return (
+    <Modal open={open} onClose={onClose} responsive aria-labelledby={open ? titleId : undefined}>
+      <ModalBox size='max-w-2xl' fullWidth>
+        <ModalCloseButton aria-label='Fermer' />
+        <IntroductionDuContact titleId={titleId} />
+        <ContactForm onClose={onClose} />
+      </ModalBox>
+    </Modal>
+  );
+};

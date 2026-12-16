@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { useMemo } from 'react';
-import { expect, screen } from 'storybook/test';
+import { expect, screen, waitFor } from 'storybook/test';
 import { provide } from '@/libraries/injection';
 import { actionTemoin, recus } from '@/libraries/temoin';
 import { Recus } from '@/libraries/temoin/components';
@@ -134,5 +134,31 @@ export const Retour: Story = {
 
     await expect(await screen.findByRole('heading', { name: 'Modifier les informations de ce lieu' })).toBeVisible();
     await expect(recus(scenario.canvas, 'Signalements envoyés')).toEqual([]);
+  }
+};
+
+export const FermerRendLeFocus: Story = {
+  name: 'Fermer la fenêtre rend le focus au bouton qui l’a ouverte',
+  tags: ['interaction'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Modifier les informations de ce lieu' }));
+    await screen.findByRole('dialog', { name: 'Modifier les informations de ce lieu' });
+    await userEvent.click(screen.getByRole('button', { name: 'Fermer' }));
+
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Modifier les informations de ce lieu' })).toHaveFocus());
+  }
+};
+
+export const SignalerPlaceLeFocus: Story = {
+  name: 'Signaler une erreur place le focus sur le premier champ, Retour le rend au bouton',
+  tags: ['interaction'],
+  play: async (scenario) => {
+    await ouvrirLeSignalement(scenario);
+
+    await waitFor(() => expect(screen.getAllByRole('checkbox')[0]).toHaveFocus());
+
+    await scenario.userEvent.click(screen.getByRole('button', { name: 'Retour' }));
+
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Signaler une erreur' })).toHaveFocus());
   }
 };

@@ -21,6 +21,8 @@ const INFORMATIONS_OPTIONS = INFORMATIONS_INEXACTES.map((information, index) => 
   id: `information-inexacte-${index}`
 }));
 
+const placerLeFocusSurLePremierChamp = (formulaire: HTMLFormElement | null) => formulaire?.querySelector('input')?.focus();
+
 type LieuErrorReportFormProps = {
   titleId: string;
   lieuNom: string;
@@ -61,7 +63,7 @@ export const LieuErrorReportForm = ({ titleId, lieuNom, lieuUrl, onBack, onSent 
         Indiquez ce qui est inexact sur la fiche de ce lieu. L’équipe de la cartographie vérifiera l’information et la corrigera
         si besoin.
       </p>
-      <form onSubmit={handleSubmit(form)} className='flex flex-col gap-6' noValidate>
+      <form ref={placerLeFocusSurLePremierChamp} onSubmit={handleSubmit(form)} className='flex flex-col gap-6' noValidate>
         <form.AppField name='informations'>
           {(field) => (
             <fieldset>

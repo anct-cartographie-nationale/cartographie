@@ -45,3 +45,19 @@ export const Retirer: Story = {
     await waitFor(() => expect(canvas.getByLabelText('Adresse de la page').textContent).toBe(''));
   }
 };
+
+export const AuClavier: Story = {
+  name: 'Au clavier, Espace coche un choix, Échap filtre et rend le focus au bouton',
+  tags: ['interaction'],
+  play: async ({ canvas, userEvent }) => {
+    canvas.getByRole('button', { name: 'Territoires prioritaires' }).focus();
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(screen.getAllByRole('checkbox')[0]).toHaveFocus());
+    await userEvent.keyboard(' ');
+    await expect(screen.getAllByRole('checkbox')[0]).toBeChecked();
+    await userEvent.keyboard('{Escape}');
+
+    await waitFor(() => expect(canvas.getByRole('button', { name: /Territoires prioritaires/ })).toHaveFocus());
+    await waitFor(() => expect(canvas.getByLabelText('Adresse de la page').textContent).not.toBe(''));
+  }
+};
