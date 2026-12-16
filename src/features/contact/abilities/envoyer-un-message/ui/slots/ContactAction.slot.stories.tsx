@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { useMemo } from 'react';
-import { expect, screen } from 'storybook/test';
+import { expect, screen, waitFor } from 'storybook/test';
 import { provide } from '@/libraries/injection';
 import { actionTemoin, recus } from '@/libraries/temoin';
 import { Recus } from '@/libraries/temoin/components';
@@ -161,5 +161,41 @@ export const Annuler: Story = {
 
     await expect(screen.queryByRole('heading', { name: "Vous avez une question ou besoin d'aide ?" })).not.toBeInTheDocument();
     await expect(recus(scenario.canvas, 'Messages envoyés')).toEqual([]);
+  }
+};
+
+const boutonDOuverture = ({ canvas }: Scenario) => canvas.getByRole('button', { name: 'Nous contacter' });
+
+export const FenetreNommee: Story = {
+  name: 'La fenêtre du message porte le nom de son titre et prend le focus',
+  tags: ['interaction'],
+  play: async (scenario) => {
+    await ouvrirLeFormulaire(scenario);
+
+    const fenetre = await screen.findByRole('dialog', { name: "Vous avez une question ou besoin d'aide ?" });
+    await expect(fenetre).toContainElement(document.activeElement as HTMLElement);
+  }
+};
+
+export const AnnulerRendLeFocus: Story = {
+  name: 'Annuler rend le focus au bouton qui a ouvert la fenêtre',
+  tags: ['interaction'],
+  play: async (scenario) => {
+    await ouvrirLeFormulaire(scenario);
+    await scenario.userEvent.click(screen.getByRole('button', { name: 'Annuler' }));
+
+    await waitFor(() => expect(boutonDOuverture(scenario)).toHaveFocus());
+  }
+};
+
+export const EnvoyerRendLeFocus: Story = {
+  name: 'Un message envoyé ferme la fenêtre et rend le focus au bouton qui l’a ouverte',
+  tags: ['interaction'],
+  play: async (scenario) => {
+    await ouvrirLeFormulaire(scenario);
+    await remplirLeFormulaire(scenario);
+    await envoyer(scenario);
+
+    await waitFor(() => expect(boutonDOuverture(scenario)).toHaveFocus());
   }
 };

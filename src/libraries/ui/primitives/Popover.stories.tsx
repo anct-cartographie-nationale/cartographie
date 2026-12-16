@@ -1,6 +1,6 @@
 import { Trigger } from '@arckit/daisyui/primitives-client';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, screen } from 'storybook/test';
+import { expect, screen, waitFor } from 'storybook/test';
 import { Popover } from './Popover';
 
 const meta: Meta<typeof Popover> = {
@@ -36,5 +36,21 @@ export const Ouverte: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Besoins' }));
 
     await expect(await screen.findByRole('dialog', { name: 'Filtrer par besoins' })).toBeVisible();
+  }
+};
+
+export const AuClavier: Story = {
+  name: 'Au clavier, Entrée ouvre la fenêtre, Échap la ferme et rend le focus au bouton',
+  tags: ['interaction'],
+  args: { children: <button type='button'>Choisir</button> },
+  play: async ({ canvas, userEvent }) => {
+    const bouton = canvas.getByRole('button', { name: 'Besoins' });
+    bouton.focus();
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Choisir' })).toHaveFocus());
+    await userEvent.keyboard('{Escape}');
+
+    await waitFor(() => expect(bouton).toHaveFocus());
+    await expect(bouton).toHaveAttribute('aria-expanded', 'false');
   }
 };

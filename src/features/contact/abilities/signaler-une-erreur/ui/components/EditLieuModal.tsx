@@ -25,14 +25,12 @@ export const EditLieuModal = ({ children, onClose }: EditLieuModalProps) => {
         <RiEditLine aria-hidden={true} />
         Modifier les informations de ce lieu
       </Button>
-      {isOpen && (
-        <Modal open onClose={close} responsive aria-labelledby={titleId}>
-          <ModalBox size='max-w-3xl' fullWidth>
-            <ModalCloseButton />
-            {children({ titleId, close })}
-          </ModalBox>
-        </Modal>
-      )}
+      <Modal open={isOpen} onClose={close} responsive aria-labelledby={isOpen ? titleId : undefined}>
+        <ModalBox size='max-w-3xl' fullWidth>
+          <ModalCloseButton aria-label='Fermer' />
+          {isOpen && children({ titleId, close })}
+        </ModalBox>
+      </Modal>
     </>
   );
 };

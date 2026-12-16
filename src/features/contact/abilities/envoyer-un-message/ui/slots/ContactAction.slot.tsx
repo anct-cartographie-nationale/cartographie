@@ -17,7 +17,7 @@ export const ContactAction = ({ children, className, ...buttonProps }: ContactAc
       <Button onClick={() => setIsOpen(true)} className={className} {...buttonProps}>
         {children}
       </Button>
-      {isOpen && <ContactFormModal open onClose={() => setIsOpen(false)} />}
+      <ContactFormModal open={isOpen} onClose={() => setIsOpen(false)} />
     </>
   );
 };

@@ -1,7 +1,7 @@
 'use client';
 
 import { Button, Input } from '@arckit/daisyui/primitives';
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import { RiCloseCircleFill, RiSearchLine } from 'react-icons/ri';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
 import type { Address } from '@/libraries/geoplateforme';
@@ -43,6 +43,7 @@ const allerALAdresse = (address: Address, { map, router, searchParams }: Navigat
 
 export const SearchAddress = ({ className }: { className?: string }) => {
   const inputId = useId();
+  const champ = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -55,13 +56,12 @@ export const SearchAddress = ({ className }: { className?: string }) => {
     >
       {({ getLabelProps, getInputProps, getToggleButtonProps, ...options }) => (
         <div className='w-full sm:w-auto'>
-          <label htmlFor={inputId} {...getLabelProps()} className='sr-only'>
+          <label {...getLabelProps()} htmlFor={inputId} className='sr-only'>
             Rechercher une adresse
           </label>
           <Input
             className={cn(className, 'text-sm')}
             scale='input-lg'
-            id={inputId}
             type='text'
             placeholder='Code postal, commune, adresse, …'
             right={
@@ -79,6 +79,7 @@ export const SearchAddress = ({ className }: { className?: string }) => {
                         new URLSearchParams(searchParams)
                       );
                       options.reset();
+                      champ.current?.focus();
                       map && removeHighlightDecoupageAdministratif(map);
                       if (href !== undefined) {
                         router.push(href, { scroll: false });
@@ -99,7 +100,7 @@ export const SearchAddress = ({ className }: { className?: string }) => {
                 </Button>
               </>
             }
-            {...getInputProps()}
+            {...getInputProps({ ref: champ, id: inputId })}
           />
           <Options
             {...options}

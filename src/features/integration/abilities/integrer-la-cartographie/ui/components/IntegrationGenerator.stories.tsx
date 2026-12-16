@@ -425,3 +425,15 @@ export const ChaqueCopie: Story = {
     );
   }
 };
+
+export const AucunResultatAnnonce: Story = {
+  name: 'Une recherche sans résultat est annoncée',
+  tags: ['interaction'],
+  play: async (scenario) => {
+    await rechercher(scenario, 'Commune', 'Commune', 'Zzz');
+
+    await waitFor(() =>
+      expect(scenario.canvas.getAllByRole('status').map(({ textContent }) => textContent)).toContain('Aucun résultat')
+    );
+  }
+};
