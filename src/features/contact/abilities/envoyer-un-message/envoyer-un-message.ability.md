@@ -71,3 +71,19 @@
 * Quand j'envoie la demande de contact
 * Alors la demande de contact est refusée :
   | URL invalide |
+
+## Règle: L'équipe sait de quoi il s'agit et à qui répondre
+
+### Scénario: Le message reçu annonce le type de demande et la personne
+
+* Étant donné une demande de contact de "Jeanne Martin"
+* Quand j'envoie la demande de contact
+* Alors l'équipe reçoit un message "[Cartographie] Bug — Jeanne Martin", auquel elle répond à "jeanne.martin@example.org"
+
+### Scénario: Une demande refusée n'est pas transmise
+
+* Étant donné une demande de contact de "Jeanne Martin"
+* Et la demande de contact porte :
+  | email | jeanne.martin |
+* Quand j'envoie la demande de contact
+* Alors l'équipe ne reçoit aucun message de contact

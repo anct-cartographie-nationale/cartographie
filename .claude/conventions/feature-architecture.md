@@ -104,7 +104,7 @@ src/features/<feature>/
 
 | ID   | Règle | Sévérité | Détection |
 |------|-------|----------|-----------|
-| DM-1 | **Domaine pur** : il n'importe que lui-même, `zod` et, par une ligne de `couches.json`, le référentiel pur `libraries/collectivites`. Il ne contient pas de JSX. | BLOCKER | outil : dependency-cruiser `couche-domain-*`, alint `domaine` |
+| DM-1 | **Domaine pur** : il n'importe que lui-même, `zod`, `libraries/model`, `libraries/result` et, par une ligne de `couches.json`, le référentiel pur `libraries/collectivites`. Il ne contient pas de JSX. | BLOCKER | outil : dependency-cruiser `couche-domain-*`, alint `domaine` |
 | DM-2 | **Horloge en entrée** : l'instant entre par un paramètre (`maintenant: Date`, ou `now: number`) ; ni `new Date()` ni `Date.now()` dans `domain/`. Le point d'entrée lit l'horloge. | BLOCKER | outil : Biome `domaine-pur.grit` |
 | DM-3 | **Ni exception, ni classe, ni valeur par défaut** dans le domaine : ni `throw`, ni `try`, ni `.catch(fonction)`, ni `.then(ok, ko)`, ni paramètre ou déstructuration par défaut. Une issue prévue est une valeur de retour (union discriminée). | BLOCKER | outil : Biome `domaine-pur.grit` |
 | DM-4 | **Un schéma Zod par saisie**, dans `action/<ability>.validation.ts`. Le vocabulaire de la saisie (listes de choix) et son type vivent dans le domaine, que la validation importe. Le même schéma valide le formulaire (`validators.onSubmit`), l'entrée de la server action (`withInput`) et le scénario Cucumber. Pas de seconde validation écrite à la main. | BLOCKER | relecture : validation dupliquée dans un composant ou une action |
@@ -112,6 +112,8 @@ src/features/<feature>/
 | DM-6 | **Un état = une union discriminée** (ex. `ThrottleDecision`), plutôt qu'un booléen qui conditionne d'autres champs, deux champs qui encodent un seul état, ou un `null` qui cache un état. | WARN | relecture : `rg "\| null\|\?: " src/features/*/domain src/features/*/abilities/*/domain` |
 | DM-7 | **Pas de `as` pour fabriquer une valeur du domaine** : on la construit ou on la parse avec son schéma. `as const` reste admis hors des tests du domaine. | WARN | relecture : `rg " as [A-Z]" <fichiers du diff>` |
 | DM-8 | **Calibrer** : une feature d'affichage n'a pas besoin de domaine ; une règle qui peut se tromper (filtrer, trier, calculer, limiter un envoi) y va, pure et testée. Ne pas sur-modéliser. | INFO | relecture |
+| DM-9 | **Types brandés** : une valeur qui a sa propre règle de validation (courriel, lien d'un lieu, code de territoire) se définit avec `defineModel` de `libraries/model` et se crée par son constructeur ; la `.validation` compose son `.schema`. Un texte libre reste une chaîne. | BLOCKER | relecture : `rg -g "**/action/*.ts" "z\.(email\|url)\(" src/features` |
+| DM-10 | **Orchestrateur** d'une ability qui écrit, dans `domain/<ability>.ts` : ses ports d'abord, puis **un objet** d'entrée, avec `maintenant: Date` si l'instant compte ; il rend un `Result` de `libraries/result` qui porte sa **décision** (ce qui a été transmis, programmé ou ignoré). Les implémentations lisent ou écrivent, sans rien décider. Une panne imprévue (SMTP) lève et remonte au point d'entrée, donc à Sentry. | BLOCKER | outil : alint `ports-d-un-orchestrateur` ; relecture pour le reste |
 
 ---
 
@@ -176,7 +178,7 @@ src/features/<feature>/
 
 | ID   | Choix | Pourquoi |
 |------|-------|----------|
-| DV-1 | Le domaine est fait de **schémas Zod, de types et de fonctions pures**, sans type brandé, sans `Result` ni orchestrateur à deux étages. | La carto lit et affiche ; ses règles sont peu nombreuses (ADR-0005). |
+| DV-1 | Le modèle complet du domaine (DM-9, DM-10) ne s'impose qu'aux **abilities qui écrivent** ; une ability de lecture se contente de types et de fonctions pures. | La carto lit et affiche surtout ; ce modèle protège une décision, pas un affichage (ADR-0005). |
 | DV-2 | Toutes les **clés d'injection** vivent dans `action/`, y compris celles qui ne portent pas une server action, alors que la Coop n'y range que des server actions. | La carto injecte aussi des sources, des flux et des composants, parce que deux assemblages partagent ses features (ADR-0003). |
 | DV-3 | Les **spécifications et les stories** utilisent des implémentations en mémoire (`inMemoryLieuxSource`, `actionTemoin`, style de carte sans tuile). | Pas de base de données : les lieux viennent du Dataspace et sont gardés en mémoire (ADR-0007, ADR-0014). |
 | DV-4 | Une page de `app` se construit avec `pageBuilder()` et ses middlewares. | Point d'entrée du dépôt (`src/configuration/nextjs`). |

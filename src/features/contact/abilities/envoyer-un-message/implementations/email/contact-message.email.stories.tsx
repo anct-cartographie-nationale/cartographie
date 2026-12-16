@@ -1,13 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { courrielEnHtml } from '@/libraries/react-email';
 import { ApercuDuCourriel } from '@/libraries/react-email/components';
+import { Courriel } from '../../../../domain/courriel';
 import type { DemandeDeContact } from '../../domain/demande-de-contact';
 import { ContactMessageEmail } from './contact-message.email';
 
 const MESSAGE: DemandeDeContact = {
   prenom: 'Marie',
   nom: 'Dupont',
-  email: 'marie.dupont@example.fr',
+  email: Courriel('marie.dupont@example.fr'),
   statut: 'Médiateur numérique',
   typeDemande: 'Demander de mettre à jour une page',
   pageUrl: 'https://cartographie.societenumerique.gouv.fr/ile-de-france/paris/lieux/exemple-lieu',

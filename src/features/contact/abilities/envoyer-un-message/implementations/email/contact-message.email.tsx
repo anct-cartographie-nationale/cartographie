@@ -1,5 +1,6 @@
 import { Column, Hr, Link, Row, Section, Text } from 'react-email';
 import { EmailLayout } from '@/libraries/react-email/components';
+import { Courriel } from '../../../../domain/courriel';
 import type { DemandeDeContact, TypeDeDemande } from '../../domain/demande-de-contact';
 
 const BADGE_COLORS: Record<TypeDeDemande, { bg: string; text: string }> = {
@@ -49,7 +50,7 @@ const formatDate = (date: Date): string =>
   });
 
 type ContactMessageEmailProps = DemandeDeContact & {
-  sentAt?: Date;
+  sentAt: Date;
 };
 
 export const ContactMessageEmail = ({
@@ -60,7 +61,7 @@ export const ContactMessageEmail = ({
   typeDemande,
   pageUrl,
   description,
-  sentAt = new Date()
+  sentAt
 }: ContactMessageEmailProps) => (
   <EmailLayout preview={`${typeDemande} — ${prenom} ${nom}`}>
     <Section className='mt-6 mb-2'>
@@ -101,7 +102,7 @@ export const ContactMessageEmail = ({
 ContactMessageEmail.PreviewProps = {
   prenom: 'Marie',
   nom: 'Dupont',
-  email: 'marie.dupont@example.fr',
+  email: Courriel('marie.dupont@example.fr'),
   statut: 'Médiateur numérique',
   typeDemande: 'Demander de mettre à jour une page',
   pageUrl: 'https://cartographie.societenumerique.gouv.fr/ile-de-france/paris/lieux/exemple-lieu',

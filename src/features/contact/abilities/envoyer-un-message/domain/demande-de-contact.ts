@@ -1,3 +1,5 @@
+import type { Courriel } from '../../../domain/courriel';
+
 export const STATUTS = [
   "Structure d'inclusion numérique",
   'Médiateur numérique',
@@ -21,7 +23,7 @@ export type TypeDeDemande = (typeof TYPES_DE_DEMANDE)[number];
 export type DemandeDeContact = {
   readonly prenom: string;
   readonly nom: string;
-  readonly email: string;
+  readonly email: Courriel;
   readonly statut: Statut;
   readonly pageUrl: string;
   readonly typeDemande: TypeDeDemande;
