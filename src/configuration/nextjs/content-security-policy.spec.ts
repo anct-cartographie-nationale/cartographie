@@ -62,6 +62,16 @@ describe('content security policy', () => {
     expect(contentSecurityPolicy({ sentryDsn: 'https://cle@sentry.example.fr/45' })).toMatch(/sentry_key=cle$/);
   });
 
+  it('should keep the path of a Sentry served under a prefix', () => {
+    expect(contentSecurityPolicy({ sentryDsn: 'https://cle@example.fr/sentry/45' })).toContain(
+      'report-uri https://example.fr/sentry/api/45/security/?sentry_key=cle'
+    );
+  });
+
+  it('should add no origin for static files served by the site under a path', () => {
+    expect(contentSecurityPolicy({ assetPrefix: '/fichiers' })).toBe(contentSecurityPolicy({}));
+  });
+
   it('should name no service and send no report when none is configured', () => {
     expect(contentSecurityPolicy({ assetPrefix: '', matomoUrl: undefined, sentryDsn: '' }).split('; ')).toStrictEqual([
       "default-src 'self'",

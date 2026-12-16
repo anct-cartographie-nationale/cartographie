@@ -11,7 +11,9 @@ const ADRESSES_ET_TUILES = [
   'https://openmaptiles.geo.data.gouv.fr'
 ];
 
-const origine = (url: string | undefined): string[] => (url ? [new URL(url).origin] : []);
+const IDENTIFIANT_DU_PROJET = /\/([^/]+)$/;
+
+const origine = (url: string | undefined): string[] => (url && URL.canParse(url) ? [new URL(url).origin] : []);
 
 const adresseDesRapports = ({ sentryDsn, sentryEnvironment }: Services): string[] => {
   if (!sentryDsn) {
@@ -22,7 +24,7 @@ const adresseDesRapports = ({ sentryDsn, sentryEnvironment }: Services): string[
     sentry_key: username,
     ...(sentryEnvironment ? { sentry_environment: sentryEnvironment } : {})
   });
-  return [`${origin}/api${pathname}/security/?${parametres}`];
+  return [`${origin}${pathname.replace(IDENTIFIANT_DU_PROJET, '/api/$1')}/security/?${parametres}`];
 };
 
 export const contentSecurityPolicy = (services: Services): string => {

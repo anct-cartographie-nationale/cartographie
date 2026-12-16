@@ -97,7 +97,7 @@ Voir `.env.example`. Côté Sentry :
 Les pages portent une politique de sécurité en **mode rapport** (`Content-Security-Policy-Report-Only`) : elle ne bloque rien, et le navigateur signale à Sentry ce qu'elle aurait refusé. Elle est construite dans `src/configuration/nextjs/content-security-policy.ts`, à partir des variables `NEXT_ASSET_PREFIX`, `NEXT_PUBLIC_MATOMO_URL` et `NEXT_PUBLIC_SENTRY_DSN`. Sans DSN, aucun rapport ne part.
 
 - Un service ajouté au site (tuiles, mesure d'audience, recherche) s'ajoute à cette politique.
-- Les tests de bout en bout échouent si une page enfreint la politique.
+- Les tests de bout en bout échouent si une page enfreint la politique. Elle n'est posée qu'en production : en local, où ils lancent le serveur de développement, ce contrôle ne voit rien ; la CI le fait.
 - Une extension du navigateur peut provoquer un rapport : regarder l'origine bloquée avant de l'autoriser.
 - Un worker ne signale pas ses violations à la page : avant de passer en mode bloquant, vérifier que la carte s'affiche.
 

@@ -61,7 +61,8 @@ iframe : d'autres sites intègrent la carte de cette façon.
 
 Une politique limite aussi les sources des pages à celles que le site emploie.
 Elle est en mode rapport : elle signale sans bloquer, le temps de vérifier
-qu'elle n'oublie rien. Elle admet les scripts écrits dans la page, parce que les
+qu'elle n'oublie rien. La rendre bloquante : cible à atteindre, ticket à ouvrir.
+Elle admet les scripts écrits dans la page, parce que les
 pages gardées en cache ne peuvent pas porter un jeton propre à chaque requête.
 L'application la pose, car ses sources dépendent de sa configuration.
 
