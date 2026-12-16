@@ -37,6 +37,17 @@ pnpm. Ce délai ne s'abaisse pas. Quelques bibliothèques, publiées depuis leur
 avec une attestation de provenance, y échappent. Un correctif
 de sécurité plus récent s'ajoute aux exceptions, pour sa seule version.
 
+### Node.js monte sans attendre, et un contrôle quotidien le vérifie
+
+Aucune alerte ne signale à Renovate une faille de Node.js lui-même, reçu par une
+image Docker. Ses versions mineures et correctives montent donc dans une PR à
+part, sans quarantaine. Chaque jour, un workflow compare la version de l'image à
+la base de failles de Node.js, et échoue si elle est vulnérable.
+
+Le binaire de Node.js est copié depuis son image officielle dans une image
+Alpine 3.23. Node.js ne publie plus d'image pour cette version d'Alpine, et les
+suivantes ne permettent plus d'installer nginx avec ses modules Lua.
+
 ### Des empreintes plutôt que des étiquettes
 
 Chaque action GitHub et chaque image Docker est désignée par l'empreinte exacte
@@ -83,3 +94,5 @@ Il est intégré à GitHub, mais ses PR ne passaient pas la CI.
 ### Historique
 
 - 2026-12-10, Marc Gavanier : rédaction initiale de l'ADR.
+- 2026-12-16, Marc Gavanier : Node.js sort de la quarantaine, avec un contrôle
+  quotidien de sa version, et se sépare de la version d'Alpine.
