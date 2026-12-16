@@ -15,7 +15,7 @@ const etat: {
   messages: IntegrationRequest[];
   suivi?: ThrottleEntry | undefined;
   report?: string | undefined;
-  envoyee?: IntegrationRequest | null;
+  envoyee?: IntegrationRequest | undefined;
   saisie?: unknown;
   refus?: string[];
 } = { territoire: '', objets: [], messages: [] };
@@ -117,7 +117,7 @@ Given(
   (email: string, nom: string, sortie: string, heures: number, minutes: number) => {
     etat.suivi = undefined;
     etat.territoire = nom;
-    etat.envoyee = null;
+    etat.envoyee = undefined;
     recevoir(demande(email, nom, sortie), `${heures}:${String(minutes).padStart(2, '0')}`);
   }
 );
@@ -146,5 +146,5 @@ Then("l'équipe est prévenue de la demande sous forme de {string}", (sortie: st
 });
 
 Then("l'équipe n'est prévenue d'aucune nouvelle demande", () => {
-  assert.strictEqual(etat.envoyee, null);
+  assert.strictEqual(etat.envoyee, undefined);
 });

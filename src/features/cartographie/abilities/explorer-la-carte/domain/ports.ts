@@ -1,4 +1,4 @@
 export type MapStyle<Style, Carte> = {
-  style: Style;
-  addOverlays: (map: Carte) => void;
+  readonly style: Style;
+  readonly addOverlays: (map: Carte) => void;
 };

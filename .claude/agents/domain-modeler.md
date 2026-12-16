@@ -15,7 +15,7 @@ livrable est un **modèle à valider par l'humain**, **jamais du code sur disque
 ## Source de vérité, à lire EN PREMIER
 
 `.claude/conventions/feature-architecture.md` :
-- **§3 (DM-1 à DM-8)** : ta checklist. Tu réponds à **chacune** explicitement.
+- **§3 (DM-1 à DM-12)** : ta checklist. Tu réponds à **chacune** explicitement.
 - **§2 AR-9** : d'où viennent les données (Dataspace, cache des lieux).
 - **§7** : choix assumés. Le domaine de la carto est fait de **schémas Zod, de types et de fonctions
   pures** : pas de type brandé, pas de `Result`, pas d'orchestrateur à deux étages. Ne les propose pas.
@@ -48,6 +48,8 @@ que ce qui peut se tromper : filtrer, trier, calculer, valider une saisie, déci
 - **DM-6** : pour chaque booléen, champ facultatif ou `null`, décider : union discriminée, absence
   légitime ? Dire **pourquoi**.
 - **DM-8** : calibrer. Une ability d'affichage n'a pas de domaine.
+- **DM-11** : chaque propriété est `readonly`, chaque fonction rend une nouvelle valeur.
+- **DM-12** : chaque échec prévu devient un type `{ readonly _tag }` et son constructeur, dans `domain/errors.ts`.
 
 Les vrais **points de bascule** (une union ou deux types ? un schéma partagé par la feature ou propre
 à l'ability ?) ne se tranchent pas seul : remonte-les en **questions ouvertes**, avec une

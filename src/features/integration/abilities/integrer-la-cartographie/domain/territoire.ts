@@ -11,35 +11,35 @@ export type TerritoireType = 'region' | 'departement' | 'epci' | 'commune';
 type TerritoireFilterType = 'regions' | 'departements' | 'communes';
 
 type Localisation = {
-  latitude: number;
-  longitude: number;
+  readonly latitude: number;
+  readonly longitude: number;
 };
 
 export type Territoire = {
-  type: TerritoireType;
-  code: string;
-  nom: string;
-  localisation: Localisation;
-  zoom: number;
-  path: string;
-  filtre: {
-    type: TerritoireFilterType;
-    codes: string[];
+  readonly type: TerritoireType;
+  readonly code: string;
+  readonly nom: string;
+  readonly localisation: Localisation;
+  readonly zoom: number;
+  readonly path: string;
+  readonly filtre: {
+    readonly type: TerritoireFilterType;
+    readonly codes: string[];
   };
 };
 
 export type Commune = {
-  code: string;
-  nom: string;
-  codeDepartement: string;
-  localisation: Localisation;
+  readonly code: string;
+  readonly nom: string;
+  readonly codeDepartement: string;
+  readonly localisation: Localisation;
 };
 
 export type Epci = {
-  code: string;
-  nom: string;
-  localisation: Localisation;
-  communes: string[];
+  readonly code: string;
+  readonly nom: string;
+  readonly localisation: Localisation;
+  readonly communes: string[];
 };
 
 const COMMUNE_ZOOM = 13;
@@ -87,7 +87,7 @@ export const territoireFromCommune = (commune: Commune, departements: Departemen
 
 const mostRepresentedDepartementCode = (codesInsee: string[]): string | undefined => {
   const communesParDepartement = Map.groupBy(codesInsee, getDepartementCodeFromInsee);
-  return [...communesParDepartement.entries()].sort(([, a], [, b]) => b.length - a.length)[0]?.[0];
+  return [...communesParDepartement.entries()].toSorted(([, a], [, b]) => b.length - a.length)[0]?.[0];
 };
 
 export const territoireFromEpci = (epci: Epci, departements: Departement[], regions: Region[]): Territoire => ({

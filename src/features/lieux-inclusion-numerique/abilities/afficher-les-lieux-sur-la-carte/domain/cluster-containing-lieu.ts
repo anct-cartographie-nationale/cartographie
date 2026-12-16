@@ -1,7 +1,7 @@
 import { type ElementDeLaCarte, isCluster, type PointDuLieu } from './lieu';
 
 export type LieuxDUnRegroupement = {
-  getLeaves: (clusterId: number, limit?: number) => PointDuLieu[];
+  readonly getLeaves: (clusterId: number, limit?: number) => PointDuLieu[];
 };
 
 export const clusterContainingLieu = (

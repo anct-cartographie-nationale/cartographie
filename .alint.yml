@@ -257,9 +257,12 @@ rules:
     level: error
     message: "Ce dossier ne contient que des dossiers"
     paths:
+      - "src/features/*"
       - "src/features/*/abilities/*"
       - "src/app/_actions/*"
+      - "src/libraries/*"
       - "src/libraries/ui/*"
+      - "src/configuration/*"
       - "src/configuration/telemetry/*"
 
   - id: un-test-a-cote-de-chaque-source-du-domaine
@@ -732,6 +735,26 @@ rules:
         require:
           - kind: file_exists
             paths: "{path}/domain/ports.ts"
+
+  - id: titre-de-page
+    kind: file_content_matches
+    level: error
+    message: "Une page qui affiche un contenu exporte un titre : metadata avec title, ou generateMetadata ; une page qui ne fait que rediriger s'ajoute aux exceptions (UI-8)"
+    paths:
+      - "src/app/**/page.tsx"
+      - "!src/app/cartographie/**/page.tsx"
+      - "!src/app/(main)/(full-page)/(regions)/lieux/[[]id]/page.tsx"
+    pattern: '(?s)export const (generateMetadata\b|metadata\b[^=]*=\s*\{.*?\btitle:)'
+
+  - id: erreurs-du-domaine
+    kind: file_content_forbidden
+    level: error
+    message: "Une erreur du domaine, reconnue à son _tag, se déclare dans domain/errors.ts (DM-12)"
+    paths:
+      - "src/features/**/domain/**/*.ts"
+      - "!src/features/**/domain/errors.ts"
+      - "!src/features/**/domain/**/*.spec.ts"
+    pattern: '\b_tag\??\s*:'
 
   - id: pas-de-fixtures-dans-le-domaine
     kind: file_absent

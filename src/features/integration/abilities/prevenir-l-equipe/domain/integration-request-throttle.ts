@@ -5,15 +5,15 @@ const MILLISECONDES_PAR_SECONDE = 1000;
 const THROTTLE_WINDOW_MS = 60 * 60 * MILLISECONDES_PAR_SECONDE;
 
 export type ThrottleEntry = {
-  sentAt: Date;
-  sentFingerprint: string;
-  pending?: IntegrationRequest;
+  readonly sentAt: Date;
+  readonly sentFingerprint: string;
+  readonly pending?: IntegrationRequest;
 };
 
 export type ThrottleDecision =
-  | { dispatch: 'now'; entry: ThrottleEntry }
-  | { dispatch: 'later'; entry: ThrottleEntry; at: Date }
-  | { dispatch: 'none'; entry: ThrottleEntry };
+  | { readonly dispatch: 'now'; readonly entry: ThrottleEntry }
+  | { readonly dispatch: 'later'; readonly entry: ThrottleEntry; readonly at: Date }
+  | { readonly dispatch: 'none'; readonly entry: ThrottleEntry };
 
 export const endOfWindow = ({ sentAt }: Pick<ThrottleEntry, 'sentAt'>): Date => new Date(sentAt.getTime() + THROTTLE_WINDOW_MS);
 
@@ -36,7 +36,10 @@ export const receiveRequest = (entry: ThrottleEntry | undefined, request: Integr
   };
 };
 
-export const flushPending = (entry: ThrottleEntry, now: Date): { entry: ThrottleEntry; request: IntegrationRequest | null } =>
+export const flushPending = (
+  entry: ThrottleEntry,
+  now: Date
+): { readonly entry: ThrottleEntry; readonly request?: IntegrationRequest } =>
   entry.pending == null
-    ? { entry, request: null }
+    ? { entry }
     : { entry: { sentAt: now, sentFingerprint: fingerprint(entry.pending) }, request: entry.pending };
