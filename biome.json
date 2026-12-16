@@ -280,6 +280,10 @@
   },
   "overrides": [
     {
+      "includes": ["package.json"],
+      "json": { "formatter": { "expand": "always" } }
+    },
+    {
       "includes": [
         "src/**/*.{ts,tsx}",
         "!src/**/*.{spec,stories,e2e,steps,cucumber}.{ts,tsx}",
