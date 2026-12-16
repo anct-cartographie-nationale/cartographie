@@ -1,3 +1,10 @@
+# [6.39.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.15...v6.39.0) (2026-12-16)
+
+
+### Features
+
+* **securite:** signaler les sources que le site n'attend pas ([#363](https://github.com/anct-cartographie-nationale/cartographie/issues/363)) ([e730de6](https://github.com/anct-cartographie-nationale/cartographie/commit/e730de61b1993c685a15e74892d755c7decc496d))
+
 ## [6.38.15](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.14...v6.38.15) (2026-12-16)
 
 
