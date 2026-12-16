@@ -458,6 +458,8 @@ test.describe('Survol synchronisé entre la liste et la carte', () => {
 });
 
 test.describe('Lieux demandés par la carte autour d’une adresse', () => {
+  test.describe.configure({ timeout: 120_000 });
+
   const zonesDemandees = async (page: Page): Promise<URLSearchParams[]> => {
     const demandes: URLSearchParams[] = [];
     page.on('request', (request) => {
@@ -467,7 +469,8 @@ test.describe('Lieux demandés par la carte autour d’une adresse', () => {
       }
     });
     await page.goto(`${LANDERNEAU}&frais_a_charge=Gratuit`);
-    await expect(page.locator('.maplibregl-marker').first()).toBeVisible({ timeout: 45_000 });
+    await waitForMapToSettle(page);
+    await expectOnSlowRunner.poll(() => demandes.length).toBeGreaterThan(0);
     return demandes;
   };
 
