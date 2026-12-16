@@ -1,6 +1,13 @@
-FROM node:24-alpine3.23@sha256:5628fc5dfc8988bba1d56977ef27a39c4d42e3f33f6cf59c207e19e1379c8b35
+FROM node:24.24.0-alpine@sha256:15a7b52d570fc0d3f2a7700d7d7cbaefb5817d388bc0c93a895678c402e965a8 AS node
+
+FROM alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+
+RUN addgroup -g 1000 node && adduser -u 1000 -G node -s /bin/sh -D node
+
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
 
 RUN apk add --no-cache \
+    libatomic libstdc++ \
     nginx nginx-mod-http-geoip2 nginx-mod-http-lua nginx-mod-devel-kit lua-resty-http lua-resty-string lua5.1-cjson \
     bash gettext dumb-init && \
     mkdir -p /var/cache/nginx /var/log/nginx /etc/systemd/system

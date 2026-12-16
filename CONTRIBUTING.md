@@ -170,6 +170,7 @@ L’architecture et les conventions de code sont décrites dans [AGENTS.md](./AG
   - [CI](./.github/workflows/ci.yml): Exécuté à chaque push sur une branche avec préfixe conventionnel, sur `main` et dans la file de fusion. Vérifie la qualité avant fusion dans la branche `main`. Si la branche touche `infrastructure/`, publie le plan OpenTofu dans le résumé du run. Sur `main`, mesure aussi la couverture des tests et publie la [documentation](https://anct-cartographie-nationale.github.io/cartographie/) sur GitHub Pages, sans effet sur le déploiement
   - [Tests de mutation](./.github/workflows/mutation.yml): Chaque nuit, mute tout le code pur testé et publie les mutants survivants. Sur une PR, la CI ne mute que les fichiers modifiés par la branche
   - [Preview](./.github/workflows/preview.yml): Déploie la branche d’une PR qui porte le label `preview` dans un environnement à part, et le détruit quand le label est retiré ou la PR fermée
+  - [Failles de Node.js](./.github/workflows/node-vulnerabilities.yml): Chaque jour, et sur une PR qui change le `Dockerfile`, compare la version de Node.js de l’image à la base de failles de Node.js avec [is-my-node-vulnerable](https://github.com/nodejs/is-my-node-vulnerable), et échoue si elle est vulnérable ou en fin de vie. GitHub prévient par e-mail l’auteur du dernier changement de son planning
   - [Titre de PR](./.github/workflows/pr-title.yml): Vérifie que le titre d’une PR suit les Commits Conventionnels, puisqu’il devient le message du commit de fusion
   - [Publication et déploiement](./.github/workflows/release.yml): Exécuté à chaque fusion dans la branche `main`, une seule exécution à la fois
     1. `semantic-release` déduit la version des commits, met à jour `package.json`, le changelog et la documentation, publie le web component sur npm, puis pousse le commit et le tag de la version
@@ -180,6 +181,7 @@ L’architecture et les conventions de code sont décrites dans [AGENTS.md](./AG
 
 - [Renovate](https://docs.renovatebot.com), configuré dans [`renovate.json`](./renovate.json), propose chaque samedi les montées de paquets npm, d’actions GitHub, d’images Docker et d’OpenTofu. Ses PR passent toute la CI et se relisent comme les autres ; aucune n’est fusionnée automatiquement
 - Une version publiée depuis moins de 15 jours est refusée, par Renovate comme par pnpm (`minimumReleaseAge` dans `pnpm-workspace.yaml`). Ne pas abaisser ce délai : un correctif de sécurité plus récent s’ajoute aux exclusions de ce fichier, pour sa seule version
+- Les versions mineures et correctives de Node.js font exception : elles portent ses correctifs de sécurité, et Renovate les propose dans une PR à part, sans attendre
 
 ### Déploiement continu
 

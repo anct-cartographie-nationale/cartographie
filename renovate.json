@@ -91,10 +91,24 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "À partir d'Alpine 3.24, les paquets lua-resty tirent openresty, en conflit avec nginx et ses modules : l'image reste sur Alpine 3.23.",
-      "matchManagers": ["dockerfile"],
+      "description": "Les versions mineures et correctives de Node.js portent ses correctifs de sécurité, qu'aucune alerte ne signale à Renovate pour une image Docker : elles montent dans une PR à part, sans attendre la quarantaine ni le samedi, dans tous les fichiers qui portent la version.",
       "matchDepNames": ["node"],
-      "allowedVersions": "/-alpine3\\.23$/"
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "Node.js",
+      "schedule": ["at any time"],
+      "minimumReleaseAge": null,
+      "prPriority": 10
+    },
+    {
+      "description": "La version de Node.js monte aussi dans les contraintes qui admettent déjà la nouvelle, comme engines : tous les fichiers restent alignés sur l'image Docker.",
+      "matchDepNames": ["node"],
+      "rangeStrategy": "bump"
+    },
+    {
+      "description": "À partir d'Alpine 3.24, les paquets lua-resty tirent openresty, en conflit avec nginx et ses modules : l'image reste sur Alpine 3.23. Node.js vient de son image officielle, dont la variante Alpine n'est pas liée à cette version.",
+      "matchManagers": ["dockerfile"],
+      "matchDepNames": ["alpine"],
+      "allowedVersions": "<3.24"
     },
     {
       "description": "piqure 2.3.0 n'exporte plus InjectionKey : les types du web component ne se construisent plus.",
