@@ -1,4 +1,4 @@
 export type SourceDeSuggestions<Recherche> = {
-  name: string;
-  search: (input: string) => Recherche;
+  readonly name: string;
+  readonly search: (input: string) => Recherche;
 };

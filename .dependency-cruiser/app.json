@@ -30,7 +30,8 @@
       "app/(main)/(full-page)/(regions)/lieux/(liste)/page.tsx",
       "app/(main)/(with-map)/(regions)/[region]/[departement]/page.tsx",
       "app/(main)/(with-map)/(regions)/[region]/page.tsx",
-      "app/(main)/(with-map)/(regions)/autour/page.tsx"
+      "app/(main)/(with-map)/(regions)/autour/page.tsx",
+      "app/(main)/(with-map)/(regions)/page.tsx"
     ],
     "env.server.ts": ["app/(integration)/integrer/page.tsx", "app/api/cache/reset/route.ts"],
     "libraries/api-publique": [
@@ -118,6 +119,7 @@
       "app/(main)/(with-map)/(regions)/[region]/[departement]/page.tsx",
       "app/(main)/(with-map)/(regions)/[region]/page.tsx",
       "app/(main)/(with-map)/(regions)/autour/page.tsx",
+      "app/(main)/(with-map)/(regions)/page.tsx",
       "app/(main)/(with-map)/client.layout.tsx"
     ],
     "node:fs": ["app/(main)/manifest.ts"],

@@ -1,11 +1,11 @@
 import { type IntegrationParams, withoutTrailingSlash } from './integration-url';
 
 export type WebComponentParams = IntegrationParams & {
-  version: string;
-  appName: string;
-  logoUrl?: string | undefined;
-  colorPrimary?: string | undefined;
-  colorPrimaryContent?: string | undefined;
+  readonly version: string;
+  readonly appName: string;
+  readonly logoUrl?: string | undefined;
+  readonly colorPrimary?: string | undefined;
+  readonly colorPrimaryContent?: string | undefined;
 };
 
 const PACKAGE_CDN = 'https://cdn.jsdelivr.net/npm/@gouvfr-anct/cartographie-nationale';
@@ -13,8 +13,8 @@ const PACKAGE_CDN = 'https://cdn.jsdelivr.net/npm/@gouvfr-anct/cartographie-nati
 const escapeHtml = (value: string): string =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const attribute = (name: string, value: string | number | undefined): string | null =>
-  value == null || value === '' ? null : `${name}="${escapeHtml(String(value))}"`;
+const attribute = (name: string, value: string | number | undefined): readonly string[] =>
+  value == null || value === '' ? [] : [`${name}="${escapeHtml(String(value))}"`];
 
 const themeStyle = ({ colorPrimary, colorPrimaryContent }: WebComponentParams): string => {
   const variables = [
@@ -26,21 +26,20 @@ const themeStyle = ({ colorPrimary, colorPrimaryContent }: WebComponentParams): 
 
 const attributes = ({ siteUrl, territoire, vue, appName, logoUrl }: WebComponentParams): string =>
   [
-    attribute('api-url', `${withoutTrailingSlash(siteUrl)}/api`),
-    attribute('app-name', appName),
-    attribute('logo-url', logoUrl),
-    attribute('latitude', territoire.localisation.latitude),
-    attribute('longitude', territoire.localisation.longitude),
-    attribute('zoom', territoire.zoom),
+    ...attribute('api-url', `${withoutTrailingSlash(siteUrl)}/api`),
+    ...attribute('app-name', appName),
+    ...attribute('logo-url', logoUrl),
+    ...attribute('latitude', territoire.localisation.latitude),
+    ...attribute('longitude', territoire.localisation.longitude),
+    ...attribute('zoom', territoire.zoom),
     ...(vue === 'filtree'
       ? [
-          attribute('territoire-type', territoire.filtre.type),
-          attribute('territoires', territoire.filtre.codes.join(',')),
-          attribute('route-initiale', territoire.path)
+          ...attribute('territoire-type', territoire.filtre.type),
+          ...attribute('territoires', territoire.filtre.codes.join(',')),
+          ...attribute('route-initiale', territoire.path)
         ]
       : [])
   ]
-    .filter((line): line is string => line != null)
     .map((line) => `      ${line}`)
     .join('\n');
 

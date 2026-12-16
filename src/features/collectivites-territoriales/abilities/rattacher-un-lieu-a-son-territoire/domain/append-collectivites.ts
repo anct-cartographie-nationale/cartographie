@@ -6,7 +6,7 @@ const regionByDepartementCode = new Map<string, Region>(
   regions.flatMap((region) => region.departements.map((code) => [code, region]))
 );
 
-export const appendCollectivites = <T extends { adresse: { code_insee: string } }>(lieu: T) => {
+export const appendCollectivites = <T extends { readonly adresse: { readonly code_insee: string } }>(lieu: T) => {
   const code = getDepartementCodeFromInsee(lieu.adresse.code_insee);
 
   return {

@@ -9,11 +9,11 @@ import { aggregateByDepartement } from './aggregate-by-departement';
 
 type TerritoireAffiche = Parameters<typeof filterRegionsByTerritoire>[0];
 
-export type RegionWithCount = Region & { nombreLieux: number };
+export type RegionWithCount = Region & { readonly nombreLieux: number };
 
-export type DepartementWithCount = Departement & { nombreLieux: number };
+export type DepartementWithCount = Departement & { readonly nombreLieux: number };
 
-export type TotauxParTerritoire = { regions: RegionWithCount[]; departements: DepartementWithCount[] };
+export type TotauxParTerritoire = { readonly regions: RegionWithCount[]; readonly departements: DepartementWithCount[] };
 
 const toRegionTotalCount = (departementsAvecTotaux: DepartementWithCount[]) => (total: number, code: string) =>
   total + (departementsAvecTotaux.find(departementMatchingCode(code))?.nombreLieux ?? 0);

@@ -2,9 +2,9 @@ import type { Vue } from '../../../domain/integration-request';
 import type { Territoire } from './territoire';
 
 export type IntegrationParams = {
-  siteUrl: string;
-  territoire: Territoire;
-  vue: Vue;
+  readonly siteUrl: string;
+  readonly territoire: Territoire;
+  readonly vue: Vue;
 };
 
 const MATOMO_CAMPAIGN = 'integrationweb';

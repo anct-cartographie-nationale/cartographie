@@ -102,7 +102,7 @@ describe('integration request throttle', () => {
   });
 
   it('should flush nothing when no request is pending', () => {
-    expect(flushPending(SENT, PENDANT_L_HEURE)).toStrictEqual({ entry: SENT, request: null });
+    expect(flushPending(SENT, PENDANT_L_HEURE)).toStrictEqual({ entry: SENT });
   });
 
   it('should last one hour', () => {
