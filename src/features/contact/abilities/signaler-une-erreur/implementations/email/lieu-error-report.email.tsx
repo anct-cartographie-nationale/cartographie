@@ -1,5 +1,7 @@
 import { Hr, Link, Section, Text } from 'react-email';
 import { EmailLayout } from '@/libraries/react-email/components';
+import { Courriel } from '../../../../domain/courriel';
+import { LienDuLieu } from '../../domain/lien-du-lieu';
 import type { Signalement } from '../../domain/signalement';
 
 export const LieuErrorReportEmail = ({ lieuNom, lieuUrl, informations, precision, email }: Signalement) => (
@@ -43,10 +45,10 @@ export const LieuErrorReportEmail = ({ lieuNom, lieuUrl, informations, precision
 
 LieuErrorReportEmail.PreviewProps = {
   lieuNom: 'Bibliothèque de Vienne',
-  lieuUrl: 'https://cartographie.societenumerique.gouv.fr/auvergne-rhone-alpes/isere/lieux/6403',
+  lieuUrl: LienDuLieu('https://cartographie.societenumerique.gouv.fr/auvergne-rhone-alpes/isere/lieux/6403'),
   informations: ['Horaires d’ouverture', 'Adresse'],
   precision: 'Le lieu est fermé le samedi depuis septembre.',
-  email: 'jeanne@example.org'
+  email: Courriel('jeanne@example.org')
 } satisfies Signalement;
 
 export default LieuErrorReportEmail;

@@ -6,12 +6,13 @@ import { handleAction, handleSubmit, useAppForm } from '@arckit/form';
 import { toastError } from '@arckit/nextjs/client';
 import toast from 'react-hot-toast';
 import { RiErrorWarningFill } from 'react-icons/ri';
+import type { z } from 'zod';
 import { useServerAction } from '@/configuration/nextjs/client';
 import { inject } from '@/libraries/injection';
 import { SubmitButton } from '@/libraries/ui/blocks';
 import { SIGNALER_UNE_ERREUR_ACTION } from '../../action/signaler-une-erreur.key';
 import { signalerUneErreurValidation } from '../../action/signaler-une-erreur.validation';
-import { INFORMATIONS_INEXACTES, type Signalement } from '../../domain/signalement';
+import { INFORMATIONS_INEXACTES } from '../../domain/signalement';
 import { SIGNALER_UNE_ERREUR_ECHECS } from '../labels/signaler-une-erreur-echecs.labels';
 
 const INFORMATIONS_OPTIONS = INFORMATIONS_INEXACTES.map((information, index) => ({
@@ -37,7 +38,13 @@ export const LieuErrorReportForm = ({ titleId, lieuNom, lieuUrl, onBack, onSent 
     onError: toastError((code) => SIGNALER_UNE_ERREUR_ECHECS[code])
   });
 
-  const defaultValues: Signalement = { lieuNom, lieuUrl, informations: [], precision: '', email: '' };
+  const defaultValues: z.input<typeof signalerUneErreurValidation> = {
+    lieuNom,
+    lieuUrl,
+    informations: [],
+    precision: '',
+    email: ''
+  };
 
   const form = useAppForm({
     defaultValues,
