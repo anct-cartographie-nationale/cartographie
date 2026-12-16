@@ -1,3 +1,10 @@
+## [6.38.11](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.10...v6.38.11) (2026-12-16)
+
+
+### Bug Fixes
+
+* **image:** arrêter le conteneur quand un de ses processus tombe ([#348](https://github.com/anct-cartographie-nationale/cartographie/issues/348)) ([b4d23df](https://github.com/anct-cartographie-nationale/cartographie/commit/b4d23df091bf0f41284dd41c81a5d83e27deb536))
+
 ## [6.38.10](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.9...v6.38.10) (2026-12-15)
 
 
