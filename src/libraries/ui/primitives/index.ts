@@ -1,6 +1,7 @@
 export { BackButtonLink } from './BackButtonLink';
 export { ClientOnly } from './ClientOnly';
 export { ComboBox } from './ComboBox';
+export { ExternalLink } from './ExternalLink';
 export { InternalButtonLink } from './InternalButtonLink';
 export { Link } from './Link';
 export { Options } from './Options';

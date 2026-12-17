@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Navbar } from '@/features/brand/abilities/presenter-l-en-tete/ui/slots/Navbar.slot';
 import { contentId, Footer, FooterLegal, footerId, SkipLinksPortal, skipLinksId } from '@/libraries/ui/blocks';
 import { RepubliqueFrancaiseLogo } from '@/libraries/ui/logos';
-import { Link } from '@/libraries/ui/primitives';
+import { ExternalLink } from '@/libraries/ui/primitives';
 
 const IntegrationLayout = ({ children }: { children: ReactNode }) => (
   <>
@@ -19,13 +19,13 @@ const IntegrationLayout = ({ children }: { children: ReactNode }) => (
           <RepubliqueFrancaiseLogo />
           <p className='md:w-128 text-base-content'>
             Une question sur l'intégration de la cartographie ? Consultez la{' '}
-            <Link
+            <ExternalLink
               target='_blank'
               title="Documentation d'intégration (nouvel onglet)"
               href='https://github.com/anct-cartographie-nationale/cartographie/tree/main/docs'
             >
               documentation technique
-            </Link>{' '}
+            </ExternalLink>{' '}
             ou contactez-nous via le bouton Aide.
           </p>
         </div>

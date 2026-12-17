@@ -1,19 +1,15 @@
-import { type FooterLink, FooterLinks } from './FooterLinks';
+import { ExternalLink, type ExternalLinkProps } from '@/libraries/ui/primitives/ExternalLink';
 
-export const FooterSocialLinks = ({ links }: { links: FooterLink[] }) =>
+export type FooterSocialLink = {
+  key: string;
+  linkProps: ExternalLinkProps;
+};
+
+export const FooterSocialLinks = ({ links }: { links: FooterSocialLink[] }) =>
   links.length > 0 && (
     <nav className='m-auto grid-flow-col gap-4 md:m-0 md:place-self-center md:justify-self-end' aria-label='Social Media Links'>
-      <FooterLinks
-        links={links.map((link) => ({
-          ...{
-            key: link.key,
-            linkProps: {
-              ...link.linkProps,
-              iconOnly: true,
-              target: '_blank'
-            }
-          }
-        }))}
-      />
+      {links.map(({ key, linkProps }) => (
+        <ExternalLink key={key} kind='link-hover' {...linkProps} iconOnly target='_blank' />
+      ))}
     </nav>
   );

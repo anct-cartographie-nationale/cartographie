@@ -1,4 +1,4 @@
-import { Link } from '@/libraries/ui/primitives';
+import { ExternalLink } from '@/libraries/ui/primitives';
 import { IntegrationGenerator } from '../components/IntegrationGenerator';
 
 type IntegrerPageProps = {
@@ -23,9 +23,9 @@ export const IntegrerPage = ({ siteUrl, version, contactEmail }: IntegrerPagePro
       <p>L'équipe de la cartographie vous accompagne dans votre intégration.</p>
       <p>
         Écrivez-nous à{' '}
-        <Link href={`mailto:${contactEmail}`} color='link-primary'>
+        <ExternalLink href={`mailto:${contactEmail}`} color='link-primary'>
           {contactEmail}
-        </Link>
+        </ExternalLink>
         .
       </p>
     </aside>
