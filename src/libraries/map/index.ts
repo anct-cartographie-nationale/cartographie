@@ -1,3 +1,4 @@
+export { appliquerLeThemeDuFond } from './appliquer-le-theme-du-fond';
 export { cadrage } from './cadrage';
 export {
   boundingBoxCenter,
@@ -46,4 +47,5 @@ export {
 } from './streams';
 export { getThemeColors } from './theme-colors';
 export { THEME_COLORS } from './theme-colors.key';
+export { type CoucheDuFond, couleursDuFond, PALETTE_SOMBRE } from './theme-du-fond';
 export { invalidateMapLocationIfChanged, saveMapLocation, useMapLocation } from './use-map-location';

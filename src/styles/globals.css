@@ -9,6 +9,19 @@
   text-decoration: underline;
 }
 
+[data-theme="dark"] .maplibregl-map :is(.maplibregl-ctrl-group, .maplibregl-ctrl-attrib) {
+  background-color: var(--color-base-100);
+  color: var(--color-base-content);
+}
+
+[data-theme="dark"] .maplibregl-map .maplibregl-ctrl-attrib a {
+  color: var(--color-base-content);
+}
+
+[data-theme="dark"] .maplibregl-map :is(.maplibregl-ctrl-icon, .maplibregl-ctrl-attrib-button) {
+  filter: invert(1);
+}
+
 @plugin "tailwindcss-animate";
 
 @plugin "@tailwindcss/typography";

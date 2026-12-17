@@ -14,7 +14,7 @@ import {
 } from 'react-icons/ri';
 import { Map as MapLibre, NavigationControl } from 'react-map-gl/maplibre';
 import '@/libraries/map/maplibre-worker';
-import { LieuMarker } from '@/libraries/ui/map';
+import { LieuMarker, useThemeDuFond } from '@/libraries/ui/map';
 import { ClientOnly, ExternalLink } from '@/libraries/ui/primitives';
 import { titreDuContact, valeursDuChamp } from '../presenters/contact.presenter';
 
@@ -43,7 +43,8 @@ export const ContactCard = ({
   priseRDV,
   isFranceServices = false
 }: ContactCardProps) => {
-  const { theme } = useTheme();
+  const { resolvedTheme } = useTheme();
+  const appliquerLeTheme = useThemeDuFond(mapStyles.simple.layers, resolvedTheme === 'dark');
   const siteInternetUrls = valeursDuChamp(siteInternet);
   const courriels = valeursDuChamp(courriel);
 
@@ -51,20 +52,19 @@ export const ContactCard = ({
     <Card kind='card-border' className='rounded-xl overflow-hidden'>
       {latitude && longitude && (
         <ClientOnly>
-          <div className={theme === 'dark' ? 'invert-90' : ''}>
-            <MapLibre
-              initialViewState={{
-                latitude,
-                longitude,
-                zoom: 15
-              }}
-              style={{ width: '100%', height: '280px' }}
-              mapStyle={mapStyles.simple}
-            >
-              <LieuMarker latitude={latitude} longitude={longitude} />
-              <NavigationControl position='bottom-right' showCompass={false} />
-            </MapLibre>
-          </div>
+          <MapLibre
+            initialViewState={{
+              latitude,
+              longitude,
+              zoom: 15
+            }}
+            style={{ width: '100%', height: '280px' }}
+            mapStyle={mapStyles.simple}
+            onStyleData={({ target }) => appliquerLeTheme(target)}
+          >
+            <LieuMarker latitude={latitude} longitude={longitude} />
+            <NavigationControl position='bottom-right' showCompass={false} />
+          </MapLibre>
         </ClientOnly>
       )}
       <section>
