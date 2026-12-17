@@ -103,6 +103,16 @@ export const SurvolerUnLieu: Story = {
   }
 };
 
+export const NomDUnLieuSurvole: Story = {
+  name: 'Le nom d’un lieu survolé se lit en thème clair et en thème sombre',
+  tags: ['interaction'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.hover(await canvas.findByRole('link', { name: 'Tiers-lieu des Gibjoncs' }));
+
+    await expect(await canvas.findByRole('heading', { name: 'Tiers-lieu des Gibjoncs' })).toBeVisible();
+  }
+};
+
 export const LieuDesigneParLaListe: Story = {
   name: 'Un lieu survolé dans la liste est mis en avant sur la carte',
   tags: ['interaction'],
