@@ -102,3 +102,69 @@ test.describe('Department page 404', () => {
     await expect(page.getByRole('heading', { name: 'Page non trouvée' })).toBeVisible();
   });
 });
+
+const traduireCommeLeNavigateur = (page: Page) =>
+  page.evaluate(() => {
+    const estATraduire = (texte: Node): boolean => {
+      const racine = texte.getRootNode();
+      const hote = racine instanceof ShadowRoot ? racine.host : texte.parentElement;
+      return (
+        Boolean(texte.textContent?.trim()) &&
+        !texte.parentElement?.closest('script, style, svg, font, [translate="no"]') &&
+        !hote?.closest('[translate="no"]')
+      );
+    };
+
+    const textesDe = (racine: Node): Text[] => {
+      const parcours = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT);
+      return Array.from({ length: document.querySelectorAll('*').length * 2 }, () => parcours.nextNode()).filter(
+        (noeud): noeud is Text => noeud instanceof Text && estATraduire(noeud)
+      );
+    };
+
+    const traduire = (racine: Node) => {
+      for (const texte of textesDe(racine)) {
+        const traduction = document.createElement('font');
+        traduction.textContent = texte.textContent;
+        texte.replaceWith(traduction);
+      }
+    };
+
+    const suivre = (racine: Node) => {
+      traduire(racine);
+      new MutationObserver(() => traduire(racine)).observe(racine, { childList: true, subtree: true });
+    };
+
+    suivre(document.body);
+    const annonceur = document.querySelector('next-route-announcer')?.shadowRoot;
+    if (annonceur) {
+      suivre(annonceur);
+    }
+  });
+
+test.describe('Page traduite par le navigateur', () => {
+  test('ouvre la fiche d’un lieu après une première navigation', async ({ page }) => {
+    await page.goto('/ile-de-france');
+    await waitForHydration(page);
+    await expect(page.locator('next-route-announcer')).toBeAttached();
+    await traduireCommeLeNavigateur(page);
+
+    await page.getByRole('main').getByRole('link', { name: 'Seine-et-Marne' }).click();
+    await expect(page.locator('h1')).toContainText(/\d+ lieux trouvés/);
+    await expect(page.locator('next-route-announcer [role="alert"]')).not.toBeEmpty();
+    await page.locator('[data-testid="lieu-card"]').first().click();
+
+    await expect(page).toHaveURL(/\/seine-et-marne\/lieux\/.+/);
+    await expect(page.getByRole('button', { name: 'Copier le lien de la page' })).toBeEnabled();
+  });
+
+  test('exporte les lieux', async ({ page }) => {
+    await page.goto('/ile-de-france/seine-et-marne');
+    await waitForHydration(page);
+    await traduireCommeLeNavigateur(page);
+
+    await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Exporter' }).click()]);
+
+    await expect(page.getByRole('button', { name: 'Exporter' })).toBeEnabled();
+  });
+});
