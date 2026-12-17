@@ -41,6 +41,15 @@
 * Quand la demande d'intégration est envoyée
 * Alors la demande d'intégration est acceptée
 
+## Règle: Le titre du web component ne dépasse pas 500 caractères
+
+### Scénario: Un titre de 501 caractères est refusé
+
+* Étant donné une demande d'intégration de "jeanne@example.org"
+* Et le titre du web component compte 501 caractères
+* Quand la demande d'intégration est envoyée
+* Alors la demande d'intégration est refusée : "Le titre ne doit pas dépasser 500 caractères"
+
 ## Règle: L'équipe n'est prévenue qu'une fois par heure pour une même personne et un même territoire
 
 ### Scénario: La même demande répétée ne prévient l'équipe qu'une fois

@@ -192,7 +192,8 @@
             "schema": {
               "description": "Source de données des lieux",
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 200
             },
             "description": "Source de données des lieux"
           }
@@ -473,7 +474,8 @@
             "schema": {
               "description": "Source de données des lieux",
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 200
             },
             "description": "Source de données des lieux"
           }
@@ -665,7 +667,8 @@
             "schema": {
               "description": "Source de données des lieux",
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 200
             },
             "description": "Source de données des lieux"
           }
@@ -867,7 +870,8 @@
             "schema": {
               "description": "Source de données des lieux",
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 200
             },
             "description": "Source de données des lieux"
           }
@@ -1056,7 +1060,8 @@
             "schema": {
               "description": "Source de données des lieux",
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 200
             },
             "description": "Source de données des lieux"
           }
@@ -1339,7 +1344,8 @@
             "schema": {
               "description": "Source de données des lieux",
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 200
             },
             "description": "Source de données des lieux"
           }
@@ -1507,7 +1513,8 @@
             "schema": {
               "description": "Source de données des lieux",
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 200
             },
             "description": "Source de données des lieux"
           }
@@ -1696,7 +1703,8 @@
             "schema": {
               "description": "Source de données des lieux",
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 200
             },
             "description": "Source de données des lieux"
           }
@@ -1863,7 +1871,8 @@
             "schema": {
               "description": "Source de données des lieux",
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 200
             },
             "description": "Source de données des lieux"
           }
@@ -2039,7 +2048,8 @@
             "schema": {
               "description": "Source de données des lieux",
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 200
             },
             "description": "Source de données des lieux"
           }
@@ -2196,7 +2206,8 @@
             "schema": {
               "description": "Source de données des lieux",
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 200
             },
             "description": "Source de données des lieux"
           }
@@ -2367,7 +2378,8 @@
             "schema": {
               "description": "Source de données des lieux",
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 200
             },
             "description": "Source de données des lieux"
           }
@@ -2534,7 +2546,8 @@
             "schema": {
               "description": "Source de données des lieux",
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 200
             },
             "description": "Source de données des lieux"
           }

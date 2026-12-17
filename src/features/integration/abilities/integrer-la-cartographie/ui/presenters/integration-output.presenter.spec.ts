@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   defaultTitre,
+  erreursDePersonnalisation,
   integrationUsage,
   personnalisation,
   qrCodeFileName,
@@ -29,6 +30,22 @@ describe('qrCodeFileName', () => {
 describe('defaultTitre', () => {
   it('should name the map after the territory', () => {
     expect(defaultTitre({ nom: 'Lyon' })).toBe("Lieux d'inclusion numérique - Lyon");
+  });
+});
+
+describe('erreursDePersonnalisation', () => {
+  it('should report no error for a customisation within its limits', () => {
+    expect(erreursDePersonnalisation({ titre: 'Lieux de Lyon', logoUrl: 'https://lyon.fr/logo.png' })).toStrictEqual({
+      titre: undefined,
+      logoUrl: undefined
+    });
+  });
+
+  it('should report a too long title and a too long logo address on their own field', () => {
+    expect(erreursDePersonnalisation({ titre: 'a'.repeat(501), logoUrl: 'a'.repeat(2001) })).toStrictEqual({
+      titre: 'Le titre ne doit pas dépasser 500 caractères',
+      logoUrl: 'L’adresse du logo ne doit pas dépasser 2 000 caractères'
+    });
   });
 });
 

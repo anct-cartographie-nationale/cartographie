@@ -12,4 +12,14 @@ describe('LienDuLieu', () => {
       expect(() => LienDuLieu(lien)).toThrow();
     }
   );
+
+  it('should accept a link of 5 000 characters', () => {
+    const lien = 'https://carto.test/'.padEnd(5000, 'a');
+
+    expect(LienDuLieu(lien)).toBe(lien);
+  });
+
+  it('should refuse a link of 5 001 characters', () => {
+    expect(() => LienDuLieu('https://carto.test/'.padEnd(5001, 'a'))).toThrow();
+  });
 });

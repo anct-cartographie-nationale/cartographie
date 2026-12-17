@@ -14,6 +14,7 @@ import { buildWebComponentHtml } from '../../domain/web-component-html';
 import { useQrCode } from '../hooks/use-qr-code';
 import {
   defaultTitre,
+  erreursDePersonnalisation,
   integrationUsage,
   personnalisation as personnalisationOf,
   qrCodeFileName,
@@ -186,11 +187,19 @@ const CouleurPrincipale = ({
   </div>
 );
 
+const MessageDErreur = ({ id, children }: { id: string; children: string | undefined }) =>
+  children == null ? null : (
+    <p id={id} className='text-sm text-error-content mt-1'>
+      {children}
+    </p>
+  );
+
 const CodeWebComponent = ({
   appName,
   logoUrl,
   hasCustomColor,
   colorPrimary,
+  erreurs,
   webComponentHtml,
   setAppName,
   setLogoUrl,
@@ -202,6 +211,7 @@ const CodeWebComponent = ({
   logoUrl: string;
   hasCustomColor: boolean;
   colorPrimary: string;
+  erreurs: ReturnType<typeof erreursDePersonnalisation>;
   webComponentHtml: string;
   setAppName: (appName: string) => void;
   setLogoUrl: (logoUrl: string) => void;
@@ -209,7 +219,14 @@ const CodeWebComponent = ({
   setColorPrimary: (colorPrimary: string) => void;
   copier: () => void;
 }) => {
-  const ids = { appName: useId(), logoUrl: useId(), colorPrimary: useId(), customColor: useId() };
+  const ids = {
+    appName: useId(),
+    appNameErreur: useId(),
+    logoUrl: useId(),
+    logoUrlErreur: useId(),
+    colorPrimary: useId(),
+    customColor: useId()
+  };
 
   return (
     <>
@@ -218,7 +235,15 @@ const CodeWebComponent = ({
           <label htmlFor={ids.appName} className='mb-1 block'>
             Titre affiché dans la barre de navigation
           </label>
-          <Input id={ids.appName} className='w-full' value={appName} onChange={(e) => setAppName(e.target.value)} />
+          <Input
+            id={ids.appName}
+            className='w-full'
+            value={appName}
+            aria-invalid={erreurs.titre != null}
+            aria-describedby={erreurs.titre && ids.appNameErreur}
+            onChange={(e) => setAppName(e.target.value)}
+          />
+          <MessageDErreur id={ids.appNameErreur}>{erreurs.titre}</MessageDErreur>
         </div>
         <div>
           <label htmlFor={ids.logoUrl} className='mb-1 block'>
@@ -230,8 +255,11 @@ const CodeWebComponent = ({
             type='url'
             placeholder='https://mon-site.fr/logo.png'
             value={logoUrl}
+            aria-invalid={erreurs.logoUrl != null}
+            aria-describedby={erreurs.logoUrl && ids.logoUrlErreur}
             onChange={(e) => setLogoUrl(e.target.value)}
           />
+          <MessageDErreur id={ids.logoUrlErreur}>{erreurs.logoUrl}</MessageDErreur>
         </div>
         <CouleurPrincipale
           ids={ids}
@@ -243,7 +271,13 @@ const CodeWebComponent = ({
       </div>
       <CodeBlock>{webComponentHtml}</CodeBlock>
       <div className='flex flex-wrap items-center gap-4'>
-        <ClipboardButton color='btn-primary' target={webComponentHtml} message={copyMessage} onClick={copier}>
+        <ClipboardButton
+          color='btn-primary'
+          target={webComponentHtml}
+          message={copyMessage}
+          disabled={erreurs.titre != null || erreurs.logoUrl != null}
+          onClick={copier}
+        >
           <RiFileCopyLine size={16} />
           Copier le code
         </ClipboardButton>
@@ -343,6 +377,7 @@ export const IntegrationOutput = ({ siteUrl, version, territoire, vue, onUse }: 
           logoUrl={logoUrl}
           hasCustomColor={hasCustomColor}
           colorPrimary={colorPrimary}
+          erreurs={erreursDePersonnalisation(personnalisation)}
           webComponentHtml={webComponentHtml}
           setAppName={setAppName}
           setLogoUrl={setLogoUrl}

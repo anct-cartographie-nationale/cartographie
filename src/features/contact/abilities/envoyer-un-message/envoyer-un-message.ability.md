@@ -72,6 +72,30 @@
 * Alors la demande de contact est refusée :
   | URL invalide |
 
+## Règle: Chaque texte a une longueur maximale
+
+### Scénario: Une description de 5 000 caractères est acceptée
+
+* Étant donné une demande de contact de "Jeanne Martin"
+* Et le champ "description" de la demande de contact compte 5000 caractères
+* Quand j'envoie la demande de contact
+* Alors la demande de contact est acceptée
+
+### Plan du Scénario: Un texte trop long est refusé
+
+* Étant donné une demande de contact de "Jeanne Martin"
+* Et le champ "<champ>" de la demande de contact compte <longueur> caractères
+* Quand j'envoie la demande de contact
+* Alors la demande de contact est refusée :
+  | <message> |
+
+#### Exemples:
+
+  | champ       | longueur | message                                              |
+  | prenom      | 501      | Le prénom ne doit pas dépasser 500 caractères        |
+  | nom         | 501      | Le nom ne doit pas dépasser 500 caractères           |
+  | description | 5001     | La description ne doit pas dépasser 5 000 caractères |
+
 ## Règle: L'équipe sait de quoi il s'agit et à qui répondre
 
 ### Scénario: Le message reçu annonce le type de demande et la personne

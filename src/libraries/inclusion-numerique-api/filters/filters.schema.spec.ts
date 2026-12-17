@@ -64,6 +64,14 @@ describe('filtersSchema', () => {
     expect(filtersSchema.parse({ source: ' Coop ' }).source).toBe('Coop');
   });
 
+  it('should keep a source of 200 characters', () => {
+    expect(filtersSchema.parse({ source: 'a'.repeat(200) }).source).toBe('a'.repeat(200));
+  });
+
+  it('should drop a source of 201 characters', () => {
+    expect(filtersSchema.parse({ source: 'a'.repeat(201) }).source).toBeUndefined();
+  });
+
   it('should drop a blank source', () => {
     expect(filtersSchema.parse({ source: '   ' }).source).toBeUndefined();
   });

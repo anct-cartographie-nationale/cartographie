@@ -35,8 +35,9 @@
     component embarque. `pnpm lint:imports`, `pnpm lint:imports:wc`, les deux avec la structure dans
     `pnpm lint:architecture`. `pnpm lint:imports:tables` reconstruit les tables à partir des seuls
     imports encore refusés.
-  - **Forme du domaine** : trois plugins GritQL de Biome dans `biome/`, branchés par les `overrides`
-    de `biome.json` sur les `domain/` et les `action/` des features, lancés par `pnpm biome:ci`.
+  - **Forme du domaine** : les plugins GritQL de Biome dans `biome/`, branchés par les `overrides`
+    de `biome.json` sur les `domain/` et les `action/` des features, lancés par `pnpm biome:ci`. Leurs
+    messages citent l'ID de la règle.
   - **Couverture et mutation** : `vitest.domaine.config.mjs` (`pnpm test:coverage`) et
     `stryker.config.mjs` (`pnpm test:mutation`).
   - Une règle qui change se change dans l'outil **et** ici, dans le même commit (PR-7).
@@ -116,6 +117,7 @@ src/features/<feature>/
 | DM-10 | **Orchestrateur** d'une ability qui écrit, dans `domain/<ability>.ts` : ses ports d'abord, puis **un objet** d'entrée, avec `maintenant: Date` si l'instant compte ; il rend un `Result` de `libraries/result` qui porte sa **décision** (ce qui a été transmis, programmé ou ignoré). Les implémentations lisent ou écrivent, sans rien décider. Une panne imprévue (SMTP) lève et remonte au point d'entrée, donc à Sentry. | BLOCKER | outil : alint `ports-d-un-orchestrateur` ; relecture pour le reste |
 | DM-11 | **Domaine immuable** : toute propriété d'un type est `readonly`, et aucune fonction ne modifie ce qu'elle reçoit ni ce qu'elle construit : ni affectation, ni `delete`, ni méthode qui modifie (`push`, `sort`, `set`…). On rend une nouvelle valeur, avec `toSorted`, `reduce` ou `Map.groupBy`. | BLOCKER | outil : Biome `domaine-immuable.grit` |
 | DM-12 | **Erreurs** : celles que le domaine prévoit sont toutes dans `domain/errors.ts`, celui de l'ability, ou celui de la feature si plusieurs abilities les partagent. Chacune est un type `{ readonly _tag: '…' }` et sa fonction de construction : ni constante, ni littéral écrit sur place, ni classe, ni chaîne. Leur union, `EchecDe<NomDeLAbility>`, y est déclarée, et l'orchestrateur la rend dans son `Result` (DM-10). | BLOCKER | outil : alint `erreurs-du-domaine` ; relecture pour la forme |
+| DM-13 | **Toute saisie est bornée** : dans une `.validation` d'`action/` et dans un type brandé du domaine (DM-9), chaque texte (`z.string`, `z.url`, `z.email`) et chaque liste (`z.array`, même d'un `z.enum`, que des doublons allongent) a une longueur maximale, `.max()` ou `.length()`, posée avant toute transformation. Repères : 500 caractères pour un nom ou un titre, 5 000 pour un texte long ou un lien avec ses filtres, 254 pour une adresse e-mail. Le message d'un champ que la personne remplit est en français et s'affiche sous ce champ. Les paramètres de recherche des routes suivent la même règle dans leur schéma de `libraries/`, hors du plugin. | BLOCKER | outil : Biome `saisies-bornees.grit` ; relecture pour le message et les schémas de `libraries/` |
 
 ---
 

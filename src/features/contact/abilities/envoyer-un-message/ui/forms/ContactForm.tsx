@@ -140,6 +140,7 @@ export const ContactForm = ({ onClose }: ContactFormProps) => {
               placeholder='Décrivez votre demande en précisant les éléments concernés (titre, horaires, services, aidant rattaché...)'
               className='w-full'
             />
+            <field.Error icon={<RiErrorWarningFill aria-hidden={true} />} className='text-error-content text-xs mt-3' />
           </div>
         )}
       </form.AppField>

@@ -1,3 +1,4 @@
+import { personnalisationValidation } from '../../../../action/personnalisation.validation';
 import type { IntegrationUsage, Sortie } from '../../../../domain/integration-request';
 import { contrastColor } from '../../domain/contrast-color';
 import type { Territoire } from '../../domain/territoire';
@@ -26,6 +27,14 @@ export const personnalisation = ({
   logoUrl,
   ...(hasCustomColor ? { couleurPrincipale: colorPrimary } : {})
 });
+
+type ErreursDePersonnalisation = { titre: string | undefined; logoUrl: string | undefined };
+
+export const erreursDePersonnalisation = (saisie: Personnalisation): ErreursDePersonnalisation => {
+  const issues = personnalisationValidation.safeParse(saisie).error?.issues ?? [];
+  const erreurDe = (champ: keyof ErreursDePersonnalisation) => issues.find(({ path }) => path[0] === champ)?.message;
+  return { titre: erreurDe('titre'), logoUrl: erreurDe('logoUrl') };
+};
 
 export const webComponentColors = ({
   couleurPrincipale

@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+const LONGUEUR_MAXIMALE_DE_LA_SOURCE = 200;
+
 const servicesEnum = z.enum([
   'Maîtrise des outils numériques du quotidien',
   'Utilisation sécurisée du numérique',
@@ -78,6 +80,7 @@ const optionalString = z
   .string()
   .trim()
   .min(1)
+  .max(LONGUEUR_MAXIMALE_DE_LA_SOURCE)
   .optional()
   .catch(undefined)
   .meta({ description: 'Source de données des lieux' });

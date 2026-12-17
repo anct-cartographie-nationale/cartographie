@@ -9,6 +9,11 @@ import { prevenirLEquipe } from './domain/prevenir-l-equipe';
 
 const SITE = 'https://cartographie.societenumerique.gouv.fr/';
 
+const CODES_INSEE = new Map([
+  ['Lyon', '69123'],
+  ['Villeurbanne', '69266']
+]);
+
 const etat: {
   territoire: string;
   objets: string[];
@@ -25,7 +30,7 @@ const heure = (texte: string): Date => new Date(`2026-12-14T${texte}:00Z`);
 const enHeure = (instant: Date): string => instant.toISOString().slice(11, 16);
 
 const saisie = (nom: string, sortie: string) => ({
-  territoire: { type: 'commune', code: nom, nom },
+  territoire: { type: 'commune', code: CODES_INSEE.get(nom), nom },
   vue: 'filtree',
   sortie,
   lien: SITE,
@@ -76,6 +81,14 @@ Given("une demande d'intégration sans adresse e-mail", () => {
 
 Given("une demande d'intégration de {string}", (email: string) => {
   etat.saisie = { ...saisie('Lyon', 'web-component'), email };
+});
+
+Given('le titre du web component compte {int} caractères', (longueur: number) => {
+  etat.saisie = {
+    ...saisie('Lyon', 'web-component'),
+    email: 'jeanne@example.org',
+    personnalisation: { titre: 'a'.repeat(longueur), logoUrl: '' }
+  };
 });
 
 When("la demande d'intégration est envoyée", () => {

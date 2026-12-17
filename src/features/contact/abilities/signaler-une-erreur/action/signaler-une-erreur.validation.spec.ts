@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { INFORMATIONS_INEXACTES } from '../domain/signalement';
 import { signalerUneErreurValidation } from './signaler-une-erreur.validation';
 
 const report = {
@@ -24,10 +25,24 @@ describe('lieu error report schema', () => {
     expect(issuesOf({ ...report, email: 'jeanne' })).toMatchObject([{ message: 'Adresse e-mail invalide' }]);
   });
 
+  it('should say that an email is too long', () => {
+    expect(issuesOf({ ...report, email: `${'a'.repeat(243)}@example.org` })).toMatchObject([
+      { message: 'L’adresse e-mail ne doit pas dépasser 254 caractères' }
+    ]);
+  });
+
   it('should refuse a report without any wrong information', () => {
     expect(issuesOf({ ...report, informations: [] })).toMatchObject([
       { message: 'Sélectionnez au moins une information inexacte' }
     ]);
+  });
+
+  it('should accept every wrong information at once', () => {
+    expect(issuesOf({ ...report, informations: INFORMATIONS_INEXACTES })).toBeUndefined();
+  });
+
+  it('should refuse more informations than the list contains', () => {
+    expect(issuesOf({ ...report, informations: [...INFORMATIONS_INEXACTES, 'Adresse'] })).toHaveLength(1);
   });
 
   it('should refuse an unknown information', () => {

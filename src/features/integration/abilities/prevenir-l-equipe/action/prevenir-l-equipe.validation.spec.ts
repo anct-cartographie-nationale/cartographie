@@ -169,4 +169,38 @@ describe('prevenirLEquipeValidation', () => {
       })
     ).toMatchObject({ personnalisation: { couleurPrincipale: '#e1000f' } });
   });
+
+  it('should accept texts at their maximum length', () => {
+    expect(
+      prevenirLEquipeValidation.safeParse({
+        ...demande,
+        sortie: 'iframe',
+        territoire: { ...territoire, nom: 'a'.repeat(500) },
+        lien: 'https://carto.test/'.padEnd(5000, 'a'),
+        code: 'a'.repeat(20_000)
+      }).success
+    ).toBe(true);
+  });
+
+  it.each<[string, object]>([
+    ['territory name', { sortie: 'lien', territoire: { ...territoire, nom: 'a'.repeat(501) } }],
+    ['EPCI name', { sortie: 'lien', territoire: { type: 'epci', code: '242900314', nom: 'a'.repeat(501), nombreCommunes: 8 } }],
+    ['territory code', { sortie: 'lien', territoire: { ...territoire, code: '2'.repeat(51) } }],
+    ['link', { sortie: 'lien', lien: 'https://carto.test/'.padEnd(5001, 'a') }],
+    ['iframe link', { sortie: 'iframe', code: '<iframe></iframe>', lien: 'https://carto.test/'.padEnd(5001, 'a') }],
+    ['iframe code', { sortie: 'iframe', code: 'a'.repeat(20_001) }],
+    [
+      'web component link',
+      {
+        sortie: 'web-component',
+        code: '',
+        personnalisation: { titre: '', logoUrl: '' },
+        lien: 'https://carto.test/'.padEnd(5001, 'a')
+      }
+    ],
+    ['web component code', { sortie: 'web-component', code: 'a'.repeat(20_001), personnalisation: { titre: '', logoUrl: '' } }],
+    ['title', { sortie: 'web-component', code: '', personnalisation: { titre: 'a'.repeat(501), logoUrl: '' } }]
+  ])('should refuse a too long %s', (_, saisie) => {
+    expect(prevenirLEquipeValidation.safeParse({ ...demande, ...saisie }).error?.issues).toHaveLength(1);
+  });
 });
