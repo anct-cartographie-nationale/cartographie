@@ -2,5 +2,5 @@ language js
 
 TsTypeAliasDeclaration(binding_identifier=$n) as $x where {
   $n <: r"^Dependances.*|.*Dependances$",
-  register_diagnostic(span=$n, message="Le type agrégé des ports se nomme <NomDeLAbility>Ports, dans ports.ts.")
+  register_diagnostic(span=$n, message="DM-5 : le type agrégé des ports se nomme <NomDeLAbility>Ports, dans ports.ts.")
 }
