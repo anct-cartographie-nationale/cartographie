@@ -6,6 +6,8 @@ const waitForHydration = (page: Page) =>
     return link != null && Object.keys(link).some((key) => key.startsWith('__reactProps'));
   });
 
+const pageDeLaListe = (page: Page, numero: number) => page.locator(`[title="Page ${numero}"]`).filter({ visible: true });
+
 const highestScrollTop = (page: Page): Promise<number> =>
   page.evaluate(() => Math.max(...[...document.querySelectorAll('*')].map(({ scrollTop }) => scrollTop)));
 
@@ -16,7 +18,7 @@ test.describe('Department page', () => {
 
   test('should come back to the very top when changing page', async ({ page }) => {
     await waitForHydration(page);
-    const secondPage = page.locator('[title="Page 2"]');
+    const secondPage = pageDeLaListe(page, 2);
 
     await secondPage.click();
 
@@ -41,7 +43,7 @@ test.describe('Department page', () => {
   });
 
   test('should paginate lieux list', async ({ page }) => {
-    await Promise.all([page.waitForURL(/page=2/), page.click('[title="Page 2"]')]);
+    await Promise.all([page.waitForURL(/page=2/), pageDeLaListe(page, 2).click()]);
 
     await expect(page.locator('[data-testid="lieu-card"]').first()).toBeVisible();
   });
@@ -141,6 +143,19 @@ const traduireCommeLeNavigateur = (page: Page) =>
       suivre(annonceur);
     }
   });
+
+test('garde la pagination sur une ligne, flèches comprises, à 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/ile-de-france/seine-et-marne?page=5');
+  const pagination = page.locator('.join').filter({ visible: true });
+  await expect(pagination.getByRole('link', { name: 'Page suivante' })).toBeVisible();
+
+  const hauts = await pagination
+    .locator('> *')
+    .evaluateAll((elements) => elements.map((element) => Math.round(element.getBoundingClientRect().top)));
+
+  expect(new Set(hauts).size).toBe(1);
+});
 
 test.describe('Page traduite par le navigateur', () => {
   test('ouvre la fiche d’un lieu après une première navigation', async ({ page }) => {

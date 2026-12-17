@@ -1,15 +1,15 @@
 'use client';
 
-import { Pagination } from '@arckit/daisyui/blocks';
 import type { Paginated } from '@arckit/resultset';
 import type { ReactNode } from 'react';
 import type { Departement, Region } from '@/libraries/collectivites';
 import type { LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { useSearchParams } from '@/libraries/nextjs/shim';
-import { Breadcrumbs, contentId, NextPageLink, PageLink, PreviousPageLink, SkipLinksPortal } from '@/libraries/ui/blocks';
+import { Breadcrumbs, contentId, SkipLinksPortal } from '@/libraries/ui/blocks';
 import { ExportLieux } from '../components/ExportLieux';
 import { LieuxList } from '../components/LieuxList';
+import { PaginationDesLieux } from '../components/PaginationDesLieux';
 import { useMapDepartementLocation } from '../hooks/use-map-departement-location';
 
 export const DepartementLieuxPage = ({
@@ -59,19 +59,13 @@ export const DepartementLieuxPage = ({
           />
         </div>
         <LieuxList searchParams={searchParams} maintenant={maintenant} lieux={items} className='flex flex-col gap-2' />
-        <div className='text-center mt-10'>
-          <Pagination
-            className='flex-wrap justify-center'
-            currentPage={currentPage}
-            itemsCount={totalItems}
-            pageSize={pageSize}
-            siblingCount={1}
-            href={hrefWithSearchParams()(searchParams)}
-            nav={{ previous: PreviousPageLink, next: NextPageLink }}
-          >
-            {PageLink}
-          </Pagination>
-        </div>
+        <PaginationDesLieux
+          currentPage={currentPage}
+          itemsCount={totalItems}
+          pageSize={pageSize}
+          siblingCount={1}
+          href={hrefWithSearchParams()(searchParams)}
+        />
       </main>
     </>
   );
