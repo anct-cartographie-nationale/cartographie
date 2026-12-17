@@ -4,6 +4,7 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig, type ViteUserConfig } from 'vitest/config';
 import { bilanDesStories } from './.storybook/bilan-des-stories.reporter';
+import { choisirLeThemeDuSysteme } from './.storybook/theme-du-systeme';
 import { validiteDuHtml } from './.storybook/validite-du-html.reporter';
 
 const depuisIci = (chemin: string) => fileURLToPath(new URL(chemin, import.meta.url));
@@ -27,6 +28,7 @@ const PRE_OPTIMISATION = {
     '@tanstack/react-query',
     '@tanstack/react-router',
     '@tanstack/router-zod-adapter',
+    'axe-core',
     'carte-facile',
     'downshift',
     'effect',
@@ -58,6 +60,7 @@ const NAVIGATEUR = {
   }),
   instances: [{ browser: 'chromium' }],
   screenshotFailures: false,
+  commands: { choisirLeThemeDuSysteme },
   expect: {
     toMatchScreenshot: {
       comparatorName: 'pixelmatch',
@@ -119,6 +122,7 @@ export default defineConfig(({ mode }) => {
       isolate: !interactions,
       setupFiles: [
         depuisIci('./.storybook/horloge.setup.ts'),
+        depuisIci('./.storybook/accessibilite.setup.ts'),
         depuisIci('./.storybook/html.setup.ts'),
         ...(captures ? [depuisIci('./.storybook/captures.setup.ts')] : [])
       ],

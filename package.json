@@ -183,6 +183,7 @@
     "@vitest/ui": "5.1.2",
     "ast-v8-to-istanbul": "1.0.8",
     "astro": "7.4.14",
+    "axe-core": "4.14.1",
     "badge-maker": "6.0.0",
     "convert-source-map": "2.0.0",
     "dependency-cruiser": "18.9.0",

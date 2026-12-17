@@ -1,6 +1,7 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import '@/styles/globals.css';
 import { Toaster } from '@arckit/daisyui/blocks-client';
+import { ThemeProvider } from '@arckit/daisyui/theme';
 import { createNoopReporter } from '@arckit/telemetry/error-reporter';
 import type { Preview } from '@storybook/nextjs-vite';
 import { NuqsTestingAdapter } from 'nuqs/adapters/testing';
@@ -38,10 +39,12 @@ const preview: Preview = {
   decorators: [
     (Story, { parameters }) => {
       const page = (
-        <div data-theme='light' className='min-h-dvh bg-base-100 text-base-content'>
+        <ThemeProvider attribute='data-theme' defaultTheme='system' enableSystem disableTransitionOnChange>
           <Toaster directionY='toast-top' directionX='toast-center' />
-          <Story />
-        </div>
+          <div className='min-h-dvh bg-base-100 text-base-content'>
+            <Story />
+          </div>
+        </ThemeProvider>
       );
 
       return parameters['adresses'] === undefined ? (
@@ -55,7 +58,7 @@ const preview: Preview = {
   ],
   parameters: {
     layout: 'fullscreen',
-    a11y: { test: 'error' },
+    a11y: { test: 'error', config: { rules: [{ id: 'target-size', enabled: true }] } },
     nextjs: { appDirectory: true }
   }
 };
