@@ -1,3 +1,10 @@
+# [6.40.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.39.0...v6.40.0) (2026-12-17)
+
+
+### Features
+
+* **navigation:** donner un plan du site, aussi aux moteurs de recherche ([#364](https://github.com/anct-cartographie-nationale/cartographie/issues/364)) ([832f9bf](https://github.com/anct-cartographie-nationale/cartographie/commit/832f9bf0a14bacc81d89cfb368accfde0ef7452c))
+
 # [6.39.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.38.15...v6.39.0) (2026-12-16)
 
 
