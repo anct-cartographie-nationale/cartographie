@@ -7,6 +7,7 @@ export type NavbarConfig = {
   helpLabel?: string | undefined;
   homeUrl?: string | undefined;
   integrationUrl?: string | undefined;
+  enTeteDeLaPage?: boolean | undefined;
 };
 
 export const NAVBAR_CONFIG = key<NavbarConfig>('navbar-config');

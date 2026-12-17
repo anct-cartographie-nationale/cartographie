@@ -22,7 +22,9 @@ describe('lieu error report schema', () => {
   });
 
   it('should refuse an invalid email', () => {
-    expect(issuesOf({ ...report, email: 'jeanne' })).toMatchObject([{ message: 'Adresse e-mail invalide' }]);
+    expect(issuesOf({ ...report, email: 'jeanne' })).toMatchObject([
+      { message: 'Adresse e-mail invalide. Exemple : nom@domaine.fr' }
+    ]);
   });
 
   it('should say that an email is too long', () => {

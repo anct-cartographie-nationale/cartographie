@@ -38,7 +38,8 @@ describe('configuration du web component depuis les attributs de sa balise', () 
       helpUrl: 'https://cher.example.fr/aide',
       helpLabel: 'Aide',
       homeUrl: undefined,
-      integrationUrl: 'https://cartographie.societenumerique.gouv.fr/integrer'
+      integrationUrl: 'https://cartographie.societenumerique.gouv.fr/integrer',
+      enTeteDeLaPage: false
     });
   });
 

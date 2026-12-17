@@ -10,6 +10,7 @@ import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { buildExportUrl } from '../api';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
 import { CARTOGRAPHIE_API } from '../injection';
+import { MessageDErreur } from '../messages';
 
 const PAGE_SIZE = 24;
 
@@ -34,7 +35,7 @@ export const Page: FC = () => {
   ]);
 
   if (!region) {
-    return <div>Région non trouvée</div>;
+    return <MessageDErreur>Région non trouvée</MessageDErreur>;
   }
 
   return (

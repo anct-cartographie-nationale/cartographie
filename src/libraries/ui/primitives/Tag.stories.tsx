@@ -4,7 +4,14 @@ import { Tag } from './Tag';
 const meta: Meta<typeof Tag> = {
   title: 'Librairies/UI/Primitives/Tag',
   component: Tag,
-  args: { children: 'Aide aux démarches administratives' }
+  args: { children: 'Aide aux démarches administratives' },
+  decorators: [
+    (Story) => (
+      <p>
+        <Story />
+      </p>
+    )
+  ]
 };
 
 export default meta;

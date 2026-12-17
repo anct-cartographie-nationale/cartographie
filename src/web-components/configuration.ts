@@ -40,7 +40,8 @@ export const configurationDepuisAttributs = (attributs: Attributs) => ({
     helpUrl: attributs.helpUrl,
     helpLabel: attributs.helpLabel,
     homeUrl: attributs.routeInitiale,
-    integrationUrl: `${attributs.siteUrl ?? SITE_PAR_DEFAUT}/integrer`
+    integrationUrl: `${attributs.siteUrl ?? SITE_PAR_DEFAUT}/integrer`,
+    enTeteDeLaPage: false
   },
   carte: { latitude: attributs.latitude, longitude: attributs.longitude, zoom: attributs.zoom },
   territoires: {

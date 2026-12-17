@@ -13,6 +13,7 @@ import { inject } from '@/libraries/injection';
 import { useSearchParams } from '@/libraries/nextjs/shim';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
 import { CARTOGRAPHIE_API } from '../injection';
+import { MessageDErreur } from '../messages';
 
 const PAGE_SIZE = 10;
 
@@ -35,7 +36,7 @@ export const Page: FC = () => {
   );
 
   if (!autour) {
-    return <div>Page non trouvée</div>;
+    return <MessageDErreur>Page non trouvée</MessageDErreur>;
   }
 
   return (

@@ -31,7 +31,9 @@ describe('contact form schema', () => {
   });
 
   it('should refuse an invalid email', () => {
-    expect(issuesOf({ ...message, email: 'jeanne' })).toMatchObject([{ message: 'Adresse e-mail invalide' }]);
+    expect(issuesOf({ ...message, email: 'jeanne' })).toMatchObject([
+      { message: 'Adresse e-mail invalide. Exemple : nom@domaine.fr' }
+    ]);
   });
 
   it('should refuse a message without statut', () => {
@@ -45,7 +47,9 @@ describe('contact form schema', () => {
   });
 
   it('should refuse an invalid page url', () => {
-    expect(issuesOf({ ...message, pageUrl: 'cartographie' })).toMatchObject([{ message: 'URL invalide' }]);
+    expect(issuesOf({ ...message, pageUrl: 'cartographie' })).toMatchObject([
+      { message: 'URL invalide. Exemple : https://cartographie.societenumerique.gouv.fr/lieux' }
+    ]);
   });
 
   it('should refuse a message without type de demande', () => {

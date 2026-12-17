@@ -14,6 +14,7 @@ import { inject } from '@/libraries/injection';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
 import { CARTOGRAPHIE_API, SITE_URL } from '../injection';
+import { MessageDErreur, MessageDeChargement } from '../messages';
 
 export const Page: FC = () => {
   const api = inject(CARTOGRAPHIE_API);
@@ -45,13 +46,13 @@ export const Page: FC = () => {
   ]);
 
   if (!(region && departement)) {
-    return <div>Page non trouvée</div>;
+    return <MessageDErreur>Page non trouvée</MessageDErreur>;
   }
   if (isLoading) {
-    return <div>Chargement...</div>;
+    return <MessageDeChargement />;
   }
   if (error || !lieu) {
-    return <div>Lieu non trouvé</div>;
+    return <MessageDErreur>Lieu non trouvé</MessageDErreur>;
   }
 
   const siteUrl = inject(SITE_URL);

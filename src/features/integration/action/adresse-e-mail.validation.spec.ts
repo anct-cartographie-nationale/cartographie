@@ -7,6 +7,8 @@ describe('adresseEMailValidation', () => {
   });
 
   it('should explain an invalid address', () => {
-    expect(adresseEMailValidation.safeParse('marie').error?.issues[0]?.message).toBe('Adresse e-mail invalide');
+    expect(adresseEMailValidation.safeParse('marie').error?.issues[0]?.message).toBe(
+      'Adresse e-mail invalide. Exemple : nom@domaine.fr'
+    );
   });
 });

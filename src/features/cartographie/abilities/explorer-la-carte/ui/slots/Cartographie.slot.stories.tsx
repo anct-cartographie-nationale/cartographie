@@ -42,14 +42,7 @@ const meta: Meta<typeof Cartographie> = {
   title: 'Cartographie/Carte des lieux',
   component: Cartographie,
   args: { regions: regionsAvecLieux, departements: departementsAvecLieux },
-  parameters: { nextjs: { navigation: { pathname: '/' } } },
-  decorators: [
-    (Story) => (
-      <div className='h-[480px] flex-1'>
-        <Story />
-      </div>
-    )
-  ]
+  parameters: { nextjs: { navigation: { pathname: '/' } } }
 };
 
 export default meta;
@@ -65,7 +58,9 @@ const pageDesRegions =
         <div className='lg:w-96 shrink-0 p-4'>
           <RegionsPage regions={regions as Region[]} totalLieux={1560} />
         </div>
-        <Story />
+        <div className='h-[480px] lg:flex-1'>
+          <Story />
+        </div>
       </div>
     );
   };
@@ -77,7 +72,9 @@ const pageDuCentreValDeLoire: Decorator = (Story) => {
       <div className='lg:w-96 shrink-0 p-4'>
         <DepartementsPage region={centreValDeLoire} departements={departementsDuCentreValDeLoire} totalLieux={240} />
       </div>
-      <Story />
+      <div className='h-[480px] lg:flex-1'>
+        <Story />
+      </div>
     </div>
   );
 };
@@ -110,9 +107,9 @@ export const ZoomerVersLesDepartements: Story = {
   tags: ['interaction'],
   decorators: [pageDesRegions({})],
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(await canvas.findByRole('button', { name: 'Zoom in' }));
-    await userEvent.click(canvas.getByRole('button', { name: 'Zoom in' }));
-    await userEvent.click(canvas.getByRole('button', { name: 'Zoom in' }));
+    await userEvent.click(await canvas.findByRole('button', { name: 'Zoomer' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Zoomer' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Zoomer' }));
 
     await expect(await canvas.findByRole('link', { name: 'Cher : 40 lieux' })).toBeVisible();
     await expect(canvas.queryByRole('link', { name: 'Centre-Val de Loire : 120 lieux' })).not.toBeInTheDocument();
@@ -159,7 +156,7 @@ export const ZoomerVersLesLieux: Story = {
   play: async ({ canvas, userEvent }) => {
     await expect(await canvas.findByRole('link', { name: 'Cher : 40 lieux' })).toBeVisible();
 
-    await userEvent.click(await canvas.findByRole('button', { name: 'Zoom in' }));
+    await userEvent.click(await canvas.findByRole('button', { name: 'Zoomer' }));
 
     await expect(await canvas.findByTitle('Médiathèque de Bourges')).toBeInTheDocument();
     await expect(canvas.queryByRole('link', { name: 'Cher : 40 lieux' })).not.toBeInTheDocument();

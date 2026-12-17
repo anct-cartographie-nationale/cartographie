@@ -44,10 +44,10 @@ export const Mobilisation = ({
         </ul>
       </>
     ) : (
-      <span className='badge tag badge-base-200 badge-soft text-base-title'>
+      <p className='badge tag badge-base-200 badge-soft text-base-title'>
         <RiUserHeartLine size={16} aria-hidden={true} />
         Tout public
-      </span>
+      </p>
     )}
     {modalitesAcces.length > 0 && (
       <>

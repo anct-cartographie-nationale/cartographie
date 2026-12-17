@@ -51,7 +51,7 @@
   | email | jeanne.martin |
 * Quand j'envoie la demande de contact
 * Alors la demande de contact est refusée :
-  | Adresse e-mail invalide |
+  | Adresse e-mail invalide. Exemple : nom@domaine.fr |
 
 ## Règle: La page concernée est facultative, mais doit être un lien valide si elle est donnée
 
@@ -70,7 +70,7 @@
   | pageUrl | la page de Lyon |
 * Quand j'envoie la demande de contact
 * Alors la demande de contact est refusée :
-  | URL invalide |
+  | URL invalide. Exemple : https://cartographie.societenumerique.gouv.fr/lieux |
 
 ## Règle: Chaque texte a une longueur maximale
 

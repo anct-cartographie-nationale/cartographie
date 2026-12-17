@@ -27,7 +27,7 @@ export const CurrentlyOpen = ({ osmOpeningHours, maintenant, fuseauHoraire }: Cu
   }
 
   return (
-    <div className='flex gap-2'>
+    <p className='flex gap-2'>
       {state.isOpen ? (
         <>
           <Badge color='badge-success' className='font-bold uppercase gap-1'>
@@ -45,6 +45,6 @@ export const CurrentlyOpen = ({ osmOpeningHours, maintenant, fuseauHoraire }: Cu
           <Mention texte={ouvertureAffichee(state)} />
         </>
       )}
-    </div>
+    </p>
   );
 };

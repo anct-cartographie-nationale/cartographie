@@ -38,7 +38,7 @@ export const InformationsGenerales = ({
     <>
       <div className='flex flex-wrap items-center gap-2 text-sm text-neutral mb-2'>
         <FraicheurBadge {...fraicheur} />
-        <span>{origineDesInformations(fraicheur.date, source)}</span>
+        <p>{origineDesInformations(fraicheur.date, source)}</p>
       </div>
       <div className='flex sm:flex-row flex-col justify-between items-center gap-6'>
         <h1 className='text-4xl text-base-title font-bold'>{nom}</h1>
@@ -72,7 +72,6 @@ export const InformationsGenerales = ({
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
               >
-                <span className='text-neutral'>Horaires d’ouverture du lieu</span>
                 <TimeTable osmOpeningHours={osmOpeningHours} maintenant={maintenant} fuseauHoraire={fuseauHoraire} />
               </motion.div>
             )}

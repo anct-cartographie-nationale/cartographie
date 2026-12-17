@@ -101,7 +101,7 @@ export const ChampsObligatoires: Story = {
     await envoyer(scenario);
 
     await expect(await screen.findByText('Le champ prénom est obligatoire')).toBeVisible();
-    await expect(screen.getByText('Adresse e-mail invalide')).toBeVisible();
+    await expect(screen.getByText('Adresse e-mail invalide. Exemple : nom@domaine.fr')).toBeVisible();
     await expect(recus(scenario.canvas, 'Messages envoyés')).toEqual([]);
   }
 };

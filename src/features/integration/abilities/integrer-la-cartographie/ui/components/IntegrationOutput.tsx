@@ -188,7 +188,7 @@ const CouleurPrincipale = ({
           value={colorPrimary}
           onChange={(e) => setColorPrimary(e.target.value)}
         />
-        <span className='font-mono text-sm'>{colorPrimary}</span>
+        <p className='font-mono text-sm'>{colorPrimary}</p>
       </div>
     )}
   </div>

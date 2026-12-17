@@ -38,11 +38,14 @@ export const TimeTable = ({ osmOpeningHours, maintenant, fuseauHoraire }: TimeTa
   return (
     weekOpeningHours != null && (
       <>
-        <table className='my-2'>
+        <table className='mb-2'>
+          <caption className='text-left text-neutral whitespace-nowrap pb-2'>Horaires d’ouverture du lieu</caption>
           <tbody className='flex flex-col gap-2'>
             {semaineAffichee(weekOpeningHours).map(({ jour, journee }) => (
               <tr key={jour} className='flex'>
-                <td className='font-bold w-24'>{jour}</td>
+                <th scope='row' className='font-bold text-left w-24'>
+                  {jour}
+                </th>
                 <Journee journee={journee} />
               </tr>
             ))}

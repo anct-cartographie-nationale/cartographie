@@ -7,7 +7,7 @@ describe('Courriel', () => {
   });
 
   it('should refuse a text that is not an e-mail address', () => {
-    expect(() => Courriel('jeanne')).toThrow('Adresse e-mail invalide');
+    expect(() => Courriel('jeanne')).toThrow('Adresse e-mail invalide. Exemple : nom@domaine.fr');
   });
 
   it('should accept an e-mail address of 254 characters', () => {
