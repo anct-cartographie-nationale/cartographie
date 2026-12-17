@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-12-14
+date: 2026-12-17
 decision-makers:
   - Marc Gavanier
 ---
@@ -57,7 +57,8 @@ Le label `preview` sur une PR déploie sa branche dans un environnement à part,
 nommé d'après la branche. Une preview lit les données de production sans les
 modifier, n'envoie pas d'e-mail, ne mesure pas l'audience et n'est pas
 indexée. Retirer le label ou fermer la PR détruit son infrastructure, son état,
-son image et son environnement GitHub.
+son image et ses déploiements GitHub. Les previews partagent un seul
+environnement GitHub, ce qui évite d'avoir à en supprimer un par branche.
 
 ### Consequences
 
@@ -68,9 +69,8 @@ son image et son environnement GitHub.
 - Good, because l'outil est libre et la description de l'infrastructure suit le
   format standard du fournisseur Scaleway.
 - Bad, because une preview n'éprouve pas l'envoi d'e-mails.
-- Bad, because la destruction d'une preview demande une GitHub App qui peut
-  administrer le dépôt, et dont la clé est lisible par les workflows de toute
-  branche.
+- Bad, because GitHub ne montre comme actif que le dernier déploiement, toutes
+  previews confondues.
 - Bad, because une preview démarre à froid : sa première page met quelques
   secondes à répondre.
 
@@ -115,3 +115,5 @@ fois.
 ### Historique
 
 - 2026-12-14, Marc Gavanier : rédaction de l'ADR.
+- 2026-12-17, Marc Gavanier : révision, environnement GitHub partagé entre les
+  previews.

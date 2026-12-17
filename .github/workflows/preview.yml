@@ -78,4 +78,7 @@ jobs:
     uses: ./.github/workflows/remove-preview.yml
     with:
       branche: ${{ github.head_ref }}
+    permissions:
+      contents: read
+      deployments: write
     secrets: inherit
