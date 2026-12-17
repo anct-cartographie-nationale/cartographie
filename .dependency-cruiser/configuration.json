@@ -5,8 +5,11 @@
   "@tanstack/react-router": ["telemetry"],
   "configuration/telemetry": ["nextjs"],
   "env.client.ts": ["app", "telemetry"],
+  "libraries/inclusion-numerique-api": ["telemetry"],
   "libraries/injection": ["nextjs", "telemetry"],
+  "libraries/nextjs": ["telemetry"],
   "package.json": ["app"],
   "piqure": ["telemetry"],
-  "react": ["nextjs", "telemetry"]
+  "react": ["nextjs", "telemetry"],
+  "rxjs": ["telemetry"]
 }
