@@ -17,7 +17,7 @@ export default defineConfig<{ couvertureV8: string }>({
   retries: isCI ? 1 : 0,
   maxFailures: isCI ? ECHECS_AVANT_ARRET_EN_CI : 0,
   ...(isCI ? { workers: 4 } : {}),
-  reporter: isCI ? [['github'], ['html']] : 'html',
+  reporter: isCI ? [['github'], ['html'], ['junit', { outputFile: 'junit/e2e.xml' }]] : 'html',
   use: {
     couvertureV8,
     baseURL: 'http://localhost:3000',
