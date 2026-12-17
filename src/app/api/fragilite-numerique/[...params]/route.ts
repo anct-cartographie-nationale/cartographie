@@ -2,6 +2,7 @@ import type { NextRequest } from 'next/server';
 import { errorReporter } from '@/configuration/telemetry/error-reporter';
 import { espacerLesSignalements } from '@/configuration/telemetry/error-reporter/espacer-les-signalements';
 import { estUnePanne, statutDUneTuileIndisponible } from '@/features/cartographie/abilities/explorer-la-carte/domain/errors';
+import { tuileDeFragilite } from '@/features/cartographie/abilities/explorer-la-carte/domain/tuile-de-fragilite';
 import { lireLaTuileDeFragilite } from '@/features/cartographie/abilities/explorer-la-carte/implementations/http/tuile-de-fragilite.query';
 
 const ONE_DAY = 24 * 60 * 60;
@@ -26,9 +27,9 @@ const signalerLaPanne = espacerLesSignalements(
 );
 
 export const GET = async (_: NextRequest, context: { params: Promise<{ params: string[] }> }) => {
-  const [maille, z, x, y] = (await context.params).params;
+  const demandee = tuileDeFragilite((await context.params).params);
 
-  const tuile = await lireLaTuile({ maille, z, x, y });
+  const tuile = '_tag' in demandee ? demandee : await lireLaTuile(demandee);
 
   if (tuile instanceof ArrayBuffer) {
     return new Response(tuile, {
