@@ -16,14 +16,13 @@
     "app/(main)/map-position.provider.tsx": ["app/(main)/layout.tsx"],
     "app/(main)/metadata.ts": ["app/(main)/layout.tsx", "app/(main)/manifest.ts"],
     "app/config.provider.tsx": ["app/layout.tsx"],
-    "configuration/app": ["app/(integration)/integrer/page.tsx"],
+    "configuration/app": ["app/(integration)/integrer/page.tsx", "app/robots.ts", "app/sitemap.ts"],
     "configuration/telemetry": ["app/config.provider.tsx", "instrumentation-client.ts"],
     "content/legal/accessibilite.mdx": ["app/(legal)/accessibilite/page.tsx"],
     "content/legal/donnees-personnelles.mdx": ["app/(legal)/donnees-personnelles/page.tsx"],
     "content/legal/gestion-des-cookies.mdx": ["app/(legal)/gestion-des-cookies/page.tsx"],
     "content/legal/mentions-legales.mdx": ["app/(legal)/mentions-legales/page.tsx"],
     "env.client.ts": [
-      "app/(integration)/integrer/page.tsx",
       "app/(main)/(full-page)/(regions)/[region]/[departement]/lieux/[id]/page.tsx",
       "app/(main)/(full-page)/(regions)/[region]/[departement]/lieux/page.tsx",
       "app/(main)/(full-page)/(regions)/[region]/lieux/page.tsx",
@@ -34,6 +33,7 @@
       "app/(main)/(with-map)/(regions)/page.tsx"
     ],
     "env.server.ts": ["app/(integration)/integrer/page.tsx", "app/api/cache/reset/route.ts"],
+    "generated/plan-du-site.ts": ["app/(legal)/plan-du-site/page.tsx", "app/sitemap.ts"],
     "libraries/api-publique": [
       "app/api/lieux/autour/route.ts",
       "app/api/lieux/chunk/route.ts",
@@ -45,6 +45,7 @@
       "app/api/openapi/route.ts"
     ],
     "libraries/collectivites": [
+      "app/(legal)/plan-du-site/page.tsx",
       "app/(main)/(full-page)/(regions)/[region]/[departement]/lieux/page.tsx",
       "app/(main)/(full-page)/(regions)/[region]/lieux/page.tsx",
       "app/(main)/(full-page)/(regions)/lieux/[id]/page.tsx",
@@ -53,7 +54,8 @@
       "app/(main)/(with-map)/(regions)/loading.tsx",
       "app/(main)/(with-map)/(regions)/page.tsx",
       "app/(main)/(with-map)/client.layout.tsx",
-      "app/api/lieux/departement/[code]/route.ts"
+      "app/api/lieux/departement/[code]/route.ts",
+      "app/sitemap.ts"
     ],
     "libraries/filtre-de-territoire": ["app/config.provider.tsx"],
     "libraries/inclusion-numerique-api": [

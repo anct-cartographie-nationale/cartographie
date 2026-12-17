@@ -12,6 +12,7 @@ const FICHIERS_EXCLUS = [
   'src/**/*.stories.tsx',
   'src/**/*.exemples.ts',
   'src/**/*.d.ts',
+  'src/generated/**',
   'src/libraries/temoin/**',
   'src/libraries/react-email/ApercuDuCourriel.tsx'
 ];

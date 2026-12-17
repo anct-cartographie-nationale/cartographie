@@ -79,13 +79,14 @@ pnpm docs:collect         # seulement son contenu
 
 - `src/app/` : points d'entrée de Next.js
   - `(main)/(with-map)/` : pages avec la carte ; `(main)/(full-page)/` : listes et fiches, sans la carte
-  - `(integration)/` : générateur de code d'intégration ; `(legal)/` : pages légales, en MDX
+  - `(integration)/` : générateur de code d'intégration ; `(legal)/` : pages légales, en MDX, et plan du site
   - `api/` : API du site, que le web component appelle aussi ; `_actions/` : server actions
   - `cartographie/` : redirections des anciennes adresses
 - `src/web-components/` : points d'entrée du web component, avec son routeur TanStack ; `index.ts` déclare la balise et lui fournit l'API HTTP et la carte, `configuration.ts` lit les attributs de la balise, `injection/` contient ses clés propres, `demo/` contient la page de démonstration
 - `src/features/` : capacités métier, découpées en `abilities/`
 - `src/libraries/` : bibliothèques techniques, sans feature ; ce qui sert à plusieurs features vit dans celle de son sujet (`map`, `filtre-de-territoire`…)
 - `src/configuration/` : branchement de Next.js et de la télémétrie
+- `src/generated/` : code généré, hors de git
 - `src/env.client.ts`, `src/env.server.ts` : variables d'environnement, validées par Zod
 - `infrastructure/` : ressources Scaleway (OpenTofu) et configuration de nginx
 - `docs/` : documentation ; `docs/site` est généré et ignoré par git
@@ -175,6 +176,10 @@ L'état de la carte vit dans des flux RxJS, et la vue en découle. Les flux de l
 - Le serveur charge tous les lieux en mémoire au démarrage (`src/libraries/lieux-cache`). L'import des données les fait recharger par `POST /api/cache/reset`.
 - Les appels au Dataspace passent par `inclusionNumeriqueFetchApi()`, dans `src/libraries/inclusion-numerique-api/`, au format PostgREST et depuis le serveur seulement.
 - Next.js charge un même module dans plusieurs couches du serveur : un état global du serveur passe par `sharedAcrossBundles`.
+
+### Plan du site
+
+`pnpm generate:plan-du-site`, lancé à l'installation, par `pnpm dev` et par `pnpm build`, lit le titre de chaque page à adresse fixe et écrit `src/generated/plan-du-site.ts`. La page `/plan-du-site` et `sitemap.xml` en partent, et y ajoutent les régions et les départements. Une page ajoutée y entre donc d'elle-même ; celle qui n'y a pas sa place s'exclut dans `scripts/plan-du-site/pages-du-site.mjs`. La génération échoue si le titre d'une page est introuvable. Elle passe par `prepare` et non `postinstall`, qui s'exécuterait chez ceux qui installent le paquet npm.
 
 ### Télémétrie
 

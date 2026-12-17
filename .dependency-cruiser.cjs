@@ -57,7 +57,7 @@ const litteral = (chemin) =>
 
 const AVEC_EXTENSION = /[.][a-z]+$/;
 
-const MODULE_DE_SRC = /^(?:app|libraries|configuration|features|web-components|styles|content)\/|^env[.]/;
+const MODULE_DE_SRC = /^(?:app|libraries|configuration|features|web-components|styles|content|generated)\/|^env[.]/;
 
 const DOSSIER_DE_FEATURE = /^([^/]+)(?:\/abilities\/([^/]+))?(?:\/([^/]+))?(?:\/([^/]+))?$/;
 
