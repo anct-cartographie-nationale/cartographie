@@ -4,6 +4,10 @@
 @source "../../node_modules/@arckit/form/dist";
 @source not "../../biome.json";
 
+.maplibregl-map .maplibregl-ctrl-attrib a {
+  text-decoration: underline;
+}
+
 @plugin "tailwindcss-animate";
 
 @plugin "@tailwindcss/typography";

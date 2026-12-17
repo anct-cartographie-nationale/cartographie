@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@e2e';
+import { defautsDAccessibilite, expect, type Page, test } from '@e2e';
 
 test.describe('Lieu detail HTML', () => {
   test('should send the lieu only once', async ({ page, request }) => {
@@ -182,4 +182,19 @@ test.describe('Lieu detail page freshness on a touch screen', () => {
     await page.locator('h1').tap();
     await expect(explanation).toHaveCount(0);
   });
+});
+
+test("la fiche reste accessible, jusqu'à 320 px de large", async ({ page }) => {
+  await page.goto('/ile-de-france/seine-et-marne/lieux');
+  await Promise.all([page.waitForURL(/\/lieux\/.+/), page.locator('[data-testid="lieu-card"]').first().click()]);
+  await expect(page.getByRole('link', { name: /Retour à la liste/ })).toBeVisible();
+
+  expect(await defautsDAccessibilite(page)).toEqual([]);
+});
+
+test("la page 404 reste accessible, jusqu'à 320 px de large", async ({ page }) => {
+  await page.goto('/ile-de-france/seine-et-marne/lieux/lieu-inexistant-12345');
+  await expect(page.getByRole('heading', { name: 'Page non trouvée' })).toBeVisible();
+
+  expect(await defautsDAccessibilite(page)).toEqual([]);
 });

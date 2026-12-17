@@ -1,7 +1,7 @@
 import type { MDXComponents } from 'mdx/types';
 
 const components = {
-  h1: ({ children }) => <h1 className='text-base-title text-5xl font-bold my-16'>{children}</h1>,
+  h1: ({ children }) => <h1 className='text-base-title text-5xl font-bold my-16 hyphens-auto'>{children}</h1>,
   h2: ({ children }) => <h2 className='text-base-title text-4xl font-bold mt-18 mb-6'>{children}</h2>,
   h3: ({ children }) => <h3 className='text-base-title text-3xl font-medium mt-2 mb-4'>{children}</h3>,
   h4: ({ children }) => <h4 className='text-base-title text-xl font-medium mt-2 mb-4'>{children}</h4>,
@@ -9,7 +9,7 @@ const components = {
   h6: ({ children }) => <h6 className='text-base-title text-base mt-2 mb-4'>{children}</h6>,
   p: ({ children }) => <p className='text-base-content my-4 leading-relaxed'>{children}</p>,
   a: ({ children, href }) => (
-    <a href={href} className='text-primary hover:underline'>
+    <a href={href} className='text-primary underline'>
       {children}
     </a>
   ),

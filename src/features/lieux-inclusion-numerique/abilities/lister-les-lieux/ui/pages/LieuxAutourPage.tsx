@@ -60,6 +60,7 @@ export const LieuxAutourPage = ({
         />
         <div className='text-center mt-10'>
           <Pagination
+            className='flex-wrap justify-center'
             currentPage={currentPage}
             itemsCount={totalItems}
             pageSize={pageSize}

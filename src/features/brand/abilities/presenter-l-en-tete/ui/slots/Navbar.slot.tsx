@@ -73,13 +73,13 @@ export const Navbar = ({ searchSlot, filtersSlot }: NavbarProps) => {
     <CollapseController>
       {({ toggle, collapsible }) => (
         <div className='px-8 py-4 shadow z-1'>
-          <div className='flex gap-2 justify-between'>
+          <div className='flex flex-wrap gap-2 justify-between'>
             {affichee && (
               <Suspense fallback={<HomeLinkFallback homeUrl={accueil} logoUrl={logo} appName={nom} />}>
                 <HomeLink homeUrl={accueil} logoUrl={logo} appName={nom} />
               </Suspense>
             )}
-            <div className='flex'>
+            <div className='contents sm:flex'>
               {helpUrl ? (
                 <ButtonLink href={helpUrl} kind='btn-link' className='no-underline'>
                   <RiQuestionFill size={16} />
@@ -91,6 +91,9 @@ export const Navbar = ({ searchSlot, filtersSlot }: NavbarProps) => {
                   {helpLabel ?? 'Aide'}
                 </ContactAction>
               )}
+              <Button kind='btn-link' className='px-2 sm:order-last lg:hidden' {...toggle}>
+                <RiMenuLine size={24} aria-hidden={true} />
+              </Button>
               {integrationUrl && (
                 <ButtonLink
                   href={integrationUrl}
@@ -102,9 +105,6 @@ export const Navbar = ({ searchSlot, filtersSlot }: NavbarProps) => {
                   Intégrer la carte sur votre site
                 </ButtonLink>
               )}
-              <Button kind='btn-link' className='px-2 lg:hidden' {...toggle}>
-                <RiMenuLine size={24} aria-hidden={true} />
-              </Button>
             </div>
           </div>
           <div className='mt-3 flex gap-2 flex-col 2xl:flex-row justify-between'>

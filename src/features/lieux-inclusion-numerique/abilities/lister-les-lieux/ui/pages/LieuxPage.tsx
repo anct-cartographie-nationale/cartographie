@@ -30,8 +30,8 @@ export const LieuxPage = ({
   <>
     <SkipLinksPortal />
     <main id={contentId} className='container mx-auto px-4'>
-      <div className='py-6 flex justify-between align-center gap-4'>
-        <Breadcrumbs items={breadcrumbsItems} className='flex-1 min-w-0' />
+      <div className='py-6 flex flex-wrap sm:flex-nowrap justify-between align-center gap-4'>
+        <Breadcrumbs items={breadcrumbsItems} className='w-full sm:w-auto sm:flex-1 sm:min-w-0' />
         <InternalButtonLink color='btn-primary' href={mapHref} className='ml-auto'>
           <RiRoadMapLine aria-hidden={true} />
           Afficher la carte
@@ -50,6 +50,7 @@ export const LieuxPage = ({
       />
       <div className='text-center mt-10'>
         <Pagination
+          className='flex-wrap justify-center'
           currentPage={currentPage}
           itemsCount={totalItems}
           pageSize={pageSize}

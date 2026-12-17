@@ -24,7 +24,7 @@ export const FooterLegal = ({
   return (
     <div className={className}>
       <footer className='footer sm:footer-horizontal container mx-auto items-center px-6 py-3'>
-        <nav className='flex flex-row flex-wrap gap-4 text-xs items-center' aria-label='Legal links'>
+        <nav className='flex flex-row flex-wrap gap-4 text-xs items-center' aria-label='Informations légales'>
           <FooterLinks links={links} />
           {children}
         </nav>

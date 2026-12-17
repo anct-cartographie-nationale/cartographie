@@ -1,4 +1,4 @@
-import { expect, test } from '@e2e';
+import { defautsDAccessibilite, expect, test } from '@e2e';
 
 test.describe('Homepage', () => {
   test.beforeEach(async ({ page }) => {
@@ -152,4 +152,14 @@ test.describe('Homepage filters', () => {
     );
     expect(scrolledElements).toBe(0);
   });
+});
+
+test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText('Filtrer par région')).toBeVisible();
+  await expect(page.locator('a[aria-label^="Bretagne :"]')).toHaveAttribute('aria-label', /[1-9]\d* lieux/, {
+    timeout: 30_000
+  });
+
+  expect(await defautsDAccessibilite(page)).toEqual([]);
 });

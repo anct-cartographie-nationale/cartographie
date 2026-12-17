@@ -5,7 +5,7 @@
 @source "../../node_modules/@arckit/form/dist";
 @source not "../../biome.json";
 
-.maplibregl-ctrl-attrib a {
+.maplibregl-map .maplibregl-ctrl-attrib a {
   text-decoration: underline;
 }
 

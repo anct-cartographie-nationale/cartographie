@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@e2e';
+import { defautsDAccessibilite, expect, type Page, test } from '@e2e';
 
 const markPageAsLoaded = async (page: Page) => {
   await page.waitForFunction(() => {
@@ -89,4 +89,12 @@ test.describe('Region page 404', () => {
 
     await expect(page.getByRole('heading', { name: 'Page non trouvée' })).toBeVisible();
   });
+});
+
+test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
+  await page.goto('/ile-de-france');
+  await expect(page.getByText('Filtrer par département')).toBeVisible();
+  await expect(page.locator('.maplibregl-marker').first()).toBeVisible({ timeout: 30_000 });
+
+  expect(await defautsDAccessibilite(page)).toEqual([]);
 });
