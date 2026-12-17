@@ -59,6 +59,7 @@ export const ExportButton = ({
   onExportStart,
   onExportComplete,
   onExportError,
+  children,
   ...props
 }: ExportButtonProps) => {
   const [isLoading, setLoading] = useState(false);
@@ -89,6 +90,10 @@ export const ExportButton = ({
       aria-busy={isLoading}
       aria-label={isLoading ? loadingLabel : undefined}
       {...props}
-    />
+    >
+      <span key='contenu' className='contents'>
+        {children}
+      </span>
+    </LoadingButton>
   );
 };

@@ -7,5 +7,5 @@
   "libraries/injection": ["nextjs", "telemetry"],
   "package.json": ["app"],
   "piqure": ["telemetry"],
-  "react": ["telemetry"]
+  "react": ["nextjs", "telemetry"]
 }
