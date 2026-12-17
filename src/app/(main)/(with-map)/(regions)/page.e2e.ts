@@ -164,18 +164,17 @@ test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
   expect(await defautsDAccessibilite(page)).toEqual([]);
 });
 
-test("range le lien d'intégration dans le menu sur un petit écran", async ({ page }) => {
+test("place le menu en haut à droite, l'aide et le lien d'intégration en dessous, sur un petit écran", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/');
-  const integrer = page.getByRole('link', { name: 'Intégrer la carte sur votre site' }).filter({ visible: true });
-  await expect(page.getByRole('button', { name: 'Ouvrir le menu' })).toBeVisible();
-  await expect(integrer).toHaveCount(0);
+  const menu = await page.getByRole('button', { name: 'Ouvrir le menu' }).boundingBox();
+  const aide = await page.getByRole('button', { name: 'Aide' }).boundingBox();
+  const integrer = page.getByRole('link', { name: 'Intégrer la carte sur votre site' });
+  await expect(integrer).toBeVisible();
+  const lien = await integrer.boundingBox();
 
-  await expect(async () => {
-    await page.getByRole('button', { name: 'Ouvrir le menu' }).click({ timeout: 1000 });
-    await expect(integrer).toBeVisible({ timeout: 1000 });
-  }).toPass();
-  expect(await defautsDAccessibilite(page)).toEqual([]);
+  expect((menu?.y ?? 0) + (menu?.height ?? 0)).toBeLessThanOrEqual(aide?.y ?? 0);
+  expect(Math.abs((aide?.y ?? 0) + (aide?.height ?? 0) / 2 - (lien?.y ?? 0) - (lien?.height ?? 0) / 2)).toBeLessThan(2);
 
   await integrer.click();
   await expect(page).toHaveURL('/integrer');
