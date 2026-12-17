@@ -77,3 +77,17 @@
 * Quand je regarde la carte au zoom 16 entre les positions 45.70, 4.70 et 45.90, 5.00
 * Et je reviens sur la carte au zoom 16 entre les positions 45.70, 4.70 et 45.90, 5.00
 * Alors la carte présente "Espace des Terreaux, Médiathèque de Lyon"
+
+## Règle: Une zone refusée par un serveur surchargé est redemandée
+
+> Sans nouvelle demande, ses lieux manqueraient à la carte jusqu'au prochain
+> déplacement, sans que rien ne le signale.
+
+### Scénario: La médiathèque de Lyon s'affiche malgré un premier refus
+
+* Étant donné les lieux :
+  | id | nom                    | code INSEE | latitude | longitude |
+  | 1  | Médiathèque de Lyon    | 69123      | 45.7578  | 4.8320    |
+* Et un serveur surchargé qui refuse la première demande
+* Quand je regarde la carte au zoom 16 entre les positions 45.70, 4.82 et 45.79, 4.90
+* Alors la carte présente "Médiathèque de Lyon"

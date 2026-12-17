@@ -1,8 +1,9 @@
 import assert from 'node:assert';
-import { Before, type DataTable, Then, When } from '@cucumber/cucumber';
+import { Before, type DataTable, Given, Then, When } from '@cucumber/cucumber';
 import { debounceTime, firstValueFrom, type OperatorFunction, of, take } from 'rxjs';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
 import { filtresDuTableau, lieuxReferences, maintenant } from '../../lieux-inclusion-numerique.cucumber';
+import { zoneIndisponible } from './domain/errors';
 import { type ElementDeLaCarte, isCluster, isLieu, type Lieu, type LieuxAffiches, type PointDuLieu } from './domain/lieu';
 import type { Regroupeur } from './domain/ports';
 import { fetchLieuxForChunkServerFrom } from './implementations/lieux-cache/fetch-lieux-for-chunk.query';
@@ -15,7 +16,11 @@ const etat: {
   miseEnEvidence?: string | undefined;
   survole: string | undefined;
   cache: Map<string, Lieu[]>;
-} = { zone: [], survole: undefined, cache: new Map() };
+  demandes: number;
+  refus: number;
+} = { zone: [], survole: undefined, cache: new Map(), demandes: 0, refus: 0 };
+
+const TROP_DE_REQUETES = 429;
 
 const enTexte = (lieu: object): Record<string, string> =>
   Object.fromEntries(Object.entries(lieu).map(([champ, valeur]) => [champ, String(valeur)]));
@@ -46,6 +51,12 @@ const chargerLaZone = async (latitude: number, longitude: number, filtres?: Data
 
 Before(() => {
   etat.survole = undefined;
+  etat.demandes = 0;
+  etat.refus = 0;
+});
+
+Given('un serveur surchargé qui refuse la première demande', () => {
+  etat.refus = 1;
 });
 
 When('je charge la zone de carte qui contient la position {float}, {float}', async (latitude: number, longitude: number) => {
@@ -74,9 +85,16 @@ const regarderLaCarte = async (
     lieuxWithHighlightFrom({
       cache: etat.cache,
       vue$: of({ zoom, boundingBox: [longitudeOuest, latitudeSud, longitudeEst, latitudeNord] }),
-      hoveredLieu$: of(etat.survole)
-    })(async (position, filtres) =>
-      (await lieuxDeLaZone(position, filtersSchema.parse(Object.fromEntries(filtres)), maintenant())).filter(estPlace)
+      hoveredLieu$: of(etat.survole),
+      delaisAvantDeRedemander: [0]
+    })(
+      async (position, filtres) => {
+        etat.demandes += 1;
+        return etat.demandes <= etat.refus
+          ? zoneIndisponible(TROP_DE_REQUETES)
+          : (await lieuxDeLaZone(position, filtersSchema.parse(Object.fromEntries(filtres)), maintenant())).filter(estPlace);
+      },
+      () => undefined
     )(supercluster, new URLSearchParams()).pipe(affichage)
   );
   etat.presentation = presentation(supercluster, features);

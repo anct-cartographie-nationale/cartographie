@@ -15,7 +15,10 @@ import { geolocalisationDuNavigateur } from '@/features/cartographie/abilities/s
 import { ContactAction } from '@/features/contact/abilities/envoyer-un-message/ui/slots/ContactAction.slot';
 import { EditLieuAction } from '@/features/contact/abilities/signaler-une-erreur/ui/slots/EditLieuAction.slot';
 import { LIEUX_SUR_LA_CARTE } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/action/lieux-sur-la-carte.key';
-import { fetchLieuxForChunk } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api/lieux-for-chunk.query';
+import {
+  fetchLieuxForChunk,
+  signalerZonesIndisponibles
+} from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api/lieux-for-chunk.query';
 import { lieuxWithHighlight } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/rxjs/lieux.stream';
 import { creerSupercluster } from '@/features/lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/supercluster/supercluster.adapter';
 import { EDIT_LIEU_ACTION } from '@/features/lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/action/edit-lieu-action.key';
@@ -29,7 +32,7 @@ import { createAppRouter } from './router';
 
 const lieuxSurLaCarte = {
   creerSupercluster,
-  lieuxWithHighlight$: lieuxWithHighlight(fetchLieuxForChunk)
+  lieuxWithHighlight$: lieuxWithHighlight(fetchLieuxForChunk, signalerZonesIndisponibles)
 };
 
 export const App: FC<Attributs> = (attributs) => {
