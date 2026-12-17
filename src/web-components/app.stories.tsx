@@ -292,21 +292,21 @@ export const MenuDesFiltres: Story = {
   }
 };
 
-export const IntegrationDansLeMenu: Story = {
-  name: 'Sur un petit écran, le lien d’intégration s’ouvre depuis le menu de l’en-tête',
+export const MenuEnHautADroite: Story = {
+  name: 'Sur un petit écran, le menu est en haut à droite, l’aide et le lien d’intégration en dessous',
   tags: ['interaction'],
   globals: { viewport: { value: 'mobile1', isRotated: false } },
   play: async ({ canvas, userEvent }) => {
     const menu = await canvas.findByRole('button', { name: 'Ouvrir le menu' });
+    const aide = canvas.getByRole('link', { name: 'Aide' });
     const lien = canvas.getByRole('link', { name: 'Intégrer la carte sur votre site' });
-    await expect(lien.checkVisibility()).toBe(false);
+    await expect(lien).toBeVisible();
+    await expect(menu.getBoundingClientRect().bottom).toBeLessThanOrEqual(aide.getBoundingClientRect().top);
+    await expect(menu.getBoundingClientRect().left).toBeGreaterThan(aide.getBoundingClientRect().right);
 
     await userEvent.click(menu);
-    await waitFor(() => expect(lien.checkVisibility()).toBe(true));
-    await expect(menu).toHaveFocus();
-
+    await expect(canvas.getByRole('button', { name: 'Fermer le menu' })).toHaveFocus();
     await userEvent.click(canvas.getByRole('button', { name: 'Fermer le menu' }));
-    await waitFor(() => expect(lien.checkVisibility()).toBe(false));
     await expect(menu).toHaveFocus();
   }
 };
