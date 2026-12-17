@@ -1,3 +1,10 @@
+## [6.40.10](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.9...v6.40.10) (2026-12-17)
+
+
+### Bug Fixes
+
+* **a11y:** corriger le thème sombre et les petits écrans, contrôlés dans chaque story ([#376](https://github.com/anct-cartographie-nationale/cartographie/issues/376)) ([c594e45](https://github.com/anct-cartographie-nationale/cartographie/commit/c594e45b5e5cbddfd7c58d6a2c27b617a8633843))
+
 ## [6.40.9](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.8...v6.40.9) (2026-12-17)
 
 
