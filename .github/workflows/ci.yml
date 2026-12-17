@@ -407,24 +407,33 @@ jobs:
           archive: false
           retention-days: 30
       - name: Report visual changes
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.rapport.outputs.artifact-url != '' }}
         env:
           RAPPORT: ${{ steps.rapport.outputs.artifact-url }}
+          REFERENCE: ${{ steps.reference.outputs.run-id }}
         run: |
+          {
+            echo "### [Rapport des stories]($RAPPORT)"
+            echo
+            if [ -s bilan-stories/ecarts.md ]; then
+              echo "Stories dont l'apparence change :"
+              echo
+              cat bilan-stories/ecarts.md
+            elif [ -n "$REFERENCE" ] && [ -f bilan-stories/ecarts.md ]; then
+              echo "Aucun changement d'apparence"
+            else
+              echo "Apparence non comparée à main"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
           [ -s bilan-stories/ecarts.md ] || exit 0
           echo "::notice::Des stories changent d'apparence par rapport à main, à relire : $RAPPORT"
-          {
-            echo "### [Stories dont l'apparence change]($RAPPORT)"
-            echo
-            cat bilan-stories/ecarts.md
-          } >> "$GITHUB_STEP_SUMMARY"
       - name: Report stories without reference
         if: ${{ !cancelled() && steps.reference.outputs.run-id != '' }}
         run: |
           [ -s bilan-stories/sans-reference.md ] || exit 0
-          echo "::notice::$(wc -l < bilan-stories/sans-reference.md) stories nouvelles ou renommées, sans capture de référence : leur apparence n'a pas été comparée à main"
+          echo "::notice::$(wc -l < bilan-stories/sans-reference.md) captures sans référence, de stories nouvelles ou renommées ou d'une largeur ajoutée : leur apparence n'a pas été comparée à main"
           {
-            echo "### Stories sans capture de référence, non comparées"
+            echo "### Captures sans référence, non comparées"
             echo
             cat bilan-stories/sans-reference.md
           } >> "$GITHUB_STEP_SUMMARY"

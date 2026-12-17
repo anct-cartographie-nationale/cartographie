@@ -131,6 +131,18 @@ différence ; la relecture seule en juge. Les références sont produites à
 chaque fusion et conservées avec le run, pas dans git. L'heure est figée, les
 animations arrêtées, et les indicateurs de chargement animés sont masqués.
 
+Toutes les stories sont capturées à 1200 px de large. Cette largeur seule ne
+montre pas un changement qui ne joue que sur un petit écran : les pages,
+l'en-tête, le pied de page et l'application du web component sont donc capturés
+aussi à 320 px, la largeur des contrôles d'accessibilité. Les petits composants
+ne le sont pas : leur mise en page dépend peu de la largeur, et les pages les
+montrent déjà à 320 px. Les deux captures se comparent séparément : un écart sur
+l'une n'empêche pas de comparer l'autre.
+
+Le résumé du run donne toujours le lien du rapport, avec la liste des écarts ou
+l'absence de changement. Une annotation ne s'y ajoute que pour un changement ou
+une capture sans référence.
+
 ### Publiés avec la documentation
 
 Sur la branche principale, le Storybook et le rapport d'exécution des stories
@@ -144,6 +156,8 @@ rejoignent le site de documentation.
 - Good, because les écrans des deux dépôts se testent de la même façon.
 - Bad, because les contrôles d'accessibilité allongent l'exécution de chaque
   story.
+- Bad, because la seconde capture allonge l'exécution des stories de pages, et
+  un même changement peut se signaler deux fois.
 - Bad, because une doublure peut s'écarter de l'action réelle ; seul son type
   les tient ensemble.
 - Bad, because les gestes sont simulés dans la page : les parcours complets
@@ -202,3 +216,5 @@ instables et une CI qui dépend du réseau.
 - 2026-12-16, Marc Gavanier : révision, HTML des stories validé et bloquant.
 - 2026-12-17, Marc Gavanier : révision, thème sombre, petits écrans, texte
   espacé, clavier et taille des cibles contrôlés.
+- 2026-12-17, Marc Gavanier : révision, pages capturées aussi à 320 px et
+  rapport toujours lié dans le résumé du run.

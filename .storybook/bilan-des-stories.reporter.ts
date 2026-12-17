@@ -1,8 +1,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Reporter, TestCase, TestModule } from 'vitest/node';
+import { capturesSignalees, type Signalement } from './captures-signalees';
 import { estUnEcartVisuel } from './ecart-visuel';
-import { SANS_REFERENCE } from './sans-reference';
 
 type Erreur = { readonly message: string };
 
@@ -12,13 +12,12 @@ const testsEnEchec = (module: TestModule): readonly TestCase[] => [...module.chi
 
 const nomDe = (test: TestCase) => `${test.module.relativeModuleId} > ${test.fullName}`;
 
-const ecartsDuModule = (module: TestModule): readonly string[] =>
-  testsEnEchec(module)
-    .filter((test) => erreursDe(test).some(estUnEcartVisuel))
-    .map(nomDe);
-
-const sansReferenceDuModule = (module: TestModule): readonly string[] =>
-  [...module.children.allTests()].filter((test) => SANS_REFERENCE in test.meta()).map(nomDe);
+const signaleesDuModule =
+  (signalement: Signalement) =>
+  (module: TestModule): readonly string[] =>
+    [...module.children.allTests()].flatMap((test) =>
+      capturesSignalees(test.meta(), signalement).map((precision) => `${nomDe(test)}${precision}`)
+    );
 
 const enListe = (noms: readonly string[]): string => noms.map((nom) => `- ${nom}\n`).join('');
 
@@ -36,8 +35,8 @@ export const bilanDesStories = (dossier: string): Reporter => ({
     const pannes = [...modules.flatMap(pannesDuModule), ...erreursNonRattrapees.map(({ message }) => message)];
 
     mkdirSync(dossier, { recursive: true });
-    writeFileSync(join(dossier, 'ecarts.md'), enListe(modules.flatMap(ecartsDuModule)));
-    writeFileSync(join(dossier, 'sans-reference.md'), enListe(modules.flatMap(sansReferenceDuModule)));
+    writeFileSync(join(dossier, 'ecarts.md'), enListe(modules.flatMap(signaleesDuModule('ecarts'))));
+    writeFileSync(join(dossier, 'sans-reference.md'), enListe(modules.flatMap(signaleesDuModule('sansReference'))));
     writeFileSync(join(dossier, 'pannes.txt'), pannes.join('\n'));
   }
 });
