@@ -1,3 +1,10 @@
+## [6.41.1](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.41.0...v6.41.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **carte:** rendre lisible le nom d'un lieu survolé en thème sombre ([#384](https://github.com/anct-cartographie-nationale/cartographie/issues/384)) ([8d849fd](https://github.com/anct-cartographie-nationale/cartographie/commit/8d849fdab296b55c12a5dfca855de30e429d5ec9))
+
 # [6.41.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.12...v6.41.0) (2026-12-17)
 
 
