@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { AxeBuilder } from '@axe-core/playwright';
 import { test as base, expect, type Page } from '@playwright/test';
 
 type Script = { url: string; functions: unknown[]; source?: string };
@@ -63,4 +64,63 @@ export const audienceMesuree = (page: Page): Promise<boolean> =>
 export const pagesMesurees = async (page: Page): Promise<string[]> => {
   const commandes = await page.evaluate(() => (window as unknown as Mesure)._paq ?? []);
   return commandes.filter(([commande = '']) => COMMANDES_D_UNE_PAGE.includes(commande)).map(([, valeur = '']) => valeur);
+};
+
+const REGLES_D_AXE = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+
+const PETIT_ECRAN = { width: 320, height: 800 };
+
+const animationsTerminees = (page: Page): Promise<void> =>
+  page.evaluate(async () => {
+    const animations = document.getAnimations().filter(({ effect }) => Number.isFinite(effect?.getComputedTiming().endTime));
+    await Promise.allSettled(animations.map(({ finished }) => finished));
+  });
+
+const defautsDeStructure = (page: Page): Promise<string[]> =>
+  page.evaluate(() => {
+    const decrire = (element: Element): string => element.outerHTML.replaceAll(/\s+/g, ' ').slice(0, 160);
+    const visibles = (selecteur: string): Element[] =>
+      [...document.querySelectorAll(selecteur)].filter((element) => element.checkVisibility({ visibilityProperty: true }));
+
+    const titresPrincipaux = visibles('h1').length;
+    const titres = visibles('h1, h2, h3, h4, h5, h6').map((titre) => ({ niveau: Number(titre.tagName.at(1)), titre }));
+
+    return [
+      ...(titresPrincipaux === 1 ? [] : [`${titresPrincipaux} titres de niveau 1`]),
+      ...titres
+        .filter(({ niveau }, rang) => niveau > (titres[rang - 1]?.niveau ?? niveau) + 1)
+        .map(({ titre }) => `saut de niveau avant ${decrire(titre)}`),
+      ...visibles('nav')
+        .filter((nav) => !nav.matches('[aria-label]:not([aria-label=""]), [aria-labelledby]'))
+        .map((nav) => `navigation sans nom : ${decrire(nav)}`)
+    ];
+  });
+
+const debordements = (page: Page): Promise<string[]> =>
+  page.evaluate(() => {
+    const defile = (element: Element): boolean =>
+      element === document.documentElement || ['auto', 'scroll'].includes(getComputedStyle(element).overflowX);
+
+    return [...document.querySelectorAll(':not(pre, :has(> table))')]
+      .filter((element) => element.checkVisibility() && defile(element) && element.scrollWidth > element.clientWidth + 1)
+      .map(
+        (element) =>
+          `déborde de ${element.scrollWidth - element.clientWidth} px : ${element.outerHTML.replaceAll(/\s+/g, ' ').slice(0, 160)}`
+      );
+  });
+
+const defautsALaLargeurCourante = async (page: Page): Promise<string[]> => {
+  await animationsTerminees(page);
+  const { violations } = await new AxeBuilder({ page }).withTags(REGLES_D_AXE).analyze();
+  return [
+    ...(await defautsDeStructure(page)),
+    ...violations.flatMap(({ id, nodes }) => nodes.map(({ html }) => `${id} : ${html}`))
+  ];
+};
+
+export const defautsDAccessibilite = async (page: Page): Promise<string[]> => {
+  const surGrandEcran = await defautsALaLargeurCourante(page);
+  await page.setViewportSize(PETIT_ECRAN);
+  const surPetitEcran = [...(await defautsALaLargeurCourante(page)), ...(await debordements(page))];
+  return [...surGrandEcran, ...surPetitEcran.map((defaut) => `à ${PETIT_ECRAN.width} px, ${defaut}`)];
 };

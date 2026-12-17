@@ -145,6 +145,7 @@
     "@arckit/cucumber": "1.0.1",
     "@asamarts/alint": "0.24.0",
     "@astrojs/starlight": "0.43.2",
+    "@axe-core/playwright": "4.14.1",
     "@bcoe/v8-coverage": "1.0.2",
     "@biomejs/biome": "2.6.9",
     "@commitlint/cli": "21.3.0",

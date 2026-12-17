@@ -1,4 +1,4 @@
-import { expect, test } from '@e2e';
+import { defautsDAccessibilite, expect, test } from '@e2e';
 
 test.describe('Plan du site', () => {
   test('mène à un département depuis le pied de page', async ({ page }) => {
@@ -29,4 +29,11 @@ test.describe('Plan du site', () => {
     expect(robots).toContain('/sitemap.xml');
     expect(robots).toContain('Disallow: /api/');
   });
+});
+
+test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
+  await page.goto('/plan-du-site');
+  await expect(page.locator('h1')).toBeVisible();
+
+  expect(await defautsDAccessibilite(page)).toEqual([]);
 });

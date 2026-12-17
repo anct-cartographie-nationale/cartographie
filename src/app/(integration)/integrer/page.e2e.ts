@@ -1,4 +1,4 @@
-import { expect, test } from '@e2e';
+import { defautsDAccessibilite, expect, test } from '@e2e';
 
 const fillEmailAndPickFinistere = async (page: Parameters<Parameters<typeof test>[2]>[0]['page']) => {
   await page.goto('/integrer');
@@ -54,4 +54,11 @@ test.describe('Intégrer la cartographie page', () => {
 
     await expect(page.getByRole('link', { name: 'carto@inclusion-numerique.anct.gouv.fr' })).toBeVisible();
   });
+});
+
+test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
+  await fillEmailAndPickFinistere(page);
+  await expect(page.locator('code')).toBeVisible();
+
+  expect(await defautsDAccessibilite(page)).toEqual([]);
 });

@@ -189,6 +189,10 @@ Erreurs dans Sentry, requêtes journalisées par nginx, événements applicatifs
 
 La logique est extraite dans des fonctions pures, et ce sont elles qui sont testées. Jamais de mock ni d'espion : un test donne des valeurs et vérifie le résultat. Les composants React n'ont pas de test unitaire ; les parcours sont testés avec Playwright, à côté des pages.
 
+### Accessibilité des pages
+
+Une page par gabarit, sur le site et dans le web component, passe un contrôle de bout en bout : `defautsDAccessibilite(page)`, dans `playwright.fixtures.ts`. Il vérifie, en 1280 px puis en 320 px de large, les règles A et AA d'axe (WCAG 2.1), un seul `h1` visible, l'absence de saut de niveau de titre, le nom de chaque `nav`, et à 320 px l'absence de défilement horizontal, hors tableaux et blocs de code. Une page au gabarit nouveau s'ajoute à l'échantillon, par un test dans son `page.e2e.ts` qui attend d'abord son contenu. Corriger la page ; n'exclure qu'un rendu tiers.
+
 ### Stories
 
 Chaque page d'une feature et chaque composant des libraries a sa story à côté de lui. Voir [l'ADR des stories](./docs/decisions/0014-stories-executees-et-comparees-dans-la-ci.md).

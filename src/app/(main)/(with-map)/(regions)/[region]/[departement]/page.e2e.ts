@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@e2e';
+import { defautsDAccessibilite, expect, type Page, test } from '@e2e';
 
 const waitForHydration = (page: Page) =>
   page.waitForFunction(() => {
@@ -167,4 +167,12 @@ test.describe('Page traduite par le navigateur', () => {
 
     await expect(page.getByRole('button', { name: 'Exporter' })).toBeEnabled();
   });
+});
+
+test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
+  await page.goto('/ile-de-france/seine-et-marne');
+  await expect(page.locator('[data-testid="lieu-card"]').first()).toBeVisible();
+  await expect(page.locator('.maplibregl-marker').first()).toBeVisible({ timeout: 30_000 });
+
+  expect(await defautsDAccessibilite(page)).toEqual([]);
 });

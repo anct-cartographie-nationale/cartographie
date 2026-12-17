@@ -1,4 +1,4 @@
-import { expect, test } from '@e2e';
+import { defautsDAccessibilite, expect, test } from '@e2e';
 
 test.describe('Mentions légales page', () => {
   test('should display the page with content', async ({ page }) => {
@@ -7,4 +7,11 @@ test.describe('Mentions légales page', () => {
     await expect(page.locator('h1')).toContainText(/mentions légales/i);
     await expect(page.locator('main')).toBeVisible();
   });
+});
+
+test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
+  await page.goto('/mentions-legales');
+  await expect(page.locator('h1')).toBeVisible();
+
+  expect(await defautsDAccessibilite(page)).toEqual([]);
 });

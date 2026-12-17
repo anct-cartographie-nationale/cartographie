@@ -1,4 +1,4 @@
-import { expect, type Page, pagesMesurees, test } from '@e2e';
+import { defautsDAccessibilite, expect, type Page, pagesMesurees, test } from '@e2e';
 
 const HOST_PAGE = 'http://localhost:5173/e2e.html';
 const DEPARTEMENT = '/ile-de-france/seine-et-marne';
@@ -183,4 +183,13 @@ test('compte chaque page du composant, sans les déplacements de la carte', asyn
   await expect
     .poll(async () => (await pagesMesurees(page)).filter((valeur) => valeur.startsWith('/')))
     .toEqual([`${DEPARTEMENT}?page=1`, expect.stringMatching(/\/lieux\//)]);
+});
+
+test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
+  test.setTimeout(90_000);
+  await openAt(page, DEPARTEMENT);
+  await expect(page.locator('h1')).toContainText(/[1-9]\d* lieux/, { timeout: 30_000 });
+  await expect(mapMarkers(page).first()).toBeVisible({ timeout: 30_000 });
+
+  expect(await defautsDAccessibilite(page)).toEqual([]);
 });

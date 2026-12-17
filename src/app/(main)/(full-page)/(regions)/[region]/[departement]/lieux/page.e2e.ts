@@ -1,4 +1,4 @@
-import { expect, test } from '@e2e';
+import { defautsDAccessibilite, expect, test } from '@e2e';
 
 test.describe('Department lieux list page', () => {
   test.beforeEach(async ({ page }) => {
@@ -58,4 +58,11 @@ test.describe('Department lieux list page 404', () => {
 
     await expect(page.getByRole('heading', { name: 'Page non trouvée' })).toBeVisible();
   });
+});
+
+test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
+  await page.goto('/ile-de-france/seine-et-marne/lieux');
+  await expect(page.locator('[data-testid="lieu-card"]').first()).toBeVisible();
+
+  expect(await defautsDAccessibilite(page)).toEqual([]);
 });

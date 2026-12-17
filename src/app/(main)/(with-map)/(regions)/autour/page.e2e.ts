@@ -1,4 +1,4 @@
-import { audienceMesuree, expect, type Page, pagesMesurees, test } from '@e2e';
+import { audienceMesuree, defautsDAccessibilite, expect, type Page, pagesMesurees, test } from '@e2e';
 
 const LANDERNEAU = '/autour?lat=48.450798&lng=-4.257626&adresse=59+rue+de+Brest+29800+Landerneau&commune=29103';
 
@@ -527,4 +527,12 @@ test.describe('Mesure d’audience', () => {
 
     await expect.poll(() => pagesMesurees(page)).toContain('/bretagne/finistere?page=2');
   });
+});
+
+test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
+  await page.goto(LANDERNEAU);
+  await expect(page.locator('[data-testid="lieu-card"]').first()).toBeVisible();
+  await expect(page.locator('.maplibregl-marker').first()).toBeVisible({ timeout: 30_000 });
+
+  expect(await defautsDAccessibilite(page)).toEqual([]);
 });
