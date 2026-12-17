@@ -292,6 +292,25 @@ export const MenuDesFiltres: Story = {
   }
 };
 
+export const IntegrationDansLeMenu: Story = {
+  name: 'Sur un petit écran, le lien d’intégration s’ouvre depuis le menu de l’en-tête',
+  tags: ['interaction'],
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  play: async ({ canvas, userEvent }) => {
+    const menu = await canvas.findByRole('button', { name: 'Ouvrir le menu' });
+    const lien = canvas.getByRole('link', { name: 'Intégrer la carte sur votre site' });
+    await expect(lien.checkVisibility()).toBe(false);
+
+    await userEvent.click(menu);
+    await waitFor(() => expect(lien.checkVisibility()).toBe(true));
+    await expect(menu).toHaveFocus();
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Fermer le menu' }));
+    await waitFor(() => expect(lien.checkVisibility()).toBe(false));
+    await expect(menu).toHaveFocus();
+  }
+};
+
 export const FiltrerParBesoin: Story = {
   name: 'Filtrer par besoin recompte les lieux de la carte',
   tags: ['interaction'],
