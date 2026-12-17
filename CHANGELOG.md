@@ -1,3 +1,10 @@
+## [6.40.5](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.4...v6.40.5) (2026-12-17)
+
+
+### Bug Fixes
+
+* **telemetrie:** signaler les pannes jusqu'ici passées sous silence ([#369](https://github.com/anct-cartographie-nationale/cartographie/issues/369)) ([c948af6](https://github.com/anct-cartographie-nationale/cartographie/commit/c948af6995c0e0a8447aee5207411c4477a94f19))
+
 ## [6.40.4](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.3...v6.40.4) (2026-12-17)
 
 
