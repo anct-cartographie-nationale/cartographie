@@ -50,5 +50,6 @@
 
 ## Règle: Sur petit écran, le lien d'intégration est dans le menu, ou dans la barre quand la page n'a pas de filtres
 
+> Une page sans filtres n'a pas de bouton de menu : il n'ouvrirait rien.
 > Cette règle tient à l'affichage : les stories d'interaction de l'en-tête et de
 > l'application du web component l'exécutent dans un navigateur.
