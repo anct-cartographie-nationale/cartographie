@@ -78,7 +78,7 @@ Ces valeurs sont injectées au build par `.github/workflows/build.reusable.yml` 
 
 > **Instance auto-hébergée.** Le projet utilise un Sentry auto-hébergé, pas `sentry.io`. Le **DSN** encode déjà l'hôte → les events runtime partent au bon endroit automatiquement. En revanche l'**upload des source maps au build** (`withSentryConfig` / sentry-cli) vise `sentry.io` par défaut : `SENTRY_URL` est donc **obligatoire** pour qu'il pointe vers l'instance interne, sinon l'étape d'upload échoue.
 
-Au déploiement de la production, `.github/scripts/verifier-source-maps.sh` lit le journal de construction. Il échoue si des source maps n'ont pas été produites, et avertit seulement si leur envoi a échoué : une panne de Sentry ne doit pas empêcher un déploiement. Elles sont supprimées après l'envoi et ne sont jamais publiques.
+Au déploiement de la production, `.github/scripts/verifier-source-maps.sh` lit le journal de construction. Il échoue si Sentry n'a pas traité la construction, faute de jeton, ou si des source maps n'ont pas été produites, et avertit seulement si leur envoi a échoué : une panne de Sentry ne doit pas empêcher un déploiement. Elles sont supprimées après l'envoi et ne sont jamais publiques.
 
 ### 3. Variables d'environnement (référence)
 
