@@ -1,3 +1,10 @@
+## [6.40.9](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.8...v6.40.9) (2026-12-17)
+
+
+### Bug Fixes
+
+* **a11y:** rendre chaque gabarit de page utilisable à 320 px et le contrôler ([#374](https://github.com/anct-cartographie-nationale/cartographie/issues/374)) ([31d4adb](https://github.com/anct-cartographie-nationale/cartographie/commit/31d4adb9e4efcaca866fd17050b27faaa8493ff1))
+
 ## [6.40.8](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.7...v6.40.8) (2026-12-17)
 
 
