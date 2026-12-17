@@ -406,6 +406,23 @@ export const EnvoiEnEchec: Story = {
   }
 };
 
+export const PersonnalisationTropLongue: Story = {
+  name: 'Une adresse de logo trop longue est signalée et le code ne se copie pas',
+  tags: ['interaction'],
+  play: async (scenario) => {
+    const { canvas, userEvent } = scenario;
+    await personnaliserLeWebComponent(scenario);
+    await userEvent.click(canvas.getByRole('textbox', { name: 'Adresse de votre logo' }));
+    await userEvent.paste('a'.repeat(2000));
+
+    await expect(canvas.getByRole('textbox', { name: 'Adresse de votre logo' })).toHaveAccessibleDescription(
+      'L’adresse du logo ne doit pas dépasser 2 000 caractères'
+    );
+    await expect(canvas.getByRole('textbox', { name: 'Titre affiché dans la barre de navigation' })).toBeValid();
+    await expect(canvas.getByRole('button', { name: 'Copier le code' })).toBeDisabled();
+  }
+};
+
 export const ChaqueCopie: Story = {
   name: 'Chaque copie envoie sa demande, la fréquence des messages à l’équipe étant limitée par le serveur',
   tags: ['interaction'],

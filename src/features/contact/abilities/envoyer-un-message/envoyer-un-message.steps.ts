@@ -40,6 +40,10 @@ Given('la demande de contact porte :', (champs: DataTable) => {
   etat.demande = { ...etat.demande, ...champs.rowsHash() };
 });
 
+Given('le champ {string} de la demande de contact compte {int} caractères', (champ: string, longueur: number) => {
+  etat.demande = { ...etat.demande, [champ]: 'a'.repeat(longueur) };
+});
+
 When("j'envoie la demande de contact", async () => {
   const { success, error, data } = envoyerUnMessageValidation.safeParse(etat.demande);
   etat.verdict = { acceptee: success, messages: error?.issues.map(({ message }) => message) ?? [] };

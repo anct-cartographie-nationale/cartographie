@@ -380,6 +380,14 @@
       "plugins": ["./biome/domaine-pur.grit", "./biome/ports-du-domaine.grit"]
     },
     {
+      "includes": [
+        "src/features/**/action/*.validation.ts",
+        "src/features/**/domain/**",
+        "!src/features/**/domain/**/*.spec.ts"
+      ],
+      "plugins": ["./biome/saisies-bornees.grit"]
+    },
+    {
       "includes": ["src/features/**/domain/**", "!src/features/**/domain/**/*.spec.ts"],
       "plugins": ["./biome/domaine-immuable.grit"]
     },

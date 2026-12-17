@@ -1,0 +1,22 @@
+language js
+
+or {
+  or {
+    `z.string($...)`,
+    `z.url($...)`,
+    `z.email($...)`
+  } as $x where {
+    $x <: not within or {
+      `$texte.max($...)`,
+      `$texte.length($...)`
+    } where { $texte <: r"^z\s*\.(?:string|url|email)\([\s\S]*" },
+    register_diagnostic(span=$x, message="DM-13 : un texte reçu du navigateur a une longueur maximale : .max().")
+  },
+  `z.array($...)` as $x where {
+    $x <: not within or {
+      `$liste.max($...)`,
+      `$liste.length($...)`
+    } where { $liste <: r"^z\s*\.array\([\s\S]*" },
+    register_diagnostic(span=$x, message="DM-13 : une liste reçue du navigateur a une longueur maximale : .max().")
+  }
+}

@@ -106,6 +106,24 @@ export const ChampsObligatoires: Story = {
   }
 };
 
+export const DescriptionTropLongue: Story = {
+  name: 'Une description trop longue est signalée sous son champ et n’est pas envoyée',
+  tags: ['interaction'],
+  play: async (scenario) => {
+    await ouvrirLeFormulaire(scenario);
+    await remplirLeFormulaire(scenario);
+    await scenario.userEvent.click(screen.getByLabelText(/Description/));
+    await scenario.userEvent.paste('a'.repeat(5000));
+    await envoyer(scenario);
+
+    await expect(await screen.findByText('La description ne doit pas dépasser 5 000 caractères')).toBeVisible();
+    await expect(screen.getByLabelText(/Description/)).toHaveAccessibleDescription(
+      'La description ne doit pas dépasser 5 000 caractères'
+    );
+    await expect(recus(scenario.canvas, 'Messages envoyés')).toEqual([]);
+  }
+};
+
 export const EnvoiEnCours: Story = {
   name: 'Pendant l’envoi du message, le bouton dit que l’envoi est en cours',
   tags: ['interaction'],

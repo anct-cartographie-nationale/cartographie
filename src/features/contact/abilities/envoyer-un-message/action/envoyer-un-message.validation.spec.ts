@@ -57,4 +57,26 @@ describe('contact form schema', () => {
       { message: 'Le champ type de demande est obligatoire' }
     ]);
   });
+
+  it('should accept texts at their maximum length', () => {
+    expect(
+      issuesOf({
+        ...message,
+        prenom: 'a'.repeat(500),
+        nom: 'a'.repeat(500),
+        pageUrl: 'https://carto.test/'.padEnd(5000, 'a'),
+        description: 'a'.repeat(5000)
+      })
+    ).toBeUndefined();
+  });
+
+  it.each<[string, string, string]>([
+    ['prenom', 'a'.repeat(501), 'Le prénom ne doit pas dépasser 500 caractères'],
+    ['nom', 'a'.repeat(501), 'Le nom ne doit pas dépasser 500 caractères'],
+    ['email', `${'a'.repeat(243)}@example.org`, 'L’adresse e-mail ne doit pas dépasser 254 caractères'],
+    ['pageUrl', 'https://carto.test/'.padEnd(5001, 'a'), 'L’URL ne doit pas dépasser 5 000 caractères'],
+    ['description', 'a'.repeat(5001), 'La description ne doit pas dépasser 5 000 caractères']
+  ])('should refuse a too long %s', (champ, valeur, attendu) => {
+    expect(issuesOf({ ...message, [champ]: valeur })).toMatchObject([{ path: [champ], message: attendu }]);
+  });
 });
