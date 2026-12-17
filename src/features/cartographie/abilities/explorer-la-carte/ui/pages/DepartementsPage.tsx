@@ -36,6 +36,7 @@ export const DepartementsPage = ({
       <div className='flex flex-wrap gap-1.5'>
         {departements.map(({ code, slug, nom }) => (
           <Link
+            scroll={false}
             href={hrefWithSearchParams(`/${region.slug}/${slug}`)(searchParams, ['page'])}
             key={code}
             prefetch={false}

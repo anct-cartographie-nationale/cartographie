@@ -18,7 +18,7 @@ export const LieuListLink = ({ id, href, lieu, size, maintenant }: LieuListLinkP
   const { isHighlighted, handlers } = useLieuHighlight(id);
 
   return (
-    <Link className='no-underline' href={href} prefetch={false} {...handlers}>
+    <Link className='no-underline' href={href} prefetch={false} scroll={false} {...handlers}>
       <LieuCard
         className={cn('hover:bg-base-300 h-full', isHighlighted && 'bg-base-300 ring-2 ring-primary')}
         {...lieu}
