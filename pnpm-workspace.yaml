@@ -3,9 +3,14 @@ packages:
 
 minimumReleaseAge: 21600
 minimumReleaseAgeExclude:
-  - "@arckit/*"
+  - "@arckit/cucumber"
+  - "@arckit/daisyui"
+  - "@arckit/form"
+  - "@arckit/nextjs"
+  - "@arckit/pipeline"
+  - "@arckit/resultset"
+  - "@arckit/telemetry"
   - "@gouvfr-anct/lieux-de-mediation-numerique"
-  - cross-spawn@7.1.2
 
 allowBuilds:
   "@scarf/scarf": false

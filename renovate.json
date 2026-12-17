@@ -30,7 +30,16 @@
     },
     {
       "description": "Les bibliothèques publiées depuis leur CI avec attestation de provenance, que pnpm exclut de sa quarantaine : Renovate les propose sans attendre non plus.",
-      "matchPackageNames": ["@arckit/**", "@gouvfr-anct/lieux-de-mediation-numerique"],
+      "matchPackageNames": [
+        "@arckit/cucumber",
+        "@arckit/daisyui",
+        "@arckit/form",
+        "@arckit/nextjs",
+        "@arckit/pipeline",
+        "@arckit/resultset",
+        "@arckit/telemetry",
+        "@gouvfr-anct/lieux-de-mediation-numerique"
+      ],
       "minimumReleaseAge": null
     },
     {
