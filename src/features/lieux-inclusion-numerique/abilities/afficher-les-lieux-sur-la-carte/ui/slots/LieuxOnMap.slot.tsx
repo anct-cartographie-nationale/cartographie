@@ -31,33 +31,42 @@ const LieuMarkerLink = memo(
     const { isHighlighted, handlers } = useLieuHighlight(feature.properties.id);
 
     return (
-      <Link
-        href={hrefWithSearchParams(`/lieux/${feature.properties.id}`)(searchParams, ['page'])}
-        prefetch={false}
-        aria-label={feature.properties.nom}
-        onFocus={handlers.onFocus}
-        onBlur={handlers.onBlur}
-        onMouseEnter={() => {
-          setHovered(true);
-          handlers.onMouseEnter();
-        }}
-        onMouseLeave={() => {
-          setHovered(false);
-          handlers.onMouseLeave();
-        }}
-      >
-        {hovered && (
-          <Popup
-            {...feature.properties}
-            anchor='bottom'
-            offset={[offset[0], offset[1] - HAUTEUR_DU_MARQUEUR_SOUS_LE_NOM]}
-            closeButton={false}
+      <LieuMarker
+        title={feature.properties.nom}
+        offset={offset}
+        isHighlighted={isHighlighted}
+        {...feature.properties}
+        enveloppe={(dessin) => (
+          <Link
+            className='marker-action'
+            href={hrefWithSearchParams(`/lieux/${feature.properties.id}`)(searchParams, ['page'])}
+            prefetch={false}
+            aria-label={feature.properties.nom}
+            onFocus={handlers.onFocus}
+            onBlur={handlers.onBlur}
+            onMouseEnter={() => {
+              setHovered(true);
+              handlers.onMouseEnter();
+            }}
+            onMouseLeave={() => {
+              setHovered(false);
+              handlers.onMouseLeave();
+            }}
           >
-            <h2 className='font-bold uppercase text-center'>{feature.properties.nom}</h2>
-          </Popup>
+            {hovered && (
+              <Popup
+                {...feature.properties}
+                anchor='bottom'
+                offset={[offset[0], offset[1] - HAUTEUR_DU_MARQUEUR_SOUS_LE_NOM]}
+                closeButton={false}
+              >
+                <h2 className='font-bold uppercase text-center'>{feature.properties.nom}</h2>
+              </Popup>
+            )}
+            {dessin}
+          </Link>
         )}
-        <LieuMarker title={feature.properties.nom} offset={offset} isHighlighted={isHighlighted} {...feature.properties} />
-      </Link>
+      />
     );
   }
 );
@@ -88,15 +97,23 @@ const ClusterButton = ({
   isHighlighted: boolean;
   onClick: (event: MouseEvent) => void;
 }) => (
-  <button type='button' aria-label={`Zoomer sur ce groupe de ${feature.properties.point_count} lieux`} onClick={onClick}>
-    <ClusterMarker
-      latitude={feature.geometry.coordinates?.[1] ?? 0}
-      longitude={feature.geometry.coordinates?.[0] ?? 0}
-      isHighlighted={isHighlighted}
-    >
-      {feature.properties.point_count}
-    </ClusterMarker>
-  </button>
+  <ClusterMarker
+    latitude={feature.geometry.coordinates?.[1] ?? 0}
+    longitude={feature.geometry.coordinates?.[0] ?? 0}
+    isHighlighted={isHighlighted}
+    enveloppe={(dessin) => (
+      <button
+        type='button'
+        className='marker-action'
+        aria-label={`Zoomer sur ce groupe de ${feature.properties.point_count} lieux`}
+        onClick={onClick}
+      >
+        {dessin}
+      </button>
+    )}
+  >
+    {feature.properties.point_count}
+  </ClusterMarker>
 );
 
 export const LieuxOnMapContent = () => {

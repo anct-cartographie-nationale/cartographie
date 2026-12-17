@@ -1,4 +1,4 @@
-import { defautsDAccessibilite, expect, type Page, test } from '@e2e';
+import { defautsDAccessibilite, expect, marqueursAtteintsAuClavier, type Page, test } from '@e2e';
 
 const markPageAsLoaded = async (page: Page) => {
   await page.waitForFunction(() => {
@@ -97,4 +97,15 @@ test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
   await expect(page.locator('.maplibregl-marker').first()).toBeVisible({ timeout: 30_000 });
 
   expect(await defautsDAccessibilite(page)).toEqual([]);
+});
+
+test('entoure chaque département atteint au clavier, sans s’arrêter sur ceux hors de la vue', async ({ page }) => {
+  await page.goto('/ile-de-france');
+
+  await expect(async () => {
+    const { noms, defauts } = await marqueursAtteintsAuClavier(page);
+    expect(defauts).toEqual([]);
+    expect(noms).toContainEqual(expect.stringMatching(/^Paris : /));
+    expect(noms).not.toContainEqual(expect.stringMatching(/^Bouches-du-Rhône : /));
+  }).toPass({ timeout: 45_000 });
 });

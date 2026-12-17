@@ -1,5 +1,20 @@
+.maplibregl-map:has(.marker-action) {
+  overflow: clip;
+}
+
 .marker {
   cursor: pointer;
+}
+
+.marker-action {
+  display: block;
+  border-radius: 9999px;
+}
+
+.marker-action:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--color-base-100);
 }
 
 .marker-shape {
@@ -41,6 +56,10 @@
 
 .maplibregl-marker:has(.marker-highlighted) {
   z-index: 10;
+}
+
+.maplibregl-marker:has(.marker-action:focus-visible) {
+  z-index: 11;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -124,3 +124,45 @@ export const defautsDAccessibilite = async (page: Page): Promise<string[]> => {
   const surPetitEcran = [...(await defautsALaLargeurCourante(page)), ...(await debordements(page))];
   return [...surGrandEcran, ...surPetitEcran.map((defaut) => `à ${PETIT_ECRAN.width} px, ${defaut}`)];
 };
+
+type ArretSurUnMarqueur = { nom: string; defauts: string[] };
+
+const marqueurQuiALeFocus = (page: Page): Promise<ArretSurUnMarqueur | undefined> =>
+  page.evaluate(() => {
+    const element = document.activeElement;
+    const carte = element?.closest('.maplibregl-map');
+    if (!(element?.closest('.maplibregl-marker') && carte)) {
+      return;
+    }
+    const { left, top, width, height } = element.getBoundingClientRect();
+    const cadre = carte.getBoundingClientRect();
+    const centre = { x: left + width / 2, y: top + height / 2 };
+    const { outlineStyle, outlineWidth } = getComputedStyle(element);
+    const horsDeLaCarte =
+      centre.x < cadre.left - 1 || centre.x > cadre.right + 1 || centre.y < cadre.top - 1 || centre.y > cadre.bottom + 1;
+
+    return {
+      nom: element.getAttribute('aria-label') ?? '',
+      defauts: [
+        ...(Math.min(width, height) < 24 ? [`mesure ${width} × ${height} px`] : []),
+        ...(outlineStyle === 'none' || Number.parseFloat(outlineWidth) < 2 ? ['sans contour'] : []),
+        ...(horsDeLaCarte ? ['hors de la carte'] : []),
+        ...(carte.scrollTop !== 0 || carte.scrollLeft !== 0 ? ['a fait défiler la carte'] : [])
+      ]
+    };
+  });
+
+const marqueursSuivants = async (page: Page): Promise<ArretSurUnMarqueur[]> => {
+  await page.keyboard.press('Tab');
+  const arret = await marqueurQuiALeFocus(page);
+  return arret ? [arret, ...(await marqueursSuivants(page))] : [];
+};
+
+export const marqueursAtteintsAuClavier = async (page: Page): Promise<{ noms: string[]; defauts: string[] }> => {
+  await page.locator('canvas.maplibregl-canvas').focus();
+  const arrets = await marqueursSuivants(page);
+  return {
+    noms: arrets.map(({ nom }) => nom),
+    defauts: arrets.flatMap(({ nom, defauts }) => defauts.map((defaut) => `${nom} : ${defaut}`))
+  };
+};
