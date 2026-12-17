@@ -7,7 +7,7 @@ export type FooterSocialLink = {
 
 export const FooterSocialLinks = ({ links }: { links: FooterSocialLink[] }) =>
   links.length > 0 && (
-    <nav className='m-auto grid-flow-col gap-4 md:m-0 md:place-self-center md:justify-self-end' aria-label='Social Media Links'>
+    <nav className='m-auto grid-flow-col gap-4 md:m-0 md:place-self-center md:justify-self-end' aria-label='Réseaux sociaux'>
       {links.map(({ key, linkProps }) => (
         <ExternalLink key={key} kind='link-hover' {...linkProps} iconOnly target='_blank' />
       ))}
