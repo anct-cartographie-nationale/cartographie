@@ -163,3 +163,18 @@ test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
 
   expect(await defautsDAccessibilite(page)).toEqual([]);
 });
+
+test.describe('Couleurs de la charte de l’État', () => {
+  for (const { theme, primaire, texte } of [
+    { theme: 'light', primaire: '#000091', texte: '#3a3a3a' },
+    { theme: 'dark', primaire: '#8585f6', texte: '#cecece' }
+  ] as const) {
+    test(`remplacent celles de daisyUI en thème ${theme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      await expect(page.locator('html')).toHaveCSS('--color-primary', primaire);
+      await expect(page.locator('html')).toHaveCSS('--color-base-content', texte);
+    });
+  }
+});
