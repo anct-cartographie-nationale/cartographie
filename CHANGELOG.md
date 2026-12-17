@@ -1,3 +1,10 @@
+## [6.40.8](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.7...v6.40.8) (2026-12-17)
+
+
+### Bug Fixes
+
+* **liens:** afficher les liens externes par un simple <a> ([#378](https://github.com/anct-cartographie-nationale/cartographie/issues/378)) ([fcf5a3d](https://github.com/anct-cartographie-nationale/cartographie/commit/fcf5a3db1396d6a4555ca504fd1b5a130f6ef9c2))
+
 ## [6.40.7](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.6...v6.40.7) (2026-12-17)
 
 
