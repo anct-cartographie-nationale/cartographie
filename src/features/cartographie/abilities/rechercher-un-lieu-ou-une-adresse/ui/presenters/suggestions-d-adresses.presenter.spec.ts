@@ -20,7 +20,10 @@ describe('nomDeLAdresse', () => {
 
 describe('suggestionsDAdresses', () => {
   it('should suggest the addresses found by the sources', async () => {
-    const suggestions = suggestionsDAdresses(() => [{ name: 'adresses', search: () => succeed([MAIRIE]) }]);
+    const suggestions = suggestionsDAdresses(
+      () => [{ name: 'adresses', search: () => succeed([MAIRIE]) }],
+      () => undefined
+    );
 
     await expect(suggestions('mairie')).resolves.toEqual({ items: [MAIRIE], isLoading: false });
   });

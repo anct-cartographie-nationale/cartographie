@@ -1,10 +1,11 @@
 'use client';
 
 import { Button, Input, Loading } from '@arckit/daisyui/primitives';
-import { map, tryPromise } from 'effect/Effect';
+import { tryPromise } from 'effect/Effect';
 import { type ReactNode, useId, useMemo } from 'react';
 import { RiSearchLine } from 'react-icons/ri';
-import { debouncedSuggestions, foundEverywhere, loadingSuggestions } from '@/libraries/suggestions';
+import { signalerUneRechercheIndisponible } from '@/configuration/telemetry/error-reporter/signaler-une-recherche-indisponible';
+import { debouncedSuggestions, loadingSuggestions, searchAcross } from '@/libraries/suggestions';
 import { ComboBox, Options } from '@/libraries/ui/primitives';
 
 const INPUT_MIN_LENGTH = 2;
@@ -12,6 +13,7 @@ const INPUT_MIN_LENGTH = 2;
 type Searchable = { code: string; nom: string };
 
 type TerritoireSearchProps<TItem extends Searchable> = {
+  source: string;
   label: string;
   placeholder: string;
   search: (query: string) => Promise<TItem[]>;
@@ -35,6 +37,7 @@ const renderItemWith =
   );
 
 export const TerritoireSearch = <TItem extends Searchable>({
+  source,
   label,
   placeholder,
   search,
@@ -46,13 +49,19 @@ export const TerritoireSearch = <TItem extends Searchable>({
   const loadSuggestions = useMemo(
     () =>
       debouncedSuggestions(
-        (query: string) =>
-          tryPromise({ try: () => search(query), catch: (err) => new Error(`territoire search failed: ${err}`) }).pipe(
-            map(foundEverywhere)
-          ),
+        searchAcross(
+          [
+            {
+              name: source,
+              search: (query: string) =>
+                tryPromise({ try: () => search(query), catch: (err) => new Error(`territoire search failed: ${err}`) })
+            }
+          ],
+          signalerUneRechercheIndisponible
+        ),
         { minLength: INPUT_MIN_LENGTH }
       ),
-    [search]
+    [search, source]
   );
 
   return (

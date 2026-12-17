@@ -3,6 +3,7 @@
   "@arckit/telemetry": ["telemetry"],
   "@sentry/nextjs": ["telemetry"],
   "@tanstack/react-router": ["telemetry"],
+  "configuration/telemetry": ["nextjs"],
   "env.client.ts": ["app", "telemetry"],
   "libraries/injection": ["nextjs", "telemetry"],
   "package.json": ["app"],

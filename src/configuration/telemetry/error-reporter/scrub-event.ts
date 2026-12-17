@@ -1,4 +1,5 @@
-import type { ErrorEvent } from '@sentry/nextjs';
+import type { Breadcrumb, ErrorEvent } from '@sentry/nextjs';
+import { masquerLaSaisie } from './masquer-la-saisie';
 
 const EMAIL_PATTERN = /[\w.+-]+@[\w-]+\.[\w.-]+/g;
 const REDACTED_EMAIL = '[redacted-email]';
@@ -13,11 +14,17 @@ const entetesAdmis = (entetes: Record<string, string>): Record<string, string> =
 const sansAdresseIp = ({ ip_address: _adresseIp, ...user }: NonNullable<ErrorEvent['user']>): NonNullable<ErrorEvent['user']> =>
   user;
 
+const sansLaSaisie = (etape: Breadcrumb): Breadcrumb =>
+  typeof etape.data?.['url'] === 'string'
+    ? { ...etape, data: { ...etape.data, url: masquerLaSaisie(etape.data['url']) } }
+    : etape;
+
 export const scrubEvent = (event: ErrorEvent): ErrorEvent => ({
   ...event,
   ...(event.user ? { user: sansAdresseIp(event.user) } : {}),
   ...(event.request?.headers ? { request: { ...event.request, headers: entetesAdmis(event.request.headers) } } : {}),
   ...(event.message ? { message: redactEmails(event.message) } : {}),
+  ...(event.breadcrumbs ? { breadcrumbs: event.breadcrumbs.map(sansLaSaisie) } : {}),
   ...(event.exception?.values
     ? {
         exception: {

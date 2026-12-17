@@ -64,6 +64,22 @@ describe('scrubEvent', () => {
     expect(scrubEvent(event).user).toEqual({ id: '1' });
   });
 
+  it('retire le texte cherché des requêtes qui précèdent l’erreur', () => {
+    const event = {
+      breadcrumbs: [
+        { category: 'fetch', data: { url: '/api/lieux/search?q=Jeanne', status_code: 500 } },
+        { category: 'navigation', data: { to: '/bretagne' } },
+        { category: 'ui.click' }
+      ]
+    } as unknown as ErrorEvent;
+
+    expect(scrubEvent(event).breadcrumbs).toEqual([
+      { category: 'fetch', data: { url: '/api/lieux/search?q=[saisie]', status_code: 500 } },
+      { category: 'navigation', data: { to: '/bretagne' } },
+      { category: 'ui.click' }
+    ]);
+  });
+
   it('preserves other event fields', () => {
     const event = { type: undefined, message: 'x@y.com', level: 'error', tags: { route: 'contact' } } satisfies ErrorEvent;
 

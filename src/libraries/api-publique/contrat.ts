@@ -363,7 +363,10 @@ export const contrat = createDocument({
         '200': {
           description: 'Tuile au format Mapbox Vector Tile',
           content: { 'application/vnd.mapbox-vector-tile': { schema: z.string().meta({ format: 'binary' }) } }
-        }
+        },
+        '404': { description: 'Tuile inconnue de fragilite-numerique.fr' },
+        '502': { description: 'fragilite-numerique.fr est en erreur ou injoignable' },
+        '504': { description: 'fragilite-numerique.fr ne répond pas' }
       }
     })
   }

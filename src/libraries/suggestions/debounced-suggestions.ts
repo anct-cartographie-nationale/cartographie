@@ -1,17 +1,36 @@
 import { pipe } from 'effect';
-import { all, catch as catchError, type Effect, fail, flatMap, map, runPromise, sleep, succeed } from 'effect/Effect';
+import {
+  all,
+  catch as catchError,
+  type Effect,
+  fail,
+  flatMap,
+  map,
+  runPromise,
+  sleep,
+  succeed,
+  sync,
+  tapError
+} from 'effect/Effect';
 import { get, makeUnsafe, set } from 'effect/Ref';
 
 export type Found<TItem> = { items: TItem[]; unavailable: string[] };
 
 export type SuggestionSource<TItem> = { name: string; search: (input: string) => Effect<TItem[], Error> };
 
+export type SignalerUneSourceIndisponible = (source: string) => void;
+
 type SourceOutcome<TItem> = { items: TItem[] } | { unavailable: string };
 
-const outcomeOf = <TItem>({ name, search }: SuggestionSource<TItem>, input: string): Effect<SourceOutcome<TItem>> =>
+const outcomeOf = <TItem>(
+  { name, search }: SuggestionSource<TItem>,
+  input: string,
+  signaler: SignalerUneSourceIndisponible
+): Effect<SourceOutcome<TItem>> =>
   pipe(
     search(input),
     map((items): SourceOutcome<TItem> => ({ items })),
+    tapError(() => sync(() => signaler(name))),
     catchError(() => succeed<SourceOutcome<TItem>>({ unavailable: name }))
   );
 
@@ -21,11 +40,11 @@ const foundFrom = <TItem>(outcomes: SourceOutcome<TItem>[]): Found<TItem> => ({
 });
 
 export const searchAcross =
-  <TItem>(sources: SuggestionSource<TItem>[]) =>
+  <TItem>(sources: SuggestionSource<TItem>[], signaler: SignalerUneSourceIndisponible) =>
   (input: string): Effect<Found<TItem>, Error> =>
     pipe(
       all(
-        sources.map((source) => outcomeOf(source, input)),
+        sources.map((source) => outcomeOf(source, input, signaler)),
         { concurrency: 'unbounded' }
       ),
       map(foundFrom),
@@ -35,8 +54,6 @@ export const searchAcross =
           : succeed(found)
       )
     );
-
-export const foundEverywhere = <TItem>(items: TItem[]): Found<TItem> => ({ items, unavailable: [] });
 
 export type Suggestions<TItem> = { items: TItem[]; isLoading: boolean; error?: string; unavailable?: string[] };
 

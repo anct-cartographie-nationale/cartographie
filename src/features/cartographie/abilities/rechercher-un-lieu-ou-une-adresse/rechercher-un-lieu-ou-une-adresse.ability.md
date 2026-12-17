@@ -35,6 +35,7 @@
 * Quand je saisis "Bourges"
 * Alors les propositions sont "Médiathèque de Bourges"
 * Et la recherche signale l'indisponibilité de "adresses"
+* Et l'équipe est prévenue de la panne de "adresses", sans le texte cherché
 
 ## Règle: Choisir un lieu ouvre sa fiche et centre la carte sur lui
 

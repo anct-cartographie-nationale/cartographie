@@ -29,7 +29,7 @@ import {
   vue$
 } from '@/libraries/map';
 import { clusterContainingLieu } from '../../domain/cluster-containing-lieu';
-import { estPassagere, type ZoneIndisponible } from '../../domain/errors';
+import { estPassagere, type ZoneIndisponible, zoneEnPanne } from '../../domain/errors';
 import { type Lieu, type LieuxAffiches, toPointFeature } from '../../domain/lieu';
 import type { LieuxForChunk, Regroupeur, SignalerZonesIndisponibles } from '../../domain/ports';
 import { cacheKeyAt, lieuxCache, storeInCache, touchCache } from './lieux.cache';
@@ -59,11 +59,20 @@ type PositionsWithCache = { lieux: Lieu[]; positions: Position2D[] };
 
 const EMPTY_POSITIONS_WITH_CACHE: PositionsWithCache = { lieux: [], positions: [] };
 
+const REQUETE_ANNULEE = 'AbortError';
+
+const nomDeLErreur = (erreur: unknown): string =>
+  typeof erreur === 'object' && erreur !== null && 'name' in erreur ? String(erreur.name) : '';
+
+const enZoneIndisponible = (erreur: unknown): Observable<ZoneIndisponible> =>
+  nomDeLErreur(erreur) === REQUETE_ANNULEE ? EMPTY : of(zoneEnPanne(nomDeLErreur(erreur)));
+
 const redemander = (
   demande: () => Promise<ReponseDUneZone>,
   [delai, ...delaisSuivants]: readonly number[]
 ): Observable<ReponseDUneZone> =>
   defer(demande).pipe(
+    catchError(enZoneIndisponible),
     switchMap((reponse) =>
       Array.isArray(reponse) || delai === undefined || !estPassagere(reponse)
         ? of(reponse)
@@ -83,8 +92,7 @@ const lieuxOfChunk =
         if (Array.isArray(reponse)) {
           storeInCache(cache, cacheKeyAt(position, searchParams), reponse);
         }
-      }),
-      catchError(() => EMPTY)
+      })
     );
 
 const avecLaReponse = ({ lieux, indisponibles }: ZonesRecues, reponse: ReponseDUneZone): ZonesRecues =>

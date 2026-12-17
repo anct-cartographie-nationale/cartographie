@@ -127,6 +127,7 @@ export const TerritoirePicker = ({ onChange }: TerritoirePickerProps) => {
       {type === 'epci' && (
         <TerritoireSearch
           key='epci'
+          source='intercommunalités'
           label='Intercommunalité (communauté de communes, agglomération, métropole)'
           placeholder="Nom de l'intercommunalité"
           search={searchEpcis}
@@ -137,6 +138,7 @@ export const TerritoirePicker = ({ onChange }: TerritoirePickerProps) => {
       {type === 'commune' && (
         <TerritoireSearch
           key='commune'
+          source='communes'
           label='Commune'
           placeholder='Nom ou code postal'
           search={searchCommunes}

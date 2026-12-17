@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
+import { signalerUneRechercheIndisponible } from '@/configuration/telemetry/error-reporter/signaler-une-recherche-indisponible';
 import type { Address } from '@/libraries/geoplateforme';
 import { inject } from '@/libraries/injection';
 import { loadingSuggestions } from '@/libraries/suggestions';
 import { SEARCH_SOURCES } from '../../action/search-sources.key';
 import { nomDeLAdresse, suggestionsDAdresses } from '../presenters/suggestions-d-adresses.presenter';
 
-const loadSuggestions = suggestionsDAdresses(() => inject(SEARCH_SOURCES));
+const loadSuggestions = suggestionsDAdresses(() => inject(SEARCH_SOURCES), signalerUneRechercheIndisponible);
 
 const itemToKey = (item: Address): string => item.id;
 
