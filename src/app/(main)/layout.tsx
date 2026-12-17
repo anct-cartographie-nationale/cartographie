@@ -1,6 +1,7 @@
-import { ThemeChanger } from '@arckit/daisyui/blocks-client';
+import { ThemeChanger, Toaster } from '@arckit/daisyui/blocks-client';
 import { layoutBuilder, withSearchParamsFromHeaders } from '@arckit/nextjs/layout';
 import type { Metadata } from 'next';
+import { marianne } from '@/configuration/nextjs/police-du-site';
 import { Navbar } from '@/features/brand/abilities/presenter-l-en-tete/ui/slots/Navbar.slot';
 import { SearchAddress } from '@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/slots/SearchAddress.slot';
 import { Geolocate } from '@/features/cartographie/abilities/se-geolocaliser/ui/slots/Geolocate.slot';
@@ -25,7 +26,8 @@ export default layoutBuilder()
     const sources = await getSources();
 
     return (
-      <>
+      <div className={searchParams.iframe ? 'contents' : `contents ${marianne.className}`}>
+        <Toaster directionY='toast-top' directionX='toast-center' />
         <div className='h-dvh flex flex-col'>
           <div id={skipLinksId} />
           {!searchParams.iframe && (
@@ -70,6 +72,6 @@ export default layoutBuilder()
             <ThemeChanger />
           </FooterLegal>
         </div>
-      </>
+      </div>
     );
   });

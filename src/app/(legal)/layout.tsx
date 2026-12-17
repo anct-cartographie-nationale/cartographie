@@ -1,12 +1,14 @@
-import { ThemeChanger } from '@arckit/daisyui/blocks-client';
+import { ThemeChanger, Toaster } from '@arckit/daisyui/blocks-client';
 import type { ReactNode } from 'react';
+import { marianne } from '@/configuration/nextjs/police-du-site';
 import { Navbar } from '@/features/brand/abilities/presenter-l-en-tete/ui/slots/Navbar.slot';
 import { contentId, Footer, FooterLegal, footerId, SkipLinksPortal, skipLinksId } from '@/libraries/ui/blocks';
 import { RepubliqueFrancaiseLogo } from '@/libraries/ui/logos';
 import { ExternalLink } from '@/libraries/ui/primitives';
 
 const LegalLayout = ({ children }: { children: ReactNode }) => (
-  <>
+  <div className={`contents ${marianne.className}`}>
+    <Toaster directionY='toast-top' directionX='toast-center' />
     <div id={skipLinksId} />
     <SkipLinksPortal />
     <Navbar />
@@ -34,7 +36,7 @@ const LegalLayout = ({ children }: { children: ReactNode }) => (
         <ThemeChanger />
       </FooterLegal>
     </div>
-  </>
+  </div>
 );
 
 export default LegalLayout;

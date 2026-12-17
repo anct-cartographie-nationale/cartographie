@@ -77,6 +77,7 @@ src/features/<feature>/
 | ST-8 | Un hook `use-<nom>.ts(x)` commence par `'use client'` (hors `src/web-components`) ; un `.d.ts` vit dans `src/@types`. | BLOCKER | outil : alint `hook-client`, `declarations-de-types` |
 | ST-9 | Un orchestrateur d'ability `domain/<ability>.ts` a ses ports à côté de lui, dans `domain/ports.ts`. | BLOCKER | outil : alint `ports-d-un-orchestrateur` |
 | ST-10 | **Vocabulaire** : une ability porte un nom d'intention, en français ; français pour le métier, anglais pour la technique (`email/`, `.mutation`). Les scénarios, les steps et les textes affichés sont en français. | INFO | relecture |
+| ST-11 | **Police du site** : Marianne, la police du DSFR, ne s'applique que dans les layouts du site hors iframe ; ses fichiers woff2 sont les seuls du dépôt, dans `configuration/nextjs/polices`. Le web component et les pages en iframe n'en portent aucune trace (ADR-0015). | BLOCKER | outil : alint `police-du-site`, script `lint:sans-marianne` sur `dist-wc/`, parcours de la liste des lieux en mode iframe |
 
 ---
 

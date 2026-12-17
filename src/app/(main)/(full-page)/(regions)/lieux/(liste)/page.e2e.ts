@@ -1,4 +1,4 @@
-import { expect, test } from '@e2e';
+import { expect, type Page, test } from '@e2e';
 
 test.describe('Lieux list page', () => {
   test.beforeEach(async ({ page }) => {
@@ -51,5 +51,46 @@ test.describe('Lieux list page edge cases', () => {
 
     expect(response?.status()).toBe(200);
     await expect(page.locator('[data-testid="lieu-card"]')).toHaveCount(0);
+  });
+});
+
+test.describe('Lieux list page font', () => {
+  const POLICE_MARIANNE = /marianne/i;
+
+  const policeDe = (page: Page): Promise<string> =>
+    page
+      .locator('[data-testid="lieu-card"]')
+      .first()
+      .evaluate((carte) => getComputedStyle(carte).fontFamily);
+
+  const etatsDesPolicesMarianne = (page: Page): Promise<string[]> =>
+    page.evaluate(async () => {
+      await document.fonts.ready;
+      return [...document.fonts].filter((police) => /marianne/i.test(police.family)).map((police) => police.status);
+    });
+
+  test('displays the site in the Marianne font', async ({ page }) => {
+    await page.goto('/lieux');
+
+    await expect(page.locator('[data-testid="lieu-card"]').first()).toBeVisible();
+    expect(await policeDe(page)).toMatch(POLICE_MARIANNE);
+    expect(await etatsDesPolicesMarianne(page)).toContain('loaded');
+  });
+
+  test('keeps the host font and loads no Marianne file in iframe mode', async ({ page }) => {
+    const fichiersDePolice: string[] = [];
+    page.on('request', (requete) => {
+      if (/\.(woff2?|ttf|otf)$/.test(new URL(requete.url()).pathname)) {
+        fichiersDePolice.push(requete.url());
+      }
+    });
+
+    await page.goto('/lieux?integration=iframe');
+
+    await expect(page.locator('[data-testid="lieu-card"]').first()).toBeVisible();
+    expect(await policeDe(page)).not.toMatch(POLICE_MARIANNE);
+    await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(0);
+    expect(await etatsDesPolicesMarianne(page)).not.toContain('loaded');
+    expect(fichiersDePolice).toEqual([]);
   });
 });

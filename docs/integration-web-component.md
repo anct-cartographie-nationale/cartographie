@@ -307,6 +307,8 @@ Si vous disposez de votre propre instance [Matomo](https://matomo.org/), vous po
 
 La cartographie utilise [DaisyUI](https://daisyui.com/) pour ses composants visuels. Vous pouvez adapter les couleurs à votre charte graphique grâce aux variables CSS. Elle s'affiche en thème clair, quel que soit le thème de votre site ou du système.
 
+Elle s'affiche dans la police du système de chaque visiteur. Le site de la cartographie s'affiche en Marianne, la police de l'État, mais les conditions d'utilisation du Système de design de l'État la réservent aux sites en .gouv.fr : la version à intégrer ne l'embarque pas, ni dans le web component, ni dans l'iframe.
+
 #### Utiliser le générateur de thème DaisyUI
 
 DaisyUI propose un outil visuel pour créer votre propre palette de couleurs :

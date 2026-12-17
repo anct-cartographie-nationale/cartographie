@@ -65,6 +65,7 @@ pnpm lint:adr             # décisions d'architecture (mdbook-lint et markdownli
 pnpm lint:commit          # messages de commit depuis main
 pnpm lint:historique      # absence de commits de fusion
 pnpm lint:workflows       # workflows GitHub (actionlint et zizmor), avec Docker
+pnpm lint:sans-marianne   # absence de Marianne et de fichier de police dans dist-wc/, après pnpm build:wc
 ```
 
 ```bash
@@ -182,6 +183,10 @@ L'état de la carte vit dans des flux RxJS, et la vue en découle. Les flux de l
 
 `pnpm generate:plan-du-site`, lancé à l'installation, par `pnpm dev` et par `pnpm build`, lit le titre de chaque page à adresse fixe et écrit `src/generated/plan-du-site.ts`. La page `/plan-du-site` et `sitemap.xml` en partent, et y ajoutent les régions et les départements. Une page ajoutée y entre donc d'elle-même ; celle qui n'y a pas sa place s'exclut dans `scripts/plan-du-site/pages-du-site.mjs`. La génération échoue si le titre d'une page est introuvable. Elle passe par `prepare` et non `postinstall`, qui s'exécuterait chez ceux qui installent le paquet npm.
 
+### Police
+
+Le site s'affiche en Marianne, la police du DSFR, chargée par `next/font/local` depuis `src/configuration/nextjs/polices`, sans préchargement. Les conditions du DSFR la réservent aux sites en .gouv.fr : le web component et les pages en iframe (`?integration=iframe`) gardent la police du système, et les pages d'erreur aussi. Ne l'appliquer que dans les layouts du site, jamais dans `globals.css`, `globals.wc.css` ni dans un composant que le web component affiche. Voir [l'ADR de la police](./docs/decisions/0015-police-marianne-sur-le-site-seulement.md).
+
 ### Télémétrie
 
 Erreurs dans Sentry, requêtes journalisées par nginx, événements applicatifs par pino : voir [`docs/observabilité.md`](./docs/observabilité.md). Le code utilise le rapporteur de `src/configuration/telemetry`, pas Sentry directement.
@@ -254,3 +259,11 @@ Une règle qui change se change dans l'outil qui la vérifie et dans ce référe
 ## Variables d'environnement
 
 Partir de `.env.example`. Obligatoires : `NEXT_PUBLIC_APP_NAME`, `INCLUSION_NUMERIQUE_API_TOKEN` (jeton du Dataspace) et `CACHE_RESET_TOKEN`. Les variables `NEXT_PUBLIC_*` sont figées à la construction.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
