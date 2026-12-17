@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { AxeBuilder } from '@axe-core/playwright';
 import { test as base, expect, type Page } from '@playwright/test';
+import { defautsDeBalisage } from './accessibilite/balisage';
 
 type Script = { url: string; functions: unknown[]; source?: string };
 
@@ -53,6 +54,7 @@ export const test = base.extend<{ couvertureV8: string }>({
 });
 
 export { expect, type Page } from '@playwright/test';
+export { PAGES_DU_SITE } from './src/generated/plan-du-site';
 
 type Mesure = { _paq?: string[][] };
 
@@ -76,16 +78,20 @@ const animationsTerminees = (page: Page): Promise<void> =>
     await Promise.allSettled(animations.map(({ finished }) => finished));
   });
 
-const defautsDeStructure = (page: Page): Promise<string[]> =>
-  page.evaluate(() => {
+const defautsDeStructure = (page: Page, enTetesAttendus: number): Promise<string[]> =>
+  page.evaluate((attendus) => {
     const decrire = (element: Element): string => element.outerHTML.replaceAll(/\s+/g, ' ').slice(0, 160);
     const visibles = (selecteur: string): Element[] =>
       [...document.querySelectorAll(selecteur)].filter((element) => element.checkVisibility({ visibilityProperty: true }));
 
     const titresPrincipaux = visibles('h1').length;
     const titres = visibles('h1, h2, h3, h4, h5, h6').map((titre) => ({ niveau: Number(titre.tagName.at(1)), titre }));
+    const enTetes = visibles('header, [role="banner"]').filter(
+      (enTete) => enTete.matches('[role="banner"]') || enTete.closest('article, aside, main, nav, section') === null
+    ).length;
 
     return [
+      ...(enTetes === attendus ? [] : [`${enTetes} en-tête de page au lieu de ${attendus}`]),
       ...(titresPrincipaux === 1 ? [] : [`${titresPrincipaux} titres de niveau 1`]),
       ...titres
         .filter(({ niveau }, rang) => niveau > (titres[rang - 1]?.niveau ?? niveau) + 1)
@@ -94,7 +100,7 @@ const defautsDeStructure = (page: Page): Promise<string[]> =>
         .filter((nav) => !nav.matches('[aria-label]:not([aria-label=""]), [aria-labelledby]'))
         .map((nav) => `navigation sans nom : ${decrire(nav)}`)
     ];
-  });
+  }, enTetesAttendus);
 
 const debordements = (page: Page): Promise<string[]> =>
   page.evaluate(() => {
@@ -109,19 +115,20 @@ const debordements = (page: Page): Promise<string[]> =>
       );
   });
 
-const defautsALaLargeurCourante = async (page: Page): Promise<string[]> => {
+const defautsALaLargeurCourante = async (page: Page, enTetesAttendus: number): Promise<string[]> => {
   await animationsTerminees(page);
   const { violations } = await new AxeBuilder({ page }).withTags(REGLES_D_AXE).analyze();
   return [
-    ...(await defautsDeStructure(page)),
+    ...(await defautsDeStructure(page, enTetesAttendus)),
+    ...(await page.evaluate(defautsDeBalisage)),
     ...violations.flatMap(({ id, nodes }) => nodes.map(({ html }) => `${id} : ${html}`))
   ];
 };
 
-export const defautsDAccessibilite = async (page: Page): Promise<string[]> => {
-  const surGrandEcran = await defautsALaLargeurCourante(page);
+export const defautsDAccessibilite = async (page: Page, { enTetesAttendus = 1 } = {}): Promise<string[]> => {
+  const surGrandEcran = await defautsALaLargeurCourante(page, enTetesAttendus);
   await page.setViewportSize(PETIT_ECRAN);
-  const surPetitEcran = [...(await defautsALaLargeurCourante(page)), ...(await debordements(page))];
+  const surPetitEcran = [...(await defautsALaLargeurCourante(page, enTetesAttendus)), ...(await debordements(page))];
   return [...surGrandEcran, ...surPetitEcran.map((defaut) => `à ${PETIT_ECRAN.width} px, ${defaut}`)];
 };
 

@@ -20,7 +20,9 @@ export const envoyerUnMessageValidation = z.object({
   email: Courriel.schema,
   statut: z.enum(STATUTS, 'Le champ statut est obligatoire'),
   pageUrl: z.union([
-    z.url('URL invalide').max(LONGUEUR_MAXIMALE_D_UN_LIEN, 'L’URL ne doit pas dépasser 5 000 caractères'),
+    z
+      .url('URL invalide. Exemple : https://cartographie.societenumerique.gouv.fr/lieux')
+      .max(LONGUEUR_MAXIMALE_D_UN_LIEN, 'L’URL ne doit pas dépasser 5 000 caractères'),
     z.literal('')
   ]),
   typeDemande: z.enum(TYPES_DE_DEMANDE, 'Le champ type de demande est obligatoire'),

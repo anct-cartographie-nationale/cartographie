@@ -1,4 +1,4 @@
-import { defautsDAccessibilite, expect, test } from '@e2e';
+import { expect, test } from '@e2e';
 
 test.describe("Déclaration d'accessibilité page", () => {
   test('should display the page with content', async ({ page }) => {
@@ -7,13 +7,6 @@ test.describe("Déclaration d'accessibilité page", () => {
     await expect(page.locator('h1')).toContainText(/accessibilité/i);
     await expect(page.locator('main')).toBeVisible();
   });
-});
-
-test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
-  await page.goto('/accessibilite');
-  await expect(page.locator('h1')).toBeVisible();
-
-  expect(await defautsDAccessibilite(page)).toEqual([]);
 });
 
 test("montre le lien d'intégration sans bouton de menu sur un petit écran", async ({ page }) => {

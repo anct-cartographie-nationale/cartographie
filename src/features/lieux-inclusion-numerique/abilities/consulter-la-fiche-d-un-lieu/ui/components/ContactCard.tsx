@@ -12,9 +12,9 @@ import {
   RiPhoneLine,
   RiWheelchairLine
 } from 'react-icons/ri';
-import { Map as MapLibre, NavigationControl } from 'react-map-gl/maplibre';
+import { NavigationControl } from 'react-map-gl/maplibre';
 import '@/libraries/map/maplibre-worker';
-import { LieuMarker, useThemeDuFond } from '@/libraries/ui/map';
+import { LieuMarker, MapLibre, useThemeDuFond } from '@/libraries/ui/map';
 import { ClientOnly, ExternalLink } from '@/libraries/ui/primitives';
 import { titreDuContact, valeursDuChamp } from '../presenters/contact.presenter';
 

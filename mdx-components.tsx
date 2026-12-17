@@ -27,7 +27,11 @@ const components = {
   thead: ({ children }) => <thead className='bg-base-200'>{children}</thead>,
   tbody: ({ children }) => <tbody>{children}</tbody>,
   tr: ({ children }) => <tr className='border-b border-base-300'>{children}</tr>,
-  th: ({ children }) => <th className='text-left px-4 py-2 font-semibold text-base-title'>{children}</th>,
+  th: ({ children }) => (
+    <th scope='col' className='text-left px-4 py-2 font-semibold text-base-title'>
+      {children}
+    </th>
+  ),
   td: ({ children }) => <td className='px-4 py-2 text-base-content'>{children}</td>,
   code: ({ children }) => <code className='bg-base-200 px-1.5 py-0.5 rounded text-sm font-mono'>{children}</code>,
   pre: ({ children }) => <pre className='bg-base-200 p-4 rounded-lg overflow-x-auto my-4'>{children}</pre>,

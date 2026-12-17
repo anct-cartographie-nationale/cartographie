@@ -67,11 +67,27 @@ aussi :
 - son débordement à 320 px de large, puis avec le texte espacé du critère
   WCAG 1.4.12 ; une zone qui défile en largeur compte comme un débordement ;
 - ses textes, qu'un espacement plus grand ne doit pas couper ;
-- ses arrêts de tabulation, qui ont tous un nom et un rôle.
+- ses arrêts de tabulation, qui ont tous un nom, un rôle et un contour de focus
+  visible en entier ;
+- son balisage : aucun texte hors d'un paragraphe, d'une liste ou d'un titre, et
+  des tableaux nommés, dont les en-têtes disent ce qu'ils décrivent.
 
 Axe vérifie en plus la taille des cibles, une règle qu'il n'active pas de
 lui-même. Les contrôles traversent les shadow DOM et valent pour le site comme
 pour le web component.
+
+Le contour de focus est un `outline` ou une ombre qui n'apparaît qu'au focus :
+les boutons de MapLibre signalent le leur par une ombre. Une ombre permanente
+n'en est pas un, ni un contour qu'un parent coupe, sauf quand il coupe aussi
+l'élément, comme un marqueur au bord de la carte. Les sources affichées par
+MapLibre, un texte sans paragraphe que le dépôt n'écrit pas, sont écartées du
+contrôle du balisage.
+
+Les pages assemblées par les routes passent le même contrôle du balisage de bout
+en bout, avec celui de leur zone d'en-tête. Toutes les pages du plan du site y
+passent, sans liste à tenir à jour ; les pages à paramètres ont un exemple par
+gabarit. Ce qu'aucun outil ne juge, comme le sens d'un lien, se vérifie à la main
+avec le modèle de PR.
 
 Le thème change là où il s'applique : le contrôle bascule le réglage du
 système, et les stories du site suivent ce réglage comme le site. Le web
@@ -196,7 +212,8 @@ instables et une CI qui dépend du réseau.
 - [Commandes des stories](../../AGENTS.md)
 - [Configuration de Storybook](../../.storybook/main.js)
 - [Configuration des trois modes](../../vitest.stories.config.ts)
-- [Contrôles d'accessibilité](../../.storybook/accessibilite.setup.ts)
+- [Contrôles d'accessibilité](../../.storybook/accessibilite.setup.ts), et ceux
+  [communs aux tests de bout en bout](../../accessibilite)
 - [Doublures qui affichent ce qu'elles reçoivent](../../src/libraries/temoin/temoin.ts)
 - [Jobs de la CI](../../.github/workflows/ci.yml)
 
@@ -218,3 +235,5 @@ instables et une CI qui dépend du réseau.
   espacé, clavier et taille des cibles contrôlés.
 - 2026-12-17, Marc Gavanier : révision, pages capturées aussi à 320 px et
   rapport toujours lié dans le résumé du run.
+- 2026-12-17, Marc Gavanier : révision, balisage et contour de focus contrôlés,
+  et toutes les pages du plan du site de bout en bout.

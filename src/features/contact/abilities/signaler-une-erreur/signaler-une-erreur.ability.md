@@ -58,7 +58,7 @@
 * Étant donné un signalement sur le lieu "Bibliothèque de Vienne"
 * Et l'e-mail de la personne est "jeanne"
 * Quand j'envoie le signalement
-* Alors le signalement est refusé : "Adresse e-mail invalide"
+* Alors le signalement est refusé : "Adresse e-mail invalide. Exemple : nom@domaine.fr"
 
 ## Règle: La précision ne dépasse pas 5 000 caractères
 

@@ -164,7 +164,7 @@ export const LieuxOnMapContent = () => {
 };
 
 export const LieuxOnMap = () => (
-  <Suspense fallback={<div>Chargement...</div>}>
+  <Suspense fallback={<p role='status'>Chargement...</p>}>
     <LieuxOnMapContent />
   </Suspense>
 );

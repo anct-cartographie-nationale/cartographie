@@ -88,6 +88,7 @@ pnpm docs:collect         # seulement son contenu
 - `src/configuration/` : branchement de Next.js et de la télémétrie
 - `src/generated/` : code généré, hors de git
 - `src/env.client.ts`, `src/env.server.ts` : variables d'environnement, validées par Zod
+- `accessibilite/` : contrôles d'accessibilité communs aux stories et aux tests de bout en bout
 - `infrastructure/` : ressources Scaleway (OpenTofu) et configuration de nginx
 - `docs/` : documentation ; `docs/site` est généré et ignoré par git
 
@@ -191,7 +192,13 @@ La logique est extraite dans des fonctions pures, et ce sont elles qui sont test
 
 ### Accessibilité des pages
 
-Une page par gabarit, sur le site et dans le web component, passe un contrôle de bout en bout : `defautsDAccessibilite(page)`, dans `playwright.fixtures.ts`. Il vérifie, en 1280 px puis en 320 px de large, les règles A et AA d'axe (WCAG 2.1), un seul `h1` visible, l'absence de saut de niveau de titre, le nom de chaque `nav`, et à 320 px l'absence de défilement horizontal, hors tableaux et blocs de code. Une page au gabarit nouveau s'ajoute à l'échantillon, par un test dans son `page.e2e.ts` qui attend d'abord son contenu. Corriger la page ; n'exclure qu'un rendu tiers.
+`defautsDAccessibilite(page)`, dans `playwright.fixtures.ts`, contrôle une page de bout en bout. Il vérifie, en 1280 px puis en 320 px de large, les règles A et AA d'axe (WCAG 2.1), un seul `h1` visible, l'absence de saut de niveau de titre, le nom de chaque `nav`, une seule zone d'en-tête, le même balisage que les stories (`accessibilite/balisage.ts`), et à 320 px l'absence de défilement horizontal, hors tableaux et blocs de code. Corriger la page ; n'exclure qu'un rendu tiers.
+
+- `plan-du-site/page.e2e.ts` l'applique à chaque page du plan du site : une page ajoutée est contrôlée d'elle-même.
+- Une page à paramètres au gabarit nouveau ajoute un test dans son `page.e2e.ts`, qui attend d'abord son contenu. Un exemple par gabarit suffit.
+- Le web component n'a pas de zone d'en-tête, pour ne pas en ajouter une seconde à la page qui l'accueille : sa configuration de l'en-tête porte `enTeteDeLaPage: false`, et son test passe `enTetesAttendus: 0`.
+
+Une carte s'affiche avec `MapLibre` de `@/libraries/ui/map`, qui nomme ses commandes en français.
 
 ### Stories
 
@@ -202,7 +209,7 @@ Chaque page d'une feature et chaque composant des libraries a sa story à côté
 - Une story qui teste un comportement porte l'étiquette `'interaction'` et joue un scénario dans `play`. Une action injectée est remplacée par une doublure de `src/libraries/temoin` (`actionTemoin`, `Recus`, `recus`) qui affiche ce qu'elle reçoit ; le test lit l'écran. Avec `parameters: { adresses: '?…' }`, la story part de cette adresse et affiche l'adresse courante de la page, ce qui permet de lire les filtres appliqués.
 - L'analyse d'axe, avec la taille des cibles (`target-size`), fait échouer une story en cas de violation. Corriger le composant ; une exception se justifie dans la story, avec `parameters.a11y`.
 - Le HTML de chaque story passe au validateur du W3C, et un défaut fait échouer le lancement. Corriger le composant ; un écart dû à une dépendance s'ajoute à la liste de `.storybook/validite-du-html.reporter.ts`, avec le nom de la dépendance.
-- `.storybook/accessibilite.setup.ts` contrôle ensuite chaque story, du site et du web component, shadow DOM compris : contrastes quand le système est en thème sombre, débordement à 320 px avec et sans texte espacé, texte coupé quand son espacement augmente, arrêts de tabulation sans nom ou sans rôle. Corriger le composant ; une dérogation se justifie dans l'ADR des stories. Les courriels en ont une, pour le débordement en texte espacé.
+- `.storybook/accessibilite.setup.ts` contrôle ensuite chaque story, du site et du web component, shadow DOM compris : texte hors de tout paragraphe, liste ou titre, tableau sans nom ou aux en-têtes sans `scope`, contrastes quand le système est en thème sombre, débordement à 320 px avec et sans texte espacé, texte coupé quand son espacement augmente, arrêts de tabulation sans nom, sans rôle ou sans contour de focus entier (un `outline` ou une ombre qui n'apparaît qu'au focus). Corriger le composant ; une dérogation se justifie dans l'ADR des stories. Les courriels en ont une, pour le débordement en texte espacé.
 - Un écart de capture n'empêche ni ces contrôles ni la validation du HTML : seule une panne les arrête (`.storybook/apres-chaque-story.ts`).
 - Les captures se font à 1200 px de large. Les pages (`*Page.stories.tsx`), l'en-tête, le pied de page et l'application du web component sont capturés aussi à 320 px : `.storybook/captures.setup.ts` les reconnaît au nom de leur fichier. Cette seconde capture porte le nom de la story suivi de `320-px`, et `(320 px)` dans la liste des écarts.
 - L'heure est figée au 15 juin 2026, 10 h à Paris.

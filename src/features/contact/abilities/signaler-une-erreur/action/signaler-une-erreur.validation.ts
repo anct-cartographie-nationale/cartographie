@@ -15,5 +15,5 @@ export const signalerUneErreurValidation = z.object({
     .min(1, 'Sélectionnez au moins une information inexacte')
     .max(INFORMATIONS_INEXACTES.length),
   precision: z.string().max(LONGUEUR_MAXIMALE_DE_LA_PRECISION, 'La précision ne doit pas dépasser 5 000 caractères'),
-  email: z.union([Courriel.schema, z.literal('')], 'Adresse e-mail invalide')
+  email: z.union([Courriel.schema, z.literal('')], 'Adresse e-mail invalide. Exemple : nom@domaine.fr')
 });

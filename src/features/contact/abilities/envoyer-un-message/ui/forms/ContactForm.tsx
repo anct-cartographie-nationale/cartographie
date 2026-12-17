@@ -54,7 +54,7 @@ export const ContactForm = ({ onClose }: ContactFormProps) => {
   };
 
   return (
-    <form onSubmit={handleSubmit(form)} className='flex flex-col gap-4'>
+    <form onSubmit={handleSubmit(form)} className='flex flex-col gap-4' noValidate>
       <p className='text-xs text-neutral'>
         <span className='text-error-content'>*</span> Champs obligatoires
       </p>

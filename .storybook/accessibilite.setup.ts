@@ -1,5 +1,7 @@
 import axe from 'axe-core';
 import { commands, page, userEvent } from 'vitest/browser';
+import { defautsDeBalisage } from '../accessibilite/balisage';
+import { defautDuContour, ombresAuRepos } from '../accessibilite/contour-du-focus';
 import { apresChaqueStory } from './apres-chaque-story';
 import type { Theme } from './theme-du-systeme';
 
@@ -146,14 +148,19 @@ const coupuresDuTexteEspace = (): Promise<readonly string[]> => {
 const elementActif = (racine: Document | ShadowRoot = document): Element | null =>
   racine.activeElement?.shadowRoot?.activeElement ? elementActif(racine.activeElement.shadowRoot) : racine.activeElement;
 
-const arretsDeTabulation = async (parcourus: readonly Element[] = []): Promise<readonly Element[]> => {
+type Arret = { readonly element: Element; readonly defautDuContour: string | undefined };
+
+const arretsDeTabulation = async (
+  contourEnDefaut: (element: Element) => string | undefined,
+  parcourus: readonly Arret[] = []
+): Promise<readonly Arret[]> => {
   await userEvent.tab();
   const actif = elementActif();
-  const boucle = actif !== parcourus.at(-1) && parcourus.some((parcouru) => parcouru === actif);
+  const boucle = actif !== parcourus.at(-1)?.element && parcourus.some(({ element }) => element === actif);
 
   return actif === null || actif === document.body || boucle || parcourus.length >= ARRETS_MAXIMUM
     ? parcourus
-    : arretsDeTabulation([...parcourus, actif]);
+    : arretsDeTabulation(contourEnDefaut, [...parcourus, { element: actif, defautDuContour: contourEnDefaut(actif) }]);
 };
 
 const estUneZoneDefilante = (element: Element) => {
@@ -172,25 +179,27 @@ const quitterLElementActif = () => {
   }
 };
 
-const arretsInutiles = async (): Promise<readonly string[]> => {
+const arretsEnDefaut = async (): Promise<readonly string[]> => {
   quitterLElementActif();
-  const arrets = [...new Set(await arretsDeTabulation())].filter(
-    (element) => element.isConnected && !estUneZoneDefilante(element)
+  const arrets = (await arretsDeTabulation(defautDuContour(ombresAuRepos(elementsAffiches())))).filter(
+    ({ element }) => element.isConnected && !estUneZoneDefilante(element)
   );
   axe.setup(document.body);
-  const defauts = arrets
-    .filter(sansNomOuSansRole)
-    .map((element) => `arrêt de tabulation sans nom ou sans rôle : ${decrire(element)}`);
+  const defauts = arrets.flatMap(({ element, defautDuContour: contour }) => [
+    ...(sansNomOuSansRole(element) ? [`arrêt de tabulation sans nom ou sans rôle : ${decrire(element)}`] : []),
+    ...(contour === undefined ? [] : [`arrêt de tabulation ${contour} : ${decrire(element)}`])
+  ]);
   axe.teardown();
-  return defauts;
+  return [...new Set(defauts)];
 };
 
 apresChaqueStory(async ({ file }) => {
   const defauts = [
+    ...defautsDeBalisage(),
     ...(await contrastesEnThemeSombre()),
     ...(await debordementsSurPetitEcran(file.name)),
     ...(await coupuresDuTexteEspace()),
-    ...(await arretsInutiles())
+    ...(await arretsEnDefaut())
   ];
   if (defauts.length > 0) {
     throw new Error(`Accessibilité\n${defauts.join('\n')}`);

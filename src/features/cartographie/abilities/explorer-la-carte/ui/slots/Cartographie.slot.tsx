@@ -1,6 +1,6 @@
 'use client';
 
-import { Map as MapLibre, NavigationControl, type ViewStateChangeEvent } from 'react-map-gl/maplibre';
+import { NavigationControl, type ViewStateChangeEvent } from 'react-map-gl/maplibre';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import '@/libraries/map/maplibre-worker';
 import { Button, Loading } from '@arckit/daisyui/primitives';
@@ -29,7 +29,7 @@ import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { usePathname, useSearchParams } from '@/libraries/nextjs/shim';
 import { useTap } from '@/libraries/reactivity';
 import { Subscribe } from '@/libraries/reactivity/components';
-import { DropdownControls, useThemeDuFond } from '@/libraries/ui/map';
+import { DropdownControls, MapLibre, useThemeDuFond } from '@/libraries/ui/map';
 import { ClientOnly, InternalButtonLink } from '@/libraries/ui/primitives';
 import { cn } from '@/libraries/utils';
 import { MAP_STYLE, type MapLibreStyle } from '../../action/map-style.key';
@@ -80,10 +80,10 @@ const ChargementDeLaCarte = () => (
       isLoading && (
         <>
           <div className='absolute z-30 left-0 right-0 top-0 bottom-0 flex justify-center'>
-            <span className='bg-base-100 text-primary text-sm absolute my-8 py-2 px-4 rounded-lg shadow-lg'>
+            <p role='status' className='bg-base-100 text-primary text-sm absolute my-8 py-2 px-4 rounded-lg shadow-lg'>
               <Loading scale='loading-xs' isLoading />
               &emsp;Chargement
-            </span>
+            </p>
           </div>
           <div className='bg-base-100 opacity-40 absolute z-20 left-0 right-0 top-0 bottom-0' />
         </>

@@ -73,16 +73,29 @@ export const LieuComplet: Story = {
   args: { lieu: mediatheque }
 };
 
+export const HorairesDeLaSemaine: Story = {
+  name: 'Les horaires affichés forment un tableau nommé, un jour par ligne',
+  tags: ['interaction'],
+  args: { lieu: mediatheque },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Afficher les horaires' }));
+
+    const horaires = await canvas.findByRole('table', { name: 'Horaires d’ouverture du lieu' });
+    await waitFor(() => expect(horaires).toBeVisible());
+    await expect(canvas.getAllByRole('rowheader')).toHaveLength(7);
+  }
+};
+
 export const AfficherPuisMasquerLesHoraires: Story = {
   name: 'Afficher les horaires déplie la semaine, les masquer la replie',
   tags: ['interaction'],
   args: { lieu: mediatheque },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Afficher les horaires' }));
-    await canvas.findByRole('cell', { name: 'Lun.' });
+    await canvas.findByRole('rowheader', { name: 'Lun.' });
     await userEvent.click(canvas.getByRole('button', { name: 'Masquer les horaires' }));
 
-    await waitFor(() => expect(canvas.queryByRole('cell', { name: 'Lun.' })).toBeNull());
+    await waitFor(() => expect(canvas.queryByRole('rowheader', { name: 'Lun.' })).toBeNull());
   }
 };
 

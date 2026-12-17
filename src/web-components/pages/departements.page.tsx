@@ -15,6 +15,7 @@ import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { useSearchParams } from '@/libraries/nextjs/shim';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
 import { CARTOGRAPHIE_API } from '../injection';
+import { MessageDErreur } from '../messages';
 
 export const Page: FC = () => {
   const api = inject(CARTOGRAPHIE_API);
@@ -36,7 +37,7 @@ export const Page: FC = () => {
   ]);
 
   if (!region) {
-    return <div>Région non trouvée</div>;
+    return <MessageDErreur>Région non trouvée</MessageDErreur>;
   }
 
   const regionDepartements = departements.filter(matchingDepartementsFrom(region));

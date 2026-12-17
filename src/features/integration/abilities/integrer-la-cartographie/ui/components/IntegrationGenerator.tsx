@@ -52,7 +52,7 @@ const ChampEmail = ({
   quitter
 }: {
   email: string;
-  emailError: string | null;
+  emailError: string | undefined;
   emailId: string;
   emailErrorId: string;
   saisir: (email: string) => void;
@@ -122,7 +122,7 @@ export const IntegrationGenerator = ({ siteUrl, version }: IntegrationGeneratorP
 
   const emailResult = adresseEMailValidation.safeParse(email);
   const hasEmail = emailResult.success;
-  const emailError = emailTouched && !hasEmail ? (emailResult.error?.issues[0]?.message ?? 'Adresse e-mail invalide') : null;
+  const emailError = emailTouched ? emailResult.error?.issues[0]?.message : undefined;
 
   const changeTerritoire = (nextTerritoire: Territoire | null) => {
     setTerritoire(nextTerritoire);

@@ -25,13 +25,13 @@
 
 * Étant donné une demande d'intégration sans adresse e-mail
 * Quand la demande d'intégration est envoyée
-* Alors la demande d'intégration est refusée : "Adresse e-mail invalide"
+* Alors la demande d'intégration est refusée : "Adresse e-mail invalide. Exemple : nom@domaine.fr"
 
 ### Scénario: Une demande avec une adresse e-mail invalide est refusée
 
 * Étant donné une demande d'intégration de "jeanne"
 * Quand la demande d'intégration est envoyée
-* Alors la demande d'intégration est refusée : "Adresse e-mail invalide"
+* Alors la demande d'intégration est refusée : "Adresse e-mail invalide. Exemple : nom@domaine.fr"
 
 ## Règle: La couleur principale du web component est facultative
 

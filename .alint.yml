@@ -676,6 +676,33 @@ rules:
       - "src/**/*.d.ts"
       - "!src/@types/*.d.ts"
 
+  - id: exemple-dans-les-messages-d-erreur
+    kind: file_content_forbidden
+    level: error
+    message: "Un message qui refuse un format donne un exemple de saisie (RGAA 11.11, UI-9) : « Adresse e-mail invalide. Exemple : nom@domaine.fr »"
+    paths:
+      - "src/features/**/*.{ts,tsx}"
+      - "src/libraries/**/*.{ts,tsx}"
+      - "!src/**/*.{spec,steps,stories}.{ts,tsx}"
+      - "!src/libraries/api-publique/**"
+    pattern: '(?:\b(?:in)?(?:valides?|correcte?s?)|doit comporter \d+ \w+|au format [A-Z:/]+)\.?[''"`]'
+
+  - id: formulaire-sans-validation-du-navigateur
+    kind: file_content_matches
+    level: error
+    message: "Un formulaire porte noValidate : les messages du navigateur ne suivent pas la langue du site, ceux du schéma Zod sont reliés au champ (UI-3)"
+    paths: [ "src/features/**/ui/forms/*Form.tsx" ]
+    pattern: '<form\b[^>]*\bnoValidate\b'
+
+  - id: carte-en-francais
+    kind: file_content_forbidden
+    level: error
+    message: "Une carte s'affiche avec MapLibre de @/libraries/ui/map, qui nomme ses commandes en français (UI-4)"
+    paths:
+      - "src/**/*.{ts,tsx}"
+      - "!src/libraries/ui/map/MapLibre.tsx"
+    pattern: 'import \{[^}]*\bMap\b[^}]*\} from ''(react-map-gl|@vis\.gl/react-maplibre)'
+
   - id: pas-de-fichier-blanc
     kind: file_content_matches
     level: error

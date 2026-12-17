@@ -20,8 +20,8 @@ Pour un formulaire de filtres, qui écrit dans l'adresse de la page et non dans 
   de choix et le type de la saisie dans `domain/`, et son `.spec.ts` (DM-4, TS-4). Le même schéma sert au formulaire, à l'action et au
   scénario.
 - **Formulaire** : `useAppForm({ defaultValues, validators: { onSubmit: schema }, onSubmit: handleAction(action) })`
-  et `<form onSubmit={handleSubmit(form)}>`, tous de `@arckit/form`. Valider à la soumission, pas à
-  chaque frappe.
+  et `<form onSubmit={handleSubmit(form)} noValidate>`, tous de `@arckit/form`. Valider à la soumission,
+  pas à chaque frappe. Un message qui refuse un format donne un exemple de saisie (UI-9).
 - **Champs** : `<form.AppField name='…'>{(field) => …}</form.AppField>` avec `field.Label` (prop
   `required` pour un champ obligatoire), `field.Input`, `field.Textarea`, `field.Select`,
   `field.Checkbox`, `field.CheckboxGroup`, `field.Combobox`, `field.Error`, et `isPending` pendant

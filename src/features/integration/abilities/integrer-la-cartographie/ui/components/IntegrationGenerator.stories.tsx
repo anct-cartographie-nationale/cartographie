@@ -138,7 +138,7 @@ export const AdresseInvalide: Story = {
     await saisirLAdresse(scenario, 'camille');
     await scenario.userEvent.tab();
 
-    await expect(scenario.canvas.getByText('Adresse e-mail invalide')).toBeVisible();
+    await expect(scenario.canvas.getByText('Adresse e-mail invalide. Exemple : nom@domaine.fr')).toBeVisible();
   }
 };
 

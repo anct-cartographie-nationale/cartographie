@@ -17,6 +17,7 @@ import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { buildExportUrl } from '../api';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';
 import { CARTOGRAPHIE_API } from '../injection';
+import { MessageDErreur } from '../messages';
 
 const PAGE_SIZE = 10;
 
@@ -43,7 +44,7 @@ export const Page: FC = () => {
   ]);
 
   if (!(region && departement)) {
-    return <div>Page non trouvée</div>;
+    return <MessageDErreur>Page non trouvée</MessageDErreur>;
   }
 
   return (

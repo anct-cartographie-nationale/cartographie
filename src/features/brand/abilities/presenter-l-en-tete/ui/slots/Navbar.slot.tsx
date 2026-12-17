@@ -68,11 +68,12 @@ export const Navbar = ({ searchSlot, filtersSlot }: NavbarProps) => {
   const { helpUrl, helpLabel, integrationUrl } = config;
   const { nom, logo, accueil, affichee } = identiteDeLEnTete(config);
   const ContactAction = inject(CONTACT_ACTION);
+  const Balise = config.enTeteDeLaPage === false ? 'div' : 'header';
 
   return (
     <CollapseController>
       {({ toggle, collapsible }) => (
-        <div className='px-8 py-4 shadow z-1'>
+        <Balise className='px-8 py-4 shadow z-1'>
           <div className='flex flex-wrap items-center gap-2 justify-between'>
             {affichee && (
               <Suspense fallback={<HomeLinkFallback homeUrl={accueil} logoUrl={logo} appName={nom} />}>
@@ -118,12 +119,12 @@ export const Navbar = ({ searchSlot, filtersSlot }: NavbarProps) => {
                 })}
               >
                 <div className='collapse-content py-1! pl-0! pr-1!'>
-                  <Suspense fallback={<div>Chargement...</div>}>{filtersSlot}</Suspense>
+                  <Suspense fallback={<p role='status'>Chargement...</p>}>{filtersSlot}</Suspense>
                 </div>
               </div>
             )}
           </div>
-        </div>
+        </Balise>
       )}
     </CollapseController>
   );
