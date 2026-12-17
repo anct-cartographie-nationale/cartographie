@@ -1,6 +1,6 @@
 import { fail, promise, runPromise, succeed } from 'effect/Effect';
 import { describe, expect, it } from 'vitest';
-import { debouncedSuggestions, foundEverywhere, loadingSuggestions, searchAcross } from './debounced-suggestions';
+import { debouncedSuggestions, loadingSuggestions, searchAcross } from './debounced-suggestions';
 
 const echo = (input: string) => succeed({ items: [input.toUpperCase()], unavailable: [] });
 
@@ -85,29 +85,36 @@ const answering = (name: string, items: string[]) => ({ name, search: () => succ
 
 const failing = (name: string) => ({ name, search: () => fail(new Error(`${name} failed`)) });
 
+const ignorer = () => undefined;
+
 describe('searchAcross', () => {
   it('should gather the items of every source', async () => {
-    const search = searchAcross([answering('lieux', ['Médiathèque']), answering('adresses', ['Rue de Brest'])]);
+    const search = searchAcross([answering('lieux', ['Médiathèque']), answering('adresses', ['Rue de Brest'])], ignorer);
 
     expect(await runPromise(search('bre'))).toStrictEqual({ items: ['Médiathèque', 'Rue de Brest'], unavailable: [] });
   });
 
   it('should keep the items of the sources that answer and name the ones that fail', async () => {
-    const search = searchAcross([answering('lieux', ['Médiathèque']), failing('adresses')]);
+    const search = searchAcross([answering('lieux', ['Médiathèque']), failing('adresses')], ignorer);
 
     expect(await runPromise(search('bre'))).toStrictEqual({ items: ['Médiathèque'], unavailable: ['adresses'] });
   });
 
+  it('should report the name of each unavailable source, and nothing else', async () => {
+    const signalements: unknown[][] = [];
+    const search = searchAcross([answering('lieux', ['Médiathèque']), failing('adresses')], (...recu) => {
+      signalements.push(recu);
+    });
+
+    await runPromise(search('12 rue Moyenne'));
+
+    expect(signalements).toStrictEqual([['adresses']]);
+  });
+
   it('should fail when every source fails', async () => {
-    const search = searchAcross([failing('lieux'), failing('adresses')]);
+    const search = searchAcross([failing('lieux'), failing('adresses')], ignorer);
 
     await expect(runPromise(search('bre'))).rejects.toThrow('Recherche indisponible : lieux, adresses');
-  });
-});
-
-describe('foundEverywhere', () => {
-  it('should find the items without any unavailable source', () => {
-    expect(foundEverywhere(['Médiathèque'])).toStrictEqual({ items: ['Médiathèque'], unavailable: [] });
   });
 });
 

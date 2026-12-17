@@ -39,6 +39,6 @@ export const signalerZonesIndisponibles: SignalerZonesIndisponibles = (zones) =>
   inject(ERROR_REPORTER).captureMessage({
     message: 'Lieux non chargés sur la carte',
     level: 'error',
-    attributes: { zones: zones.length, statuts: [...new Set(zones.map(({ statut }) => statut))].join(',') }
+    attributes: { zones: zones.length, motifs: [...new Set(zones.map(({ motif }) => motif))].join(',') }
   });
 };

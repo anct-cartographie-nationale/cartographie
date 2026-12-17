@@ -217,6 +217,54 @@ describe('lieux de la carte', () => {
     expect(cache.size).toBe(0);
   });
 
+  it('should report the zones that could not be reached, with the nature of the failure', async () => {
+    const signalements: (readonly ZoneIndisponible[])[] = [];
+    const { demandes, lieuxForChunk } = source(([, latitude]) =>
+      latitude === 47.7
+        ? Promise.reject(new TypeError('Failed to fetch'))
+        : Promise.reject(new DOMException('signal timed out', 'TimeoutError'))
+    );
+
+    await etapes(carte({ vues: [{ zoom: 13, boundingBox: DEUX_ZONES }], signalements }, lieuxForChunk));
+
+    expect(demandes).toHaveLength(4);
+    expect(signalements).toHaveLength(1);
+    expect(signalements[0]).toHaveLength(2);
+    expect(signalements[0]).toEqual(expect.arrayContaining([zoneIndisponible('reseau'), zoneIndisponible('delai')]));
+  });
+
+  it('should not report a request cancelled by the browser', async () => {
+    const signalements: (readonly ZoneIndisponible[])[] = [];
+    const { demandes, lieuxForChunk } = source(() => Promise.reject(new DOMException('aborted', 'AbortError')));
+
+    await etapes(carte({ vues: [{ zoom: 13, boundingBox: UNE_ZONE }], signalements }, lieuxForChunk));
+
+    expect(demandes).toHaveLength(1);
+    expect(signalements).toEqual([]);
+  });
+
+  it('should not report the zones of a view already left', async () => {
+    const signalements: (readonly ZoneIndisponible[])[] = [];
+    const { lieuxForChunk } = source(([, latitude]) =>
+      latitude === 47.7 ? Promise.reject(new TypeError('Failed to fetch')) : Promise.resolve([gare])
+    );
+
+    await etapes(
+      carte(
+        {
+          vues: [
+            { zoom: 13, boundingBox: DEUX_ZONES },
+            { zoom: 13, boundingBox: [0, 0, 0, 0] }
+          ],
+          signalements
+        },
+        lieuxForChunk
+      )
+    );
+
+    expect(signalements).toEqual([]);
+  });
+
   it('should display nothing for a view without width', async () => {
     expect(
       await etapes(

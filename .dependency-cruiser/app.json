@@ -17,7 +17,11 @@
     "app/(main)/metadata.ts": ["app/(main)/layout.tsx", "app/(main)/manifest.ts"],
     "app/config.provider.tsx": ["app/layout.tsx"],
     "configuration/app": ["app/(integration)/integrer/page.tsx", "app/robots.ts", "app/sitemap.ts"],
-    "configuration/telemetry": ["app/config.provider.tsx", "instrumentation-client.ts"],
+    "configuration/telemetry": [
+      "app/api/fragilite-numerique/[...params]/route.ts",
+      "app/config.provider.tsx",
+      "instrumentation-client.ts"
+    ],
     "content/legal/accessibilite.mdx": ["app/(legal)/accessibilite/page.tsx"],
     "content/legal/donnees-personnelles.mdx": ["app/(legal)/donnees-personnelles/page.tsx"],
     "content/legal/gestion-des-cookies.mdx": ["app/(legal)/gestion-des-cookies/page.tsx"],

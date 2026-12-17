@@ -1,21 +1,47 @@
 import type { NextRequest } from 'next/server';
-
-const FRAGILITE_NUMERIQUE_API_URL = 'https://fragilite-numerique.fr/api/tiles';
-const QUERY_PARAMS =
-  '?filters[]=no_thd_coverage_rate&filters[]=no_4g_coverage_rate&filters[]=poverty_rate&filters[]=older_65_rate&filters[]=nscol15p_rate&variation=all';
+import { errorReporter } from '@/configuration/telemetry/error-reporter';
+import { espacerLesSignalements } from '@/configuration/telemetry/error-reporter/espacer-les-signalements';
+import { estUnePanne, statutDUneTuileIndisponible } from '@/features/cartographie/abilities/explorer-la-carte/domain/errors';
+import { lireLaTuileDeFragilite } from '@/features/cartographie/abilities/explorer-la-carte/implementations/http/tuile-de-fragilite.query';
 
 const ONE_DAY = 24 * 60 * 60;
 
+const DIX_SECONDES_EN_MS = 10_000;
+
+const DIX_MINUTES_EN_MS = 600_000;
+
+const lireLaTuile = lireLaTuileDeFragilite({
+  adresse: 'https://fragilite-numerique.fr/api/tiles',
+  delaiEnMs: DIX_SECONDES_EN_MS
+});
+
+const signalerLaPanne = espacerLesSignalements(
+  (motif) =>
+    errorReporter.captureMessage({
+      message: 'Tuiles de fragilité numérique indisponibles',
+      level: 'error',
+      attributes: { motif }
+    }),
+  { ecartEnMs: DIX_MINUTES_EN_MS, maintenant: () => Date.now() }
+);
+
 export const GET = async (_: NextRequest, context: { params: Promise<{ params: string[] }> }) => {
-  const [source, z, x, y] = (await context.params).params;
+  const [maille, z, x, y] = (await context.params).params;
 
-  const upstream = await fetch(`${FRAGILITE_NUMERIQUE_API_URL}/${source}/${z}/${x}/${y}${QUERY_PARAMS}`);
-  const arrayBuffer = await upstream.arrayBuffer();
+  const tuile = await lireLaTuile({ maille, z, x, y });
 
-  return new Response(Buffer.from(arrayBuffer), {
-    headers: {
-      'content-type': 'application/vnd.mapbox-vector-tile',
-      'cache-control': `public, max-age=${ONE_DAY}, s-maxage=${ONE_DAY}`
-    }
-  });
+  if (tuile instanceof ArrayBuffer) {
+    return new Response(tuile, {
+      headers: {
+        'content-type': 'application/vnd.mapbox-vector-tile',
+        'cache-control': `public, max-age=${ONE_DAY}, s-maxage=${ONE_DAY}`
+      }
+    });
+  }
+
+  if (estUnePanne(tuile)) {
+    signalerLaPanne(String(tuile.motif));
+  }
+
+  return new Response(null, { status: statutDUneTuileIndisponible(tuile), headers: { 'cache-control': 'no-store' } });
 };

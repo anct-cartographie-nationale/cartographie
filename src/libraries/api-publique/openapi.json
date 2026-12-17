@@ -2787,8 +2787,17 @@
               }
             }
           },
+          "404": {
+            "description": "Tuile inconnue de fragilite-numerique.fr"
+          },
           "500": {
             "description": "Erreur interne du serveur"
+          },
+          "502": {
+            "description": "fragilite-numerique.fr est en erreur ou injoignable"
+          },
+          "504": {
+            "description": "fragilite-numerique.fr ne répond pas"
           }
         }
       }

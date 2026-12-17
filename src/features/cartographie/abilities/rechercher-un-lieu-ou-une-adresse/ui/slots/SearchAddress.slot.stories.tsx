@@ -1,6 +1,8 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/nextjs-vite';
 import { fail, succeed } from 'effect/Effect';
 import { expect, waitFor } from 'storybook/test';
+import { errorReporter } from '@/configuration/telemetry/error-reporter';
+import { ERROR_REPORTER } from '@/configuration/telemetry/error-reporter/error-reporter.key';
 import type { Address } from '@/libraries/geoplateforme';
 import { provide } from '@/libraries/injection';
 import type { SuggestionSource } from '@/libraries/suggestions';
@@ -46,6 +48,7 @@ const avecLesSources =
   (sources: SuggestionSource<Address>[]): Decorator =>
   (Story) => {
     provide(SEARCH_SOURCES, sources);
+    provide(ERROR_REPORTER, errorReporter);
     return (
       <div className='h-96 p-4'>
         <Story />

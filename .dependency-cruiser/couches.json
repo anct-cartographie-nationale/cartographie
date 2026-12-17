@@ -105,6 +105,7 @@
     "cartographie/abilities/explorer-la-carte/ui/slots",
     "lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/components"
   ],
+  "node:http": ["cartographie/abilities/explorer-la-carte/implementations/http"],
   "opening_hours": [
     "lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/presenters",
     "lieux-inclusion-numerique/abilities/lister-les-lieux/ui/presenters"

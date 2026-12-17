@@ -6,21 +6,25 @@ import { SEARCH_SOURCES } from './action/search-sources.key';
 import { destinationDeLAdresse, hrefApresEffacement } from './ui/presenters/search-address.presenter';
 import { nomDeLAdresse, suggestionsDAdresses } from './ui/presenters/suggestions-d-adresses.presenter';
 
-const chercher = suggestionsDAdresses(() => inject(SEARCH_SOURCES));
-
 type Proposition = Parameters<typeof destinationDeLAdresse>[0];
 
-type Suggestions = Awaited<ReturnType<typeof chercher>>;
+type Suggestions = Awaited<ReturnType<ReturnType<typeof suggestionsDAdresses>>>;
 
 const EN_PANNE = 'en panne';
 
 const etat: {
+  signalements: string[];
   recherches: string[];
   suggestions?: Suggestions;
   proposition: Proposition;
   filtres: string;
   destination?: ReturnType<typeof destinationDeLAdresse>;
-} = { recherches: [], proposition: { label: '', citycode: '' }, filtres: '' };
+} = { signalements: [], recherches: [], proposition: { label: '', citycode: '' }, filtres: '' };
+
+const chercher = suggestionsDAdresses(
+  () => inject(SEARCH_SOURCES),
+  (source) => etat.signalements.push(source)
+);
 
 const adresseNommee = (nom: string) => ({
   id: nom,
@@ -33,6 +37,7 @@ const adresseNommee = (nom: string) => ({
 
 Before(() => {
   etat.recherches = [];
+  etat.signalements = [];
   etat.filtres = '';
 });
 
@@ -70,6 +75,10 @@ Then("les sources n'ont reçu que la recherche {string}", (recherche: string) =>
 
 Then("la recherche signale l'indisponibilité de {string}", (source: string) => {
   assert.deepStrictEqual(etat.suggestions?.unavailable, [source]);
+});
+
+Then("l'équipe est prévenue de la panne de {string}, sans le texte cherché", (source: string) => {
+  assert.deepStrictEqual(etat.signalements, [source]);
 });
 
 Given(

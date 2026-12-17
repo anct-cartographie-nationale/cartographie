@@ -45,11 +45,14 @@ L'enregistrement se fait via les points d'entrée Next.js :
 | Rendu client (React)                                          | `error.tsx` + `global-error.tsx`                                      |
 | Client non rattrapé (`onerror` / `unhandledrejection`)        | handlers globaux Sentry (auto)                                        |
 | Transitions de navigation                                     | `onRouterTransitionStart`                                             |
-| Fetch chunk carte (client)                                    | `inject(ERROR_REPORTER).captureMessage`                               |
+| Zones de la carte (refus, réseau, délai, réponse illisible)   | `signalerZonesIndisponibles`, un événement par vue                    |
+| Source de recherche indisponible (sans le texte cherché)      | `signalerUneRechercheIndisponible`, un par source toutes les 10 min   |
+| Formulaire dont l'envoi n'atteint pas le serveur              | `useServerAction` → `actionSansRejet`                                 |
+| Tuiles de fragilité numérique en échec                        | route `api/fragilite-numerique`, un par motif toutes les 10 min       |
 | Rafraîchissement cache en arrière-plan (`/api/cache/reset`)   | `captureException` et log pino, réponse 503                           |
 | Chargement du cache au démarrage (warm-up ANCT)               | `instrumentation.ts` try/catch → `captureException` (`startup.phase`) |
 
-Avant l'envoi, `dataCollection` et `scrubEvent` retirent les cookies, les corps de requête, les variables locales, l'adresse IP et les emails des messages. Des en-têtes, seuls passent ceux d'`ENTETES_ADMIS` (`scrub-event.ts`) : une liste d'en-têtes refusés laisserait passer ceux que l'hébergeur ajoute, comme `X-Envoy-External-Address`, qui porte l'adresse IP. L'adresse de la page part entière, avec ses filtres et la recherche géographique.
+Avant l'envoi, `dataCollection` et `scrubEvent` retirent les cookies, les corps de requête, les variables locales, l'adresse IP et les emails des messages. Des en-têtes, seuls passent ceux d'`ENTETES_ADMIS` (`scrub-event.ts`) : une liste d'en-têtes refusés laisserait passer ceux que l'hébergeur ajoute, comme `X-Envoy-External-Address`, qui porte l'adresse IP. L'adresse de la page part entière, avec ses filtres et la recherche géographique. Le texte tapé dans la recherche est remplacé par `[saisie]` dans les requêtes qui précèdent l'erreur.
 
 Les rapports de la CSP partent du navigateur sans passer par ce code : seul le réglage du projet Sentry **Security & Privacy → Prevent Storing of IP Addresses** y retire l'adresse IP.
 
