@@ -14,9 +14,7 @@
 @plugin "@tailwindcss/typography";
 
 @plugin "daisyui" {
-  themes:
-    light --default,
-    dark --prefersdark;
+  themes: false;
   root: ":root";
   logs: false;
 }
@@ -82,7 +80,7 @@
 
 @plugin "daisyui/theme" {
   name: "dark";
-  default: true;
+  prefersdark: true;
   --color-base-100: #161616;
   --color-base-200: #2a2a2a;
   --color-base-300: #2a2a2a;
