@@ -1,3 +1,10 @@
+## [6.41.3](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.41.2...v6.41.3) (2026-12-17)
+
+
+### Bug Fixes
+
+* **ui:** mettre le menu en haut à droite, la pagination sur une ligne et le zoom lisible en sombre ([#388](https://github.com/anct-cartographie-nationale/cartographie/issues/388)) ([af330fd](https://github.com/anct-cartographie-nationale/cartographie/commit/af330fd615a095908ac96939228fc04833fdcf82))
+
 ## [6.41.2](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.41.1...v6.41.2) (2026-12-17)
 
 
