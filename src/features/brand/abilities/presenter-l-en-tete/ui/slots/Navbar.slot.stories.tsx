@@ -70,3 +70,13 @@ export const RetourALAccueil: Story = {
     );
   }
 };
+
+export const IntegrationDansLaBarre: Story = {
+  name: 'Sur un grand écran, le lien d’intégration reste dans la barre',
+  tags: ['interaction'],
+  globals: { viewport: { value: 'desktop', isRotated: false } },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole('link', { name: 'Intégrer la carte sur votre site' })).toBeVisible();
+    await expect(canvas.queryByRole('button', { name: 'Ouvrir le menu' })).not.toBeInTheDocument();
+  }
+};
