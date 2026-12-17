@@ -1,3 +1,10 @@
+## [6.40.11](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.10...v6.40.11) (2026-12-17)
+
+
+### Bug Fixes
+
+* **theme:** rétablir les couleurs de la charte de l'État ([#381](https://github.com/anct-cartographie-nationale/cartographie/issues/381)) ([5987d8d](https://github.com/anct-cartographie-nationale/cartographie/commit/5987d8dbe61c54e81d45b434b64ceb5725f5050f))
+
 ## [6.40.10](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.9...v6.40.10) (2026-12-17)
 
 
