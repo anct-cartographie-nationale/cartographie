@@ -37,8 +37,8 @@ const lieuListItem = z
     departement: z.string(),
     nom: z.string(),
     adresse: z.object({
-      numero_voie: z.string(),
-      repetition: z.string(),
+      numero_voie: z.string().exactOptional(),
+      repetition: z.string().exactOptional(),
       nom_voie: z.string(),
       commune: z.string(),
       code_postal: z.string(),

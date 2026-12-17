@@ -7,8 +7,8 @@ type LieuSearchResult = {
   id: string;
   nom: string;
   adresse: {
-    numero_voie: string;
-    repetition: string;
+    numero_voie?: string;
+    repetition?: string;
     nom_voie: string;
     commune: string;
     code_postal: string;
