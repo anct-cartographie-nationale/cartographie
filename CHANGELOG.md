@@ -1,3 +1,10 @@
+## [6.41.4](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.41.3...v6.41.4) (2026-12-17)
+
+
+### Bug Fixes
+
+* **navigation:** ne plus faire défiler la page vers le pied de page sous Firefox ([#389](https://github.com/anct-cartographie-nationale/cartographie/issues/389)) ([fcc88f0](https://github.com/anct-cartographie-nationale/cartographie/commit/fcc88f0a65171b384a4fccacca6fc41d89f0bc69))
+
 ## [6.41.3](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.41.2...v6.41.3) (2026-12-17)
 
 
