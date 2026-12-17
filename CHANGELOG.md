@@ -1,3 +1,10 @@
+# [6.41.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.12...v6.41.0) (2026-12-17)
+
+
+### Features
+
+* **carte:** dessiner un vrai fond de carte sombre, qui suit le système ([#382](https://github.com/anct-cartographie-nationale/cartographie/issues/382)) ([b4f00bc](https://github.com/anct-cartographie-nationale/cartographie/commit/b4f00bcf8147dc1e2f7ae6ad218c9bf59da87134))
+
 ## [6.40.12](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.11...v6.40.12) (2026-12-17)
 
 
