@@ -11,7 +11,7 @@ const LegalLayout = ({ children }: { children: ReactNode }) => (
     <SkipLinksPortal />
     <Navbar />
     <main id={contentId} className='container mx-auto px-6 pt-8 pb-32 max-w-4xl'>
-      <article>{children}</article>
+      <article className='wrap-break-word'>{children}</article>
     </main>
     <div className='border-t-2 border-solid border-primary text-neutral' id={footerId}>
       <Footer>
