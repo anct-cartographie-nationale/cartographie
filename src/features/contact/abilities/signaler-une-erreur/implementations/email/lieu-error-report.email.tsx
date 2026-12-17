@@ -10,7 +10,7 @@ export const LieuErrorReportEmail = ({ lieuNom, lieuUrl, informations, precision
     <Text className='text-sm mt-0'>
       {lieuNom}
       <br />
-      <Link href={lieuUrl} className='text-primary'>
+      <Link href={lieuUrl} className='text-primary break-all'>
         {lieuUrl}
       </Link>
     </Text>
@@ -33,7 +33,7 @@ export const LieuErrorReportEmail = ({ lieuNom, lieuUrl, informations, precision
     <Text className='text-xs text-neutral font-bold uppercase mb-1'>Adresse e-mail</Text>
     <Text className='text-sm mt-0'>
       {email ? (
-        <Link href={`mailto:${email}`} className='text-primary'>
+        <Link href={`mailto:${email}`} className='text-primary break-all'>
           {email}
         </Link>
       ) : (

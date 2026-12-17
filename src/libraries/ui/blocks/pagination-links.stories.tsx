@@ -5,6 +5,7 @@ import { NextPageLink, PageLink, PreviousPageLink } from './pagination-links';
 const Pages = ({ currentPage }: { currentPage: number }) => (
   <div className='p-4 text-center'>
     <Pagination
+      className='flex-wrap justify-center'
       currentPage={currentPage}
       itemsCount={120}
       pageSize={24}

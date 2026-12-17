@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-12-16
+date: 2026-12-17
 decision-makers:
   - Marc Gavanier
 ---
@@ -57,6 +57,32 @@ Chaque story s'affiche dans un vrai navigateur et passe l'analyse d'axe. Une
 erreur ou une violation fait échouer la CI. Une exception se justifie dans la
 story qui la porte.
 
+### Le thème sombre, les petits écrans et le clavier se contrôlent aussi
+
+Axe n'analyse qu'un état de la page : le thème clair, à une seule largeur.
+Comme dans la Coop, chaque story passe donc d'autres contrôles, bloquants eux
+aussi :
+
+- ses contrastes, quand le système est en thème sombre ;
+- son débordement à 320 px de large, puis avec le texte espacé du critère
+  WCAG 1.4.12 ; une zone qui défile en largeur compte comme un débordement ;
+- ses textes, qu'un espacement plus grand ne doit pas couper ;
+- ses arrêts de tabulation, qui ont tous un nom et un rôle.
+
+Axe vérifie en plus la taille des cibles, une règle qu'il n'active pas de
+lui-même. Les contrôles traversent les shadow DOM et valent pour le site comme
+pour le web component.
+
+Le thème change là où il s'applique : le contrôle bascule le réglage du
+système, et les stories du site suivent ce réglage comme le site. Le web
+component, qui n'a pas de palette sombre, doit rester clair : le contrôle
+simule aussi un site hôte qui a mémorisé un thème sombre.
+
+Une seule dérogation : les courriels ne sont pas contrôlés en texte espacé à
+320 px. Leurs tableaux à deux colonnes ne peuvent pas se replier sans feuille
+de style que les messageries ignorent, et l'espacement du texte y dépend de la
+messagerie. Tous les autres contrôles s'y appliquent.
+
 ### Un HTML invalide bloque
 
 Le HTML de chaque story passe au validateur du W3C, comme dans la Coop. Axe ne
@@ -66,6 +92,9 @@ des deux ne voit un bloc placé dans une étiquette par un autre composant.
 Les écarts produits par une dépendance sont écartés par une liste qui la nomme.
 Tout autre écart se corrige. Les courriels, affichés à part de la page, et les
 pages assemblées par les routes ne sont pas validés.
+
+Un écart de capture, qui ne bloque pas, n'arrête ni cette validation ni les
+contrôles d'accessibilité : seule une panne de la story les arrête.
 
 ### Une interaction se teste dans la story
 
@@ -113,6 +142,8 @@ rejoignent le site de documentation.
 - Good, because un écran se teste dans un vrai navigateur sans serveur, et le
   scénario se rejoue pas à pas dans Storybook.
 - Good, because les écrans des deux dépôts se testent de la même façon.
+- Bad, because les contrôles d'accessibilité allongent l'exécution de chaque
+  story.
 - Bad, because une doublure peut s'écarter de l'action réelle ; seul son type
   les tient ensemble.
 - Bad, because les gestes sont simulés dans la page : les parcours complets
@@ -127,8 +158,9 @@ rejoignent le site de documentation.
 
 ### Confirmation
 
-La CI exécute toutes les stories à chaque push, avec l'analyse d'axe en mode
-bloquant, puis joue les interactions et mesure leur couverture.
+La CI exécute toutes les stories à chaque push, avec l'analyse d'axe et les
+contrôles d'accessibilité en mode bloquant, puis joue les interactions et mesure
+leur couverture.
 
 ## Pros and Cons of the Options
 
@@ -150,6 +182,7 @@ instables et une CI qui dépend du réseau.
 - [Commandes des stories](../../AGENTS.md)
 - [Configuration de Storybook](../../.storybook/main.js)
 - [Configuration des trois modes](../../vitest.stories.config.ts)
+- [Contrôles d'accessibilité](../../.storybook/accessibilite.setup.ts)
 - [Doublures qui affichent ce qu'elles reçoivent](../../src/libraries/temoin/temoin.ts)
 - [Jobs de la CI](../../.github/workflows/ci.yml)
 
@@ -167,3 +200,5 @@ instables et une CI qui dépend du réseau.
 - 2026-12-14, Marc Gavanier : la carte a ses propres stories, son style et ses
   lieux injectés.
 - 2026-12-16, Marc Gavanier : révision, HTML des stories validé et bloquant.
+- 2026-12-17, Marc Gavanier : révision, thème sombre, petits écrans, texte
+  espacé, clavier et taille des cibles contrôlés.

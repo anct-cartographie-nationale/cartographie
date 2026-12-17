@@ -98,10 +98,10 @@ export const Navbar = ({ searchSlot, filtersSlot }: NavbarProps) => {
                 <ButtonLink
                   href={integrationUrl}
                   kind='btn-link'
-                  className='no-underline'
+                  className='no-underline h-auto min-h-10 shrink'
                   onClick={() => trackEvent({ category: TrackerCategory.EMBED, action: TrackerAction.EMBED_MAP_CLICK })}
                 >
-                  <RiCodeBlock size={16} />
+                  <RiCodeBlock size={16} className='shrink-0' />
                   Intégrer la carte sur votre site
                 </ButtonLink>
               )}

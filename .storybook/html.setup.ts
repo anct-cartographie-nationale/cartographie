@@ -1,5 +1,5 @@
-import { afterEach } from 'vitest';
 import { commands } from 'vitest/browser';
+import { apresChaqueStory } from './apres-chaque-story';
 
 const HORS_LETTRES_ET_CHIFFRES = /[^\p{L}\d]+/gu;
 
@@ -8,13 +8,9 @@ const enDocument = (contenu: string) =>
 
 const nomDeFichier = (nom: string) => nom.replaceAll(HORS_LETTRES_ET_CHIFFRES, '-');
 
-afterEach(async ({ task }) => {
-  if (task.result?.state === 'fail') {
-    return;
-  }
-
+apresChaqueStory(async ({ file, name }) => {
   await commands.writeFile(
-    `bilan-stories/html/${nomDeFichier(`${task.file.name} ${task.name}`)}.html`,
+    `bilan-stories/html/${nomDeFichier(`${file.name} ${name}`)}.html`,
     enDocument(document.body.innerHTML)
   );
 });

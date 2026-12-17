@@ -84,7 +84,7 @@ const QrCodeOutput = ({
         ref={canvasRef}
         role='img'
         aria-label={`QR code vers la cartographie des lieux d'inclusion numérique - ${territoire.nom}`}
-        className='h-64 w-64 rounded-box border border-base-300 bg-white'
+        className='h-auto! max-w-full rounded-box border border-base-300 bg-white'
       />
       <ButtonLink href={dataUrl ?? '#'} download={fileName} color='btn-primary' disabled={dataUrl == null} onClick={onDownload}>
         <RiDownloadLine size={16} />
@@ -102,7 +102,14 @@ const SortieLien = ({ url, copier }: { url: string; copier: () => void }) => (
         <RiFileCopyLine size={16} />
         Copier le lien
       </ClipboardButton>
-      <ButtonLink href={url} target='_blank' rel='noopener noreferrer' kind='btn-outline' color='btn-primary'>
+      <ButtonLink
+        href={url}
+        target='_blank'
+        rel='noopener noreferrer'
+        kind='btn-outline'
+        color='btn-primary'
+        className='h-auto min-h-10 shrink'
+      >
         <RiExternalLinkLine size={16} />
         Ouvrir dans un nouvel onglet
       </ButtonLink>

@@ -84,8 +84,8 @@
   name: "dark";
   default: true;
   --color-base-100: #161616;
-  --color-base-200: #353535;
-  --color-base-300: #343434;
+  --color-base-200: #2a2a2a;
+  --color-base-300: #2a2a2a;
   --color-base-400: #3a3a3a;
   --color-base-title: #ffffff;
   --color-base-content: #cecece;

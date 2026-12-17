@@ -19,7 +19,7 @@ const preview: Preview = {
   ],
   parameters: {
     layout: 'fullscreen',
-    a11y: { test: 'error' }
+    a11y: { test: 'error', config: { rules: [{ id: 'target-size', enabled: true }] } }
   }
 };
 

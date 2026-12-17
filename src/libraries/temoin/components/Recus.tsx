@@ -5,7 +5,7 @@ import type { Temoin } from '../temoin';
 export const Recus = <TRecu,>({ de, libelle }: { de: Temoin<TRecu>; libelle: string }): ReactNode => (
   <Subscribe to$={de.recus$}>
     {(recus) => (
-      <output aria-label={libelle} className='block text-xs'>
+      <output aria-label={libelle} className='block text-xs wrap-anywhere'>
         {JSON.stringify(recus)}
       </output>
     )}

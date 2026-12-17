@@ -6,7 +6,7 @@
         "src/**/*.wc.{ts,tsx,css}!",
         "scripts/update-doc-version.js",
         "playwright.fixtures.ts",
-        ".storybook/{captures,html}.setup.ts"
+        ".storybook/{accessibilite,captures,html}.setup.ts"
       ],
       "project": ["src/**/*.{ts,tsx,css,mdx}!", "scripts/**/*.{js,mjs}", "infrastructure/nginx/**/*.ts"],
       "ignoreBinaries": ["dot", "java"],
