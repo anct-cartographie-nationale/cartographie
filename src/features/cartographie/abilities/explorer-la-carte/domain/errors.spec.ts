@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { estUnePanne, statutDUneTuileIndisponible, type TuileIndisponible, tuileIndisponible } from './errors';
+import { estUnePanne, statutDUneTuileIndisponible, type TuileIndisponible, tuileInconnue, tuileIndisponible } from './errors';
 
 describe('tuile indisponible', () => {
+  it('désigne une tuile inconnue', () => {
+    expect(tuileInconnue()).toEqual({ _tag: 'TuileIndisponible', motif: 404 });
+  });
+
   it.each<[TuileIndisponible['motif'], number]>([
     [404, 404],
     [500, 502],

@@ -22,6 +22,8 @@ describe('tuileDeFragilite', () => {
     ['au zoom illisible', ['department', 'a', '32', '23']],
     ['à la colonne illisible', ['department', '6', '32?a=b', '23']],
     ['à la ligne illisible', ['department', '6', '32', '/23']],
+    ['à la ligne précédée d’une espace', ['department', '6', '32', ' 23']],
+    ['à la ligne suivie d’une espace', ['department', '6', '32', '23 ']],
     ['au nombre négatif', ['department', '6', '-1', '23']],
     ['au nombre décimal', ['department', '6', '32', '2.5']],
     ['au nombre précédé d’un zéro', ['department', '06', '32', '23']],

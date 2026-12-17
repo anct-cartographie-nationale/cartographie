@@ -26,11 +26,13 @@ afterEach(() => {
 
 describe('lireLaTuileDeFragilite', () => {
   it('lit la tuile demandée', async () => {
-    const adresse = await demarrer((requete, reponse) => reponse.end(requete.url?.split('?')[0]));
+    const adresse = await demarrer((requete, reponse) => reponse.end(requete.url));
 
     const tuile = await lireLaTuileDeFragilite({ adresse, delaiEnMs: 1000 })(TUILE);
 
-    expect(tuile instanceof ArrayBuffer && new TextDecoder().decode(tuile)).toBe('/department/6/32/23');
+    expect(tuile instanceof ArrayBuffer && new TextDecoder().decode(tuile)).toBe(
+      '/department/6/32/23?filters[]=no_thd_coverage_rate&filters[]=no_4g_coverage_rate&filters[]=poverty_rate&filters[]=older_65_rate&filters[]=nscol15p_rate&variation=all'
+    );
   });
 
   it('lit une tuile vide', async () => {
