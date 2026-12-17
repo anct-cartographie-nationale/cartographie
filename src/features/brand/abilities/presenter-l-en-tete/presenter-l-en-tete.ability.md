@@ -2,7 +2,7 @@
 
 > L'en-tête porte le nom et le logo de la cartographie, ou ceux de la
 > structure qui l'intègre, un lien vers l'intégration de la carte et, sur
-> petit écran, le menu des filtres.
+> petit écran, le menu des filtres et de ce lien.
 
 ## Règle: Le logo et le nom ramènent à l'accueil en gardant les filtres choisis
 
@@ -47,3 +47,9 @@
 
 > Cette règle tient à l'affichage : une story d'interaction de l'application du
 > web component l'exécute dans un navigateur.
+
+## Règle: Sur petit écran, le lien d'intégration est dans le menu, ou dans la barre quand la page n'a pas de filtres
+
+> Une page sans filtres n'a pas de bouton de menu : il n'ouvrirait rien.
+> Cette règle tient à l'affichage : les stories d'interaction de l'en-tête et de
+> l'application du web component l'exécutent dans un navigateur.

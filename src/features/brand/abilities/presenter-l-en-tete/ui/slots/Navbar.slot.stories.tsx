@@ -11,11 +11,15 @@ const ContactDeLEquipe = ({ children, className }: ContactActionProps) => (
   </button>
 );
 
-const EnTete = ({ configuration }: { configuration: NavbarConfig }) => {
+const EnTete = ({ configuration, avecFiltres = true }: { configuration: NavbarConfig; avecFiltres?: boolean }) => {
   provide(NAVBAR_CONFIG, configuration);
   provide(CONTACT_ACTION, ContactDeLEquipe);
 
-  return <Navbar searchSlot={<p>Rechercher une adresse</p>} filtersSlot={<p>Filtrer les lieux</p>} />;
+  return avecFiltres ? (
+    <Navbar searchSlot={<p>Rechercher une adresse</p>} filtersSlot={<p>Filtrer les lieux</p>} />
+  ) : (
+    <Navbar />
+  );
 };
 
 const meta: Meta<typeof EnTete> = {
@@ -68,5 +72,26 @@ export const RetourALAccueil: Story = {
       'href',
       '/?services=Aide+aux+d%C3%A9marches+administratives'
     );
+  }
+};
+
+export const IntegrationDansLaBarre: Story = {
+  name: 'Sur un grand écran, le lien d’intégration reste dans la barre',
+  tags: ['interaction'],
+  globals: { viewport: { value: 'desktop', isRotated: false } },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole('link', { name: 'Intégrer la carte sur votre site' })).toBeVisible();
+    await expect(canvas.queryByRole('button', { name: 'Ouvrir le menu' })).not.toBeInTheDocument();
+  }
+};
+
+export const PageSansFiltres: Story = {
+  name: 'Sur un petit écran sans filtres, le lien d’intégration remplace le menu',
+  tags: ['interaction'],
+  args: { avecFiltres: false },
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole('link', { name: 'Intégrer la carte sur votre site' })).toBeVisible();
+    await expect(canvas.queryByRole('button', { name: 'Ouvrir le menu' })).not.toBeInTheDocument();
   }
 };
