@@ -2,6 +2,7 @@ export { appliquerLeThemeDuFond } from './appliquer-le-theme-du-fond';
 export { cadrage } from './cadrage';
 export {
   boundingBoxCenter,
+  estDansLaVue,
   isInMapChunk,
   MAP_CHUNK_OPTIONS,
   type Position2D,

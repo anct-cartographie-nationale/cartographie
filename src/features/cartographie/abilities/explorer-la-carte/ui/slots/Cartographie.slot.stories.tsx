@@ -1,5 +1,5 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import { departements, type Region, regions } from '@/libraries/collectivites';
 import { API_BASE_URL } from '@/libraries/inclusion-numerique-api/api-base-url.key';
 import { provide } from '@/libraries/injection';
@@ -175,5 +175,24 @@ export const PasserEnPleinEcran: Story = {
     await userEvent.click(await canvas.findByRole('button', { name: 'Quitter le plein écran' }));
 
     await expect(await canvas.findByRole('button', { name: 'Plein écran' })).toBeVisible();
+  }
+};
+
+export const ParcourirLesRegionsAuClavier: Story = {
+  name: 'Au clavier, seules les régions affichées sont atteintes, et celle qui a le focus est entourée',
+  tags: ['interaction'],
+  decorators: [pageDesRegions({})],
+  play: async ({ canvas, userEvent }) => {
+    const auvergne = await canvas.findByRole('link', { name: 'Auvergne-Rhône-Alpes : 120 lieux' });
+    await waitFor(() => expect(auvergne).toHaveAttribute('tabindex', '0'));
+    await expect(canvas.getByRole('link', { name: 'Guadeloupe : 120 lieux' })).toHaveAttribute('tabindex', '-1');
+
+    canvas.getByRole('region', { name: 'Map' }).focus();
+    await userEvent.tab();
+
+    await expect(auvergne).toHaveFocus();
+    await expect(auvergne.getBoundingClientRect().width).toBeGreaterThanOrEqual(24);
+    await expect(auvergne.getBoundingClientRect().height).toBeGreaterThanOrEqual(24);
+    await expect(auvergne).toHaveStyle({ outlineStyle: 'solid', outlineWidth: '3px' });
   }
 };

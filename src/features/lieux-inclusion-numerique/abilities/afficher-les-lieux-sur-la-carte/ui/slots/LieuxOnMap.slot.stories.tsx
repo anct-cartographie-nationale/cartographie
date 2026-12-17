@@ -187,3 +187,44 @@ export const FiltresDeLaPage: Story = {
     ]);
   }
 };
+
+export const AtteindreUnLieuAuClavier: Story = {
+  name: 'Au clavier, le lieu qui a le focus est entouré et désigné à la liste',
+  tags: ['interaction'],
+  decorators: [
+    (Story) => (
+      <>
+        <Story />
+        <Subscribe to$={hoveredLieu$}>{(lieuId) => <output aria-label='Lieu désigné à la liste'>{lieuId}</output>}</Subscribe>
+      </>
+    )
+  ],
+  play: async ({ canvas }) => {
+    const lieu = await canvas.findByRole('link', { name: 'Tiers-lieu des Gibjoncs' });
+
+    lieu.focus();
+
+    await expect(lieu).toHaveFocus();
+    await expect(lieu.getBoundingClientRect().width).toBeGreaterThanOrEqual(24);
+    await expect(lieu.getBoundingClientRect().height).toBeGreaterThanOrEqual(24);
+    await expect(lieu).toHaveStyle({ outlineStyle: 'solid', outlineWidth: '3px' });
+    await waitFor(() => expect(canvas.getByLabelText('Lieu désigné à la liste')).toHaveTextContent('tiers-lieu-des-gibjoncs'));
+  }
+};
+
+export const OuvrirUnGroupeAuClavier: Story = {
+  name: 'Au clavier, le groupe qui a le focus est entouré, et Entrée sépare ses lieux',
+  tags: ['interaction'],
+  play: async ({ canvas, userEvent }) => {
+    const groupe = await canvas.findByRole('button', { name: 'Zoomer sur ce groupe de 3 lieux' });
+
+    groupe.focus();
+
+    await expect(groupe.getBoundingClientRect().width).toBeGreaterThanOrEqual(24);
+    await expect(groupe).toHaveStyle({ outlineStyle: 'solid', outlineWidth: '3px' });
+
+    await userEvent.keyboard('{Enter}');
+
+    await expect(await canvas.findByRole('link', { name: 'Maison de la culture' })).toBeInTheDocument();
+  }
+};

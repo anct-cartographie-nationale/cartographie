@@ -1,4 +1,4 @@
-import { defautsDAccessibilite, expect, type Page, test } from '@e2e';
+import { defautsDAccessibilite, expect, marqueursAtteintsAuClavier, type Page, test } from '@e2e';
 
 const waitForHydration = (page: Page) =>
   page.waitForFunction(() => {
@@ -175,4 +175,15 @@ test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
   await expect(page.locator('.maplibregl-marker').first()).toBeVisible({ timeout: 30_000 });
 
   expect(await defautsDAccessibilite(page)).toEqual([]);
+});
+
+test('entoure chaque lieu et chaque groupe de lieux atteint au clavier', async ({ page }) => {
+  await page.goto('/ile-de-france/seine-et-marne');
+
+  await expect(async () => {
+    const { noms, defauts } = await marqueursAtteintsAuClavier(page);
+    expect(defauts).toEqual([]);
+    expect(noms).toContainEqual(expect.stringMatching(/^Zoomer sur ce groupe/));
+    expect(noms).toContainEqual(expect.not.stringMatching(/^Zoomer sur ce groupe/));
+  }).toPass({ timeout: 45_000 });
 });

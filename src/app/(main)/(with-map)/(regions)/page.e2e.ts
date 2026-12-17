@@ -1,4 +1,4 @@
-import { defautsDAccessibilite, expect, test } from '@e2e';
+import { defautsDAccessibilite, expect, marqueursAtteintsAuClavier, test } from '@e2e';
 
 test.describe('Homepage', () => {
   test.beforeEach(async ({ page }) => {
@@ -177,4 +177,47 @@ test.describe('Couleurs de la charte de l’État', () => {
       await expect(page.locator('html')).toHaveCSS('--color-base-content', texte);
     });
   }
+});
+
+test.describe('Régions de la carte', () => {
+  test('entoure chaque région atteinte au clavier, sans s’arrêter sur celles hors de la vue', async ({ page }) => {
+    await page.goto('/');
+
+    await expect(async () => {
+      const { noms, defauts } = await marqueursAtteintsAuClavier(page);
+      expect(defauts).toEqual([]);
+      expect(noms).toContainEqual(expect.stringMatching(/^Bretagne : /));
+      expect(noms).not.toContainEqual(expect.stringMatching(/^Guadeloupe : /));
+    }).toPass({ timeout: 45_000 });
+  });
+
+  test('ouvre une région avec la touche Entrée', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: /^Bretagne : / }).focus();
+    await page.keyboard.press('Enter');
+
+    await expect(page).toHaveURL('/bretagne');
+  });
+
+  test('ouvre une région d’un clic, mais pas en déplaçant la carte depuis son marqueur', async ({ page }) => {
+    await page.goto('/');
+    const bretagne = page.getByRole('link', { name: /^Bretagne : / });
+    await expect(bretagne).toHaveAttribute('tabindex', '0', { timeout: 30_000 });
+    await page.waitForTimeout(1000);
+    const avant = await bretagne.boundingBox();
+    const [x, y] = [(avant?.x ?? 0) + 36, (avant?.y ?? 0) + 36];
+
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 60, y + 40, { steps: 10 });
+    await page.mouse.up();
+    await page.waitForTimeout(1000);
+
+    await expect(page).toHaveURL('/');
+    expect((await bretagne.boundingBox())?.x).toBeGreaterThan((avant?.x ?? 0) + 30);
+
+    await bretagne.click();
+
+    await expect(page).toHaveURL('/bretagne');
+  });
 });

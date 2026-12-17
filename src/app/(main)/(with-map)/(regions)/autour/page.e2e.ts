@@ -338,7 +338,7 @@ test.describe('Liste qui suit la carte', () => {
     await page.evaluate(() => window.scrollTo(0, 120));
     const scrollBefore = await page.evaluate(() => window.scrollY);
 
-    await page.locator('.maplibregl-marker', { hasText: 'Bretagne' }).click();
+    await page.getByRole('link', { name: /^Bretagne : / }).click();
     await page.waitForURL('/bretagne');
     await waitForMapToSettle(page);
 

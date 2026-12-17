@@ -12,7 +12,7 @@ const meta: Meta<typeof ClusterMarker> = {
       </CarteSansTuiles>
     )
   ],
-  args: { latitude: 47.081, longitude: 2.398, title: '12 lieux', children: '12' }
+  args: { latitude: 47.081, longitude: 2.398, children: '12' }
 };
 
 export default meta;

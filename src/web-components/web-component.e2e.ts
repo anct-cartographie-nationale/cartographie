@@ -1,4 +1,4 @@
-import { defautsDAccessibilite, expect, type Page, pagesMesurees, test } from '@e2e';
+import { defautsDAccessibilite, expect, marqueursAtteintsAuClavier, type Page, pagesMesurees, test } from '@e2e';
 
 const HOST_PAGE = 'http://localhost:5173/e2e.html';
 const DEPARTEMENT = '/ile-de-france/seine-et-marne';
@@ -192,4 +192,17 @@ test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
   await expect(mapMarkers(page).first()).toBeVisible({ timeout: 30_000 });
 
   expect(await defautsDAccessibilite(page)).toEqual([]);
+});
+
+test('entoure chaque département atteint au clavier sur la carte', async ({ page }) => {
+  test.setTimeout(90_000);
+  await openAt(page, '/ile-de-france');
+  await mapMarkers(page).first().waitFor({ timeout: 45_000 });
+  await waitForMapToSettle(page);
+
+  const { noms, defauts } = await marqueursAtteintsAuClavier(page);
+
+  expect(defauts).toEqual([]);
+  expect(noms).toContainEqual(expect.stringMatching(/^Paris : /));
+  expect(noms).not.toContainEqual(expect.stringMatching(/^Bouches-du-Rhône : /));
 });
