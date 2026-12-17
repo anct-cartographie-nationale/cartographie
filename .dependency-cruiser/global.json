@@ -6,6 +6,7 @@
   },
   "racine-du-depot-admise": {
     "^next[.]config[.]ts$": ["^src/configuration/nextjs/content-security-policy[.]ts$"],
+    "^playwright[.]fixtures[.]ts$": ["^accessibilite/", "^src/generated/plan-du-site[.]ts$"],
     "^vite[.]config[.]wc[.]ts$": ["^vite-plugin-file-replacement[.]ts$"],
     "^vitest[.]domaine[.]config[.]mjs$": ["^vitest[.]config[.]mjs$"]
   },

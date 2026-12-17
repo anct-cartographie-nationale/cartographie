@@ -184,7 +184,7 @@ export const ParcourirLesRegionsAuClavier: Story = {
     await waitFor(() => expect(auvergne).toHaveAttribute('tabindex', '0'));
     await expect(canvas.getByRole('link', { name: 'Guadeloupe : 120 lieux' })).toHaveAttribute('tabindex', '-1');
 
-    canvas.getByRole('region', { name: 'Map' }).focus();
+    canvas.getByRole('region', { name: 'Carte' }).focus();
     await userEvent.tab();
 
     await expect(auvergne).toHaveFocus();

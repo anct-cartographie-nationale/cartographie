@@ -191,7 +191,7 @@ test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
   await expect(page.locator('h1')).toContainText(/[1-9]\d* lieux/, { timeout: 30_000 });
   await expect(mapMarkers(page).first()).toBeVisible({ timeout: 30_000 });
 
-  expect(await defautsDAccessibilite(page)).toEqual([]);
+  expect(await defautsDAccessibilite(page, { enTetesAttendus: 0 })).toEqual([]);
 });
 
 test('entoure chaque département atteint au clavier sur la carte', async ({ page }) => {

@@ -1,4 +1,4 @@
-import { defautsDAccessibilite, expect, test } from '@e2e';
+import { defautsDAccessibilite, expect, PAGES_DU_SITE, test } from '@e2e';
 
 test.describe('Plan du site', () => {
   test('mène à un département depuis le pied de page', async ({ page }) => {
@@ -31,9 +31,17 @@ test.describe('Plan du site', () => {
   });
 });
 
-test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
-  await page.goto('/plan-du-site');
-  await expect(page.locator('h1')).toBeVisible();
+const CONTENU_ATTENDU: Readonly<Record<string, string>> = {
+  '/': '.maplibregl-marker',
+  '/lieux': '[data-testid="lieu-card"]'
+};
 
-  expect(await defautsDAccessibilite(page)).toEqual([]);
-});
+for (const { chemin, titre } of PAGES_DU_SITE) {
+  test(`${titre} (${chemin}) reste accessible, jusqu'à 320 px de large`, async ({ page }) => {
+    await page.goto(chemin);
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator(CONTENU_ATTENDU[chemin] ?? 'main').first()).toBeVisible({ timeout: 30_000 });
+
+    expect(await defautsDAccessibilite(page)).toEqual([]);
+  });
+}
