@@ -1,3 +1,10 @@
+## [6.41.5](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.41.4...v6.41.5) (2026-12-17)
+
+
+### Bug Fixes
+
+* **a11y:** corriger les défauts RGAA et contrôler chaque page du site ([#387](https://github.com/anct-cartographie-nationale/cartographie/issues/387)) ([edd6c58](https://github.com/anct-cartographie-nationale/cartographie/commit/edd6c588a448eba35e8192ced084a3c3ec53987d))
+
 ## [6.41.4](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.41.3...v6.41.4) (2026-12-17)
 
 
