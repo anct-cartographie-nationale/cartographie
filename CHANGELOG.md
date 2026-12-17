@@ -1,3 +1,10 @@
+## [6.40.7](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.6...v6.40.7) (2026-12-17)
+
+
+### Bug Fixes
+
+* **saisies:** borner la longueur de chaque saisie reçue du navigateur ([#373](https://github.com/anct-cartographie-nationale/cartographie/issues/373)) ([e7292fb](https://github.com/anct-cartographie-nationale/cartographie/commit/e7292fb07409c0addd841ee022db1a44bae6b242))
+
 ## [6.40.6](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.5...v6.40.6) (2026-12-17)
 
 
