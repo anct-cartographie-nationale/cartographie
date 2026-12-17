@@ -9,6 +9,8 @@ export const tuileIndisponible = (motif: TuileIndisponible['motif']): TuileIndis
   motif
 });
 
+export const tuileInconnue = (): TuileIndisponible => tuileIndisponible(INTROUVABLE);
+
 export const estUnePanne = ({ motif }: TuileIndisponible): boolean => motif !== INTROUVABLE;
 
 export const statutDUneTuileIndisponible = ({ motif }: TuileIndisponible): number => {

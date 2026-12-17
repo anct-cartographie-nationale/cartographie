@@ -1,8 +1,7 @@
 import { type Maillage, maillage, ZOOM_MAXIMAL_DES_DEPARTEMENTS, ZOOM_MINIMAL_DES_COMMUNES } from '@/libraries/map';
+import { type MailleDeFragilite, ZOOM_MAXIMAL_DES_TUILES } from '../../domain/tuile-de-fragilite';
 
-type Tuiles = { couche: string; minzoom: number; maxzoom: number };
-
-const ZOOM_MAXIMAL_DES_TUILES = 14;
+type Tuiles = { couche: MailleDeFragilite; minzoom: number; maxzoom: number };
 
 const TUILES_PAR_MAILLAGE: Record<Maillage, Tuiles> = {
   departement: { couche: 'department', minzoom: 0, maxzoom: ZOOM_MAXIMAL_DES_DEPARTEMENTS },

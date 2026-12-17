@@ -458,7 +458,6 @@ rules:
     message: "Une route de app a son test à côté d'elle, route.spec.ts, qui appelle son gestionnaire avec une vraie requête"
     select:
       - "src/app/**/route.ts"
-      - "!src/app/api/fragilite-numerique/*/route.ts"
     require:
       - kind: file_exists
         paths: "{dir}/{stem}.spec.ts"

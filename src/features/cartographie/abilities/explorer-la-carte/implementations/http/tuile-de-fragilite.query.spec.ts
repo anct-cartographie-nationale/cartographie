@@ -15,7 +15,7 @@ const demarrer = (repondre: RequestListener): Promise<string> =>
     });
   });
 
-const TUILE = { maille: 'department', z: '6', x: '32', y: '23' };
+const TUILE = { maille: 'department', z: 6, x: 32, y: 23 } as const;
 
 afterEach(() => {
   serveurs.splice(0).map((serveur) => {
