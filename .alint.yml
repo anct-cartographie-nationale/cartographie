@@ -4,10 +4,10 @@ rules:
   - id: zones-de-src
     kind: dir_absent
     level: error
-    message: "src ne contient que app, features, libraries, configuration, web-components, content, styles et @types (AGENTS.md)"
+    message: "src ne contient que app, features, libraries, configuration, web-components, content, styles, @types et generated, hors de git (AGENTS.md)"
     paths:
       - "src/*"
-      - "!src/{app,features,libraries,configuration,web-components,content,styles,@types}"
+      - "!src/{app,features,libraries,configuration,web-components,content,styles,@types,generated}"
 
   - id: fichiers-a-la-racine-de-src
     kind: file_absent

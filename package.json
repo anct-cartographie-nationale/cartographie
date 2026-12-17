@@ -35,13 +35,15 @@
     "not dead"
   ],
   "scripts": {
+    "predev": "pnpm --silent generate:plan-du-site",
     "dev": "next dev --turbopack",
     "dev:email": "email dev --dir src",
     "dev:wc": "vite --config vite.config.wc.ts",
+    "prebuild": "pnpm --silent generate:plan-du-site",
     "build": "next build",
     "build:wc": "vite build --config vite.config.wc.ts",
     "preview:wc": "vite preview --config vite.config.wc.ts --outDir dist-wc",
-    "postbuild": "next-sitemap",
+    "generate:plan-du-site": "node scripts/plan-du-site/generer.mjs",
     "test": "vitest",
     "test:coverage": "vitest run --config vitest.domaine.config.mjs --coverage",
     "test:infra": "vitest run --config vitest.config.infra.mjs",
@@ -73,7 +75,7 @@
     "lint:knip": "knip",
     "lint:architecture": "pnpm --silent lint:imports && pnpm --silent lint:imports:wc && pnpm --silent lint:structure",
     "lint:structure": "alint check --no-spawn",
-    "lint:imports": "depcruise src mdx-components.tsx next.config.ts next-sitemap.config.js playwright.config.ts postcss.config.mjs release.config.cjs tailwind.config.ts vite.config.wc.ts vite-plugin-file-replacement.ts vitest.config.mjs vitest.domaine.config.mjs vitest.config.infra.mjs vitest.setup.mjs",
+    "lint:imports": "depcruise src mdx-components.tsx next.config.ts playwright.config.ts postcss.config.mjs release.config.cjs tailwind.config.ts vite.config.wc.ts vite-plugin-file-replacement.ts vitest.config.mjs vitest.domaine.config.mjs vitest.config.infra.mjs vitest.setup.mjs",
     "lint:taille": "size-limit",
     "lint:imports:wc": "depcruise src/web-components/index.ts --config .dependency-cruiser.wc.cjs",
     "lint:imports:tables": "node scripts/regenerer-imports-admis.mjs",
@@ -83,7 +85,7 @@
     "lint:workflows": "docker run --rm --volume \"$PWD:/repo:ro\" --workdir /repo rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 && docker run --rm --env GH_TOKEN --volume \"$PWD:/repo:ro\" --workdir /repo ghcr.io/zizmorcore/zizmor:1.33.1@sha256:ecd3ffe6158de1322e05a044ed43749bee12b1dccb7e1a7859bc6ac4b2a1c516 .",
     "api:contrat": "vitest run src/libraries/api-publique --update",
     "tsc": "next typegen && tsc --noEmit",
-    "prepare": "husky"
+    "prepare": "husky && pnpm --silent generate:plan-du-site"
   },
   "dependencies": {
     "@arckit/daisyui": "^1.2.3",
@@ -187,7 +189,6 @@
     "knip": "6.49.0",
     "lint-staged": "17.6.2",
     "markdownlint-cli2": "0.24.2",
-    "next-sitemap": "4.2.3",
     "nginx-linter": "0.7.0",
     "playwright": "1.65.1",
     "postcss": "8.5.33",

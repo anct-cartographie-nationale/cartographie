@@ -11,6 +11,7 @@ export const FooterLegal = ({
   className?: string;
 }) => {
   const links = [
+    { key: 'plan-du-site', linkProps: { href: '/plan-du-site', children: 'Plan du site' } },
     {
       key: 'accessibilite',
       linkProps: { href: '/accessibilite', children: `Accessibilité : ${accessibility} conforme` }

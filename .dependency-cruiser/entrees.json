@@ -1,5 +1,5 @@
 {
-  "configuration/app": ["version.ts"],
+  "configuration/app": ["site-url.ts", "version.ts"],
   "configuration/nextjs": ["content-security-policy.ts"],
   "configuration/telemetry": ["error-reporter/error-reporter.key.ts", "event-tracker/register.ts"],
   "libraries/inclusion-numerique-api": [
