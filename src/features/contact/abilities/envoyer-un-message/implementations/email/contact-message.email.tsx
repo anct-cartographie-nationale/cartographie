@@ -70,7 +70,7 @@ export const ContactMessageEmail = ({
 
     <Text className='text-sm text-neutral mb-6'>
       {prenom} {nom} -{' '}
-      <Link href={`mailto:${email}`} className='text-primary'>
+      <Link href={`mailto:${email}`} className='text-primary break-all'>
         {email}
       </Link>
     </Text>
@@ -79,7 +79,7 @@ export const ContactMessageEmail = ({
       <Field label='Statut'>{statut}</Field>
       <Field label='Page concernée'>
         {pageUrl ? (
-          <Link href={pageUrl} className='text-primary'>
+          <Link href={pageUrl} className='text-primary break-all'>
             {pageUrl}
           </Link>
         ) : (

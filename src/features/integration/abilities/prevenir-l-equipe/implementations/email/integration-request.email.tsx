@@ -36,7 +36,7 @@ export const IntegrationRequestEmail = ({ sentAt, ...request }: IntegrationReque
     <Text className='text-lg font-bold mt-6 mb-2'>Nouvelle intégration de la cartographie</Text>
     <Text className='text-sm text-neutral mb-6'>
       Demande de{' '}
-      <Link href={`mailto:${request.email}`} className='text-primary'>
+      <Link href={`mailto:${request.email}`} className='text-primary break-all'>
         {request.email}
       </Link>
     </Text>
