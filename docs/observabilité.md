@@ -22,10 +22,10 @@ Le reporting passe par `@sentry/nextjs`, abstrait derrière `@arckit/telemetry` 
 | Fichier             | Rôle                                                                                                |
 | ------------------- | --------------------------------------------------------------------------------------------------- |
 | `report-error.ts`   | `errorReporter = createSentryReporter()` (isomorphe, client + serveur)                              |
-| `sentry-options.ts` | base partagée de `Sentry.init` : `tracesSampleRate`, `sendDefaultPii`, `environment`, `beforeSend`  |
+| `sentry-options.ts` | base partagée de `Sentry.init` : `tracesSampleRate`, `dataCollection`, `environment`, `beforeSend`  |
 | `client.ts`         | `register()` navigateur + `ignoreErrors` / `denyUrls` (bruit)                                       |
 | `server.ts`         | `register()` serveur + `onRequestError`, `withErrorReporter` (actions), `withErrorHandler` (routes) |
-| `scrub-event.ts`    | fonction pure : caviarde les emails avant envoi (PII)                                               |
+| `scrub-event.ts`    | fonction pure : retire emails, adresse IP et en-têtes non admis avant envoi (PII)                   |
 | `index.ts`          | ré-export de `errorReporter` (consommé par les error boundaries)                                    |
 
 `Sentry.init` est **gardé par `NEXT_PUBLIC_SENTRY_DSN`** : sans DSN, l'init est court-circuitée et aucun event n'est émis (no-op propre en local/CI).
@@ -46,10 +46,12 @@ L'enregistrement se fait via les points d'entrée Next.js :
 | Client non rattrapé (`onerror` / `unhandledrejection`)        | handlers globaux Sentry (auto)                                        |
 | Transitions de navigation                                     | `onRouterTransitionStart`                                             |
 | Fetch chunk carte (client)                                    | `inject(ERROR_REPORTER).captureMessage`                               |
-| Rafraîchissement cache en arrière-plan (`/api/cache/reset`)   | `invalidateCache(onError)` → reporter au boundary                     |
+| Rafraîchissement cache en arrière-plan (`/api/cache/reset`)   | `captureException` et log pino, réponse 503                           |
 | Chargement du cache au démarrage (warm-up ANCT)               | `instrumentation.ts` try/catch → `captureException` (`startup.phase`) |
 
-Les emails sont caviardés avant envoi (`beforeSend: scrubEvent`) ; `sendDefaultPii: false` retire cookies/headers/IP.
+Avant l'envoi, `dataCollection` et `scrubEvent` retirent les cookies, les corps de requête, les variables locales, l'adresse IP et les emails des messages. Des en-têtes, seuls passent ceux d'`ENTETES_ADMIS` (`scrub-event.ts`) : une liste d'en-têtes refusés laisserait passer ceux que l'hébergeur ajoute, comme `X-Envoy-External-Address`, qui porte l'adresse IP. L'adresse de la page part entière, avec ses filtres et la recherche géographique.
+
+Les rapports de la CSP partent du navigateur sans passer par ce code : seul le réglage du projet Sentry **Security & Privacy → Prevent Storing of IP Addresses** y retire l'adresse IP.
 
 ## Configuration requise
 
@@ -75,6 +77,8 @@ Ces valeurs sont injectées au build par `.github/workflows/build.reusable.yml` 
 **Les previews n'envoient rien à Sentry.** Seule la production reçoit le DSN, au build comme dans le conteneur (`infrastructure/container.tf`), et seule sa construction envoie les source maps. Les erreurs d'une preview restent dans ses journaux.
 
 > **Instance auto-hébergée.** Le projet utilise un Sentry auto-hébergé, pas `sentry.io`. Le **DSN** encode déjà l'hôte → les events runtime partent au bon endroit automatiquement. En revanche l'**upload des source maps au build** (`withSentryConfig` / sentry-cli) vise `sentry.io` par défaut : `SENTRY_URL` est donc **obligatoire** pour qu'il pointe vers l'instance interne, sinon l'étape d'upload échoue.
+
+Au déploiement de la production, `.github/scripts/verifier-source-maps.sh` lit le journal de construction. Il échoue si des source maps n'ont pas été produites, et avertit seulement si leur envoi a échoué : une panne de Sentry ne doit pas empêcher un déploiement. Elles sont supprimées après l'envoi et ne sont jamais publiques.
 
 ### 3. Variables d'environnement (référence)
 
@@ -127,7 +131,7 @@ Câblage dans `src/configuration/telemetry/logger/server.ts` (**server-only**, r
 | `logger`           | `createPinoLogger({ getScope, getIdentity, getTrace })` — logs applicatifs ad-hoc (JSON stdout) |
 | `withActionLogger` | `withLogger(logger)` (pilier action) — middleware de **server action**                          |
 
-Seule l'**action contact** est instrumentée : une server action Next renvoie **HTTP 200 quel que soit le résultat métier**, donc nginx ne voit pas si l'envoi a réussi ou échoué — ce log capte le signal (les échecs vont aussi à Sentry) :
+Les trois **server actions** (message, signalement d'une erreur, demande d'intégration) sont instrumentées : une server action Next renvoie **HTTP 200 quel que soit le résultat métier**, donc nginx ne voit pas si l'envoi a réussi ou échoué — ce log capte le signal (les échecs vont aussi à Sentry) :
 
 ```ts
 .use(withActionLogger('action:contact:send'))
@@ -146,8 +150,6 @@ sum by (status) (count_over_time({<selecteur>} | json [5m]))
 # Application (pino)
 {<selecteur>} | json | event = "action:contact:send:failure"   # échecs d'envoi du formulaire contact
 ```
-
-> Les `console.*` restants sont du code **navigateur** (`geolocate.tsx`, web-component) — non collectés par Scaleway (seul le stdout serveur l'est) et hors pino (Node-only).
 
 ## Limitations assumées
 

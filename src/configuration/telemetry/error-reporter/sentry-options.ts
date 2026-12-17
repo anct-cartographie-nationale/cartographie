@@ -1,19 +1,17 @@
 import { clientEnv } from '@/env.client';
-import { scrubEvent } from './scrub-event';
+import { ENTETES_ADMIS, scrubEvent } from './scrub-event';
 
 export const baseSentryOptions = {
   tracesSampleRate: 0,
   dataCollection: {
     userInfo: false,
     cookies: false,
-    httpHeaders: {
-      request: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
-      response: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] }
-    },
+    httpHeaders: { request: { allow: [...ENTETES_ADMIS] }, response: false },
     httpBodies: [],
     urlQueryParams: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
     genAI: { inputs: false, outputs: false },
     databaseQueryData: false,
+    stackFrameVariables: false,
     queues: false,
     graphQL: { document: false, variables: false }
   },

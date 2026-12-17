@@ -73,12 +73,18 @@ jobs:
           fi
 
       - name: Build
-        run: pnpm build
+        run: |
+          set -o pipefail
+          pnpm build 2>&1 | tee "$RUNNER_TEMP/construction.txt"
         env:
           SENTRY_AUTH_TOKEN: ${{ inputs.namespace == 'main' && secrets.SENTRY_AUTH_TOKEN || '' }}
           SENTRY_ORG: ${{ vars.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
           SENTRY_URL: ${{ vars.SENTRY_URL }}
+
+      - name: Check source maps
+        if: inputs.namespace == 'main'
+        run: .github/scripts/verifier-source-maps.sh "$RUNNER_TEMP/construction.txt"
 
       - name: Build and push image
         id: image
