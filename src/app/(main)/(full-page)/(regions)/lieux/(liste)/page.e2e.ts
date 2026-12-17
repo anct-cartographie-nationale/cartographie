@@ -25,7 +25,7 @@ test.describe('Lieux list page', () => {
   test('pagination navigates between pages', async ({ page }) => {
     await expect(page.locator('[data-testid="lieu-card"]').first()).toBeVisible();
 
-    await Promise.all([page.waitForURL(/page=2/), page.click('[title="Page 2"]')]);
+    await Promise.all([page.waitForURL(/page=2/), page.locator('[title="Page 2"]').filter({ visible: true }).click()]);
 
     await expect(page.locator('[data-testid="lieu-card"]').first()).toBeVisible();
   });
