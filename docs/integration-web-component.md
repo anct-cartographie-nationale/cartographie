@@ -305,7 +305,7 @@ Si vous disposez de votre propre instance [Matomo](https://matomo.org/), vous po
 
 ### Personnaliser les couleurs et le style
 
-La cartographie utilise [DaisyUI](https://daisyui.com/) pour ses composants visuels. Vous pouvez adapter les couleurs à votre charte graphique grâce aux variables CSS.
+La cartographie utilise [DaisyUI](https://daisyui.com/) pour ses composants visuels. Vous pouvez adapter les couleurs à votre charte graphique grâce aux variables CSS. Elle s'affiche en thème clair, quel que soit le thème de votre site ou du système.
 
 #### Utiliser le générateur de thème DaisyUI
 

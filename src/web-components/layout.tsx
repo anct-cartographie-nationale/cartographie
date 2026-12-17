@@ -46,7 +46,13 @@ export const WebComponentLayout: FC<WebComponentLayoutProps> = ({ children }) =>
   return (
     <QueryClientProvider client={queryClient}>
       <EventTracker />
-      <ThemeProvider attribute='data-theme' defaultTheme='light' enableSystem disableTransitionOnChange>
+      <ThemeProvider
+        attribute='data-theme'
+        defaultTheme='light'
+        enableSystem={false}
+        storageKey='theme-de-la-cartographie'
+        disableTransitionOnChange
+      >
         <MapProvider>
           <div className='h-full flex flex-col'>
             <Navbar
