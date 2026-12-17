@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@e2e';
+import { audienceMesuree, expect, type Page, pagesMesurees, test } from '@e2e';
 
 const LANDERNEAU = '/autour?lat=48.450798&lng=-4.257626&adresse=59+rue+de+Brest+29800+Landerneau&commune=29103';
 
@@ -484,5 +484,47 @@ test.describe('Lieux demandés par la carte autour d’une adresse', () => {
     const demandes = await zonesDemandees(page);
 
     expect(Math.max(...demandes.map((demande) => Math.abs(Number(demande.get('longitude')) + 4.257_626)))).toBeLessThan(1.2);
+  });
+});
+
+test.describe('Mesure d’audience', () => {
+  test('compte chaque page avec son titre, sans les déplacements de la carte', async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.goto('/bretagne');
+    expect(await audienceMesuree(page), 'Le serveur déjà lancé ne mesure pas l’audience').toBe(true);
+    await page.getByRole('main').getByRole('link', { name: 'Finistère' }).click();
+    await expect(page).toHaveURL('/bretagne/finistere');
+    await expect(page).toHaveTitle(/^Finistère/);
+    await waitForMapToSettle(page);
+
+    await dragMap(page, { x: -150, y: 0 });
+    await expectOnSlowRunner(page).toHaveURL(/\/autour\?lat=/);
+    await waitForMapToSettle(page);
+    const premierCentre = page.url();
+    await dragMap(page, { x: -120, y: 40 });
+    await expectOnSlowRunner(page).not.toHaveURL(premierCentre);
+
+    await page.locator('[data-testid="lieu-card"]').first().click();
+    await expectOnSlowRunner(page).toHaveTitle(/^Fiche du lieu/);
+
+    await expect
+      .poll(() => pagesMesurees(page))
+      .toEqual([
+        '/bretagne',
+        expect.stringMatching(/^Bretagne/),
+        '/bretagne/finistere',
+        expect.stringMatching(/^Finistère/),
+        new URL(page.url()).pathname,
+        await page.title()
+      ]);
+  });
+
+  test('compte la page suivante d’une liste à son adresse', async ({ page }) => {
+    await page.goto('/bretagne/finistere');
+    expect(await audienceMesuree(page), 'Le serveur déjà lancé ne mesure pas l’audience').toBe(true);
+    await page.getByRole('link', { name: '2', exact: true }).first().click();
+    await expect(page).toHaveURL('/bretagne/finistere?page=2');
+
+    await expect.poll(() => pagesMesurees(page)).toContain('/bretagne/finistere?page=2');
   });
 });

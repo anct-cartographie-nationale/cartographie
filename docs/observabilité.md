@@ -10,6 +10,7 @@ Ce document décrit l'observabilité de la Cartographie : la capture d'erreurs (
 - [⚠️ Ne pas lancer le wizard Sentry](#️-ne-pas-lancer-le-wizard-sentry)
 - [Vérification locale (Bugsink)](#vérification-locale-bugsink)
 - [Rapports de la Content-Security-Policy](#rapports-de-la-content-security-policy)
+- [Mesure d'audience (Matomo)](#mesure-daudience-matomo)
 - [Logs structurés serveur](#logs-structurés-serveur)
 - [Limitations assumées](#limitations-assumées)
 
@@ -100,6 +101,18 @@ Les pages portent une politique de sécurité en **mode rapport** (`Content-Secu
 - Les tests de bout en bout échouent si une page enfreint la politique. Elle n'est posée qu'en production : en local, où ils lancent le serveur de développement, ce contrôle ne voit rien ; la CI le fait.
 - Une extension du navigateur peut provoquer un rapport : regarder l'origine bloquée avant de l'autoriser.
 - Un worker ne signale pas ses violations à la page : avant de passer en mode bloquant, vérifier que la carte s'affiche.
+
+## Mesure d'audience (Matomo)
+
+Le site et le web component envoient une page vue à Matomo quand la page est affichée, avec son titre, son adresse et la page précédente. Les règles sont dans `src/configuration/telemetry/event-tracker/pages-vues.stream.ts`.
+
+| Changement d'adresse                                     | Page vue |
+| -------------------------------------------------------- | -------- |
+| Navigation, recherche d'adresse, géolocalisation         | oui      |
+| Filtre ou page suivante d'une liste                      | oui      |
+| Liste qui suit le centre de la carte (`/autour?lat&lng`) | non      |
+
+Un filtre compte comme une page, car son adresse est la seule trace de son usage dans Matomo : aucun événement ne le signale. Une page quittée avant d'avoir son titre n'est pas comptée, et une page sans titre l'est au bout de trois secondes.
 
 ## Logs structurés serveur
 

@@ -34,6 +34,7 @@ export default defineConfig<{ couvertureV8: string }>({
     {
       command: isCI ? `pnpm exec next build && ${avecCouverture('pnpm exec next start')}` : avecCouverture('pnpm dev'),
       url: 'http://localhost:3000/api/stats/total',
+      env: { NEXT_PUBLIC_MATOMO_URL: 'https://matomo.test', NEXT_PUBLIC_MATOMO_SITE_ID: '1' },
       timeout: 300_000,
       reuseExistingServer: !isCI,
       gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 }

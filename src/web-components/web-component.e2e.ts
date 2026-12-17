@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@e2e';
+import { expect, type Page, pagesMesurees, test } from '@e2e';
 
 const HOST_PAGE = 'http://localhost:5173/e2e.html';
 const DEPARTEMENT = '/ile-de-france/seine-et-marne';
@@ -165,4 +165,22 @@ test.describe('Web component', () => {
     const after = JSON.parse((await storedLocation(page)) ?? '{}');
     expect(after.zoom).toBeCloseTo(before.zoom, 1);
   });
+});
+
+test('compte chaque page du composant, sans les déplacements de la carte', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto(
+    `${HOST_PAGE}?route-initiale=${encodeURIComponent(DEPARTEMENT)}&matomo-url=https://matomo.test&matomo-site-id=1`
+  );
+  await waitForMapToSettle(page);
+  await page.locator('canvas.maplibregl-canvas').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('h1').first()).toContainText('centre de la carte', { timeout: 30_000 });
+
+  await page.locator('[data-testid="lieu-card"]').first().click();
+  await expect(backToList(page)).toBeVisible();
+
+  await expect
+    .poll(async () => (await pagesMesurees(page)).filter((valeur) => valeur.startsWith('/')))
+    .toEqual([`${DEPARTEMENT}?page=1`, expect.stringMatching(/\/lieux\//)]);
 });

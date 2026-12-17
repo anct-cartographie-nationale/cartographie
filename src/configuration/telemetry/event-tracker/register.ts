@@ -1,7 +1,6 @@
-import { initMatomoBrowser, matomoBrowserPageView } from '@arckit/telemetry/event-tracker';
+import { initMatomoBrowser } from '@arckit/telemetry/event-tracker';
 import { clientEnv } from '@/env.client';
-
-export const trackPageView = matomoBrowserPageView();
+import { signalerLAdresseAffichee, suivreLesPagesVues } from './pages-affichees.stream';
 
 export const register = (): void => {
   initMatomoBrowser({
@@ -9,5 +8,6 @@ export const register = (): void => {
     siteId: clientEnv.NEXT_PUBLIC_MATOMO_SITE_ID,
     disableCookies: true
   });
-  trackPageView();
+  suivreLesPagesVues();
+  signalerLAdresseAffichee();
 };

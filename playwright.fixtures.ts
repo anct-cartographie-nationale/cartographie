@@ -52,3 +52,15 @@ export const test = base.extend<{ couvertureV8: string }>({
 });
 
 export { expect, type Page } from '@playwright/test';
+
+type Mesure = { _paq?: string[][] };
+
+const COMMANDES_D_UNE_PAGE = ['setCustomUrl', 'setDocumentTitle'];
+
+export const audienceMesuree = (page: Page): Promise<boolean> =>
+  page.evaluate(() => Array.isArray((window as unknown as Mesure)._paq));
+
+export const pagesMesurees = async (page: Page): Promise<string[]> => {
+  const commandes = await page.evaluate(() => (window as unknown as Mesure)._paq ?? []);
+  return commandes.filter(([commande = '']) => COMMANDES_D_UNE_PAGE.includes(commande)).map(([, valeur = '']) => valeur);
+};
