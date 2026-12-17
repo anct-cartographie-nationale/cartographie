@@ -27,6 +27,9 @@ jobs:
     name: Remove preview
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      deployments: write
     env:
       BRANCHE: ${{ inputs.branche }}
       AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
@@ -89,26 +92,13 @@ jobs:
             echo "Image cartographie-$NAMESPACE supprimée"
           done
 
-      - name: Create GitHub App token
-        id: jeton
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ vars.CARTOGRAPHIE_CI_APP_CLIENT_ID }}
-          private-key: ${{ secrets.CARTOGRAPHIE_CI_APP_PRIVATE_KEY }}
-          permission-administration: write
-
-      - name: Delete GitHub environment
+      - name: Delete GitHub deployments
         env:
-          GH_TOKEN: ${{ steps.jeton.outputs.token }}
-          NAMESPACE: ${{ steps.namespace.outputs.namespace }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if ! erreur=$(gh api "repos/$GITHUB_REPOSITORY/environments/$NAMESPACE" 2>&1 > /dev/null); then
-            if [[ "$erreur" == *"HTTP 404"* ]]; then
-              echo "L'environnement « $NAMESPACE » n'existe plus"
-              exit 0
-            fi
-            echo "Lecture de l'environnement « $NAMESPACE » impossible : $erreur"
-            exit 1
-          fi
-          gh api --method DELETE "repos/$GITHUB_REPOSITORY/environments/$NAMESPACE"
-          echo "Environnement « $NAMESPACE » supprimé"
+          DEPLOIEMENTS=$(gh api --method GET --paginate "repos/$GITHUB_REPOSITORY/deployments" -f environment=preview -f ref="$BRANCHE" -F per_page=100 --jq '.[].id')
+          for DEPLOIEMENT in $DEPLOIEMENTS; do
+            gh api --method POST "repos/$GITHUB_REPOSITORY/deployments/$DEPLOIEMENT/statuses" -f state=inactive > /dev/null
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/deployments/$DEPLOIEMENT"
+            echo "Déploiement $DEPLOIEMENT supprimé"
+          done

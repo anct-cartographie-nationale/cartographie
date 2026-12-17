@@ -63,11 +63,11 @@ S'il manque une source de données dans Grafana, la resynchroniser : `POST https
 
 ## Previews
 
-Le label `preview` sur une PR déploie sa branche dans un environnement à part, avec `preview.yml` : construction, création du bucket des fichiers statiques, envoi des fichiers, puis conteneur. Chaque push sur la branche redéploie la preview. Son adresse est celle que Scaleway génère pour le conteneur ; elle s'affiche dans la PR.
+Le label `preview` sur une PR déploie sa branche dans un environnement à part, avec `preview.yml` : construction, création du bucket des fichiers statiques, envoi des fichiers, puis conteneur. Chaque push sur la branche redéploie la preview. Son adresse est celle que Scaleway génère pour le conteneur ; elle s'affiche dans la PR et dans le résumé du workflow. Toutes les previews partagent l'environnement GitHub `preview` : GitHub n'y montre comme actif que le dernier déploiement.
 
 Une preview n'envoie pas d'e-mail (aucun serveur SMTP n'est configuré, nodemailer ne fait que composer le message), ne mesure pas l'audience et n'est pas indexée (`X-Robots-Tag: noindex`). Elle lit les données de production de l'API, sans les modifier.
 
-Retirer le label ou fermer la PR lance `remove-preview.yml`, qui détruit l'infrastructure de la preview, supprime son état, son image et son environnement GitHub. Ce workflow se lance aussi à la main, avec le nom de la branche. Il refuse le namespace de la production. La suppression de l'environnement GitHub passe par la GitHub App `cartographie-ci`, seule autorisée à administrer le dépôt : son identifiant et sa clé sont dans la variable `CARTOGRAPHIE_CI_APP_CLIENT_ID` et le secret `CARTOGRAPHIE_CI_APP_PRIVATE_KEY`.
+Retirer le label ou fermer la PR lance `remove-preview.yml`, qui détruit l'infrastructure de la preview, supprime son état, son image et ses déploiements GitHub. Ce workflow se lance aussi à la main, avec le nom de la branche. Il refuse le namespace de la production.
 
 ## Lire un plan en local
 

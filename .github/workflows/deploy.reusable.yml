@@ -33,7 +33,7 @@ jobs:
       contents: read
       deployments: write
     environment:
-      name: ${{ inputs.namespace }}
+      name: ${{ inputs.namespace == 'main' && 'main' || 'preview' }}
       url: ${{ steps.verification.outputs.url }}
     env:
       AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
@@ -93,3 +93,4 @@ jobs:
           URL=$(tofu -chdir=infrastructure output -raw web_base_url)
           until curl --fail --silent --show-error --max-time 10 "$URL/api/health" > /dev/null; do sleep 10; done
           echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "Déployé sur $URL" >> "$GITHUB_STEP_SUMMARY"
