@@ -61,6 +61,7 @@ export const DepartementLieuxPage = ({
         <LieuxList searchParams={searchParams} maintenant={maintenant} lieux={items} className='flex flex-col gap-2' />
         <div className='text-center mt-10'>
           <Pagination
+            className='flex-wrap justify-center'
             currentPage={currentPage}
             itemsCount={totalItems}
             pageSize={pageSize}
