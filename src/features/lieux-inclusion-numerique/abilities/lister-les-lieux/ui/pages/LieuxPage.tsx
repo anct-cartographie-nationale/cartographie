@@ -1,14 +1,14 @@
-import { Pagination } from '@arckit/daisyui/blocks';
 import type { Paginated } from '@arckit/resultset';
 import type { ReactNode } from 'react';
 import { RiRoadMapLine } from 'react-icons/ri';
 import type { LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
-import { Breadcrumbs, contentId, NextPageLink, PageLink, PreviousPageLink, SkipLinksPortal } from '@/libraries/ui/blocks';
+import { Breadcrumbs, contentId, SkipLinksPortal } from '@/libraries/ui/blocks';
 import { InternalButtonLink } from '@/libraries/ui/primitives';
 import { ExportLieux } from '../components/ExportLieux';
 import { LieuxCount } from '../components/LieuxCount';
 import { LieuxList } from '../components/LieuxList';
+import { PaginationDesLieux } from '../components/PaginationDesLieux';
 
 type LieuxPageProps = {
   breadcrumbsItems?: { label: string; href?: string }[];
@@ -48,18 +48,12 @@ export const LieuxPage = ({
         size='lg'
         className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2'
       />
-      <div className='text-center mt-10'>
-        <Pagination
-          className='flex-wrap justify-center'
-          currentPage={currentPage}
-          itemsCount={totalItems}
-          pageSize={pageSize}
-          href={hrefWithSearchParams()(searchParams)}
-          nav={{ previous: PreviousPageLink, next: NextPageLink }}
-        >
-          {PageLink}
-        </Pagination>
-      </div>
+      <PaginationDesLieux
+        currentPage={currentPage}
+        itemsCount={totalItems}
+        pageSize={pageSize}
+        href={hrefWithSearchParams()(searchParams)}
+      />
     </main>
   </>
 );
