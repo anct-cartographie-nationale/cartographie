@@ -1,3 +1,10 @@
+## [6.40.3](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.2...v6.40.3) (2026-12-17)
+
+
+### Bug Fixes
+
+* **ui:** ne plus tomber en erreur sur une page traduite ([#366](https://github.com/anct-cartographie-nationale/cartographie/issues/366)) ([920e261](https://github.com/anct-cartographie-nationale/cartographie/commit/920e26104c1554cdbec2e9df9a28737a33c49b46)), closes [vercel/next.js#99353](https://github.com/vercel/next.js/issues/99353)
+
 ## [6.40.2](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.1...v6.40.2) (2026-12-17)
 
 
