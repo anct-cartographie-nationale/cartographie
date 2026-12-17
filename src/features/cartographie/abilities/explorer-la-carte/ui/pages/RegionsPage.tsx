@@ -28,6 +28,7 @@ export const RegionsPage = ({
       <div className='flex flex-wrap gap-1.5'>
         {regions.map(({ nom, slug, code }) => (
           <Link
+            scroll={false}
             href={hrefWithSearchParams(slug)(searchParams, ['page'])}
             key={code}
             prefetch={false}

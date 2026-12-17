@@ -14,5 +14,5 @@ export const InternalButtonLink = ({
   modifier,
   ...props
 }: InternalButtonLinkProps) => (
-  <Link prefetch={false} className={cn('btn', color, kind, behavior, scale, modifier, className)} {...props} />
+  <Link prefetch={false} scroll={false} className={cn('btn', color, kind, behavior, scale, modifier, className)} {...props} />
 );

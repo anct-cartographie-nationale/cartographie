@@ -47,7 +47,7 @@ export const LieuxAutourPage = ({
             {autourStatus(autour, items[0])}
           </p>
           {exit?.href && (
-            <Link href={exit.href} className='inline-block mt-2 text-sm'>
+            <Link href={exit.href} scroll={false} className='inline-block mt-2 text-sm'>
               {exit.label}
             </Link>
           )}
