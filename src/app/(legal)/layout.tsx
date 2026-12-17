@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Navbar } from '@/features/brand/abilities/presenter-l-en-tete/ui/slots/Navbar.slot';
 import { contentId, Footer, FooterLegal, footerId, SkipLinksPortal, skipLinksId } from '@/libraries/ui/blocks';
 import { RepubliqueFrancaiseLogo } from '@/libraries/ui/logos';
-import { Link } from '@/libraries/ui/primitives';
+import { ExternalLink } from '@/libraries/ui/primitives';
 
 const LegalLayout = ({ children }: { children: ReactNode }) => (
   <>
@@ -19,14 +19,13 @@ const LegalLayout = ({ children }: { children: ReactNode }) => (
           <RepubliqueFrancaiseLogo />
           <p className='md:w-128 text-base-content'>
             Vous souhaitez apparaître sur la cartographie ? il vous suffit de renseigner vos données sur{' '}
-            <Link
+            <ExternalLink
               target='_blank'
               title='La Coop de la médiation numérique (nouvel onglet)'
-              rel='noopener noreferrer'
               href='https://coop-numerique.anct.gouv.fr'
             >
               La Coop de la médiation numérique
-            </Link>
+            </ExternalLink>
             .
           </p>
         </div>

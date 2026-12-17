@@ -5,7 +5,7 @@ import { type ReactNode, useId, useState } from 'react';
 import { RiDownloadLine, RiExternalLinkLine, RiFileCopyLine } from 'react-icons/ri';
 import { TrackerAction, TrackerCategory, trackEvent } from '@/configuration/telemetry/event-tracker';
 import { ClipboardButton } from '@/libraries/ui/blocks';
-import { Link, Tabs } from '@/libraries/ui/primitives';
+import { ExternalLink, Tabs } from '@/libraries/ui/primitives';
 import type { IntegrationUsage, Sortie, Vue } from '../../../../domain/integration-request';
 import { buildIframeHtml } from '../../domain/iframe-html';
 import { buildIntegrationUrl } from '../../domain/integration-url';
@@ -281,9 +281,9 @@ const CodeWebComponent = ({
           <RiFileCopyLine size={16} />
           Copier le code
         </ClipboardButton>
-        <Link href={WEB_COMPONENT_DOC_URL} target='_blank' color='link-primary' className='text-sm'>
+        <ExternalLink href={WEB_COMPONENT_DOC_URL} target='_blank' color='link-primary' className='text-sm'>
           Guide d'intégration du web component
-        </Link>
+        </ExternalLink>
       </div>
     </>
   );

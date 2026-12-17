@@ -2,7 +2,7 @@
 
 import { Modal, ModalBox, ModalCloseButton } from '@arckit/daisyui/primitives-client';
 import { useId } from 'react';
-import { Link } from '@/libraries/ui/primitives';
+import { ExternalLink } from '@/libraries/ui/primitives';
 import { ContactForm } from '../forms/ContactForm';
 
 type ContactFormModalProps = {
@@ -20,20 +20,20 @@ const IntroductionDuContact = ({ titleId }: { titleId: string }) => (
     </p>
     <p className='text-sm mb-2'>
       Avant de nous écrire, vous trouverez peut-être votre réponse dans{' '}
-      <Link
+      <ExternalLink
         href='https://docs.numerique.gouv.fr/docs/a3fc0175-e136-4e23-8ef7-2fa9b5ef165e/'
         target='_blank'
         color='link-primary'
       >
         notre documentation
-      </Link>
+      </ExternalLink>
       .
     </p>
     <p className='text-sm mb-4'>
       Si vous souhaitez mettre à jour les informations de votre structure sur la COOP de la médiation numérique, une{' '}
-      <Link href='https://www.loom.com/share/93ff67bcc11f4ae981921be6fe865df9' target='_blank' color='link-primary'>
+      <ExternalLink href='https://www.loom.com/share/93ff67bcc11f4ae981921be6fe865df9' target='_blank' color='link-primary'>
         vidéo explicative
-      </Link>{' '}
+      </ExternalLink>{' '}
       est disponible.
     </p>
   </>

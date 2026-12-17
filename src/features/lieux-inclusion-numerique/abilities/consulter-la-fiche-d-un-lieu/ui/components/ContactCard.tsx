@@ -15,7 +15,7 @@ import {
 import { Map as MapLibre, NavigationControl } from 'react-map-gl/maplibre';
 import '@/libraries/map/maplibre-worker';
 import { LieuMarker } from '@/libraries/ui/map';
-import { ClientOnly, Link } from '@/libraries/ui/primitives';
+import { ClientOnly, ExternalLink } from '@/libraries/ui/primitives';
 import { titreDuContact, valeursDuChamp } from '../presenters/contact.presenter';
 
 type ContactCardProps = {
@@ -86,10 +86,10 @@ export const ContactCard = ({
                 <div>
                   {siteInternetUrls.map((url) => (
                     <div key={url}>
-                      <Link color='link-primary' href={url} target='_blank' rel='noopener noreferrer'>
+                      <ExternalLink color='link-primary' href={url} target='_blank'>
                         Site internet&nbsp;
                         <RiExternalLinkLine className='inline-flex' aria-hidden={true} />
-                      </Link>
+                      </ExternalLink>
                     </div>
                   ))}
                 </div>
@@ -100,10 +100,10 @@ export const ContactCard = ({
                 <div aria-hidden={true}>
                   <RiWheelchairLine />
                 </div>
-                <Link color='link-primary' href={accessibilite} target='_blank' rel='noopener noreferrer'>
+                <ExternalLink color='link-primary' href={accessibilite} target='_blank'>
                   Informations d’accessibilité du lieu&nbsp;
                   <RiExternalLinkLine className='inline-flex' aria-hidden={true} />
-                </Link>
+                </ExternalLink>
               </li>
             )}
           </ul>
@@ -132,10 +132,10 @@ export const ContactCard = ({
                       <span className='sr-only'>Courriel&nbsp;:</span>
                       {courriels.map((email) => (
                         <div key={email}>
-                          <Link color='link-primary' href={`mailto:${email}`} className='break-all'>
+                          <ExternalLink color='link-primary' href={`mailto:${email}`} className='break-all'>
                             {email}&nbsp;
                             <RiExternalLinkLine className='inline-flex' aria-hidden={true} />
-                          </Link>
+                          </ExternalLink>
                         </div>
                       ))}
                     </div>

@@ -13,7 +13,7 @@ import { TerritoiresPrioritairesFilters } from '@/features/lieux-inclusion-numer
 import { getSources } from '@/libraries/lieux-cache';
 import { Footer, FooterLegal, footerId, skipLinksId } from '@/libraries/ui/blocks';
 import { RepubliqueFrancaiseLogo } from '@/libraries/ui/logos';
-import { Link } from '@/libraries/ui/primitives';
+import { ExternalLink } from '@/libraries/ui/primitives';
 import { MapPositionProvider } from './map-position.provider';
 import { metadata as appMetadata } from './metadata';
 
@@ -55,14 +55,13 @@ export default layoutBuilder()
               <RepubliqueFrancaiseLogo />
               <p className='md:w-128 text-base-content'>
                 Vous souhaitez apparaître sur la cartographie ? il vous suffit de renseigner vos données sur{' '}
-                <Link
+                <ExternalLink
                   target='_blank'
                   title='La Coop de la médiation numérique (nouvel onglet)'
-                  rel='noopener noreferrer'
                   href='https://coop-numerique.anct.gouv.fr'
                 >
                   La Coop de la médiation numérique
-                </Link>
+                </ExternalLink>
                 .
               </p>
             </div>
