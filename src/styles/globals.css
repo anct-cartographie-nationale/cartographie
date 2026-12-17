@@ -14,6 +14,10 @@
   color: var(--color-base-content);
 }
 
+[data-theme="dark"] .maplibregl-map .maplibregl-ctrl-group button + button {
+  border-top-color: var(--color-neutral);
+}
+
 [data-theme="dark"] .maplibregl-popup-content {
   background-color: var(--color-base-100);
 }
