@@ -1,3 +1,10 @@
+## [6.40.4](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.3...v6.40.4) (2026-12-17)
+
+
+### Bug Fixes
+
+* **observabilite:** rendre lisibles les erreurs du navigateur, sans adresse IP ([#368](https://github.com/anct-cartographie-nationale/cartographie/issues/368)) ([cc637ed](https://github.com/anct-cartographie-nationale/cartographie/commit/cc637ed9b4324b749c3001ba0a643987f3a4a48b)), closes [#310](https://github.com/anct-cartographie-nationale/cartographie/issues/310)
+
 ## [6.40.3](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.2...v6.40.3) (2026-12-17)
 
 
