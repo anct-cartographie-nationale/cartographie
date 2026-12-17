@@ -16,6 +16,29 @@ test.describe('Homepage', () => {
   });
 });
 
+const INTERDIRE_LE_STOCKAGE = `
+  for (const stockage of ['localStorage', 'sessionStorage']) {
+    Object.defineProperty(window, stockage, {
+      get: () => {
+        throw new DOMException('Access is denied for this document.', 'SecurityError');
+      }
+    });
+  }
+`;
+
+test('affiche la carte quand le navigateur interdit le stockage', async ({ page }) => {
+  await page.addInitScript(INTERDIRE_LE_STOCKAGE);
+  await page.goto('/');
+
+  await expect(page.locator('h1')).toContainText(/lieux.*inclusion numérique/);
+  await expect(page.locator('canvas')).toBeVisible();
+
+  await page.getByRole('main').getByRole('link', { name: 'Bretagne', exact: true }).click();
+
+  await expect(page).toHaveURL(/\/bretagne/);
+  await expect(page.locator('canvas')).toBeVisible();
+});
+
 test.describe('Search', () => {
   test.describe.configure({ timeout: 60_000 });
 
