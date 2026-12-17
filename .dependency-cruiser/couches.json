@@ -66,6 +66,7 @@
   ],
   "libraries/injection": ["lieux-inclusion-numerique/abilities/afficher-les-lieux-sur-la-carte/implementations/api"],
   "libraries/map": [
+    "cartographie/abilities/explorer-la-carte/implementations/carte-facile",
     "cartographie/abilities/explorer-la-carte/ui/hooks",
     "cartographie/abilities/explorer-la-carte/ui/pages",
     "cartographie/abilities/explorer-la-carte/ui/presenters",

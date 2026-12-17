@@ -29,7 +29,7 @@ import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { usePathname, useSearchParams } from '@/libraries/nextjs/shim';
 import { useTap } from '@/libraries/reactivity';
 import { Subscribe } from '@/libraries/reactivity/components';
-import { DropdownControls } from '@/libraries/ui/map';
+import { DropdownControls, useThemeDuFond } from '@/libraries/ui/map';
 import { ClientOnly, InternalButtonLink } from '@/libraries/ui/primitives';
 import { cn } from '@/libraries/utils';
 import { MAP_STYLE, type MapLibreStyle } from '../../action/map-style.key';
@@ -42,15 +42,18 @@ import { positionDeLaCarte } from '../presenters/position-de-la-carte.presenter'
 const defaultConfig = france.find(({ nom }) => nom === 'France métropolitaine');
 
 const publishMapWithOverlays =
-  ({ addOverlays }: MapLibreStyle) =>
+  ({ addOverlays }: MapLibreStyle, surCarteStylee: (map: ViewStateChangeEvent['target']) => void) =>
   (map: ViewStateChangeEvent['target']) => {
     addOverlays(map);
+    surCarteStylee(map);
     publishMap(map);
   };
 
 const usePublishMapOnceStyled = (mapStyle: MapLibreStyle) => {
   const { styledMap, firstStyledMap$ } = useMemo(createStyledMapStream<ViewStateChangeEvent['target']>, []);
-  useTap(firstStyledMap$, publishMapWithOverlays(mapStyle));
+  const { resolvedTheme } = useTheme();
+  const appliquerLeTheme = useThemeDuFond(mapStyle.couches, resolvedTheme === 'dark');
+  useTap(firstStyledMap$, publishMapWithOverlays(mapStyle, appliquerLeTheme));
   return styledMap;
 };
 
@@ -161,7 +164,6 @@ export const Cartographie = ({
   const searchParams = useSearchParams();
   const [fullScreen, setFullScreen] = useState(false);
   const [fragiliteNumeriqueLayer, setFragiliteNumeriqueLayer] = useState<boolean>(false);
-  const { theme } = useTheme();
   const savedLocation = useMapLocation();
   const mapStyle = inject(MAP_STYLE);
 
@@ -181,7 +183,7 @@ export const Cartographie = ({
 
   return (
     <ClientOnly>
-      <div className={cn('w-full h-full relative', fullScreen && 'absolute', theme === 'dark' && 'invert-90')}>
+      <div className={cn('w-full h-full relative', fullScreen && 'absolute')}>
         <ChargementDeLaCarte />
         {selectedRegion && selectedDepartement && (
           <InternalButtonLink
