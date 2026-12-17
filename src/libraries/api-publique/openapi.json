@@ -1182,8 +1182,6 @@
                           }
                         },
                         "required": [
-                          "numero_voie",
-                          "repetition",
                           "nom_voie",
                           "commune",
                           "code_postal",
@@ -2877,8 +2875,6 @@
               }
             },
             "required": [
-              "numero_voie",
-              "repetition",
               "nom_voie",
               "commune",
               "code_postal",

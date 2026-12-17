@@ -493,7 +493,7 @@ test.describe('Mesure d’audience', () => {
     await page.goto('/bretagne');
     expect(await audienceMesuree(page), 'Le serveur déjà lancé ne mesure pas l’audience').toBe(true);
     await page.getByRole('main').getByRole('link', { name: 'Finistère' }).click();
-    await expect(page).toHaveURL('/bretagne/finistere');
+    await expectOnSlowRunner(page).toHaveURL('/bretagne/finistere');
     await expect(page).toHaveTitle(/^Finistère/);
     await waitForMapToSettle(page);
 

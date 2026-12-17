@@ -16,9 +16,9 @@ export type LieuxRouteResponse = {
     commune: string;
     nom_voie: string;
     code_insee: string;
-    repetition: string;
+    repetition?: string;
     code_postal: string;
-    numero_voie: string;
+    numero_voie?: string;
   };
   complement_adresse?: string;
   latitude?: number;
