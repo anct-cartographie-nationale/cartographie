@@ -1,3 +1,11 @@
+## [6.40.12](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.11...v6.40.12) (2026-12-17)
+
+
+### Bug Fixes
+
+* **carte:** refuser les tuiles de fragilité numérique inconnues ([#380](https://github.com/anct-cartographie-nationale/cartographie/issues/380)) ([6231627](https://github.com/anct-cartographie-nationale/cartographie/commit/62316278384efe47a773629c3942a278eaa12f85))
+* **lieux:** ne plus écrire « undefined » dans les adresses de la liste ([#379](https://github.com/anct-cartographie-nationale/cartographie/issues/379)) ([af1d7c9](https://github.com/anct-cartographie-nationale/cartographie/commit/af1d7c9a4eb6c47623042195dad977390fb0453d))
+
 ## [6.40.11](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.10...v6.40.11) (2026-12-17)
 
 
