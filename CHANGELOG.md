@@ -1,3 +1,10 @@
+## [6.40.2](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.1...v6.40.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* **carte:** redemander les zones refusées par un serveur surchargé ([#367](https://github.com/anct-cartographie-nationale/cartographie/issues/367)) ([9b5940e](https://github.com/anct-cartographie-nationale/cartographie/commit/9b5940e31de81c8cf261abb0844568f1ca22c098))
+
 ## [6.40.1](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.0...v6.40.1) (2026-12-17)
 
 
