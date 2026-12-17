@@ -104,9 +104,11 @@ export const Navbar = ({ searchSlot, filtersSlot }: NavbarProps) => {
                   {helpLabel ?? 'Aide'}
                 </ContactAction>
               )}
-              <Button kind='btn-link' className='px-2 sm:order-last lg:hidden' {...toggle}>
-                <RiMenuLine size={24} aria-hidden={true} />
-              </Button>
+              {filtersSlot && (
+                <Button kind='btn-link' className='px-2 sm:order-last lg:hidden' {...toggle}>
+                  <RiMenuLine size={24} aria-hidden={true} />
+                </Button>
+              )}
               {integrationUrl && <LienDIntegration href={integrationUrl} className={filtersSlot ? 'max-md:hidden' : ''} />}
             </div>
           </div>
