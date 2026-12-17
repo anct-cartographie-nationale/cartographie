@@ -1,3 +1,11 @@
+## [6.41.2](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.41.1...v6.41.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* **a11y:** montrer le marqueur de la carte qui a le focus ([#385](https://github.com/anct-cartographie-nationale/cartographie/issues/385)) ([8c39e3c](https://github.com/anct-cartographie-nationale/cartographie/commit/8c39e3c04e35318228af3b2cc789ec7ad9c55fe1))
+* **ui:** alléger l'en-tête et les titres sur mobile ([#386](https://github.com/anct-cartographie-nationale/cartographie/issues/386)) ([4e5b93e](https://github.com/anct-cartographie-nationale/cartographie/commit/4e5b93e62ce2e0e4835bc3f1eae99fe1950ef046))
+
 ## [6.41.1](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.41.0...v6.41.1) (2026-12-17)
 
 
