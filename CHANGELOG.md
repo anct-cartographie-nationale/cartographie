@@ -1,3 +1,10 @@
+## [6.40.6](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.5...v6.40.6) (2026-12-17)
+
+
+### Bug Fixes
+
+* **audience:** compter chaque page affichée, avec son titre ([#370](https://github.com/anct-cartographie-nationale/cartographie/issues/370)) ([4567b38](https://github.com/anct-cartographie-nationale/cartographie/commit/4567b389dd7268143822a63822adde4c0bc8bf05))
+
 ## [6.40.5](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.4...v6.40.5) (2026-12-17)
 
 
