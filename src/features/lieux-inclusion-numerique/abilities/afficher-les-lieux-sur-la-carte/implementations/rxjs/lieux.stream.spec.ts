@@ -1,6 +1,7 @@
 import { firstValueFrom, lastValueFrom, type Observable, of, toArray } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 import type { Vue } from '@/libraries/map';
+import { type ZoneIndisponible, zoneIndisponible } from '../../domain/errors';
 import type { ElementDeLaCarte, Lieu, LieuxAffiches, PointDuLieu } from '../../domain/lieu';
 import type { LieuxForChunk, Regroupeur } from '../../domain/ports';
 import { lieuxWithHighlightFrom } from './lieux.stream';
@@ -52,14 +53,34 @@ const etapes = async (lieux$: Observable<LieuxAffiches>): Promise<string[][]> =>
   (await firstValueFrom(lieux$.pipe(toArray()))).map(({ features }) => nomsAffiches(features));
 
 const carte = (
-  { vues, survole, cache }: { vues: Vue[]; survole?: string; cache?: Map<string, Lieu[]> },
+  {
+    vues,
+    survole,
+    cache,
+    signalements
+  }: {
+    vues: Vue[];
+    survole?: string;
+    cache?: Map<string, Lieu[]>;
+    signalements?: (readonly ZoneIndisponible[])[];
+  },
   lieuxForChunk: LieuxForChunk,
   filtres: URLSearchParams = SANS_FILTRE
 ): Observable<LieuxAffiches> =>
-  lieuxWithHighlightFrom({ cache: cache ?? new Map(), vue$: of(...vues), hoveredLieu$: of(survole) })(lieuxForChunk)(
-    regroupeur(),
-    filtres
-  );
+  lieuxWithHighlightFrom({
+    cache: cache ?? new Map(),
+    vue$: of(...vues),
+    hoveredLieu$: of(survole),
+    delaisAvantDeRedemander: [0, 0]
+  })(lieuxForChunk, (zones) => signalements?.push(zones))(regroupeur(), filtres);
+
+const refuserDAbord = (refus: number, statut: number): LieuxForChunk => {
+  const recues: number[] = [];
+  return () => {
+    recues.push(statut);
+    return Promise.resolve(recues.length <= refus ? zoneIndisponible(statut) : [gare]);
+  };
+};
 
 describe('lieux de la carte', () => {
   it('should request nothing while the map shows regions or departements', async () => {
@@ -161,6 +182,39 @@ describe('lieux de la carte', () => {
       [],
       ['Point numérique de la gare']
     ]);
+  });
+
+  it('should request again a zone refused by an overloaded server', async () => {
+    const signalements: (readonly ZoneIndisponible[])[] = [];
+    const { demandes, lieuxForChunk } = source(refuserDAbord(2, 429));
+
+    expect(await etapes(carte({ vues: [{ zoom: 13, boundingBox: UNE_ZONE }], signalements }, lieuxForChunk))).toEqual([
+      [],
+      ['Point numérique de la gare']
+    ]);
+    expect(demandes).toHaveLength(3);
+    expect(signalements).toEqual([]);
+  });
+
+  it('should request only once a zone refused for good', async () => {
+    const { demandes, lieuxForChunk } = source(refuserDAbord(1, 403));
+
+    await etapes(carte({ vues: [{ zoom: 13, boundingBox: UNE_ZONE }] }, lieuxForChunk));
+
+    expect(demandes).toHaveLength(1);
+  });
+
+  it('should report once all the zones of a view that stay unavailable, without keeping them in cache', async () => {
+    const signalements: (readonly ZoneIndisponible[])[] = [];
+    const cache = new Map<string, Lieu[]>();
+    const { demandes, lieuxForChunk } = source(() => Promise.resolve(zoneIndisponible(503)));
+
+    expect(await etapes(carte({ vues: [{ zoom: 13, boundingBox: DEUX_ZONES }], cache, signalements }, lieuxForChunk))).toEqual([
+      []
+    ]);
+    expect(demandes).toHaveLength(6);
+    expect(signalements).toEqual([[zoneIndisponible(503), zoneIndisponible(503)]]);
+    expect(cache.size).toBe(0);
   });
 
   it('should display nothing for a view without width', async () => {

@@ -3,8 +3,9 @@ import { API_BASE_URL } from '@/libraries/inclusion-numerique-api/api-base-url.k
 import { inject } from '@/libraries/injection';
 import type { Position2D } from '@/libraries/map';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
+import { type ZoneIndisponible, zoneIndisponible } from '../../domain/errors';
 import type { Lieu } from '../../domain/lieu';
-import type { LieuxForChunk } from '../../domain/ports';
+import type { LieuxForChunk, SignalerZonesIndisponibles } from '../../domain/ports';
 
 const DELAI_D_UN_MORCEAU_EN_MS = 15_000;
 
@@ -24,23 +25,20 @@ const searchParamsWithLocation =
 export const fetchLieuxForChunk: LieuxForChunk = async (
   position: Position2D,
   urlSearchParams: URLSearchParams
-): Promise<Lieu[]> => {
-  const [longitude, latitude] = position;
-
+): Promise<Lieu[] | ZoneIndisponible> => {
   const searchParams: URLSearchParams = searchParamsWithLocation(position)(urlSearchParams);
 
   const response: Response = await fetch(hrefWithSearchParams(`${inject(API_BASE_URL)}/lieux/chunk`)(searchParams, ['page']), {
     signal: AbortSignal.timeout(DELAI_D_UN_MORCEAU_EN_MS)
   });
 
-  if (!response.ok) {
-    inject(ERROR_REPORTER).captureMessage({
-      message: `Failed to fetch lieux for chunk [${latitude}, ${longitude}]`,
-      level: 'error',
-      attributes: { status: response.status, latitude, longitude }
-    });
-    throw new Error(`Failed to fetch lieux for chunk [${latitude}, ${longitude}]`);
-  }
+  return response.ok ? response.json() : zoneIndisponible(response.status);
+};
 
-  return response.json();
+export const signalerZonesIndisponibles: SignalerZonesIndisponibles = (zones) => {
+  inject(ERROR_REPORTER).captureMessage({
+    message: 'Lieux non chargés sur la carte',
+    level: 'error',
+    attributes: { zones: zones.length, statuts: [...new Set(zones.map(({ statut }) => statut))].join(',') }
+  });
 };

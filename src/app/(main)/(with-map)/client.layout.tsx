@@ -15,7 +15,7 @@ const LazyMap = dynamic(
       { carteFacileMapStyle },
       { Cartographie },
       { LIEUX_SUR_LA_CARTE },
-      { fetchLieuxForChunk },
+      { fetchLieuxForChunk, signalerZonesIndisponibles },
       { lieuxWithHighlight },
       { creerSupercluster },
       { LieuxOnMap }
@@ -38,7 +38,10 @@ const LazyMap = dynamic(
     ]);
 
     provide(MAP_STYLE, carteFacileMapStyle);
-    provide(LIEUX_SUR_LA_CARTE, { creerSupercluster, lieuxWithHighlight$: lieuxWithHighlight(fetchLieuxForChunk) });
+    provide(LIEUX_SUR_LA_CARTE, {
+      creerSupercluster,
+      lieuxWithHighlight$: lieuxWithHighlight(fetchLieuxForChunk, signalerZonesIndisponibles)
+    });
 
     return ({
       regions,
