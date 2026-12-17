@@ -126,9 +126,9 @@
       "allowedVersions": "!/^2\\.3\\.0$/"
     },
     {
-      "description": "TypeScript 7 casse la construction des types du web component : la montée se décide à la main, depuis le tableau de bord des dépendances.",
-      "matchPackageNames": ["typescript"],
-      "matchUpdateTypes": ["major"],
+      "description": "TypeScript 7.0 n'a pas d'API pour les outils : @typescript/native fournit tsc, et le paquet typescript leur garde l'API de la version 6. À partir de la 7.1, un seul paquet suffit : le remplacement se décide à la main, depuis le tableau de bord des dépendances.",
+      "matchDepNames": ["typescript", "@typescript/native"],
+      "groupName": "TypeScript",
       "dependencyDashboardApproval": true
     },
     {
