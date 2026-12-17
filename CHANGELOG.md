@@ -1,3 +1,10 @@
+## [6.40.1](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.40.0...v6.40.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **carte:** afficher le site quand le navigateur interdit le stockage ([#365](https://github.com/anct-cartographie-nationale/cartographie/issues/365)) ([163c4df](https://github.com/anct-cartographie-nationale/cartographie/commit/163c4df985bce93c214ea337a7144ee26561bf99))
+
 # [6.40.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.39.0...v6.40.0) (2026-12-17)
 
 
