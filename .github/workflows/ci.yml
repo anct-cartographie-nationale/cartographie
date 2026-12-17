@@ -284,8 +284,8 @@ jobs:
           NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
           NEXT_ASSET_PREFIX: ${{ vars.NEXT_ASSET_PREFIX }}
           NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
-          INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
-          CACHE_RESET_TOKEN: ${{ secrets.CACHE_RESET_TOKEN }}
+          INCLUSION_NUMERIQUE_API_TOKEN: factice
+          CACHE_RESET_TOKEN: factice
         run: |
           {
             echo HOSTNAME="$HOSTNAME"
@@ -535,8 +535,8 @@ jobs:
           NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
           NEXT_ASSET_PREFIX: ${{ vars.NEXT_ASSET_PREFIX }}
           NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
-          INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
-          CACHE_RESET_TOKEN: ${{ secrets.CACHE_RESET_TOKEN }}
+          INCLUSION_NUMERIQUE_API_TOKEN: factice
+          CACHE_RESET_TOKEN: factice
         run: |
           {
             echo HOSTNAME="$HOSTNAME"
@@ -549,6 +549,8 @@ jobs:
       - name: Build
         run: pnpm build
       - name: Test infrastructure
+        env:
+          INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
         run: pnpm test:infra
 
   playwright-version:
@@ -629,8 +631,8 @@ jobs:
       - name: "Create env file"
         env:
           NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
-          INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
-          CACHE_RESET_TOKEN: ${{ secrets.CACHE_RESET_TOKEN }}
+          INCLUSION_NUMERIQUE_API_TOKEN: factice
+          CACHE_RESET_TOKEN: factice
         run: |
           {
             echo NEXT_PUBLIC_APP_NAME="$NEXT_PUBLIC_APP_NAME"
@@ -638,6 +640,8 @@ jobs:
             echo CACHE_RESET_TOKEN="$CACHE_RESET_TOKEN"
           } >> .env
       - name: Run E2E tests with coverage
+        env:
+          INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
         run: pnpm test:e2e:coverage --shard=${{ matrix.shard }}/4
       - name: Convert coverage
         run: pnpm --silent coverage:e2e
