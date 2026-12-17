@@ -5,10 +5,12 @@ import { contentSecurityPolicy } from './src/configuration/nextjs/content-securi
 
 const couverture = Boolean(process.env['COUVERTURE_V8']);
 
+const sentryAuthToken = process.env['SENTRY_AUTH_TOKEN'];
+
 const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
-  productionBrowserSourceMaps: couverture,
+  productionBrowserSourceMaps: couverture || Boolean(sentryAuthToken),
   experimental: { turbopackMinify: !couverture, turbopackScopeHoisting: !couverture },
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
   basePath: process.env.NEXT_PUBLIC_BASE_PATH,
@@ -66,7 +68,6 @@ const withMDX = createMDX({
 
 const config = withMDX(nextConfig);
 
-const sentryAuthToken = process.env['SENTRY_AUTH_TOKEN'];
 const sentryOrg = process.env['SENTRY_ORG'];
 const sentryProject = process.env['SENTRY_PROJECT'];
 

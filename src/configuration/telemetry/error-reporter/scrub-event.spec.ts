@@ -30,6 +30,40 @@ describe('scrubEvent', () => {
     expect(scrubEvent(event).message).toBe('Network timeout');
   });
 
+  it('garde les seuls en-têtes admis, sans adresse IP', () => {
+    const event = {
+      type: undefined,
+      request: {
+        url: 'https://cartographie.societenumerique.gouv.fr/lieux',
+        headers: {
+          'User-Agent': 'Firefox',
+          referer: 'https://www.service-public.fr/',
+          'content-type': 'text/html',
+          'X-Request-Id': 'a77d0c90',
+          'X-Envoy-External-Address': '203.0.113.7',
+          'x-forwarded-for': '203.0.113.7',
+          cookie: 'session=1'
+        }
+      }
+    } satisfies ErrorEvent;
+
+    expect(scrubEvent(event).request).toEqual({
+      url: 'https://cartographie.societenumerique.gouv.fr/lieux',
+      headers: {
+        'User-Agent': 'Firefox',
+        referer: 'https://www.service-public.fr/',
+        'content-type': 'text/html',
+        'X-Request-Id': 'a77d0c90'
+      }
+    });
+  });
+
+  it('retire l’adresse IP de la personne', () => {
+    const event = { type: undefined, user: { id: '1', ip_address: '203.0.113.7' } } satisfies ErrorEvent;
+
+    expect(scrubEvent(event).user).toEqual({ id: '1' });
+  });
+
   it('preserves other event fields', () => {
     const event = { type: undefined, message: 'x@y.com', level: 'error', tags: { route: 'contact' } } satisfies ErrorEvent;
 
