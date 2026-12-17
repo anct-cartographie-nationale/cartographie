@@ -29,7 +29,11 @@ const styleSansTuilesAvecDecoupageAdministratif = {
 const sansSurcouche = () => undefined;
 
 const configurer = (configuration: { latitude?: number; longitude?: number; zoom?: number }) => {
-  provide(MAP_STYLE, { style: styleSansTuilesAvecDecoupageAdministratif, couches: [], addOverlays: sansSurcouche });
+  provide(MAP_STYLE, {
+    style: styleSansTuilesAvecDecoupageAdministratif,
+    couches: styleSansTuilesAvecDecoupageAdministratif.layers,
+    addOverlays: sansSurcouche
+  });
   provide(MAP_CONFIG, configuration);
   provide(API_BASE_URL, '/api');
 };
