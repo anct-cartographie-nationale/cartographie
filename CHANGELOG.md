@@ -1,3 +1,10 @@
+# [6.42.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.41.5...v6.42.0) (2026-12-18)
+
+
+### Features
+
+* **ui:** afficher le site en Marianne, la police du DSFR ([#390](https://github.com/anct-cartographie-nationale/cartographie/issues/390)) ([61379a3](https://github.com/anct-cartographie-nationale/cartographie/commit/61379a3081f7afc017a6d0ea91674257d20f46a8))
+
 ## [6.41.5](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.41.4...v6.41.5) (2026-12-17)
 
 
