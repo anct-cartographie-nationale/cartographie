@@ -1,3 +1,10 @@
+## [6.42.11](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.10...v6.42.11) (2026-12-18)
+
+
+### Bug Fixes
+
+* **accessibilite:** ouvrir le choix du thème dans des paramètres d'affichage ([#410](https://github.com/anct-cartographie-nationale/cartographie/issues/410)) ([a379a08](https://github.com/anct-cartographie-nationale/cartographie/commit/a379a08edd17adcf9d479f98d027341608cd659c))
+
 ## [6.42.10](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.9...v6.42.10) (2026-12-18)
 
 
