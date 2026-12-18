@@ -11,7 +11,15 @@ import { DispositifsFilters } from '@/features/lieux-inclusion-numerique/abiliti
 import { PublicCibleFilters } from '@/features/lieux-inclusion-numerique/abilities/filtrer-les-lieux/ui/slots/PublicCibleFilters.slot';
 import { TerritoiresPrioritairesFilters } from '@/features/lieux-inclusion-numerique/abilities/filtrer-les-lieux/ui/slots/TerritoiresPrioritairesFilters.slot';
 import { getSources } from '@/libraries/lieux-cache';
-import { Footer, FooterLegal, footerId, skipLinksId } from '@/libraries/ui/blocks';
+import {
+  defaultSkipLinks,
+  Footer,
+  FooterLegal,
+  footerId,
+  SkipLinksProvider,
+  skipLinksId,
+  skipLinksWithoutFooter
+} from '@/libraries/ui/blocks';
 import { RepubliqueFrancaiseLogo } from '@/libraries/ui/logos';
 import { ExternalLink } from '@/libraries/ui/primitives';
 import { MapPositionProvider } from './map-position.provider';
@@ -28,48 +36,51 @@ export default layoutBuilder()
       <div className='contents' data-police-du-site={searchParams.iframe ? undefined : ''}>
         <div className='h-dvh flex flex-col'>
           <div id={skipLinksId} />
-          {!searchParams.iframe && (
-            <Navbar
-              searchSlot={
-                <div className='flex gap-2'>
-                  <SearchAddress className='sm:w-100 w-full pr-0' />
-                  <Geolocate />
-                </div>
-              }
-              filtersSlot={
-                <>
-                  <BesoinsFilters />
-                  <PublicCibleFilters />
-                  <DisponibiliteFilters sources={sources} />
-                  <DispositifsFilters />
-                  <TerritoiresPrioritairesFilters />
-                </>
-              }
-            />
-          )}
-          <MapPositionProvider>{children}</MapPositionProvider>
+          <Navbar
+            dansUneIframe={searchParams.iframe}
+            searchSlot={
+              <div className='flex gap-2'>
+                <SearchAddress className='sm:w-100 w-full pr-0' />
+                <Geolocate />
+              </div>
+            }
+            filtersSlot={
+              <>
+                <BesoinsFilters />
+                <PublicCibleFilters />
+                <DisponibiliteFilters sources={sources} />
+                <DispositifsFilters />
+                <TerritoiresPrioritairesFilters />
+              </>
+            }
+          />
+          <SkipLinksProvider links={searchParams.iframe ? skipLinksWithoutFooter : defaultSkipLinks}>
+            <MapPositionProvider>{children}</MapPositionProvider>
+          </SkipLinksProvider>
         </div>
-        <div className='border-t-2 border-solid border-primary text-neutral' id={footerId}>
-          <Footer>
-            <div className='flex items-center justify-between gap-12 w-full'>
-              <RepubliqueFrancaiseLogo />
-              <p className='md:w-128 text-base-content'>
-                Vous souhaitez apparaître sur la cartographie ? il vous suffit de renseigner vos données sur{' '}
-                <ExternalLink
-                  target='_blank'
-                  title='La Coop de la médiation numérique (nouvel onglet)'
-                  href='https://coop-numerique.anct.gouv.fr'
-                >
-                  La Coop de la médiation numérique
-                </ExternalLink>
-                .
-              </p>
-            </div>
-          </Footer>
-          <FooterLegal accessibility='Non' nouvelOnglet={searchParams.iframe} className='border-t border-solid border-base-400'>
-            <ThemeChanger />
-          </FooterLegal>
-        </div>
+        {!searchParams.iframe && (
+          <div className='border-t-2 border-solid border-primary text-neutral' id={footerId}>
+            <Footer>
+              <div className='flex items-center justify-between gap-12 w-full'>
+                <RepubliqueFrancaiseLogo />
+                <p className='md:w-128 text-base-content'>
+                  Vous souhaitez apparaître sur la cartographie ? il vous suffit de renseigner vos données sur{' '}
+                  <ExternalLink
+                    target='_blank'
+                    title='La Coop de la médiation numérique (nouvel onglet)'
+                    href='https://coop-numerique.anct.gouv.fr'
+                  >
+                    La Coop de la médiation numérique
+                  </ExternalLink>
+                  .
+                </p>
+              </div>
+            </Footer>
+            <FooterLegal accessibility='Non' className='border-t border-solid border-base-400'>
+              <ThemeChanger />
+            </FooterLegal>
+          </div>
+        )}
       </div>
     );
   });

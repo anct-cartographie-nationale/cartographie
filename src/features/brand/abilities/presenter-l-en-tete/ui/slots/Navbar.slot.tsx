@@ -11,11 +11,12 @@ import { useSearchParams } from '@/libraries/nextjs/shim';
 import { Link } from '@/libraries/ui/primitives';
 import { CONTACT_ACTION } from '../../action/contact-action.key';
 import { NAVBAR_CONFIG } from '../../action/navbar-config.key';
-import { identiteDeLEnTete, retourALAccueil } from '../presenters/en-tete.presenter';
+import { enTeteDansUneIframe, identiteDeLEnTete, retourALAccueil } from '../presenters/en-tete.presenter';
 
 type NavbarProps = {
   searchSlot?: ReactNode;
   filtersSlot?: ReactNode;
+  dansUneIframe?: boolean;
 };
 
 const HomeLink = ({
@@ -63,8 +64,8 @@ const HomeLinkFallback = ({
   </Link>
 );
 
-export const Navbar = ({ searchSlot, filtersSlot }: NavbarProps) => {
-  const config = inject(NAVBAR_CONFIG);
+export const Navbar = ({ searchSlot, filtersSlot, dansUneIframe = false }: NavbarProps) => {
+  const config = dansUneIframe ? enTeteDansUneIframe(inject(NAVBAR_CONFIG)) : inject(NAVBAR_CONFIG);
   const { helpUrl, helpLabel, integrationUrl } = config;
   const { nom, logo, accueil, affichee } = identiteDeLEnTete(config);
   const ContactAction = inject(CONTACT_ACTION);

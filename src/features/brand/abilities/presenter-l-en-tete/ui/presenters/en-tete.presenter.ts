@@ -15,5 +15,12 @@ export const identiteDeLEnTete = ({ appName, logoUrl, homeUrl }: NavbarConfig): 
   affichee: Boolean(logoUrl) || Boolean(appName)
 });
 
+export const enTeteDansUneIframe = (configuration: NavbarConfig): NavbarConfig => ({
+  ...configuration,
+  appName: undefined,
+  logoUrl: undefined,
+  integrationUrl: undefined
+});
+
 export const retourALAccueil = (accueil: string, searchParams: URLSearchParams): string =>
   hrefWithSearchParams(accueil)(searchParams, ['page']);

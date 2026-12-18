@@ -11,14 +11,22 @@ const ContactDeLEquipe = ({ children, className }: ContactActionProps) => (
   </button>
 );
 
-const EnTete = ({ configuration, avecFiltres = true }: { configuration: NavbarConfig; avecFiltres?: boolean }) => {
+const EnTete = ({
+  configuration,
+  avecFiltres = true,
+  dansUneIframe = false
+}: {
+  configuration: NavbarConfig;
+  avecFiltres?: boolean;
+  dansUneIframe?: boolean;
+}) => {
   provide(NAVBAR_CONFIG, configuration);
   provide(CONTACT_ACTION, ContactDeLEquipe);
 
   return avecFiltres ? (
-    <Navbar searchSlot={<p>Rechercher une adresse</p>} filtersSlot={<p>Filtrer les lieux</p>} />
+    <Navbar searchSlot={<p>Rechercher une adresse</p>} filtersSlot={<p>Filtrer les lieux</p>} dansUneIframe={dansUneIframe} />
   ) : (
-    <Navbar />
+    <Navbar dansUneIframe={dansUneIframe} />
   );
 };
 
@@ -93,5 +101,18 @@ export const PageSansFiltres: Story = {
   play: async ({ canvas }) => {
     await expect(await canvas.findByRole('link', { name: 'Intégrer la carte sur votre site' })).toBeVisible();
     await expect(canvas.queryByRole('button', { name: 'Ouvrir le menu' })).not.toBeInTheDocument();
+  }
+};
+
+export const IntegreeDansUneIframe: Story = {
+  name: 'Intégrée dans une iframe, la barre garde la recherche, les filtres et l’aide, sans la marque ni le lien d’intégration',
+  tags: ['interaction'],
+  args: { dansUneIframe: true },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText('Rechercher une adresse')).toBeVisible();
+    await expect(canvas.getByText('Filtrer les lieux')).toBeInTheDocument();
+    await expect(canvas.getByRole('button', { name: 'Aide' })).toBeVisible();
+    await expect(canvas.queryByRole('link', { name: "Lieux d'inclusion numérique" })).not.toBeInTheDocument();
+    await expect(canvas.queryByRole('link', { name: 'Intégrer la carte sur votre site' })).not.toBeInTheDocument();
   }
 };
