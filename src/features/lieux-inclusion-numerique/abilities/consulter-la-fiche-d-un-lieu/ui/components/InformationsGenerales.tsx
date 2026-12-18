@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@arckit/daisyui/primitives';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useState } from 'react';
 import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { ConumLogo, FranceServicesLogo } from '@/libraries/ui/logos';
@@ -9,6 +9,8 @@ import { fraicheurDuLieu, origineDesInformations } from '../presenters/fraicheur
 import { CurrentlyOpen } from './CurrentlyOpen';
 import { FraicheurBadge } from './FraicheurBadge';
 import { TimeTable } from './TimeTable';
+
+const DUREE_D_OUVERTURE_DES_HORAIRES = 0.3;
 
 type InformationsGeneralesProps = {
   nom: string;
@@ -32,6 +34,7 @@ export const InformationsGenerales = ({
   maintenant
 }: InformationsGeneralesProps) => {
   const [openHoursIsVisible, setOpenHoursIsVisible] = useState(false);
+  const animationsReduites = useReducedMotion();
   const fraicheur = fraicheurDuLieu(dateMaj, maintenant);
 
   return (
@@ -70,7 +73,7 @@ export const InformationsGenerales = ({
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3, ease: 'easeInOut' }}
+                transition={{ duration: animationsReduites ? 0 : DUREE_D_OUVERTURE_DES_HORAIRES, ease: 'easeInOut' }}
               >
                 <TimeTable osmOpeningHours={osmOpeningHours} maintenant={maintenant} fuseauHoraire={fuseauHoraire} />
               </motion.div>
