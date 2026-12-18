@@ -185,7 +185,7 @@ L'état de la carte vit dans des flux RxJS, et la vue en découle. Les flux de l
 
 ### Police
 
-Le site s'affiche en Marianne, la police du DSFR, chargée par `next/font/local` depuis `src/configuration/nextjs/polices`, sans préchargement. Les conditions du DSFR la réservent aux sites en .gouv.fr : le web component et les pages en iframe (`?integration=iframe`) gardent la police du système, et les pages d'erreur aussi. Ne l'appliquer que dans les layouts du site, jamais dans `globals.css`, `globals.wc.css` ni dans un composant que le web component affiche. Voir [l'ADR de la police](./docs/decisions/0015-police-marianne-sur-le-site-seulement.md).
+Le site s'affiche en Marianne, la police du DSFR, chargée par `next/font/local` depuis `src/configuration/nextjs/polices`, sans préchargement. Le document déclare la variable `--font-marianne`, et `globals.css` l'applique au `body` quand un layout du site porte l'attribut `data-police-du-site` : les portails, montés sous le `body`, la reçoivent aussi. Les conditions du DSFR la réservent aux sites en .gouv.fr : le web component et les pages en iframe (`?integration=iframe`) gardent la police du système, et les pages d'erreur aussi ; en iframe, les liens légaux du pied de page s'ouvrent dans un nouvel onglet. Ne jamais nommer Marianne dans `globals.wc.css` ni dans un composant que le web component affiche. Voir [l'ADR de la police](./docs/decisions/0015-police-marianne-sur-le-site-seulement.md).
 
 ### Télémétrie
 

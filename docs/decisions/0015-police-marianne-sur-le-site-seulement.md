@@ -34,6 +34,7 @@ propres à la typographie.
 - Fichiers de Marianne copiés dans le dépôt, chargés par `next/font/local`
 - Dépendance au paquet `@gouvfr/dsfr`
 - Marianne appliquée à tout le document, retirée en mode iframe
+- Marianne appliquée aux seuls conteneurs des pages
 
 ## Decision Outcome
 
@@ -48,6 +49,12 @@ et développement local. Les pages en iframe gardent la police du système, et l
 web component aussi : ni ses feuilles de style, ni son code, ni ses fichiers ne
 nomment Marianne. Les pages d'erreur gardent aussi la police du système, parce
 qu'elles peuvent s'afficher dans une iframe sans savoir qu'elles y sont.
+
+La police s'applique au document entier dès qu'une mise en page du site le
+demande, pour que les panneaux et les infobulles, rattachés au document hors
+de la page, la reçoivent aussi. Une page en iframe ne la demande pas. Les pages
+légales ne savent pas si elles sont dans une iframe : depuis une carte intégrée,
+les liens qui y mènent s'ouvrent donc dans un nouvel onglet, sur le site.
 
 ### Les fichiers viennent de la distribution officielle du DSFR
 
@@ -82,9 +89,9 @@ métriques, qui limite le décalage de la mise en page.
 Un parcours de bout en bout vérifie, sur le site construit, que le texte d'une
 page s'affiche en Marianne, et qu'en mode iframe il garde la police du système
 sans précharger ni télécharger de fichier de police. La CI vérifie que le web
-component construit ne contient ni le nom de Marianne ni aucun fichier de
-police. La structure du dépôt n'admet de fichier woff2 qu'à l'emplacement de la
-police du site.
+component construit, et celui que la release publie, ne contiennent ni le nom
+de Marianne ni aucun fichier de police. La structure du dépôt n'admet de
+fichier woff2 qu'à l'emplacement de la police du site.
 
 ## Pros and Cons of the Options
 
@@ -101,6 +108,12 @@ Plus simple à brancher, mais tout texte placé hors des pages, comme l'annonce
 des changements de page par Next.js, aurait fait télécharger la police dans les
 iframes, et le document entier aurait dû être rendu à chaque requête pour
 connaître le mode.
+
+### Marianne appliquée aux seuls conteneurs des pages
+
+Elle évitait toute règle sur le document, mais les panneaux des filtres et les
+infobulles, rattachés au document hors des pages, restaient dans la police du
+système.
 
 ## More Information
 

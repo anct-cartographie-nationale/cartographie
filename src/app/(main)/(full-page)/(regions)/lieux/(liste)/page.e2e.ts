@@ -57,23 +57,28 @@ test.describe('Lieux list page edge cases', () => {
 test.describe('Lieux list page font', () => {
   const POLICE_MARIANNE = /marianne/i;
 
-  const policeDe = (page: Page): Promise<string> =>
-    page
-      .locator('[data-testid="lieu-card"]')
-      .first()
-      .evaluate((carte) => getComputedStyle(carte).fontFamily);
+  const policesDe = (page: Page): Promise<string[]> =>
+    page.evaluate(() =>
+      [document.body, document.querySelector('[data-testid="lieu-card"]')].map((element) =>
+        element ? getComputedStyle(element).fontFamily : ''
+      )
+    );
 
   const etatsDesPolicesMarianne = (page: Page): Promise<string[]> =>
     page.evaluate(async () => {
       await document.fonts.ready;
-      return [...document.fonts].filter((police) => /marianne/i.test(police.family)).map((police) => police.status);
+      return [...document.fonts]
+        .filter((police) => /marianne/i.test(police.family) && !/fallback/i.test(police.family))
+        .map((police) => police.status);
     });
 
   test('displays the site in the Marianne font', async ({ page }) => {
     await page.goto('/lieux');
 
     await expect(page.locator('[data-testid="lieu-card"]').first()).toBeVisible();
-    expect(await policeDe(page)).toMatch(POLICE_MARIANNE);
+    for (const police of await policesDe(page)) {
+      expect(police).toMatch(POLICE_MARIANNE);
+    }
     expect(await etatsDesPolicesMarianne(page)).toContain('loaded');
   });
 
@@ -88,9 +93,12 @@ test.describe('Lieux list page font', () => {
     await page.goto('/lieux?integration=iframe');
 
     await expect(page.locator('[data-testid="lieu-card"]').first()).toBeVisible();
-    expect(await policeDe(page)).not.toMatch(POLICE_MARIANNE);
+    for (const police of await policesDe(page)) {
+      expect(police).not.toMatch(POLICE_MARIANNE);
+    }
     await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(0);
     expect(await etatsDesPolicesMarianne(page)).not.toContain('loaded');
     expect(fichiersDePolice).toEqual([]);
+    await expect(page.getByRole('link', { name: 'Mentions légales' })).toHaveAttribute('target', '_blank');
   });
 });

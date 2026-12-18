@@ -11,5 +11,6 @@ export const marianne = localFont({
   display: 'swap',
   preload: false,
   fallback: ['arial', 'sans-serif'],
-  adjustFontFallback: 'Arial'
+  adjustFontFallback: 'Arial',
+  variable: '--font-marianne'
 });

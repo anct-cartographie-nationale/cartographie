@@ -36,13 +36,14 @@ const AdressesTemoin = ({ recherche, children }: { recherche: string; children: 
 const preview: Preview = {
   beforeEach: () => {
     toast.remove();
+    document.documentElement.classList.add(marianne.variable);
   },
   decorators: [
     (Story, { parameters }) => {
       const page = (
         <ThemeProvider attribute='data-theme' defaultTheme='system' enableSystem disableTransitionOnChange>
-          <div className={`min-h-dvh bg-base-100 text-base-content ${marianne.className}`}>
-            <Toaster directionY='toast-top' directionX='toast-center' />
+          <Toaster directionY='toast-top' directionX='toast-center' />
+          <div className='min-h-dvh bg-base-100 text-base-content' data-police-du-site>
             <Story />
           </div>
         </ThemeProvider>

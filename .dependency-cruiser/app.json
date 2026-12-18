@@ -17,11 +17,7 @@
     "app/(main)/metadata.ts": ["app/(main)/layout.tsx", "app/(main)/manifest.ts"],
     "app/config.provider.tsx": ["app/layout.tsx"],
     "configuration/app": ["app/(integration)/integrer/page.tsx", "app/robots.ts", "app/sitemap.ts"],
-    "configuration/nextjs/police-du-site.ts": [
-      "app/(integration)/layout.tsx",
-      "app/(legal)/layout.tsx",
-      "app/(main)/layout.tsx"
-    ],
+    "configuration/nextjs/police-du-site.ts": ["app/layout.tsx"],
     "configuration/telemetry": [
       "app/api/fragilite-numerique/[...params]/route.ts",
       "app/config.provider.tsx",

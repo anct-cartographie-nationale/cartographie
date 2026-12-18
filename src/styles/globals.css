@@ -9,6 +9,10 @@
   text-decoration: underline;
 }
 
+body:has([data-police-du-site]) {
+  font-family: var(--font-marianne);
+}
+
 [data-theme="dark"] .maplibregl-map :is(.maplibregl-ctrl-group, .maplibregl-ctrl-attrib) {
   background-color: var(--color-base-100);
   color: var(--color-base-content);
