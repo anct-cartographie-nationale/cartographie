@@ -52,6 +52,7 @@ const nextConfig: NextConfig = {
   },
   redirects() {
     return Promise.resolve([
+      { source: '/security.txt', destination: '/.well-known/security.txt', permanent: true },
       { source: '/cartographie', destination: '/', permanent: true },
       { source: '/cartographie/regions', destination: '/', permanent: true },
       { source: '/cartographie/departements', destination: '/', permanent: true },
