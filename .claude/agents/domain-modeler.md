@@ -39,8 +39,9 @@ only what can go wrong: filter, sort, compute, validate an input, decide on a se
 
 ## Method: each DM rule is a decision
 
-- **DM-1**: the domain imports only itself and `zod`. Anything touching the network, the cache,
-  React or Next.js stays outside.
+- **DM-1**: the domain imports only itself, `zod`, `libraries/model`, `libraries/result` and,
+  through a line of `couches.json`, the pure reference data of `libraries/collectivites`. Anything
+  touching the network, the cache, React or Next.js stays outside.
 - **DM-2**: every function that depends on the time receives `maintenant` as a parameter.
 - **DM-3**: every expected outcome is a return value, not an exception; no default value.
 - **DM-4**: every input has an `action/<ability>.validation.ts` schema, whose vocabulary and type live in the domain, shared by the

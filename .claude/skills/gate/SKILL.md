@@ -20,11 +20,14 @@ With the Node version from `.node-version`.
 4. **Targeted tests** depending on what changed:
    - unit: `pnpm test --run <fichier>` (without `--`: with it, Vitest runs the whole suite);
    - domain or presenter: `pnpm test:coverage` (100% per file, TS-5), then
-     `MUTATION_FICHIERS="$(git diff --name-only origin/main...HEAD)" pnpm test:mutation` (TS-6);
+     `MUTATION_FICHIERS="$(git diff --name-only origin/main)" pnpm test:mutation` (TS-6), which
+     compares the working tree, uncommitted changes included, with `origin/main`;
    - specifications: `pnpm test:cucumber`, always the whole suite (a path given as an argument does not
      restrict it);
    - stories: `pnpm test:stories`, and `pnpm test:interactions` if an interaction story changed;
-   - web component touched: `pnpm build:wc 2>&1 | grep -E "TS[0-9]+"` must print nothing (PR-9);
+   - web component touched: `pnpm build:wc > /tmp/build-wc.log 2>&1 || cat /tmp/build-wc.log` must
+     succeed, then `grep -E "TS[0-9]+" /tmp/build-wc.log` must print nothing (PR-9): the build exits 0
+     even with type errors from its declaration plugin;
    - end to end: left to CI. `pnpm test:e2e` reuses a server already running on ports
      3000 and 5173, which may be another application; run it locally only after checking
      that these ports are free, and the way CI does: `CI=1 pnpm test:e2e` builds the site, serves it
