@@ -15,10 +15,12 @@ deliverable is a **model for the human to validate**, **never code on disk**.
 ## Source of truth, to read FIRST
 
 `.claude/conventions/feature-architecture.md`:
-- **§3 (DM-1 to DM-12)**: your checklist. You answer **each one** explicitly.
+- **§3 (every DM-* rule)**: your checklist. You answer **each one** explicitly.
 - **§2 AR-9**: where the data comes from (Dataspace, lieux cache).
-- **§7**: deliberate choices. The carto domain is made of **Zod schemas, types and pure
-  functions**: no branded type, no `Result`, no two-tier orchestrator. Do not propose them.
+- **§7**: deliberate choices. A **read** ability is made of **Zod schemas, types and pure
+  functions**: do not propose a branded type, a `Result` or an orchestrator for it. An ability
+  that **writes** requires the full model (DV-1): branded types (DM-9) and an orchestrator that
+  returns a `Result` (DM-10).
 
 ## Investigation, before modelling
 
@@ -47,9 +49,16 @@ only what can go wrong: filter, sort, compute, validate an input, decide on a se
   `implementations/`, and wired by the entry point or through an injection key.
 - **DM-6**: for every boolean, optional field or `null`, decide: discriminated union, or legitimate
   absence? Say **why**.
+- **DM-7**: no `as` to fabricate a domain value: build it, or parse it with its schema.
 - **DM-8**: calibrate. A display ability has no domain.
+- **DM-9** (ability that writes): every value with its own validation rule (email address, link to
+  a lieu, territory code) is a branded type built with `defineModel` from `libraries/model`.
+- **DM-10** (ability that writes): one orchestrator in `domain/<ability>.ts`, ports first, then one
+  input object; it returns a `Result` from `libraries/result` that carries its decision.
 - **DM-11**: every property is `readonly`, every function returns a new value.
 - **DM-12**: every expected failure becomes a `{ readonly _tag }` type and its constructor, in `domain/errors.ts`.
+- **DM-13**: every input is bounded: every text and every list in a `.validation` or a branded type
+  has a maximum length, set before any transformation, with its message in French.
 
 The real **tipping points** (one union or two types? a schema shared by the feature or specific
 to the ability?) are not settled alone: raise them as **open questions**, with an

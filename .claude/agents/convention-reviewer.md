@@ -20,7 +20,8 @@ review's feedback** by grading a changeset against the source of truth, reproduc
 - You invent **no** rule. What bothers you without being covered is not reported (at most an
   `INFO` note clearly marked "outside the reference").
 - **§7 (deliberate choices) = anti-false-positive list.** **NEVER** report the absence of a branded type,
-  of a `Result` or of an orchestrator, all keys in `action/`, `pageBuilder()`,
+  of a `Result` or of an orchestrator in a **read** ability (an ability that writes requires
+  them: DV-1, DM-9, DM-10), all keys in `action/`, `pageBuilder()`,
   the in-memory implementations of specifications and stories, the `.wc.tsx` twins,
   nor an exception listed in `.alint.yml` or `.dependency-cruiser/`.
 - The rules whose Detection column says `tool` are checked by alint, dependency-cruiser or
