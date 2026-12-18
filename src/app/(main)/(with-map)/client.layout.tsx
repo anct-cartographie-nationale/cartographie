@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { type ReactNode, useState } from 'react';
 import type { Departement, Region } from '@/libraries/collectivites';
 import { provide } from '@/libraries/injection';
+import { QuandVisible } from '@/libraries/reactivity/components';
 import { cn } from '@/libraries/utils';
 
 const LazyMap = dynamic(
@@ -58,6 +59,8 @@ const LazyMap = dynamic(
   { ssr: false, loading: () => <div className='w-full h-full bg-base-300 animate-pulse' /> }
 );
 
+const FondDeCarte = () => <div className='w-full h-full bg-base-300' />;
+
 type ClientLayoutProps = {
   children: ReactNode;
   regions: (Region & { nombreLieux: number })[];
@@ -77,7 +80,9 @@ export const ClientLayout = ({ children, regions, departements }: ClientLayoutPr
           )}
         >
           <div className='lg:w-165 w-full h-full px-12 pt-8 pb-14 overflow-auto'>{children}</div>
-          <LazyMap regions={regions} departements={departements} />
+          <QuandVisible className='w-full h-full' enAttente={<FondDeCarte />}>
+            <LazyMap regions={regions} departements={departements} />
+          </QuandVisible>
         </div>
       </div>
       <Button className='lg:hidden' color='btn-primary' scale='btn-lg' onClick={() => setShowMap(!showMap)}>
