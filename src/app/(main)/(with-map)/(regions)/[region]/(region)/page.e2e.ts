@@ -109,3 +109,18 @@ test('entoure chaque département atteint au clavier, sans s’arrêter sur ceux
     expect(noms).not.toContainEqual(expect.stringMatching(/^Bouches-du-Rhône : /));
   }).toPass({ timeout: 45_000 });
 });
+
+test.describe('Region page HTTP status', () => {
+  test('should answer 200 for a known region', async ({ request }) => {
+    const response = await request.get('/bretagne');
+
+    expect(response.status()).toBe(200);
+  });
+
+  test('should answer 404 with the not found page for an unknown address', async ({ request }) => {
+    const response = await request.get('/nimporte-quoi-xyz');
+
+    expect(response.status()).toBe(404);
+    expect(await response.text()).toContain('Page non trouvée');
+  });
+});

@@ -4,7 +4,7 @@ import { type Region, regionMatchingSlug, regions } from '@/libraries/collectivi
 
 export const withRegion =
   (slugKey = 'region') =>
-  async <TContext extends object>(_ctx: TContext, props: PageProps): Promise<{ ctx: { region: Region } }> => {
+  async <TContext extends object>(_ctx: TContext, props: Pick<PageProps, 'params'>): Promise<{ ctx: { region: Region } }> => {
     const params = await props.params;
     const slug = params[slugKey];
 

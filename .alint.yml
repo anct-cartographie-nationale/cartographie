@@ -470,7 +470,7 @@ rules:
       - "src/app/**/page.tsx"
       - "!src/app/(integration)/integrer/page.tsx"
       - "!src/app/(legal)/*/page.tsx"
-      - "!src/app/(main)/(with-map)/(regions)/page.tsx"
+      - "!src/app/(main)/(with-map)/(regions)/(france)/page.tsx"
     require:
       - kind: file_exists
         paths: "{dir}/{stem}.spec.tsx"
