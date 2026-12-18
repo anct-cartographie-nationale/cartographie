@@ -1,3 +1,10 @@
+## [6.42.4](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.3...v6.42.4) (2026-12-18)
+
+
+### Performance Improvements
+
+* **deploiement:** servir compressés en gzip les fichiers statiques ([#393](https://github.com/anct-cartographie-nationale/cartographie/issues/393)) ([e765a58](https://github.com/anct-cartographie-nationale/cartographie/commit/e765a58fcf244c5cd922545d4523a0f5f00c5183))
+
 ## [6.42.3](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.2...v6.42.3) (2026-12-18)
 
 
