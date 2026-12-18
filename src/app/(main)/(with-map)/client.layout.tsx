@@ -45,25 +45,13 @@ const LazyMap = dynamic(
 
     return ({
       regions,
-      departements,
-      children,
-      showMap
+      departements
     }: {
       regions: (Region & { nombreLieux: number })[];
       departements: (Departement & { nombreLieux: number })[];
-      children: ReactNode;
-      showMap: boolean;
     }) => (
       <MapProvider>
-        <div
-          className={cn(
-            'flex lg:flex-row flex-col lg:flex-nowrap flex-wrap w-full transition-transform duration-200 ease-in-out lg:translate-x-0',
-            showMap ? '-translate-x-full' : 'translate-x-0'
-          )}
-        >
-          <div className='lg:w-165 w-full h-full px-12 pt-8 pb-14 overflow-auto'>{children}</div>
-          <Cartographie regions={regions} departements={departements} lieuxSlot={<LieuxOnMap />} />
-        </div>
+        <Cartographie regions={regions} departements={departements} lieuxSlot={<LieuxOnMap />} />
       </MapProvider>
     );
   },
@@ -82,9 +70,15 @@ export const ClientLayout = ({ children, regions, departements }: ClientLayoutPr
   return (
     <>
       <div className='flex flex-1 overflow-hidden'>
-        <LazyMap regions={regions} departements={departements} showMap={showMap}>
-          {children}
-        </LazyMap>
+        <div
+          className={cn(
+            'flex lg:flex-row flex-col lg:flex-nowrap flex-wrap w-full transition-transform duration-200 ease-in-out lg:translate-x-0',
+            showMap ? '-translate-x-full' : 'translate-x-0'
+          )}
+        >
+          <div className='lg:w-165 w-full h-full px-12 pt-8 pb-14 overflow-auto'>{children}</div>
+          <LazyMap regions={regions} departements={departements} />
+        </div>
       </div>
       <Button className='lg:hidden' color='btn-primary' scale='btn-lg' onClick={() => setShowMap(!showMap)}>
         {showMap ? 'Masquer' : 'Afficher'} la carte
