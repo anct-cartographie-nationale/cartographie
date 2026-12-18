@@ -78,7 +78,17 @@ jobs:
       - name: Upload static files
         run: |
           BUCKET=$(tofu -chdir=infrastructure output -raw assets_bucket)
-          aws --endpoint-url https://s3.fr-par.scw.cloud s3 sync .next/static "s3://$BUCKET/_next/static" --acl public-read --cache-control "public, max-age=31536000, immutable"
+          ENVOI=(aws --endpoint-url https://s3.fr-par.scw.cloud s3 sync .next/static "s3://$BUCKET/_next/static" --acl public-read --cache-control "public, max-age=31536000, immutable")
+          COMPRESSES=(--exclude "*")
+          NON_COMPRESSES=()
+          for extension in js mjs css map json svg txt wasm; do
+            COMPRESSES+=(--include "*.$extension")
+            NON_COMPRESSES+=(--exclude "*.$extension")
+            find .next/static -type f -name "*.$extension" -exec gzip -9 -n {} +
+          done
+          find .next/static -type f -name "*.gz" -exec sh -c 'for fichier; do mv "$fichier" "${fichier%.gz}"; done' sh {} +
+          "${ENVOI[@]}" "${NON_COMPRESSES[@]}"
+          "${ENVOI[@]}" "${COMPRESSES[@]}" --content-encoding gzip
 
       - name: Plan infrastructure
         run: .github/scripts/infrastructure-plan.sh -lock-timeout=5m

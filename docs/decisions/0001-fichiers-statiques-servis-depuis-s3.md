@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2025-09-04
+date: 2026-12-18
 decision-makers:
   - Marc Gavanier
 ---
@@ -56,17 +56,40 @@ certains chargements, comme celui du code que la carte exécute en arrière-plan
 à moins que le bucket ne les autorise. Il autorise donc la lecture depuis toutes
 les origines.
 
+### Les fichiers sont envoyés compressés
+
+Un stockage S3 ne compresse pas ce qu'il sert et ne tient pas compte des
+encodages qu'accepte le navigateur : il renvoie chaque fichier tel qu'il a été
+déposé, avec les en-têtes déposés avec lui. Les fichiers JavaScript et CSS d'une
+version pesaient 3 109 Kio sans compression, et 814 Kio en gzip.
+
+Le déploiement compresse donc en gzip, avant de les envoyer, les fichiers de
+texte, et les dépose en déclarant cet encodage ; le type de chaque fichier ne
+change pas. Les polices et les images, déjà compressées, sont envoyées telles
+quelles. Gzip est retenu parce que tous les navigateurs l'acceptent : un fichier
+stocké compressé est servi compressé à tous, sans négociation. Brotli, plus
+efficace, demanderait de garder deux versions de chaque fichier et un service
+capable de choisir entre elles selon le navigateur.
+
+Placer un CDN devant le bucket, ou revenir à un service par le conteneur, aurait
+permis cette négociation, au prix d'un service de plus à payer et à configurer,
+ou de l'abandon de cette décision.
+
 ### Consequences
 
 - Good, because un onglet resté ouvert sur une ancienne version continue de
   fonctionner après un déploiement.
 - Good, because une personne qui revient sur le site ne retélécharge que ce qui
   a changé.
+- Good, because les fichiers de texte se téléchargent environ quatre fois moins
+  lourds.
 - Bad, because un défaut de chargement entre origines ne se voit pas en local,
   où tout vient de la même origine.
 - Bad, because les deux raisons du choix viennent de l'usage chez AWS, où un CDN
   se place devant S3. Chez Scaleway, aucun CDN n'est placé devant le bucket : le
-  gain de coût et de vitesse n'a pas été mesuré.
+  gain de coût et celui de la proximité n'ont pas été mesurés.
+- Neutral, because un navigateur qui n'accepterait pas gzip ne pourrait pas lire
+  les fichiers ; aucun navigateur en usage n'est dans ce cas.
 - Bad, because le bucket grossit à chaque version : rien n'efface les anciens
   fichiers. Cible à atteindre, ticket à ouvrir.
 
@@ -89,10 +112,12 @@ la demande et n'a pas d'API.
 ### Où trouver le détail
 
 - [Workflow de publication et de déploiement](../../.github/workflows/release.yml)
+- [Envoi des fichiers au bucket](../../.github/workflows/deploy.reusable.yml)
 - [Déclaration du bucket](../../infrastructure/static.tf)
 
 ### Références
 
+- [En-têtes déposés avec un fichier par la CLI AWS](https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html)
 - [Option assetPrefix de Next.js](https://nextjs.org/docs/app/api-reference/config/next-config-js/assetPrefix)
 
 ### Historique
@@ -100,3 +125,4 @@ la demande et n'a pas d'API.
 - 2026-12-10, Marc Gavanier : rédaction de l'ADR a posteriori, d'après
   l'historique git.
 - 2026-12-14, Marc Gavanier : ajout des raisons de la décision.
+- 2026-12-18, Marc Gavanier : envoi des fichiers compressés en gzip.
