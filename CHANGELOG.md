@@ -1,3 +1,10 @@
+## [6.42.3](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.2...v6.42.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* **recherche:** ne plus interroger les services avec une saisie qu'ils refusent ([#394](https://github.com/anct-cartographie-nationale/cartographie/issues/394)) ([adbb5fb](https://github.com/anct-cartographie-nationale/cartographie/commit/adbb5fb3c3d685a22c30a70a51f42f31fe81ed28))
+
 ## [6.42.2](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.1...v6.42.2) (2026-12-18)
 
 
