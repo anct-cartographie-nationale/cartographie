@@ -1,12 +1,12 @@
 export const meta = {
   name: 'review-increment',
   description:
-    "Revue de conventions d'un incrément avant commit : convention-reviewer, puis vérification adversariale de ses constats pour écarter les faux positifs.",
+    'Conventions review of an increment before commit: convention-reviewer, then an adversarial check of its findings to rule out false positives.',
   whenToUse:
-    "Avant de committer un incrément, pour une revue fiabilisée. Args facultatif : { scope } (ex. 'origin/main...HEAD' ; par défaut, les changements non commités).",
+    "Before committing an increment, for a more reliable review. Optional args: { scope } (e.g. 'origin/main...HEAD'; by default, the uncommitted changes).",
   phases: [
-    { title: 'Revue', detail: 'convention-reviewer sur le diff' },
-    { title: 'Vérification', detail: 'contre-lecture adversariale des constats BLOCKER et WARN' }
+    { title: 'Review', detail: 'convention-reviewer on the diff' },
+    { title: 'Verification', detail: 'adversarial second reading of the BLOCKER and WARN findings' }
   ]
 }
 
@@ -21,9 +21,9 @@ const CONSTATS = {
         type: 'object',
         additionalProperties: false,
         properties: {
-          id: { type: 'string', description: 'ID de règle, ex. AR-6, DM-4' },
+          id: { type: 'string', description: 'Rule ID, e.g. AR-6, DM-4' },
           severity: { type: 'string', enum: ['BLOCKER', 'WARN', 'INFO'] },
-          target: { type: 'string', description: 'path:line ou path/' },
+          target: { type: 'string', description: 'path:line or path/' },
           finding: { type: 'string' },
           fix: { type: 'string' }
         },
@@ -57,13 +57,13 @@ const VERDICTS = {
 
 const TAILLE_DU_LOT = 8
 
-const scope = args && args.scope ? args.scope : 'les changements non commités (worktree et index)'
+const scope = args && args.scope ? args.scope : 'the uncommitted changes (worktree and index)'
 
-phase('Revue')
+phase('Review')
 const revue = await agent(
-  `Relis le périmètre suivant et rends tes constats au format structuré : ${scope}. ` +
-    'Applique ta procédure : lis le référentiel, détecte, confirme en lisant, exclus strictement le §7.',
-  { agentType: 'convention-reviewer', schema: CONSTATS, label: 'revue', phase: 'Revue' }
+  `Review the following scope and return your findings in the structured format: ${scope}. ` +
+    'Apply your procedure: read the conventions reference, detect, confirm by reading, strictly exclude §7.',
+  { agentType: 'convention-reviewer', schema: CONSTATS, label: 'review', phase: 'Review' }
 )
 
 const constats = (revue && revue.findings) || []
@@ -79,20 +79,20 @@ const lots = aVerifier.reduce(
 )
 
 const decrire = (constat) =>
-  `#${constat.index} — règle ${constat.id} (${constat.severity}) — cible ${constat.target} — constat : « ${constat.finding} »`
+  `#${constat.index} — rule ${constat.id} (${constat.severity}) — target ${constat.target} — finding: "${constat.finding}"`
 
-phase('Vérification')
+phase('Verification')
 const verifies = await parallel(
   lots.map((lot, numero) => () =>
     agent(
-      'Contre-lecture adversariale de violations présumées des conventions du dépôt ' +
-        '(référentiel : .claude/conventions/feature-architecture.md).\n' +
-        'Pour chaque constat ci-dessous, lis la cible réelle et le texte de la règle citée, puis dis si la ' +
-        'violation est RÉELLE. Réponds real:false pour un faux positif, un choix assumé du §7, une exception ' +
-        "listée dans .alint.yml ou .dependency-cruiser/, une règle marquée « outil » que l'outil ne signale pas, " +
-        'ou un point hors du périmètre. En cas de doute, real:false. Un verdict par constat, avec son index.\n\n' +
+      'Adversarial second reading of presumed violations of the repository conventions ' +
+        '(conventions reference: .claude/conventions/feature-architecture.md).\n' +
+        'For each finding below, read the actual target and the text of the cited rule, then say whether the ' +
+        'violation is REAL. Answer real:false for a false positive, a deliberate choice from §7, an exception ' +
+        'listed in .alint.yml or .dependency-cruiser/, a rule marked "tool" that the tool does not report, ' +
+        'or a point outside the scope. When in doubt, real:false. One verdict per finding, with its index.\n\n' +
         lot.map(decrire).join('\n'),
-      { schema: VERDICTS, label: `verification:${numero + 1}`, phase: 'Vérification' }
+      { schema: VERDICTS, label: `verification:${numero + 1}`, phase: 'Verification' }
     ).then((resultat) =>
       lot.map((constat) => ({
         ...constat,
@@ -110,7 +110,7 @@ const ecartes = juges
 const nonVerifies = aVerifier.filter((_, index) => !juges.some((juge) => juge.index === index && juge.verdict))
 
 if (nonVerifies.length > 0) {
-  log(`${nonVerifies.length} constat(s) sans verdict : gardés comme non vérifiés`)
+  log(`${nonVerifies.length} finding(s) without a verdict: kept as unverified`)
 }
 
 return {

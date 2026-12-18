@@ -243,6 +243,8 @@ Le dossier `.claude/` versionne ce qui aide un agent à écrire une feature au s
 - Skills : `/build-feature` découpe une feature en abilities et les enchaîne ; `/build-ability` construit une ability de bout en bout, sur le site et dans le web component ; `/build-form` écrit un formulaire avec `@arckit/form` et sa server action ; `/gate` lance les vérifications puis committe ; `/audit-feature` restitue l'audit d'une feature ; `/sentry-triage` trie les erreurs ouvertes de Sentry, prouve chaque classement et corrige les vrais défauts.
 - Workflow : `review-increment` enchaîne `convention-reviewer` et une contre-lecture de ses constats, pour écarter les faux positifs.
 
+Les consignes de `.claude/` (skills, agents, conventions, workflows) sont écrites en anglais ; le code, les commits, les PR et les textes de l'interface restent en français.
+
 Une règle qui change se change dans l'outil qui la vérifie et dans ce référentiel, dans le même commit. `settings.local.json` et les skills installées localement restent hors de git.
 
 ## Branches, CI et release

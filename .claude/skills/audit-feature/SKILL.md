@@ -1,32 +1,32 @@
 ---
 name: audit-feature
 description: >-
-  Auditer une feature entière contre le standard du dépôt et restituer son état de conformité et ce
-  qu'il lui reste à faire (résidus réels ou acceptables en l'état). Lance l'agent feature-auditor puis
-  synthétise et priorise. À utiliser pour « où en est la feature X ? » ou avant de la déclarer au standard.
+  Audit a whole feature against the repository standard and report its compliance status and what it
+  still needs (actual residual issues, or ones acceptable as they stand). Runs the feature-auditor agent,
+  then summarises and prioritises. Use for "where does feature X stand?" or before declaring it up to standard.
 ---
 
-# /audit-feature : où en est une feature par rapport au standard
+# /audit-feature: where a feature stands against the standard
 
-Argument : le **nom de la feature** (un dossier de `src/features`, ex. `contact`). À défaut, le demander.
+Argument: the **name of the feature** (a folder of `src/features`, e.g. `contact`). If missing, ask for it.
 
-## Procédure
+## Procedure
 
-1. **Lancer l'agent `feature-auditor`** sur la feature. S'il n'est pas enregistré comme type de
-   sous-agent (session non rechargée), l'émuler : un agent générique qui lit
-   `.claude/agents/feature-auditor.md` et le référentiel, puis l'exécute.
-2. **Synthétiser** son rapport :
-   - statut de chaque dimension (§1 à §5) en une ligne ;
-   - **résidus réels priorisés**, BLOCKER d'abord, chacun avec son action ;
-   - **acceptable en l'état**, dans un bloc séparé : choix assumés (§7), exceptions listées, pas de
-     logique donc pas de test unitaire (TS-2) ;
-   - **hors périmètre** : ce qui appartient à une autre feature ou à une library ;
-   - **verdict** : au standard ? oui, ou non avec le nombre de résidus et de BLOCKER.
-3. **Ne rien corriger** : l'audit est en lecture seule. Traiter un résidu est une nouvelle tranche
-   (`/build-ability` ou une correction ciblée, avec sa revue et son gate).
+1. **Run the `feature-auditor` agent** on the feature. If it is not registered as a subagent type
+   (session not reloaded), emulate it: a general-purpose agent that reads
+   `.claude/agents/feature-auditor.md` and the conventions reference, then carries it out.
+2. **Summarise** its report:
+   - status of each dimension (§1 to §5) in one line;
+   - **actual residual issues, prioritised**, BLOCKER first, each with its action;
+   - **acceptable as it stands**, in a separate block: deliberate choices (§7), listed exceptions, no
+     logic and therefore no unit test (TS-2);
+   - **out of scope**: what belongs to another feature or to a library;
+   - **verdict**: up to standard? yes, or no with the number of residual issues and of BLOCKERs.
+3. **Fix nothing**: the audit is read-only. Handling a residual issue is a new slice
+   (`/build-ability` or a targeted fix, with its review and its gate).
 
-## Rappels
+## Reminders
 
-- Référentiel : `.claude/conventions/feature-architecture.md`. Citer les IDs.
-- Ne jamais signaler les choix assumés (§7).
-- Le pourquoi des règles est dans `docs/decisions/`.
+- Conventions reference: `.claude/conventions/feature-architecture.md`. Cite the IDs.
+- Never report the deliberate choices (§7).
+- The why of the rules is in `docs/decisions/`.

@@ -1,218 +1,222 @@
-# Architecture d'une feature : conventions du dépôt (Cartographie nationale)
+# Feature architecture: repository conventions (Cartographie nationale)
 
-> **Source de vérité normative** pour écrire une feature au standard du dépôt. Ce fichier est le
-> **« quoi »**, citable règle par règle ; le **« pourquoi »** est dans les ADR de `docs/decisions/` ;
-> la présentation générale est dans `AGENTS.md`.
+> **Normative source of truth** for writing a feature to the repository standard. This file is the
+> **"what"**, citable rule by rule; the **"why"** lives in the ADRs in `docs/decisions/`;
+> the general overview is in `AGENTS.md`.
 
-| Sections                         | ADR                                                                                          |
-|----------------------------------|----------------------------------------------------------------------------------------------|
-| §1 Arborescence, §2 Dépendances  | 0003 (web component et site depuis le même code), 0004 (features et abilities)               |
-| §2 Données et carte              | 0002 (carte réactive en RxJS), 0007 (lieux en mémoire vidés par l'import)                    |
-| §3 Domaine, §5 Tests             | 0005 (objets humbles et tests sans mock), 0014 (stories exécutées et comparées dans la CI)    |
-| §4 UI                            | 0003, 0005, 0014                                                                              |
-| §6 Process                       | 0010 (release depuis le tag), 0011 (branche protégée et file de fusion)                       |
+| Sections                              | ADR                                                                                          |
+|---------------------------------------|----------------------------------------------------------------------------------------------|
+| §1 Tree, §2 Dependencies              | 0003 (web component and site from the same code), 0004 (features and abilities)             |
+| §2 Data and map                       | 0002 (reactive map with RxJS), 0007 (lieux in memory, flushed by the import)                 |
+| §3 Domain, §5 Tests                   | 0005 (humble objects and tests without mocks), 0014 (stories run and compared in CI)         |
+| §4 UI                                 | 0003, 0005, 0014                                                                              |
+| §6 Process                            | 0010 (release from the tag), 0011 (protected branch and merge queue)                         |
 
-## 0. Mode d'emploi (agents et skills)
+## 0. How to use this file (agents and skills)
 
-- **Chaque règle a un ID stable** (`ST-3`, `AR-7`…). Le citer, ne pas paraphraser.
-- **Sévérités** : `BLOCKER` (corriger avant commit) · `WARN` (corriger ou justifier explicitement) · `INFO` (préférence).
-- **Colonne Détection** : `outil` dit quel outil vérifie déjà la règle. Un relecteur ne la re-signale pas
-  à la main : il lance l'outil ou laisse le gate le faire. `relecture` dit que seule la lecture la
-  vérifie : c'est là que les agents apportent quelque chose. Un signal `rg` qui matche est un
-  **candidat** à confirmer en lisant, pas une certitude.
-- **`convention-reviewer`** note un diff : une ligne par violation, `‹ID› ‹cible› — constat — correctif`,
-  où `cible` est un `path:line` réel, ou `path/` pour une absence ou un mauvais emplacement. Jamais
-  de `:line` inventé. Ne signale **jamais** ce qui est en §7 (choix assumés).
-- **`domain-modeler`** : §3 est la checklist de conception à satisfaire **avant** d'écrire du code.
-- **`feature-auditor`** : parcourt §1 à §5 dimension par dimension et liste les résidus.
-- **Skills `/build-ability`, `/build-feature`, `/build-form`** : §1 est la structure à produire, §6 le
-  process, §3 et §4 la qualité.
-- **Outils** :
-  - **Arborescence** : alint, `.alint.yml`, par `pnpm lint:structure`.
-  - **Imports** : dependency-cruiser, `.dependency-cruiser.cjs` pour les règles et
-    `.dependency-cruiser/<zone>.json` pour les imports admis en plus, écrits par cible avec la liste
-    exacte des fichiers ou dossiers qui l'importent ; `.dependency-cruiser.wc.cjs` pour ce que le web
-    component embarque. `pnpm lint:imports`, `pnpm lint:imports:wc`, les deux avec la structure dans
-    `pnpm lint:architecture`. `pnpm lint:imports:tables` reconstruit les tables à partir des seuls
-    imports encore refusés.
-  - **Forme du domaine** : les plugins GritQL de Biome dans `biome/`, branchés par les `overrides`
-    de `biome.json` sur les `domain/` et les `action/` des features, lancés par `pnpm biome:ci`. Leurs
-    messages citent l'ID de la règle.
-  - **Couverture et mutation** : `vitest.domaine.config.mjs` (`pnpm test:coverage`) et
+- **Language**: the instructions in `.claude/` (skills, agents, conventions, workflows) are written in
+  English. The code, the commits, the pull requests and the user-facing texts stay in French, and so do
+  the names this file quotes from them: files, folders, functions, types, features, abilities, tool
+  rule names, scenario phrasings and displayed messages.
+- **Every rule has a stable ID** (`ST-3`, `AR-7`…). Cite it, do not paraphrase it.
+- **Severities**: `BLOCKER` (fix before committing) · `WARN` (fix, or justify explicitly) · `INFO` (preference).
+- **Detection column**: `tool` names the tool that already checks the rule. A reviewer does not report
+  it again by hand: they run the tool or leave it to the gate. `review` means only reading checks it:
+  that is where agents add value. A matching `rg` signal is a **candidate** to confirm by reading, not
+  a certainty.
+- **`convention-reviewer`** grades a diff: one line per violation, `‹ID› ‹target› — finding — fix`,
+  where `target` is a real `path:line`, or `path/` for something missing or misplaced. Never an
+  invented `:line`. It **never** reports what is in §7 (deliberate choices).
+- **`domain-modeler`**: §3 is the design checklist to satisfy **before** writing code.
+- **`feature-auditor`**: walks §1 to §5 dimension by dimension and lists the residual issues.
+- **Skills `/build-ability`, `/build-feature`, `/build-form`**: §1 is the structure to produce, §6 the
+  process, §3 and §4 the quality.
+- **Tools**:
+  - **Tree**: alint, `.alint.yml`, through `pnpm lint:structure`.
+  - **Imports**: dependency-cruiser, `.dependency-cruiser.cjs` for the rules and
+    `.dependency-cruiser/<zone>.json` for the additionally allowed imports, written per target with the
+    exact list of files or folders that import it; `.dependency-cruiser.wc.cjs` for what the web
+    component bundles. `pnpm lint:imports`, `pnpm lint:imports:wc`, both together with the structure in
+    `pnpm lint:architecture`. `pnpm lint:imports:tables` rebuilds the tables from the imports that are
+    still refused.
+  - **Domain shape**: the Biome GritQL plugins in `biome/`, wired through the `overrides` of
+    `biome.json` onto the `domain/` and `action/` folders of features, run by `pnpm biome:ci`. Their
+    messages cite the rule ID.
+  - **Coverage and mutation**: `vitest.domaine.config.mjs` (`pnpm test:coverage`) and
     `stryker.config.mjs` (`pnpm test:mutation`).
-  - Une règle qui change se change dans l'outil **et** ici, dans le même commit (PR-7).
+  - A rule that changes is changed in the tool **and** here, in the same commit (PR-7).
 
 ---
 
-## 1. Arborescence et nommage (ST)
+## 1. Tree and naming (ST)
 
-Les features suivent la structure de la Coop de la médiation numérique.
+Features follow the structure of the Coop de la médiation numérique.
 
 ```text
 src/features/<feature>/
-├── <sujet>.cucumber.ts          # facultatif : hooks et steps partagés par les spécifications
-├── <feature>.feature.md         # feature sans ability qui porte une règle (+ <feature>.steps.ts)
-├── domain/                      # modèle pur (§3), partagé par les abilities ; index.ts admis
-├── fixtures/                    # données de test en TypeScript
-├── middlewares/                 # with-<nom>.ts, à plat
-├── action/ · implementations/ · ui/ # dossiers d'ability remontés quand plusieurs abilities s'en servent
+├── <sujet>.cucumber.ts          # optional: hooks and steps shared by the specifications
+├── <feature>.feature.md         # feature without an ability that carries a rule (+ <feature>.steps.ts)
+├── domain/                      # pure model (§3), shared by the abilities; index.ts allowed
+├── fixtures/                    # test data in TypeScript
+├── middlewares/                 # with-<nom>.ts, flat
+├── action/ · implementations/ · ui/ # ability folders moved up when several abilities use them
 └── abilities/<ability>/
-    ├── <ability>.ability.md     # spécification Gherkin, en français
-    ├── <ability>.steps.ts       # ses steps Cucumber
-    ├── action/                  # .key.ts (toute clé d'injection), .validation.ts (schéma de la saisie), .errors.ts, .transfer.ts
-    ├── domain/                  # modèle propre à l'ability ; ports.ts pour ses ports ; index.ts admis
-    ├── implementations/<technique>/ # email/, rxjs/… : <nom>.<catégorie>.ts ; index.ts admis
+    ├── <ability>.ability.md     # Gherkin specification, in French
+    ├── <ability>.steps.ts       # its Cucumber steps
+    ├── action/                  # .key.ts (every injection key), .validation.ts (input schema), .errors.ts, .transfer.ts
+    ├── domain/                  # model specific to the ability; ports.ts for its ports; index.ts allowed
+    ├── implementations/<technique>/ # email/, rxjs/…: <nom>.<catégorie>.ts; index.ts allowed
     └── ui/{pages,layouts,slots,components,forms,hooks,labels,presenters,search-params,filtres,columns}/
 ```
 
-| ID   | Règle | Sévérité | Détection |
-|------|-------|----------|-----------|
-| ST-1 | **Racine d'une feature** : comme dossiers, seuls `abilities`, `action`, `domain`, `fixtures`, `implementations`, `middlewares` (à plat) et `ui` ; comme fichiers, `*.cucumber.ts`, `<feature>.feature.md` et `<feature>.steps.ts`. Aucun fichier n'est posé directement dans `features/`, `libraries/` ou `configuration/`. | BLOCKER | outil : alint `dossiers-d-une-feature`, `racine-d-une-feature`, `dossiers-sans-fichier`, `middlewares-a-plat`, dependency-cruiser `couche-connue` |
-| ST-2 | **Racine d'une ability** : sa spécification et ses steps, et les dossiers `action`, `domain`, `implementations` et `ui`. | BLOCKER | outil : alint `dossiers-d-une-feature`, `racine-d-une-ability` |
-| ST-3 | **Un dossier, un rôle** : `action/` ne contient que des `.key`, `.validation`, `.errors` et `.transfer` ; `domain/` que des `<nom>.ts` sans catégorie ; `implementations/` un dossier par technique et aucun fichier à sa racine, chaque fichier portant une catégorie : `.query` (lit), `.mutation` (écrit ou envoie), `.transfer` (traduit un format extérieur), `.client`, `.sql`, `.where`, `.select`, `.order-by`, `.payload`, `.params`, `.response`, `.middleware`, `.classeur`, `.adapter`, `.email.tsx`, `.email-fragment.tsx`, et `.stream` (flux) ou `.cache` dans `implementations/rxjs/` seulement. Une catégorie ne vit que dans le dossier de son rôle. | BLOCKER | outil : alint `contrats-d-action`, `domaine`, `nom-d-un-fichier-du-domaine`, `dossiers-sans-fichier-d-une-feature`, `nom-d-une-implementation`, `fixtures`, `categorie-dans-son-dossier`, `categorie-hors-de-son-dossier` |
-| ST-4 | **Nommage** : fichiers et dossiers en kebab-case ; un `.tsx` dont l'export principal est un composant est en PascalCase. Dans `libraries/` et `configuration/`, il porte le nom exact du composant, genre compris (`LieuLogo.tsx`, `MapSkeleton.tsx`) ; un fichier sans composant principal (façade, plusieurs composants) reste en kebab-case et figure dans les exceptions de la règle. Les segments de route suivent les conventions de Next. | BLOCKER | outil : alint `nommage`, `composants`, `composant-partage-en-pascal-case`, `dossiers-en-kebab-case`, `segments-de-route` |
-| ST-5 | **Entrées** : dans une feature, un `index.ts` n'est admis que dans `domain/` et `implementations/<technique>/` ; ailleurs, on importe le fichier qui définit le symbole. Un `index.ts` ne contient que des réexports nommés, ni code ni directive, jamais `export *`. Une library s'importe par son `index.ts`, en TypeScript pur, ou par l'`index.ts` d'un sujet, que chaque sujet porte ; ses composants vivent dans un sujet. Les exceptions sont les lignes de `.dependency-cruiser/entrees.json`. | BLOCKER | outil : alint `barrels-d-une-feature`, `entree-sans-code`, `entree-d-un-sujet-de-library`, `racine-de-library-en-typescript-pur`, Biome `noReExportAll`, dependency-cruiser `entrees-de-la-library` |
-| ST-6 | **Au plus 32 fichiers à plat** par dossier de `src`, tests non comptés : au-delà, regrouper par sujet ou scinder la feature. | BLOCKER | outil : alint `au-plus-32-fichiers` |
-| ST-7 | **Jumeau du web component** : un `.wc.ts`, `.wc.tsx` ou `.wc.css` vit à côté du fichier du même nom qu'il remplace à la construction du web component, et personne ne l'importe. | BLOCKER | outil : alint `substitution-du-web-component-*`, dependency-cruiser `jumeau-du-web-component-jamais-importe` |
-| ST-8 | Un hook `use-<nom>.ts(x)` commence par `'use client'` (hors `src/web-components`) ; un `.d.ts` vit dans `src/@types`. | BLOCKER | outil : alint `hook-client`, `declarations-de-types` |
-| ST-9 | Un orchestrateur d'ability `domain/<ability>.ts` a ses ports à côté de lui, dans `domain/ports.ts`. | BLOCKER | outil : alint `ports-d-un-orchestrateur` |
-| ST-10 | **Vocabulaire** : une ability porte un nom d'intention, en français ; français pour le métier, anglais pour la technique (`email/`, `.mutation`). Les scénarios, les steps et les textes affichés sont en français. | INFO | relecture |
-| ST-11 | **Police du site** : Marianne, la police du DSFR, ne s'applique qu'au `body` d'une page dont un layout du site porte `data-police-du-site`, jamais en iframe ; ses fichiers woff2 sont les seuls du dépôt, dans `configuration/nextjs/polices`. Le web component et les pages en iframe n'en portent aucune trace (ADR-0015). | BLOCKER | outil : alint `police-du-site`, script `lint:sans-marianne` sur `dist-wc/`, parcours de la liste des lieux en mode iframe |
+| ID   | Rule | Severity | Detection |
+|------|------|----------|-----------|
+| ST-1 | **Root of a feature**: as folders, only `abilities`, `action`, `domain`, `fixtures`, `implementations`, `middlewares` (flat) and `ui`; as files, `*.cucumber.ts`, `<feature>.feature.md` and `<feature>.steps.ts`. No file sits directly in `features/`, `libraries/` or `configuration/`. | BLOCKER | tool: alint `dossiers-d-une-feature`, `racine-d-une-feature`, `dossiers-sans-fichier`, `middlewares-a-plat`, dependency-cruiser `couche-connue` |
+| ST-2 | **Root of an ability**: its specification and its steps, and the folders `action`, `domain`, `implementations` and `ui`. | BLOCKER | tool: alint `dossiers-d-une-feature`, `racine-d-une-ability` |
+| ST-3 | **One folder, one role**: `action/` holds only `.key`, `.validation`, `.errors` and `.transfer` files; `domain/` only `<nom>.ts` files without a category; `implementations/` one folder per technique and no file at its root, each file carrying a category: `.query` (reads), `.mutation` (writes or sends), `.transfer` (translates an external format), `.client`, `.sql`, `.where`, `.select`, `.order-by`, `.payload`, `.params`, `.response`, `.middleware`, `.classeur`, `.adapter`, `.email.tsx`, `.email-fragment.tsx`, and `.stream` (stream) or `.cache` in `implementations/rxjs/` only. A category lives only in the folder of its role. | BLOCKER | tool: alint `contrats-d-action`, `domaine`, `nom-d-un-fichier-du-domaine`, `dossiers-sans-fichier-d-une-feature`, `nom-d-une-implementation`, `fixtures`, `categorie-dans-son-dossier`, `categorie-hors-de-son-dossier` |
+| ST-4 | **Naming**: files and folders in kebab-case; a `.tsx` whose main export is a component is in PascalCase. In `libraries/` and `configuration/`, it bears the exact name of the component, grammatical gender included (`LieuLogo.tsx`, `MapSkeleton.tsx`); a file without a main component (facade, several components) stays in kebab-case and is listed in the rule's exceptions. Route segments follow Next's conventions. | BLOCKER | tool: alint `nommage`, `composants`, `composant-partage-en-pascal-case`, `dossiers-en-kebab-case`, `segments-de-route` |
+| ST-5 | **Entry points**: in a feature, an `index.ts` is allowed only in `domain/` and `implementations/<technique>/`; elsewhere, import the file that defines the symbol. An `index.ts` contains only named re-exports, neither code nor directive, never `export *`. A library is imported through its `index.ts`, in pure TypeScript, or through the `index.ts` of a subject, which every subject has; its components live in a subject. The exceptions are the lines of `.dependency-cruiser/entrees.json`. | BLOCKER | tool: alint `barrels-d-une-feature`, `entree-sans-code`, `entree-d-un-sujet-de-library`, `racine-de-library-en-typescript-pur`, Biome `noReExportAll`, dependency-cruiser `entrees-de-la-library` |
+| ST-6 | **At most 32 flat files** per folder of `src`, tests not counted: beyond that, group by subject or split the feature. | BLOCKER | tool: alint `au-plus-32-fichiers` |
+| ST-7 | **Web component twin**: a `.wc.ts`, `.wc.tsx` or `.wc.css` lives next to the file of the same name that it replaces when the web component is built, and nothing imports it. | BLOCKER | tool: alint `substitution-du-web-component-*`, dependency-cruiser `jumeau-du-web-component-jamais-importe` |
+| ST-8 | A `use-<nom>.ts(x)` hook starts with `'use client'` (outside `src/web-components`); a `.d.ts` lives in `src/@types`. | BLOCKER | tool: alint `hook-client`, `declarations-de-types` |
+| ST-9 | An ability orchestrator `domain/<ability>.ts` has its ports next to it, in `domain/ports.ts`. | BLOCKER | tool: alint `ports-d-un-orchestrateur` |
+| ST-10 | **Vocabulary**: an ability bears an intention name, in French; French for the business domain, English for technical terms (`email/`, `.mutation`). Scenarios, steps and displayed texts are in French. | INFO | review |
+| ST-11 | **Site font**: Marianne, the DSFR font, applies only to the `body` of a page one of whose site layouts carries `data-police-du-site`, never in an iframe; its woff2 files are the only ones in the repository, in `configuration/nextjs/polices`. The web component and iframe pages carry no trace of it (ADR-0015). | BLOCKER | tool: alint `police-du-site`, script `lint:sans-marianne` on `dist-wc/`, walkthrough of the lieux list in iframe mode |
 
 ---
 
-## 2. Dépendances, données et carte (AR)
+## 2. Dependencies, data and map (AR)
 
-| ID   | Règle | Sévérité | Détection |
-|------|-------|----------|-----------|
-| AR-1 | **Une feature n'importe aucune autre feature**, ni `src/app`, ni `src/web-components`. Quand une feature a besoin d'un composant ou d'une valeur d'une autre, elle déclare dans son `action/` la clé et les props qu'elle attend (ex. `CONTACT_ACTION` dans `brand`, `EDIT_LIEU_ACTION` dans `lieux-inclusion-numerique`). La feature qui fournit le composant déclare ses propres props, sans connaître la clé ; TypeScript compare les deux là où un point d'entrée fournit la valeur. | BLOCKER | outil : dependency-cruiser `feature-isolee`, `feature-sans-app`, Biome `noRestrictedImports` |
-| AR-2 | **Une ability n'importe aucune autre ability.** Le code commun remonte à la racine de la feature, dans le dossier du même rôle, ou dans la library de son sujet. La racine d'une feature n'importe pas ses abilities. | BLOCKER | outil : dependency-cruiser `ability-isolee`, `racine-d-une-feature-sans-ses-abilities` |
-| AR-3 | **Couches** : chaque dossier n'importe que ses couches voisines, de son ability ou de la racine de sa feature, son socle et les lignes de `.dependency-cruiser/couches.json`. Voisines : `domain` → `domain` ; `action` → `domain`, `action` ; `implementations/<technique>` → `domain` et sa propre technique ; `middlewares` → `domain`, `implementations`, `middlewares` ; `ui/<rôle>` → `domain`, les `.key` et `.validation` d'`action`, `ui` ; **jamais `implementations` depuis `ui`**. Un socle par technique et par rôle de `ui/`, dans `SOCLES_DES_COUCHES` ; une technique qui n'y est pas n'a aucun socle. Un `.ts` d'`ui/` n'importe aucun composant. Tout autre import admis est une ligne de table, écrite par cible avec la liste exacte des dossiers qui l'importent. | BLOCKER | outil : dependency-cruiser `couche-*`, `ui-sans-jsx-sans-composant` |
-| AR-4 | **Zones** : une library n'importe ni `app`, ni une feature, ni `configuration`, ni `web-components`, et seulement les lignes de `libraries.json` ; un module de configuration n'importe ni `app`, ni une feature, ni `web-components` ; les web components ne sont importés par personne et n'importent pas `app`. Une library est sans feature ; ce qui sert à plusieurs features (clé, hook, flux) vit dans celle de son sujet : `map`, `filtre-de-territoire`, `inclusion-numerique-api`. Il n'y a pas de dossier `shared/`. | BLOCKER | outil : dependency-cruiser `library-sans-metier`, `configuration-sans-metier`, `web-components-*`, alint `zones-de-src` |
-| AR-5 | **Les points d'entrée composent.** Une page de `src/app` se construit avec `pageBuilder()` de `@/configuration/nextjs`, ses middlewares (ceux des features et `@arckit/nextjs/page/middlewares`), `withFetch` pour les données et `withClientBinder(KEY, valeur)` pour une injection, puis rend **une** page de feature. Une server action vit dans `src/app/_actions/<feature>/<ability>.action.ts`, construite avec `actionBuilder()` de `@arckit/nextjs/action`, `withInput` sur la `.validation` de l'ability, `withActionLogger` et `withErrorReporter` de `@/configuration/telemetry/*/server`. Le web component compose dans `src/web-components` (pages, layouts, routeur TanStack). **Un point d'entrée importe le fichier qui définit le symbole** : pages, layouts, slots, presenters, filtres, clés, domaine et implémentations d'une feature, jamais ses `components/` ni ses `forms/`. Ce qu'une route ou une action importe est borné par `IMPORTS_D_UNE_ROUTE`, `IMPORTS_D_UNE_SERVER_ACTION` et `.dependency-cruiser/app.json`. | BLOCKER | outil pour les imports (`imports-d-une-route`, `imports-d-une-server-action`, `imports-des-web-components`) ; relecture pour une page de `app` qui porte du balisage ou de la logique au lieu de rendre une page de feature (WARN) |
-| AR-6 | **Injection par piqure** : une clé se déclare avec `key` ou `keyFor` de `piqure`, dans le dossier `action/` de son ability ou de sa feature, qu'elle porte ou non une server action, dans la library ou le module de configuration de son sujet si plusieurs features la lisent, ou dans `src/web-components/injection/` si le web component est seul à s'en servir. Elle se lit avec `inject` de `@/libraries/injection`. **Une clé ajoutée se fournit des deux côtés** : pour le site dans `ConfigProvider` (`src/app/config.provider.tsx`) ou par `withClientBinder` dans la page, pour le web component dans `src/web-components/app.tsx` ; et dans les stories qui affichent le composant. Seule exception : une server action, qui n'existe pas dans le web component, où le composant qui la déclenche a un jumeau `.wc.tsx` (ST-7). | BLOCKER | relecture : `rg "provide\((NOM_DE_LA_CLE)" src` doit trouver le site et le web component ; outil pour les stories : dependency-cruiser `cle-sans-story` |
-| AR-7 | **Substitution plutôt qu'import de Next.js** : seuls `src/app`, `src/proxy.ts`, `src/libraries/nextjs` et les `middlewares/` importent `next`. Liens, navigation et paramètres de recherche passent par les façades de `@/libraries/nextjs/shim`, remplacées par leurs jumeaux `.wc.tsx` dans le web component. `Link` ne sert qu'à la navigation interne : une adresse externe, un `mailto:` ou un `tel:` passe par `ExternalLink` de `@/libraries/ui/primitives`, ou `ButtonLink` de `@arckit/daisyui`, qui rendent un simple `<a>`. | BLOCKER | outil : dependency-cruiser `confinement (next)` |
-| AR-8 | **Pas de code serveur côté client** : un module `'use client'` n'atteint, même indirectement, ni `env.server.ts`, ni `libraries/email`, ni `libraries/lieux-cache`, ni un `.server.ts`, ni la journalisation. Ne pas réexporter de code serveur depuis un fichier que le web component importe : il entrerait dans le composant publié et casserait à son chargement. | BLOCKER | outil : dependency-cruiser `client-sans-serveur`, `pnpm lint:imports:wc` ; relecture pour un `index.ts` qui mêle client et serveur |
-| AR-9 | **Données** : le Dataspace ne s'appelle que depuis le serveur, par `inclusionNumeriqueFetchApi()` de `libraries/inclusion-numerique-api`. Les lieux se lisent dans le cache mémoire de `libraries/lieux-cache` : une requête reçoit sa source en paramètre (`fetchLieuxFrom(source)`), le point d'entrée lui passe `lieuxSource`, les spécifications `inMemoryLieuxSource`. Une transformation des données du Dataspace vit dans `libraries/inclusion-numerique-api/transfer/` avec son test. Un état global du serveur passe par `sharedAcrossBundles`. | BLOCKER | relecture : `rg "fetch\(" src/features` ; outil : alint `transfert-teste` |
-| AR-10 | **Carte réactive** : un état partagé entre la carte et la liste est un flux RxJS (`src/libraries/map/streams/`, ou un `.stream.ts` dans `implementations/rxjs/`), consommé par `Subscribe`, `useSubscribe` ou `useTap` de `@/libraries/reactivity`. Pas d'état impératif tenu à côté d'un flux ; un effet sur la carte passe par un abonnement. | WARN | relecture : `useState`/`useEffect` qui recopie un flux ou commande la carte |
-| AR-11 | **Pas d'affichage côté Node** : les domaines, les implémentations, les steps, la racine d'une library et les entrées serveur de la configuration n'atteignent, même indirectement, ni `@arckit/daisyui` ni une feuille de style. La logique qu'un scénario exécute vit donc hors des composants. | BLOCKER | outil : dependency-cruiser `node-sans-composant-ni-css` |
-
----
-
-## 3. Domaine (DM)
-
-> **À satisfaire avant de coder le domaine.** Le domaine de la carto est léger : des schémas Zod, des
-> types et des fonctions pures. `domain-modeler` répond à chaque point et fait valider le modèle.
-
-| ID   | Règle | Sévérité | Détection |
-|------|-------|----------|-----------|
-| DM-1 | **Domaine pur** : il n'importe que lui-même, `zod`, `libraries/model`, `libraries/result` et, par une ligne de `couches.json`, le référentiel pur `libraries/collectivites`. Il ne contient pas de JSX. | BLOCKER | outil : dependency-cruiser `couche-domain-*`, alint `domaine` |
-| DM-2 | **Horloge en entrée** : l'instant entre par un paramètre (`maintenant: Date`, ou `now: number`) ; ni `new Date()` ni `Date.now()` dans `domain/`. Le point d'entrée lit l'horloge. | BLOCKER | outil : Biome `domaine-pur.grit` |
-| DM-3 | **Ni exception, ni classe, ni valeur par défaut** dans le domaine : ni `throw`, ni `try`, ni `.catch(fonction)`, ni `.then(ok, ko)`, ni paramètre ou déstructuration par défaut. Une issue prévue est une valeur de retour (union discriminée). | BLOCKER | outil : Biome `domaine-pur.grit` |
-| DM-4 | **Un schéma Zod par saisie**, dans `action/<ability>.validation.ts`. Le vocabulaire de la saisie (listes de choix) et son type vivent dans le domaine, que la validation importe. Le même schéma valide le formulaire (`validators.onSubmit`), l'entrée de la server action (`withInput`) et le scénario Cucumber. Pas de seconde validation écrite à la main. | BLOCKER | relecture : validation dupliquée dans un composant ou une action |
-| DM-5 | **Port** : quand le domaine a besoin d'un effet ou d'une source, il déclare un type, fonction ou objet de fonctions dans `domain/ports.ts`, implémenté dans `implementations/` et branché par le point d'entrée ou l'injection. Jamais un type `*Dependances*`. | BLOCKER | outil : Biome `ports-du-domaine.grit` ; relecture pour un import d'implémentation |
-| DM-6 | **Un état = une union discriminée** (ex. `ThrottleDecision`), plutôt qu'un booléen qui conditionne d'autres champs, deux champs qui encodent un seul état, ou un `null` qui cache un état. Aucun type du domaine n'admet `null` : une absence légitime est une propriété facultative, et une exception justifiée s'écrit dans `biome.json`. | BLOCKER | outil : Biome `domaine-immuable.grit` pour `null` ; relecture pour les booléens et les champs facultatifs : `rg "\?: " src/features/*/domain src/features/*/abilities/*/domain` |
-| DM-7 | **Pas de `as` pour fabriquer une valeur du domaine** : on la construit ou on la parse avec son schéma. `as const` reste admis hors des tests du domaine. | WARN | relecture : `rg " as [A-Z]" <fichiers du diff>` |
-| DM-8 | **Calibrer** : une feature d'affichage n'a pas besoin de domaine ; une règle qui peut se tromper (filtrer, trier, calculer, limiter un envoi) y va, pure et testée. Ne pas sur-modéliser. | INFO | relecture |
-| DM-9 | **Types brandés** : une valeur qui a sa propre règle de validation (courriel, lien d'un lieu, code de territoire) se définit avec `defineModel` de `libraries/model` et se crée par son constructeur ; la `.validation` compose son `.schema`. Un texte libre reste une chaîne. | BLOCKER | relecture : `rg -g "**/action/*.ts" "z\.(email\|url)\(" src/features` |
-| DM-10 | **Orchestrateur** d'une ability qui écrit, dans `domain/<ability>.ts` : ses ports d'abord, puis **un objet** d'entrée, avec `maintenant: Date` si l'instant compte ; il rend un `Result` de `libraries/result` qui porte sa **décision** (ce qui a été transmis, programmé ou ignoré). Les implémentations lisent ou écrivent, sans rien décider. Une panne imprévue (SMTP) lève et remonte au point d'entrée, donc à Sentry. | BLOCKER | outil : alint `ports-d-un-orchestrateur` ; relecture pour le reste |
-| DM-11 | **Domaine immuable** : toute propriété d'un type est `readonly`, et aucune fonction ne modifie ce qu'elle reçoit ni ce qu'elle construit : ni affectation, ni `delete`, ni méthode qui modifie (`push`, `sort`, `set`…). On rend une nouvelle valeur, avec `toSorted`, `reduce` ou `Map.groupBy`. | BLOCKER | outil : Biome `domaine-immuable.grit` |
-| DM-12 | **Erreurs** : celles que le domaine prévoit sont toutes dans `domain/errors.ts`, celui de l'ability, ou celui de la feature si plusieurs abilities les partagent. Chacune est un type `{ readonly _tag: '…' }` et sa fonction de construction : ni constante, ni littéral écrit sur place, ni classe, ni chaîne. Leur union, `EchecDe<NomDeLAbility>`, y est déclarée, et l'orchestrateur la rend dans son `Result` (DM-10). | BLOCKER | outil : alint `erreurs-du-domaine` ; relecture pour la forme |
-| DM-13 | **Toute saisie est bornée** : dans une `.validation` d'`action/` et dans un type brandé du domaine (DM-9), chaque texte (`z.string`, `z.url`, `z.email`) et chaque liste (`z.array`, même d'un `z.enum`, que des doublons allongent) a une longueur maximale, `.max()` ou `.length()`, posée avant toute transformation. Repères : 500 caractères pour un nom ou un titre, 5 000 pour un texte long ou un lien avec ses filtres, 254 pour une adresse e-mail. Le message d'un champ que la personne remplit est en français et s'affiche sous ce champ. Les paramètres de recherche des routes suivent la même règle dans leur schéma de `libraries/`, hors du plugin. | BLOCKER | outil : Biome `saisies-bornees.grit` ; relecture pour le message et les schémas de `libraries/` |
+| ID   | Rule | Severity | Detection |
+|------|------|----------|-----------|
+| AR-1 | **A feature imports no other feature**, nor `src/app`, nor `src/web-components`. When a feature needs a component or a value from another, it declares in its `action/` the key and the props it expects (e.g. `CONTACT_ACTION` in `brand`, `EDIT_LIEU_ACTION` in `lieux-inclusion-numerique`). The feature that provides the component declares its own props, without knowing the key; TypeScript compares the two where an entry point provides the value. | BLOCKER | tool: dependency-cruiser `feature-isolee`, `feature-sans-app`, Biome `noRestrictedImports` |
+| AR-2 | **An ability imports no other ability.** Shared code moves up to the root of the feature, into the folder of the same role, or into the library of its subject. The root of a feature does not import its abilities. | BLOCKER | tool: dependency-cruiser `ability-isolee`, `racine-d-une-feature-sans-ses-abilities` |
+| AR-3 | **Layers**: each folder imports only its neighbouring layers, from its ability or from the root of its feature, its base set and the lines of `.dependency-cruiser/couches.json`. Neighbours: `domain` → `domain`; `action` → `domain`, `action`; `implementations/<technique>` → `domain` and its own technique; `middlewares` → `domain`, `implementations`, `middlewares`; `ui/<rôle>` → `domain`, the `.key` and `.validation` files of `action`, `ui`; **never `implementations` from `ui`**. One base set per technique and per `ui/` role, in `SOCLES_DES_COUCHES`; a technique that is not listed there has no base set. A `.ts` in `ui/` imports no component. Any other allowed import is a table line, written per target with the exact list of folders that import it. | BLOCKER | tool: dependency-cruiser `couche-*`, `ui-sans-jsx-sans-composant` |
+| AR-4 | **Zones**: a library imports neither `app`, nor a feature, nor `configuration`, nor `web-components`, and only the lines of `libraries.json`; a configuration module imports neither `app`, nor a feature, nor `web-components`; the web components are imported by nothing and do not import `app`. A library has no feature; what serves several features (key, hook, stream) lives in the library of its subject: `map`, `filtre-de-territoire`, `inclusion-numerique-api`. There is no `shared/` folder. | BLOCKER | tool: dependency-cruiser `library-sans-metier`, `configuration-sans-metier`, `web-components-*`, alint `zones-de-src` |
+| AR-5 | **Entry points compose.** A page of `src/app` is built with `pageBuilder()` from `@/configuration/nextjs`, its middlewares (those of the features and `@arckit/nextjs/page/middlewares`), `withFetch` for data and `withClientBinder(KEY, valeur)` for an injection, then renders **one** feature page. A server action lives in `src/app/_actions/<feature>/<ability>.action.ts`, built with `actionBuilder()` from `@arckit/nextjs/action`, `withInput` on the ability's `.validation`, `withActionLogger` and `withErrorReporter` from `@/configuration/telemetry/*/server`. The web component composes in `src/web-components` (pages, layouts, TanStack router). **An entry point imports the file that defines the symbol**: a feature's pages, layouts, slots, presenters, filters, keys, domain and implementations, never its `components/` or its `forms/`. What a route or an action imports is bounded by `IMPORTS_D_UNE_ROUTE`, `IMPORTS_D_UNE_SERVER_ACTION` and `.dependency-cruiser/app.json`. | BLOCKER | tool for imports (`imports-d-une-route`, `imports-d-une-server-action`, `imports-des-web-components`); review for an `app` page that carries markup or logic instead of rendering a feature page (WARN) |
+| AR-6 | **Injection with piqure**: a key is declared with `key` or `keyFor` from `piqure`, in the `action/` folder of its ability or feature, whether or not it carries a server action; in the library or configuration module of its subject if several features read it; or in `src/web-components/injection/` if the web component alone uses it. It is read with `inject` from `@/libraries/injection`. **An added key is provided on both sides**: for the site in `ConfigProvider` (`src/app/config.provider.tsx`) or through `withClientBinder` in the page, for the web component in `src/web-components/app.tsx`; and in the stories that display the component. Sole exception: a server action, which does not exist in the web component, where the component that triggers it has a `.wc.tsx` twin (ST-7). | BLOCKER | review: `rg "provide\((NOM_DE_LA_CLE)" src` must find the site and the web component; tool for stories: dependency-cruiser `cle-sans-story` |
+| AR-7 | **Substitution rather than importing Next.js**: only `src/app`, `src/proxy.ts`, `src/libraries/nextjs` and the `middlewares/` import `next`. Links, navigation and search params go through the facades of `@/libraries/nextjs/shim`, replaced by their `.wc.tsx` twins in the web component. `Link` serves only internal navigation: an external address, a `mailto:` or a `tel:` goes through `ExternalLink` from `@/libraries/ui/primitives`, or `ButtonLink` from `@arckit/daisyui`, which render a plain `<a>`. | BLOCKER | tool: dependency-cruiser `confinement (next)` |
+| AR-8 | **No server code on the client side**: a `'use client'` module reaches, even indirectly, neither `env.server.ts`, nor `libraries/email`, nor `libraries/lieux-cache`, nor a `.server.ts`, nor logging. Do not re-export server code from a file that the web component imports: it would end up in the published component and break it when it loads. | BLOCKER | tool: dependency-cruiser `client-sans-serveur`, `pnpm lint:imports:wc`; review for an `index.ts` that mixes client and server |
+| AR-9 | **Data**: the Dataspace is called only from the server, through `inclusionNumeriqueFetchApi()` from `libraries/inclusion-numerique-api`. Lieux are read from the in-memory cache of `libraries/lieux-cache`: a query receives its source as a parameter (`fetchLieuxFrom(source)`), the entry point passes it `lieuxSource`, the specifications `inMemoryLieuxSource`. A transformation of Dataspace data lives in `libraries/inclusion-numerique-api/transfer/` with its test. Global server state goes through `sharedAcrossBundles`. | BLOCKER | review: `rg "fetch\(" src/features`; tool: alint `transfert-teste` |
+| AR-10 | **Reactive map**: state shared between the map and the list is an RxJS stream (`src/libraries/map/streams/`, or a `.stream.ts` in `implementations/rxjs/`), consumed through `Subscribe`, `useSubscribe` or `useTap` from `@/libraries/reactivity`. No imperative state kept alongside a stream; an effect on the map goes through a subscription. | WARN | review: `useState`/`useEffect` that copies a stream or drives the map |
+| AR-11 | **No rendering on the Node side**: domains, implementations, steps, the root of a library and the server entries of the configuration reach, even indirectly, neither `@arckit/daisyui` nor a stylesheet. The logic that a scenario runs therefore lives outside the components. | BLOCKER | tool: dependency-cruiser `node-sans-composant-ni-css` |
 
 ---
 
-## 3 bis. Style du code (CS)
+## 3. Domain (DM)
 
-| ID | Règle | Sévérité | Détection |
+> **To satisfy before coding the domain.** The carto domain is light: Zod schemas, types and pure
+> functions. `domain-modeler` answers each point and has the model validated.
+
+| ID   | Rule | Severity | Detection |
+|------|------|----------|-----------|
+| DM-1 | **Pure domain**: it imports only itself, `zod`, `libraries/model`, `libraries/result` and, through a line of `couches.json`, the pure reference data of `libraries/collectivites`. It contains no JSX. | BLOCKER | tool: dependency-cruiser `couche-domain-*`, alint `domaine` |
+| DM-2 | **Clock as input**: the current instant comes in as a parameter (`maintenant: Date`, or `now: number`); neither `new Date()` nor `Date.now()` in `domain/`. The entry point reads the clock. | BLOCKER | tool: Biome `domaine-pur.grit` |
+| DM-3 | **No exception, no class, no default value** in the domain: no `throw`, no `try`, no `.catch(fonction)`, no `.then(ok, ko)`, no default parameter or default in destructuring. An expected outcome is a return value (discriminated union). | BLOCKER | tool: Biome `domaine-pur.grit` |
+| DM-4 | **One Zod schema per input**, in `action/<ability>.validation.ts`. The input's vocabulary (lists of choices) and its type live in the domain, which the validation imports. The same schema validates the form (`validators.onSubmit`), the server action's input (`withInput`) and the Cucumber scenario. No second hand-written validation. | BLOCKER | review: validation duplicated in a component or an action |
+| DM-5 | **Port**: when the domain needs an effect or a source, it declares a type, a function or an object of functions in `domain/ports.ts`, implemented in `implementations/` and wired by the entry point or by injection. Never a `*Dependances*` type. | BLOCKER | tool: Biome `ports-du-domaine.grit`; review for an import of an implementation |
+| DM-6 | **One state = one discriminated union** (e.g. `ThrottleDecision`), rather than a boolean that conditions other fields, two fields that encode a single state, or a `null` that hides a state. No domain type allows `null`: a legitimate absence is an optional property, and a justified exception is written in `biome.json`. | BLOCKER | tool: Biome `domaine-immuable.grit` for `null`; review for booleans and optional fields: `rg "\?: " src/features/*/domain src/features/*/abilities/*/domain` |
+| DM-7 | **No `as` to fabricate a domain value**: build it, or parse it with its schema. `as const` remains allowed outside domain tests. | WARN | review: `rg " as [A-Z]" <fichiers du diff>` |
+| DM-8 | **Calibrate**: a display feature needs no domain; a rule that can go wrong (filter, sort, compute, throttle a send) goes there, pure and tested. Do not over-model. | INFO | review |
+| DM-9 | **Branded types**: a value with its own validation rule (email address, link to a lieu, territory code) is defined with `defineModel` from `libraries/model` and created through its constructor; the `.validation` composes its `.schema`. Free text stays a string. | BLOCKER | review: `rg -g "**/action/*.ts" "z\.(email\|url)\(" src/features` |
+| DM-10 | **Orchestrator** of an ability that writes, in `domain/<ability>.ts`: its ports first, then **one** input object, with `maintenant: Date` if the instant matters; it returns a `Result` from `libraries/result` that carries its **decision** (what was sent, scheduled or ignored). Implementations read or write, without deciding anything. An unexpected failure (SMTP) throws and bubbles up to the entry point, hence to Sentry. | BLOCKER | tool: alint `ports-d-un-orchestrateur`; review for the rest |
+| DM-11 | **Immutable domain**: every property of a type is `readonly`, and no function modifies what it receives or what it builds: no assignment, no `delete`, no mutating method (`push`, `sort`, `set`…). Return a new value, with `toSorted`, `reduce` or `Map.groupBy`. | BLOCKER | tool: Biome `domaine-immuable.grit` |
+| DM-12 | **Errors**: those the domain expects are all in `domain/errors.ts`, the ability's, or the feature's if several abilities share them. Each one is a `{ readonly _tag: '…' }` type and its constructor function: no constant, no literal written in place, no class, no string. Their union, `EchecDe<NomDeLAbility>`, is declared there, and the orchestrator returns it in its `Result` (DM-10). | BLOCKER | tool: alint `erreurs-du-domaine`; review for the shape |
+| DM-13 | **Every input is bounded**: in a `.validation` of `action/` and in a branded domain type (DM-9), every text (`z.string`, `z.url`, `z.email`) and every list (`z.array`, even of a `z.enum`, which duplicates lengthen) has a maximum length, `.max()` or `.length()`, set before any transformation. Reference values: 500 characters for a name or a title, 5,000 for a long text or a link with its filters, 254 for an email address. The message of a field that the person fills in is in French and is displayed under that field. The search params of routes follow the same rule in their schema in `libraries/`, outside the plugin. | BLOCKER | tool: Biome `saisies-bornees.grit`; review for the message and the schemas in `libraries/` |
+
+---
+
+## 3 bis. Code style (CS)
+
+| ID | Rule | Severity | Detection |
 |---|---|---|---|
-| CS-1 | **Zéro `let`, zéro `else`, zéro boucle** : une valeur se calcule en `const`, par retour anticipé, ternaire, table, `map`, `filter`, `flatMap`, `reduce` ou `find`. | BLOCKER | outil : Biome `style-declaratif.grit`, sauf les fichiers que `biome.json` exclut : deux boucles qui ne font que produire un effet sur le DOM ou la carte |
-| CS-2 | **Zéro `as`** (sauf `as const`) et **zéro `!`** : annoter la valeur, la lire avec un schéma Zod ou la construire. | BLOCKER | outil : Biome `style-declaratif.grit`, `noNonNullAssertion`, sauf `libraries/collections/object.ts` et `libraries/nextjs/shared-across-bundles.ts`, dont TypeScript ne sait pas suivre les clés |
-| CS-3 | **Aucun commentaire, aucune suppression d'outil** (`biome-ignore`, `@ts-expect-error`) dans `src` : le raisonnement va dans le commit ou un ADR, une exception dans la configuration. | BLOCKER | outil : alint `pas-de-commentaire`, `pas-de-contournement-des-outils` |
-| CS-4 | **Des tables plutôt que des cascades** de conditions ; on extrait une fonction pour **nommer**, pas pour la taille. | INFO | relecture |
-| CS-5 | **Zéro mutation** hors du domaine aussi (DM-11) : on construit une nouvelle valeur. Restent admis ce qui n'existe que pour être modifié : un cache, une référence React, le DOM, la carte, un `URLSearchParams` ou des `Headers` construits sur place. | WARN | relecture : `push(`, `splice(`, une affectation à une propriété |
+| CS-1 | **Zero `let`, zero `else`, zero loop**: a value is computed in a `const`, through early return, ternary, table, `map`, `filter`, `flatMap`, `reduce` or `find`. | BLOCKER | tool: Biome `style-declaratif.grit`, except the files that `biome.json` excludes: two loops whose only job is an effect on the DOM or the map |
+| CS-2 | **Zero `as`** (except `as const`) and **zero `!`**: annotate the value, read it with a Zod schema or build it. | BLOCKER | tool: Biome `style-declaratif.grit`, `noNonNullAssertion`, except `libraries/collections/object.ts` and `libraries/nextjs/shared-across-bundles.ts`, whose keys TypeScript cannot track |
+| CS-3 | **No comment, no tool suppression** (`biome-ignore`, `@ts-expect-error`) in `src`: the reasoning goes in the commit or an ADR, an exception in the configuration. | BLOCKER | tool: alint `pas-de-commentaire`, `pas-de-contournement-des-outils` |
+| CS-4 | **Tables rather than cascades** of conditions; extract a function to **name** something, not because of size. | INFO | review |
+| CS-5 | **Zero mutation** outside the domain too (DM-11): build a new value. Still allowed: what exists only to be modified: a cache, a React ref, the DOM, the map, a `URLSearchParams` or `Headers` built in place. | WARN | review: `push(`, `splice(`, an assignment to a property |
 
 ## 4. Interface (UI)
 
-| ID   | Règle | Sévérité | Détection |
-|------|-------|----------|-----------|
-| UI-1 | **Composant humble** : un composant reçoit des valeurs et les affiche. La mise en forme va dans un `.presenter.ts` pur, dans `ui/presenters/`, avec son test ; une règle va dans le domaine. | WARN | relecture : calcul, tri, format de date ou de distance dans un `.tsx` |
-| UI-2 | **Page de feature** : `<Nom>Page.tsx` dans `ui/pages/`, avec sa story `<Nom>Page.stories.tsx` à côté. Elle reçoit ses données par props ; c'est la page de `app` (ou du web component) qui les prépare. | BLOCKER | outil : alint `pages`, `page-avec-story` |
-| UI-3 | **Formulaires** avec `@arckit/form` : `useAppForm`, `<form.AppField name>` et les composants `field.*` (`Input`, `Textarea`, `Select`, `Label`, `Error`, `Checkbox`, `CheckboxGroup`, `Combobox`, `Counter`, `SelectedItems`, `Submit`), `validators: { onSubmit: schema }` (DM-4), `onSubmit: handleAction(action)`, `<form onSubmit={handleSubmit(form)} noValidate>` : les messages du navigateur ne suivent pas la langue du site. La server action arrive par `useServerAction(inject(KEY), { onSuccess, onError })` de `@/configuration/nextjs/client`. | BLOCKER | outil : alint `formulaire-sans-validation-du-navigateur` ; relecture : `useState` par champ, `onChange` à la main, validation hors schéma |
-| UI-4 | **Accessibilité** : chaque story passe l'analyse d'axe en mode bloquant, taille des cibles comprise ; une exception se justifie dans la story qui la porte. Elle garde ses contrastes en thème sombre, tient dans 320 px avec et sans texte espacé, ne coupe pas un texte espacé, et chaque arrêt de tabulation a un nom et un contour de focus entier. Un texte est dans un paragraphe, une liste ou un titre ; un tableau a un nom, et ses `th` un `scope`. Une carte s'affiche avec `MapLibre` de `@/libraries/ui/map`, en français. Un message affiché sans rechargement est annoncé (`role='status'` ou `'alert'`) ; une dérogation s'inscrit dans `.storybook/accessibilite.setup.ts` et se justifie dans l'ADR-0014. Son HTML passe aussi au validateur du W3C ; seul un écart dû à une dépendance s'écarte, en la nommant dans `.storybook/validite-du-html.reporter.ts`. | BLOCKER | outil : `pnpm test:stories`, alint `carte-en-francais` ; relecture pour les annonces |
-| UI-5 | **Textes** affichés en français, sans point médian (tournure neutre). | WARN | relecture : `rg "·" <fichiers du diff>` |
-| UI-6 | **`ui/` par rôle** : `pages/` (`<Nom>Page.tsx`), `layouts/` (`<Nom>Layout.tsx`), `slots/` (`<Nom>.slot.tsx`, composant qu'un point d'entrée injecte dans une autre feature, une page ou un layout), `components/` (`<Nom>.tsx`), `forms/` (`<Nom>Form.tsx`, `<Nom>Fields.tsx`, `<Nom>Field.tsx`, `<Nom>ComboBox.tsx` et leurs `.validation`, `.form-options`, `.form-data`), `hooks/` (`use-<nom>.ts`), `labels/` (`.labels.ts(x)`), `presenters/` (`.presenter.ts`), `search-params/` (`.search-params.ts`), `filtres/` (`.filtre.ts`), `columns/` (`.columns.ts(x)`). Un jumeau `.wc` est admis à côté de son original. Un slot n'est injecté que par un point d'entrée : aucun autre composant ne l'importe. | BLOCKER | outil : alint `pages`, `layouts`, `slots`, `composants`, `formulaires`, `hooks`, `libelles`, `presenters-d-une-ui`, `etat-d-url`, `filtres`, `colonnes`, dependency-cruiser `slot-injecte-par-un-point-d-entree` |
-| UI-7 | **Échecs d'action en vocabulaire fermé** : la clé d'une server action déclare les codes d'échec qu'elle peut rendre, `actionBuilder()` rend `internal-error` pour toute exception ; la phrase affichée vit dans `ui/labels/<ability>-echecs.labels.ts`, un enregistrement typé par ces codes, et le formulaire affiche `ECHECS[code]`. Aucune phrase d'échec dans un composant, aucun texte d'exception dans un résultat. | BLOCKER | relecture ; `tsc` refuse un code sans phrase |
-| UI-8 | **Un titre par page** : une page de `app` qui affiche un contenu exporte `metadata` avec un `title`, ou `generateMetadata`. Une page qui ne fait que rediriger figure dans les exceptions de la règle. | BLOCKER | outil : alint `titre-de-page` |
-| UI-9 | **Un message qui refuse un format donne un exemple de saisie** (RGAA 11.11) : « Adresse e-mail invalide. Exemple : nom@domaine.fr ». | BLOCKER | outil : alint `exemple-dans-les-messages-d-erreur` |
+| ID   | Rule | Severity | Detection |
+|------|------|----------|-----------|
+| UI-1 | **Humble component**: a component receives values and displays them. Formatting goes in a pure `.presenter.ts`, in `ui/presenters/`, with its test; a rule goes in the domain. | WARN | review: computation, sorting, date or distance formatting in a `.tsx` |
+| UI-2 | **Feature page**: `<Nom>Page.tsx` in `ui/pages/`, with its story `<Nom>Page.stories.tsx` next to it. It receives its data through props; the `app` page (or the web component's) prepares them. | BLOCKER | tool: alint `pages`, `page-avec-story` |
+| UI-3 | **Forms** with `@arckit/form`: `useAppForm`, `<form.AppField name>` and the `field.*` components (`Input`, `Textarea`, `Select`, `Label`, `Error`, `Checkbox`, `CheckboxGroup`, `Combobox`, `Counter`, `SelectedItems`, `Submit`), `validators: { onSubmit: schema }` (DM-4), `onSubmit: handleAction(action)`, `<form onSubmit={handleSubmit(form)} noValidate>`: the browser's messages do not follow the site's language. The server action arrives through `useServerAction(inject(KEY), { onSuccess, onError })` from `@/configuration/nextjs/client`. | BLOCKER | tool: alint `formulaire-sans-validation-du-navigateur`; review: `useState` per field, hand-written `onChange`, validation outside the schema |
+| UI-4 | **Accessibility**: every story passes the axe analysis in blocking mode, target size included; an exception is justified in the story that carries it. It keeps its contrasts in dark theme, fits in 320 px with and without spaced text, does not clip spaced text, and every tab stop has a name and a full focus outline. Text sits in a paragraph, a list or a heading; a table has a name, and its `th` a `scope`. A map is displayed with `MapLibre` from `@/libraries/ui/map`, in French. A message displayed without reload is announced (`role='status'` or `'alert'`); a waiver is recorded in `.storybook/accessibilite.setup.ts` and justified in ADR-0014. Its HTML also goes through the W3C validator; only a discrepancy caused by a dependency is set aside, naming that dependency in `.storybook/validite-du-html.reporter.ts`. | BLOCKER | tool: `pnpm test:stories`, alint `carte-en-francais`; review for announcements |
+| UI-5 | **Displayed texts** in French, without the median dot (use a neutral phrasing). | WARN | review: `rg "·" <fichiers du diff>` |
+| UI-6 | **`ui/` by role**: `pages/` (`<Nom>Page.tsx`), `layouts/` (`<Nom>Layout.tsx`), `slots/` (`<Nom>.slot.tsx`, a component that an entry point injects into another feature, a page or a layout), `components/` (`<Nom>.tsx`), `forms/` (`<Nom>Form.tsx`, `<Nom>Fields.tsx`, `<Nom>Field.tsx`, `<Nom>ComboBox.tsx` and their `.validation`, `.form-options`, `.form-data`), `hooks/` (`use-<nom>.ts`), `labels/` (`.labels.ts(x)`), `presenters/` (`.presenter.ts`), `search-params/` (`.search-params.ts`), `filtres/` (`.filtre.ts`), `columns/` (`.columns.ts(x)`). A `.wc` twin is allowed next to its original. A slot is injected only by an entry point: no other component imports it. | BLOCKER | tool: alint `pages`, `layouts`, `slots`, `composants`, `formulaires`, `hooks`, `libelles`, `presenters-d-une-ui`, `etat-d-url`, `filtres`, `colonnes`, dependency-cruiser `slot-injecte-par-un-point-d-entree` |
+| UI-7 | **Action failures in a closed vocabulary**: the key of a server action declares the failure codes it can return, `actionBuilder()` returns `internal-error` for any exception; the displayed sentence lives in `ui/labels/<ability>-echecs.labels.ts`, a record typed by those codes, and the form displays `ECHECS[code]`. No failure sentence in a component, no exception text in a result. | BLOCKER | review; `tsc` refuses a code without a sentence |
+| UI-8 | **One title per page**: an `app` page that displays content exports `metadata` with a `title`, or `generateMetadata`. A page that only redirects is listed in the rule's exceptions. | BLOCKER | tool: alint `titre-de-page` |
+| UI-9 | **A message that rejects a format gives an input example** (RGAA 11.11): « Adresse e-mail invalide. Exemple : nom@domaine.fr ». | BLOCKER | tool: alint `exemple-dans-les-messages-d-erreur` |
 
 ---
 
 ## 5. Tests (TS)
 
-| ID   | Règle | Sévérité | Détection |
-|------|-------|----------|-----------|
-| TS-1 | **Une spécification exécutable par ability** : `<ability>.ability.md` (Gherkin en Markdown, mots-clés français) et `<ability>.steps.ts`. Les steps appellent les fonctions de la feature (`domain/`, `action/`, `implementations/`, `ui/presenters/`) avec des données écrites dans le scénario (`inMemoryLieuxSource`, aides de `<feature>.cucumber.ts`), sans réseau. Phrasés uniques entre fichiers. Une feature sans ability qui porte une règle a `<feature>.feature.md` et `<feature>.steps.ts`. Aucune ability n'en est exemptée ; une règle qui ne tient qu'à l'affichage renvoie à la story d'interaction qui l'exécute. | BLOCKER | outil : alint `specification-de-l-ability`, `specification-en-francais` ; `pnpm test:cucumber` |
-| TS-2 | **Tests unitaires sur la logique pure seulement**, sans mock ni espion : un test donne des valeurs et vérifie le résultat (ADR-0005). Pas de test unitaire de composant React. Une requête sans logique n'a que son scénario. | BLOCKER | relecture : `rg "vi\.(fn\|mock\|spyOn)\|jest\." <tests du diff>` ; outil dans le domaine |
-| TS-3 | **Tests du domaine** : ni `vi.*`, ni `as const`, ni `if`, ni ternaire, ni boucle, ni `let`, ni `.map(` ; pas d'`expect` conditionnel, pas de `.only` ni `.skip`. | BLOCKER | outil : Biome `tests-du-domaine.grit`, `noConditionalExpect`, `useExpect`, `noFocusedTests`, `noSkippedTests` |
-| TS-4 | **Un test porte le nom de sa source et vit à côté d'elle** : chaque source du domaine a son `<nom>.spec.ts` (sauf `index.ts`, `ports.ts` et les exceptions de `.alint.yml`), chaque presenter son `.presenter.spec.ts`, chaque `.validation` et chaque `.transfer` le sien. Un test s'appelle `.spec.ts(x)` ou `.e2e.ts`, jamais `.test` ni `.integration`. | BLOCKER | outil : alint `un-test-a-cote-de-*`, `presenter-teste`, `contrat-d-action-teste`, `traduction-testee`, `tests-executes` |
-| TS-5 | **Couverture à 100 %** par fichier de `domain/`, des presenters et des `.validation` et `.transfer` d'`action/`. | BLOCKER | outil : `pnpm test:coverage` |
-| TS-6 | **Mutation** : Stryker mute les sources du domaine, d'`action/`, d'`implementations/<technique>/`, d'`ui/` et des libraries qui ont un test ; seuil de rupture 90. La CI le lance sur les fichiers modifiés de la PR et chaque nuit sur tout le code. | BLOCKER | outil : `MUTATION_FICHIERS="$(git diff --name-only origin/main...HEAD)" pnpm test:mutation` |
-| TS-7 | **Stories** : chaque page de feature, chaque composant des `libraries` (hors gabarits de courriel et doublures de test) et chaque courriel (sauf exceptions de `.alint.yml`) a sa story. Elle s'affiche sans serveur : ses dépendances lui sont fournies par `provide`, avec des implémentations en mémoire ; une action est un `actionTemoin` de `@/libraries/temoin`, qui affiche ce qu'elle reçoit (`Recus`), jamais un espion `fn()`. Un comportement = une story `tags: ['interaction']` avec un `play` et un `name` qui l'énonce ; pour une action : les données envoyées, le succès, l'échec, l'annulation quand elle existe. Un écran qui s'ouvre, se ferme ou change teste aussi où va le focus ; un menu, une liste ou une fenêtre se teste au clavier ; un message qui apparaît se teste par son rôle (`status`, `alert`). Les composants du web component ont leurs stories dans `.storybook-wc`. | BLOCKER | outil : alint `page-avec-story`, `composant-de-librairie-avec-story`, `courriel-avec-story` ; `pnpm test:stories`, `pnpm test:interactions` ; relecture pour les comportements oubliés |
-| TS-8 | **Bout en bout** avec Playwright : `page.e2e.ts` à côté de son `page.tsx`, `route.e2e.ts` à côté de son `route.ts`, `src/web-components/web-component.e2e.ts` pour le web component. Un test de bout en bout n'importe que `@playwright/test` et `playwright.fixtures.ts`. Les pages du plan du site passent d'elles-mêmes le contrôle d'accessibilité, dans `plan-du-site/page.e2e.ts` ; une page à paramètres au gabarit nouveau l'ajoute dans son test : `expect(await defautsDAccessibilite(page)).toEqual([])`, une fois son contenu affiché. Chaque `route.ts` de `app` a son `route.spec.ts`, chaque `page.tsx` son `page.spec.tsx` (exceptions dans `.alint.yml`). | BLOCKER | outil : alint `parcours-de-bout-en-bout`, `chaque-route-a-son-test`, `chaque-page-a-son-test`, dependency-cruiser `test-de-bout-en-bout-isole` |
+| ID   | Rule | Severity | Detection |
+|------|------|----------|-----------|
+| TS-1 | **One executable specification per ability**: `<ability>.ability.md` (Gherkin in Markdown, French keywords) and `<ability>.steps.ts`. The steps call the feature's functions (`domain/`, `action/`, `implementations/`, `ui/presenters/`) with data written in the scenario (`inMemoryLieuxSource`, helpers from `<feature>.cucumber.ts`), without network. Phrasings are unique across files. A feature without an ability that carries a rule has `<feature>.feature.md` and `<feature>.steps.ts`. No ability is exempt; a rule that depends only on display refers to the interaction story that runs it. | BLOCKER | tool: alint `specification-de-l-ability`, `specification-en-francais`; `pnpm test:cucumber` |
+| TS-2 | **Unit tests on pure logic only**, without mocks or spies: a test gives values and checks the result (ADR-0005). No unit test of a React component. A query without logic has only its scenario. | BLOCKER | review: `rg "vi\.(fn\|mock\|spyOn)\|jest\." <tests du diff>`; tool in the domain |
+| TS-3 | **Domain tests**: no `vi.*`, no `as const`, no `if`, no ternary, no loop, no `let`, no `.map(`; no conditional `expect`, no `.only` or `.skip`. | BLOCKER | tool: Biome `tests-du-domaine.grit`, `noConditionalExpect`, `useExpect`, `noFocusedTests`, `noSkippedTests` |
+| TS-4 | **A test bears the name of its source and lives next to it**: every domain source has its `<nom>.spec.ts` (except `index.ts`, `ports.ts` and the exceptions in `.alint.yml`), every presenter its `.presenter.spec.ts`, every `.validation` and every `.transfer` its own. A test is named `.spec.ts(x)` or `.e2e.ts`, never `.test` or `.integration`. | BLOCKER | tool: alint `un-test-a-cote-de-*`, `presenter-teste`, `contrat-d-action-teste`, `traduction-testee`, `tests-executes` |
+| TS-5 | **100% coverage** per file of `domain/`, of the presenters and of the `.validation` and `.transfer` files of `action/`. | BLOCKER | tool: `pnpm test:coverage` |
+| TS-6 | **Mutation**: Stryker mutates the sources of the domain, of `action/`, of `implementations/<technique>/`, of `ui/` and of the libraries that have a test; break threshold 90. CI runs it on the files changed by the PR and every night on the whole code. | BLOCKER | tool: `MUTATION_FICHIERS="$(git diff --name-only origin/main...HEAD)" pnpm test:mutation` |
+| TS-7 | **Stories**: every feature page, every component of the `libraries` (except email templates and test doubles) and every email (except the exceptions in `.alint.yml`) has its story. It displays without a server: its dependencies are provided through `provide`, with in-memory implementations; an action is an `actionTemoin` from `@/libraries/temoin`, which displays what it receives (`Recus`), never an `fn()` spy. One behaviour = one story with `tags: ['interaction']`, a `play` and a `name` that states it; for an action: the data sent, success, failure, and cancellation when it exists. A screen that opens, closes or changes also tests where the focus goes; a menu, a list or a dialog is tested with the keyboard; a message that appears is tested by its role (`status`, `alert`). The web component's components have their stories in `.storybook-wc`. | BLOCKER | tool: alint `page-avec-story`, `composant-de-librairie-avec-story`, `courriel-avec-story`; `pnpm test:stories`, `pnpm test:interactions`; review for forgotten behaviours |
+| TS-8 | **End to end** with Playwright: `page.e2e.ts` next to its `page.tsx`, `route.e2e.ts` next to its `route.ts`, `src/web-components/web-component.e2e.ts` for the web component. An end-to-end test imports only `@playwright/test` and `playwright.fixtures.ts`. The pages of the site map pass the accessibility check on their own, in `plan-du-site/page.e2e.ts`; a page with parameters and a new template adds it in its test: `expect(await defautsDAccessibilite(page)).toEqual([])`, once its content is displayed. Every `route.ts` of `app` has its `route.spec.ts`, every `page.tsx` its `page.spec.tsx` (exceptions in `.alint.yml`). | BLOCKER | tool: alint `parcours-de-bout-en-bout`, `chaque-route-a-son-test`, `chaque-page-a-son-test`, dependency-cruiser `test-de-bout-en-bout-isole` |
 
 ---
 
-## 6. Process et discipline (PR)
+## 6. Process and discipline (PR)
 
-| ID   | Règle | Sévérité |
-|------|-------|----------|
-| PR-1 | **Un incrément = une PR** focalisée sur un cas d'usage, déployable, tests existants verts. Son titre devient le message du commit de squash : il suit les Commits Conventionnels. | BLOCKER |
-| PR-2 | **Concevoir d'abord** : présenter le plan ou le modèle et **attendre** la validation avant d'éditer ; une décision à plusieurs options valides devient une question ciblée. | BLOCKER |
-| PR-3 | **Vérifier avant de supprimer** : ne rien supprimer sans avoir vérifié qu'un remplaçant existe **et** est branché, sur le site **et** dans le web component. Quand on déplace du code, chercher tous ses consommateurs (`src`, `.storybook`, `.storybook-wc`, `playwright.fixtures.ts`, configuration). | BLOCKER |
-| PR-4 | **Gate avant chaque commit** : voir `/gate`. | BLOCKER |
-| PR-5 | **Jamais `git add -A`** : indexer des chemins précis. | BLOCKER |
-| PR-6 | **Commits** : Commits Conventionnels en français, signés ; branche préfixée (`build/`, `chore/`, `ci/`, `docs/`, `feat/`, `fix/`, `perf/`, `refactor/`, `revert/`, `style/`, `test/`) ; historique linéaire, rebaser sans fusionner `main` ; jamais `--no-verify`. Le corps donne le pourquoi, pas la liste des fichiers. | BLOCKER |
-| PR-7 | **Règles d'architecture** : un changement de `biome.json`, `biome/`, `knip.json`, `.alint.yml`, `.dependency-cruiser.cjs`, `.dependency-cruiser.wc.cjs` ou `.dependency-cruiser/` demande une approbation dans la CI (job « Approve architecture rules ») : le signaler dans la PR. Une règle qui change se change aussi ici. | WARN |
-| PR-8 | Si GPG échoue (`signing failed`) : ne pas contourner ; la personne déverrouille sa clé, puis on rejoue le même `git commit`. | INFO |
-| PR-9 | Un outil qui rend la main en 0 n'a pas toujours fait son travail : `pnpm build:wc` sort en 0 malgré des erreurs de types du plugin dts, à chercher dans sa sortie (`grep -E "TS[0-9]+"`). | INFO |
-
----
-
-## 7. Choix assumés (DV) : ne pas signaler
-
-> Ces choix sont **décidés**, et certains s'écartent de la Coop de la médiation numérique, dont ce
-> référentiel est adapté. Un agent ne les signale **jamais** comme des écarts.
-
-| ID   | Choix | Pourquoi |
-|------|-------|----------|
-| DV-1 | Le modèle complet du domaine (DM-9, DM-10) ne s'impose qu'aux **abilities qui écrivent** ; une ability de lecture se contente de types et de fonctions pures. | La carto lit et affiche surtout ; ce modèle protège une décision, pas un affichage (ADR-0005). |
-| DV-2 | Toutes les **clés d'injection** vivent dans `action/`, y compris celles qui ne portent pas une server action, alors que la Coop n'y range que des server actions. | La carto injecte aussi des sources, des flux et des composants, parce que deux assemblages partagent ses features (ADR-0003). |
-| DV-3 | Les **spécifications et les stories** utilisent des implémentations en mémoire (`inMemoryLieuxSource`, `actionTemoin`, style de carte sans tuile). | Pas de base de données : les lieux viennent du Dataspace et sont gardés en mémoire (ADR-0007, ADR-0014). |
-| DV-4 | Une page de `app` se construit avec `pageBuilder()` et ses middlewares. | Point d'entrée du dépôt (`src/configuration/nextjs`). |
-| DV-6 | Un jumeau `.wc.ts(x)` est admis à côté de son original dans `implementations/` et dans chaque rôle d'`ui/`. | Substitution du web component (ST-7). |
-| DV-7 | Les **exceptions listées** dans `.alint.yml` et les tables de `.dependency-cruiser/` : abilities sans spécification, courriels sans story, imports admis. | Décidées et relues ; on ne les re-signale pas. |
-| DV-8 | Un composant qui déclenche une server action a un **jumeau `.wc.tsx`** (souvent un lien `mailto:`) au lieu de l'action dans le web component. | Le web component n'a pas de serveur (ADR-0003). |
+| ID   | Rule | Severity |
+|------|------|----------|
+| PR-1 | **One increment = one PR** focused on one use case, deployable, existing tests green. Its title becomes the squash commit message: it follows Conventional Commits. | BLOCKER |
+| PR-2 | **Design first**: present the plan or the model and **wait** for validation before editing; a decision with several valid options becomes a targeted question. | BLOCKER |
+| PR-3 | **Check before deleting**: delete nothing without checking that a replacement exists **and** is wired, on the site **and** in the web component. When moving code, find all its consumers (`src`, `.storybook`, `.storybook-wc`, `playwright.fixtures.ts`, configuration). | BLOCKER |
+| PR-4 | **Gate before every commit**: see `/gate`. | BLOCKER |
+| PR-5 | **Never `git add -A`**: stage precise paths. | BLOCKER |
+| PR-6 | **Commits**: Conventional Commits in French, signed; prefixed branch (`build/`, `chore/`, `ci/`, `docs/`, `feat/`, `fix/`, `perf/`, `refactor/`, `revert/`, `style/`, `test/`); linear history, rebase without merging `main`; never `--no-verify`. The body gives the why, not the list of files. | BLOCKER |
+| PR-7 | **Architecture rules**: a change to `biome.json`, `biome/`, `knip.json`, `.alint.yml`, `.dependency-cruiser.cjs`, `.dependency-cruiser.wc.cjs` or `.dependency-cruiser/` requires an approval in CI (job "Approve architecture rules"): flag it in the PR. A rule that changes is also changed here. | WARN |
+| PR-8 | If GPG fails (`signing failed`): do not bypass it; the person unlocks their key, then the same `git commit` is replayed. | INFO |
+| PR-9 | A tool that exits with 0 has not always done its job: `pnpm build:wc` exits with 0 despite type errors from the dts plugin, to be searched for in its output (`grep -E "TS[0-9]+"`). | INFO |
 
 ---
 
-## 8. Ce sur quoi insister (radar)
+## 7. Deliberate choices (DV): do not report
 
-- Clé ajoutée → fournie sur le site, dans le web component et dans les stories → AR-6.
-- Pas de code serveur atteignable par le client ni par le web component ; `next` seulement par les façades → AR-7, AR-8.
-- Lieux lus par une source passée en paramètre, Dataspace seulement côté serveur → AR-9.
-- État partagé carte et liste en flux RxJS, pas en état impératif → AR-10.
-- Un seul schéma Zod par saisie, pour le formulaire, l'action et le scénario → DM-4, UI-3.
-- Domaine immuable, sans `null`, erreurs dans `errors.ts` → DM-6, DM-11, DM-12.
-- Logique hors des composants, dans un presenter ou le domaine, testée sans mock, couverte à 100 % → UI-1, TS-2, TS-5.
-- Une spécification par ability, une story par page, un comportement par story d'interaction → TS-1, TS-7.
-- Vérifier le remplaçant avant de supprimer, sur les deux assemblages → PR-3.
-- Jamais `git add -A`, gate avant commit, présenter puis attendre → PR-2, PR-4, PR-5.
+> These choices are **decided**, and some depart from the Coop de la médiation numérique, from which
+> this reference is adapted. An agent **never** reports them as deviations.
+
+| ID   | Choice | Why |
+|------|--------|-----|
+| DV-1 | The full domain model (DM-9, DM-10) is required only of **abilities that write**; a read ability makes do with types and pure functions. | The carto mostly reads and displays; this model protects a decision, not a display (ADR-0005). |
+| DV-2 | All **injection keys** live in `action/`, including those that do not carry a server action, whereas the Coop puts only server actions there. | The carto also injects sources, streams and components, because two assemblies share its features (ADR-0003). |
+| DV-3 | **Specifications and stories** use in-memory implementations (`inMemoryLieuxSource`, `actionTemoin`, map style without tiles). | No database: lieux come from the Dataspace and are kept in memory (ADR-0007, ADR-0014). |
+| DV-4 | An `app` page is built with `pageBuilder()` and its middlewares. | The repository's entry point (`src/configuration/nextjs`). |
+| DV-6 | A `.wc.ts(x)` twin is allowed next to its original in `implementations/` and in every `ui/` role. | Web component substitution (ST-7). |
+| DV-7 | The **listed exceptions** in `.alint.yml` and in the tables of `.dependency-cruiser/`: abilities without a specification, emails without a story, allowed imports. | Decided and reviewed; they are not reported again. |
+| DV-8 | A component that triggers a server action has a **`.wc.tsx` twin** (often a `mailto:` link) instead of the action in the web component. | The web component has no server (ADR-0003). |
 
 ---
 
-### Maintenance de ce fichier
+## 8. What to insist on (radar)
 
-Quand un retour récurrent apparaît : ajouter une règle **avec ID** dans la bonne section et une ligne
-au §8. Quand un outil change (`.alint.yml`, `.dependency-cruiser*`, `biome/`), mettre à jour la règle
-qui le cite dans le même commit.
+- Key added → provided on the site, in the web component and in the stories → AR-6.
+- No server code reachable by the client or by the web component; `next` only through the facades → AR-7, AR-8.
+- Lieux read through a source passed as a parameter, Dataspace only on the server side → AR-9.
+- State shared by the map and the list as an RxJS stream, not as imperative state → AR-10.
+- A single Zod schema per input, for the form, the action and the scenario → DM-4, UI-3.
+- Immutable domain, without `null`, errors in `errors.ts` → DM-6, DM-11, DM-12.
+- Logic outside components, in a presenter or the domain, tested without mocks, 100% covered → UI-1, TS-2, TS-5.
+- One specification per ability, one story per page, one behaviour per interaction story → TS-1, TS-7.
+- Check the replacement before deleting, on both assemblies → PR-3.
+- Never `git add -A`, gate before commit, present then wait → PR-2, PR-4, PR-5.
+
+---
+
+### Maintaining this file
+
+When a recurring piece of review feedback appears: add a rule **with an ID** in the right section and a
+line in §8. When a tool changes (`.alint.yml`, `.dependency-cruiser*`, `biome/`), update the rule that
+cites it in the same commit.
