@@ -2,7 +2,8 @@
 
 import { type ReactNode, useMemo, useState } from 'react';
 import { NEVER } from 'rxjs';
-import { premiereApparition, visibilite$ } from '../apparition';
+import { premiereApparition } from '../apparition';
+import { visibilite$ } from '../visibilite';
 import { Subscribe } from './Subscribe';
 
 export const QuandVisible = ({
