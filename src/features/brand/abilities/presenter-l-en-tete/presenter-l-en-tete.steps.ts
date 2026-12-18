@@ -1,8 +1,10 @@
 import assert from 'node:assert';
 import { type DataTable, Given, Then, When } from '@cucumber/cucumber';
-import { identiteDeLEnTete, retourALAccueil } from './ui/presenters/en-tete.presenter';
+import type { NavbarConfig } from './action/navbar-config.key';
+import { enTeteDansUneIframe, identiteDeLEnTete, retourALAccueil } from './ui/presenters/en-tete.presenter';
 
-const etat: { identite: ReturnType<typeof identiteDeLEnTete>; retour: string } = {
+const etat: { configuration: NavbarConfig; identite: ReturnType<typeof identiteDeLEnTete>; retour: string } = {
+  configuration: {},
   identite: identiteDeLEnTete({}),
   retour: ''
 };
@@ -12,8 +14,9 @@ Given("un en-tête dont l'accueil est {string}", (accueil: string) => {
 });
 
 Given("l'en-tête configuré avec :", (configuration: DataTable) => {
-  const { nom, logo, accueil } = configuration.rowsHash();
-  etat.identite = identiteDeLEnTete({ appName: nom, logoUrl: logo, homeUrl: accueil });
+  const { nom, logo, accueil, intégration: integration } = configuration.rowsHash();
+  etat.configuration = { appName: nom, logoUrl: logo, homeUrl: accueil, integrationUrl: integration };
+  etat.identite = identiteDeLEnTete(etat.configuration);
 });
 
 Given('un en-tête sans nom ni logo', () => {
@@ -22,6 +25,11 @@ Given('un en-tête sans nom ni logo', () => {
 
 When("je reviens à l'accueil avec les filtres {string}", (filtres: string) => {
   etat.retour = retourALAccueil(etat.identite.accueil, new URLSearchParams(filtres));
+});
+
+When("la cartographie s'affiche dans une iframe", () => {
+  etat.configuration = enTeteDansUneIframe(etat.configuration);
+  etat.identite = identiteDeLEnTete(etat.configuration);
 });
 
 When("je reviens à l'accueil sans filtre", () => {
@@ -39,4 +47,8 @@ Then("l'en-tête présente :", (attendu: DataTable) => {
 
 Then("l'en-tête n'affiche aucune marque", () => {
   assert.strictEqual(etat.identite.affichee, false);
+});
+
+Then("l'en-tête n'a pas de lien d'intégration", () => {
+  assert.strictEqual(etat.configuration.integrationUrl, undefined);
 });

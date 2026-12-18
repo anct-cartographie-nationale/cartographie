@@ -2,7 +2,11 @@ export const skipLinksId = 'skip-links';
 export const contentId = 'contenu';
 export const footerId = 'fr-footer';
 
-const contentSkipLink = { label: 'Contenu', anchor: `#${contentId}` };
-const footerSkipLink = { label: 'Pied de page', anchor: `#${footerId}` };
+export type SkipLink = { label: string; anchor: string };
 
-export const defaultSkipLinks = [contentSkipLink, footerSkipLink];
+const contentSkipLink: SkipLink = { label: 'Contenu', anchor: `#${contentId}` };
+const footerSkipLink: SkipLink = { label: 'Pied de page', anchor: `#${footerId}` };
+
+export const defaultSkipLinks: SkipLink[] = [contentSkipLink, footerSkipLink];
+
+export const skipLinksWithoutFooter: SkipLink[] = [contentSkipLink];

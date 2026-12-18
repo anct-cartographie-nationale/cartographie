@@ -112,11 +112,11 @@ test.describe('Lieux list page font', () => {
     expect(await panneau.evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(POLICE_MARIANNE);
   });
 
-  test('opens the legal pages in a new tab from iframe mode, out of the third-party frame', async ({ page }) => {
+  test('shows the filters but no footer in iframe mode', async ({ page }) => {
     await page.goto('/lieux?integration=iframe');
 
-    for (const nom of ['Plan du site', 'Mentions légales', 'Données personnelles', 'Gestion des cookies']) {
-      await expect(page.getByRole('link', { name: nom })).toHaveAttribute('target', '_blank');
-    }
+    await expect(page.locator('[data-testid="lieu-card"]').first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Besoins' })).toBeVisible();
+    await expect(page.locator('#fr-footer')).toHaveCount(0);
   });
 });

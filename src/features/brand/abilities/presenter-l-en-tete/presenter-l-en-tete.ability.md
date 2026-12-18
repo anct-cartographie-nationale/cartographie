@@ -43,6 +43,22 @@
 * Étant donné un en-tête sans nom ni logo
 * Alors l'en-tête n'affiche aucune marque
 
+## Règle: Dans une iframe, l'en-tête garde la recherche et les filtres, sans la marque ni le lien d'intégration
+
+> Le site tiers qui intègre la carte porte sa propre marque, et le lien
+> d'intégration n'y a pas d'objet. La recherche, les filtres et l'aide restent.
+
+### Scénario: La cartographie nationale intégrée dans une iframe
+
+* Étant donné l'en-tête configuré avec :
+  | nom         | Lieux d'inclusion numérique |
+  | logo        | /images/app-logo.svg        |
+  | accueil     | /                           |
+  | intégration | /integrer                   |
+* Quand la cartographie s'affiche dans une iframe
+* Alors l'en-tête n'affiche aucune marque
+* Et l'en-tête n'a pas de lien d'intégration
+
 ## Règle: Sur petit écran, les filtres s'ouvrent depuis le menu de l'en-tête
 
 > Cette règle tient à l'affichage : une story d'interaction de l'application du

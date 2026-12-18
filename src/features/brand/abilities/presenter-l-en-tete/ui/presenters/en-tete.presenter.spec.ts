@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { identiteDeLEnTete, retourALAccueil } from './en-tete.presenter';
+import { enTeteDansUneIframe, identiteDeLEnTete, retourALAccueil } from './en-tete.presenter';
 
 describe('identiteDeLEnTete', () => {
   it('should carry the name, the logo and the home of the structure', () => {
@@ -23,6 +23,34 @@ describe('identiteDeLEnTete', () => {
 
   it('should be hidden without a name nor a logo', () => {
     expect(identiteDeLEnTete({ appName: '', logoUrl: '' }).affichee).toBe(false);
+  });
+});
+
+describe('enTeteDansUneIframe', () => {
+  const configuration = {
+    logoUrl: '/images/app-logo.svg',
+    appName: "Lieux d'inclusion numérique",
+    helpLabel: 'Aide',
+    homeUrl: '/',
+    integrationUrl: '/integrer'
+  };
+
+  it('should hide the brand of the map', () => {
+    expect(identiteDeLEnTete(enTeteDansUneIframe(configuration)).affichee).toBe(false);
+  });
+
+  it('should hide the link to embed the map', () => {
+    expect(enTeteDansUneIframe(configuration).integrationUrl).toBeUndefined();
+  });
+
+  it('should keep the help and the home', () => {
+    expect(enTeteDansUneIframe(configuration)).toStrictEqual({
+      logoUrl: undefined,
+      appName: undefined,
+      helpLabel: 'Aide',
+      homeUrl: '/',
+      integrationUrl: undefined
+    });
   });
 });
 

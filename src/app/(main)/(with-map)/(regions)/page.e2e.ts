@@ -164,6 +164,45 @@ test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
   expect(await defautsDAccessibilite(page)).toEqual([]);
 });
 
+test.describe('Intégrée dans une iframe', () => {
+  test('garde la recherche, la géolocalisation, les filtres et l’aide, sans la marque, le lien d’intégration ni le pied de page', async ({
+    page
+  }) => {
+    await page.goto('/?integration=iframe');
+
+    await expect(page.getByPlaceholder('Code postal, commune, adresse, …')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Besoins' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Aide' })).toBeVisible();
+    await expect(page.locator('a[title="Retour à l\'accueil"]')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Intégrer la carte sur votre site' })).toHaveCount(0);
+    await expect(page.locator('#fr-footer')).toHaveCount(0);
+    await expect(page.getByRole('navigation', { name: 'Liens de navigation rapide' }).getByRole('link')).toHaveText([
+      'Contenu'
+    ]);
+  });
+
+  test('garde le pied de page et son lien d’évitement hors de l’iframe', async ({ page }) => {
+    await page.goto('/');
+
+    await expect(page.locator('a[title="Retour à l\'accueil"]')).toBeVisible();
+    await expect(page.locator('#fr-footer')).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Liens de navigation rapide' }).getByRole('link')).toHaveText([
+      'Contenu',
+      'Pied de page'
+    ]);
+  });
+
+  test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
+    await page.goto('/?integration=iframe');
+    await expect(page.getByText('Filtrer par région')).toBeVisible();
+    await expect(page.locator('a[aria-label^="Bretagne :"]')).toHaveAttribute('aria-label', /[1-9]\d* lieux/, {
+      timeout: 30_000
+    });
+
+    expect(await defautsDAccessibilite(page)).toEqual([]);
+  });
+});
+
 test("place le menu en haut à droite, l'aide et le lien d'intégration en dessous, sur un petit écran", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/');
