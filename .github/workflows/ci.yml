@@ -622,7 +622,7 @@ jobs:
           docker push "$COPIE"
 
   test-e2e:
-    name: Test E2E (${{ matrix.shard }}/4)
+    name: Test E2E (${{ matrix.shard }}/6)
     needs: playwright-image
     runs-on: ubuntu-latest
     permissions:
@@ -638,7 +638,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [ 1, 2, 3, 4 ]
+        shard: [ 1, 2, 3, 4, 5, 6 ]
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -660,7 +660,7 @@ jobs:
       - name: Run E2E tests with coverage
         env:
           INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
-        run: pnpm test:e2e:coverage --shard=${{ matrix.shard }}/4
+        run: pnpm test:e2e:coverage --shard=${{ matrix.shard }}/6
       - name: Convert coverage
         run: pnpm --silent coverage:e2e
       - name: Upload coverage
@@ -682,8 +682,77 @@ jobs:
         uses: mikepenz/action-junit-report@a16be3a69023e9bd7e748ede768b3282ea7b30ce # v6.7.1
         with:
           report_paths: "junit/*.xml"
-          check_name: "E2E summary (${{ matrix.shard }}/4)"
+          check_name: "E2E summary (${{ matrix.shard }}/6)"
           skip_annotations: true
+
+  burn-in-e2e:
+    name: Burn-in E2E
+    if: github.event_name == 'push' && github.ref != 'refs/heads/main'
+    needs: playwright-image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    container:
+      image: ${{ needs.playwright-image.outputs.image }}
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ github.token }}
+      options: --user 1001
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Detect changed E2E tests
+        id: changes
+        run: |
+          base="$(git merge-base origin/main HEAD)"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          liste="$(pnpm exec playwright test --only-changed="$base" --list)"
+          echo "$liste"
+          if echo "$liste" | grep --quiet '^Total: 0 tests'; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Aucun test de bout en bout touché par cette branche : rien à répéter" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "## Tests de bout en bout répétés dix fois"
+              echo
+              echo '```text'
+              echo "$liste"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: "Create env file"
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
+          INCLUSION_NUMERIQUE_API_TOKEN: factice
+          CACHE_RESET_TOKEN: factice
+        run: |
+          {
+            echo NEXT_PUBLIC_APP_NAME="$NEXT_PUBLIC_APP_NAME"
+            echo INCLUSION_NUMERIQUE_API_TOKEN="$INCLUSION_NUMERIQUE_API_TOKEN"
+            echo CACHE_RESET_TOKEN="$CACHE_RESET_TOKEN"
+          } >> .env
+      - name: Repeat changed E2E tests
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          INCLUSION_NUMERIQUE_API_TOKEN: ${{ secrets.INCLUSION_NUMERIQUE_API_TOKEN }}
+          BASE: ${{ steps.changes.outputs.base }}
+        run: pnpm test:e2e --only-changed="$BASE" --repeat-each=10 --retries=0
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report-burn-in
+          path: playwright-report
+          retention-days: 7
 
   infrastructure-changes:
     name: Infrastructure changes

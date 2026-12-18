@@ -195,6 +195,12 @@ Erreurs dans Sentry, requêtes journalisées par nginx, événements applicatifs
 
 La logique est extraite dans des fonctions pures, et ce sont elles qui sont testées. Jamais de mock ni d'espion : un test donne des valeurs et vérifie le résultat. Les composants React n'ont pas de test unitaire ; les parcours sont testés avec Playwright, à côté des pages.
 
+### Tests de bout en bout
+
+- Après un clic qui change de page, attendre la nouvelle adresse avec `page.waitForURL` avant toute assertion sur la page : sur un runner chargé, l'ancienne page reste affichée plusieurs secondes, et ses éléments répondent à la place de la nouvelle.
+- Chercher un lien ou un bouton dans son repère (fil d'Ariane, navigation, liste), et pas dans toute la page : la carte porte aussi des liens au nom des régions, des départements et des lieux.
+- Sur une branche, le job Burn-in E2E rejoue dix fois, sans nouvel essai, les tests de bout en bout que la branche modifie, ou dont elle modifie une dépendance (`playwright test --only-changed`). Un test instable y échoue avant d'atteindre la file de fusion.
+
 ### Accessibilité des pages
 
 `defautsDAccessibilite(page)`, dans `playwright.fixtures.ts`, contrôle une page de bout en bout. Il vérifie, en 1280 px puis en 320 px de large, les règles A et AA d'axe (WCAG 2.1), un seul `h1` visible, l'absence de saut de niveau de titre, le nom de chaque `nav`, une seule zone d'en-tête, le même balisage que les stories (`accessibilite/balisage.ts`), et à 320 px l'absence de défilement horizontal, hors tableaux et blocs de code. Corriger la page ; n'exclure qu'un rendu tiers.
