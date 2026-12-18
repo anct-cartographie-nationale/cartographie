@@ -1,3 +1,11 @@
+## [6.42.8](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.7...v6.42.8) (2026-12-18)
+
+
+### Bug Fixes
+
+* **actions:** recharger la page quand un déploiement a changé l'action ([#407](https://github.com/anct-cartographie-nationale/cartographie/issues/407)) ([0bb500e](https://github.com/anct-cartographie-nationale/cartographie/commit/0bb500eeb215db1692928549a9ed9cf85a2fcc04))
+* **navigation:** répondre 404 aux adresses de territoire et de lieu inconnues ([#406](https://github.com/anct-cartographie-nationale/cartographie/issues/406)) ([c7c703f](https://github.com/anct-cartographie-nationale/cartographie/commit/c7c703fa44dec5b35f4b6a26afed3afc8925e323))
+
 ## [6.42.7](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.6...v6.42.7) (2026-12-18)
 
 
