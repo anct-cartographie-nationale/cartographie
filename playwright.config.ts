@@ -16,7 +16,7 @@ export default defineConfig<{ couvertureV8: string }>({
   failOnFlakyTests: isCI,
   retries: isCI ? 1 : 0,
   maxFailures: isCI ? ECHECS_AVANT_ARRET_EN_CI : 0,
-  ...(isCI ? { workers: 4 } : {}),
+  ...(isCI ? { workers: 2 } : {}),
   reporter: isCI ? [['github'], ['html'], ['junit', { outputFile: 'junit/e2e.xml' }]] : 'html',
   use: {
     couvertureV8,

@@ -31,7 +31,7 @@ With the Node version from `.node-version`.
    - end to end: left to CI. `pnpm test:e2e` reuses a server already running on ports
      3000 and 5173, which may be another application; run it locally only after checking
      that these ports are free, and the way CI does: `CI=1 pnpm test:e2e` builds the site, serves it
-     with `next start` and limits it to 4 workers. Under `next dev` with one worker per core, pages
+     with `next start` and limits it to 2 workers. Under `next dev` with one worker per core, pages
      compile on demand and many tests time out without any real defect.
 5. All green: propose the commit.
 
