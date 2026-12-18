@@ -1,3 +1,10 @@
+## [6.42.10](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.9...v6.42.10) (2026-12-18)
+
+
+### Bug Fixes
+
+* **a11y:** ne plus animer l'ouverture des horaires si l'animation est réduite ([#413](https://github.com/anct-cartographie-nationale/cartographie/issues/413)) ([cfee1f3](https://github.com/anct-cartographie-nationale/cartographie/commit/cfee1f3b48662e471c58907ad0cb845b948dd503)), closes [#fcfcfc](https://github.com/anct-cartographie-nationale/cartographie/issues/fcfcfc)
+
 ## [6.42.9](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.8...v6.42.9) (2026-12-18)
 
 
