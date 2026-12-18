@@ -119,7 +119,7 @@ Le site et le web component envoient une page vue à Matomo quand la page est af
 | Filtre ou page suivante d'une liste                      | oui      |
 | Liste qui suit le centre de la carte (`/autour?lat&lng`) | non      |
 
-Un filtre compte comme une page, car son adresse est la seule trace de son usage dans Matomo : aucun événement ne le signale. Une page quittée avant d'avoir son titre n'est pas comptée, et une page sans titre l'est au bout de trois secondes.
+Un filtre compte comme une page, car son adresse est la seule trace de son usage dans Matomo : aucun événement ne le signale. Pendant une navigation, Next.js change l'adresse avant le titre, et le titre d'une page gardée en mémoire peut passer en premier un court instant : la page vue attend un titre absent de la page comptée avant elle. Un titre qui ne change pas, d'une page de liste à la suivante ou dans le web component, compte au bout d'une demi-seconde. Une page quittée avant d'avoir son titre n'est pas comptée, et une page sans titre l'est au bout de trois secondes.
 
 ## Logs structurés serveur
 

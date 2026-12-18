@@ -103,6 +103,7 @@
       "instrumentation.ts"
     ],
     "libraries/map": ["app/(main)/map-position.provider.tsx", "app/config.provider.tsx"],
+    "libraries/reactivity": ["app/(main)/(with-map)/client.layout.tsx"],
     "libraries/ui": [
       "app/(integration)/layout.tsx",
       "app/(legal)/layout.tsx",

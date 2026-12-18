@@ -1,4 +1,4 @@
-import { firstValueFrom, of, Subject, toArray } from 'rxjs';
+import { filter, firstValueFrom, of, Subject, toArray } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 import { estUnDeplacementDeLaCarte, pagesVues } from './pages-vues.stream';
 
@@ -62,5 +62,43 @@ describe('pages vues', () => {
     titre$.next('Finistère');
 
     expect(comptees).toEqual(['/bretagne']);
+  });
+
+  it('attend le titre de la nouvelle page quand un titre de la précédente est encore affiché', () => {
+    const adresses$ = new Subject<string>();
+    const titres$ = new Subject<string>();
+    const comptees: string[] = [];
+    adresses$
+      .pipe(pagesVues((titreDeLaPagePrecedente) => titres$.pipe(filter((titre) => titre !== titreDeLaPagePrecedente))))
+      .subscribe((adresse) => comptees.push(adresse));
+
+    adresses$.next('/bretagne');
+    titres$.next('Bretagne');
+    adresses$.next('/bretagne/finistere');
+    titres$.next('Bretagne');
+
+    expect(comptees).toEqual(['/bretagne']);
+
+    titres$.next('Finistère');
+
+    expect(comptees).toEqual(['/bretagne', '/bretagne/finistere']);
+  });
+
+  it('compare le titre à celui de la dernière page comptée, pas d’une page quittée avant d’avoir le sien', () => {
+    const adresses$ = new Subject<string>();
+    const titres$ = new Subject<string>();
+    const comptees: string[] = [];
+    adresses$
+      .pipe(pagesVues((titreDeLaPagePrecedente) => titres$.pipe(filter((titre) => titre !== titreDeLaPagePrecedente))))
+      .subscribe((adresse) => comptees.push(adresse));
+
+    adresses$.next('/bretagne');
+    titres$.next('Bretagne');
+    adresses$.next('/bretagne/finistere');
+    adresses$.next('/bretagne/morbihan');
+    titres$.next('Bretagne');
+    titres$.next('Morbihan');
+
+    expect(comptees).toEqual(['/bretagne', '/bretagne/morbihan']);
   });
 });
