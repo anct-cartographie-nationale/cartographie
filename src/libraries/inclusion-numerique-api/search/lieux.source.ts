@@ -2,6 +2,7 @@ import { type Effect, tryPromise } from 'effect/Effect';
 import type { Address } from '@/libraries/geoplateforme';
 import { inject } from '@/libraries/injection';
 import { API_BASE_URL } from '../api-base-url.key';
+import { rechercheParNomBornee } from './recherche-par-nom';
 
 type LieuSearchResult = {
   id: string;
@@ -33,7 +34,7 @@ const lieuToAddress = (lieuSearchResult: LieuSearchResult): Address => ({
 export const fetchLieuxSuggestions = (input: string): Effect<Address[], Error> =>
   tryPromise({
     try: async () => {
-      const res = await fetch(`${inject(API_BASE_URL)}/lieux/search?q=${encodeURIComponent(input)}`);
+      const res = await fetch(`${inject(API_BASE_URL)}/lieux/search?q=${encodeURIComponent(rechercheParNomBornee(input))}`);
       if (!res.ok) {
         throw new Error(res.statusText);
       }

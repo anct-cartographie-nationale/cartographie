@@ -8,7 +8,7 @@ import { signalerUneRechercheIndisponible } from '@/configuration/telemetry/erro
 import { debouncedSuggestions, loadingSuggestions, searchAcross } from '@/libraries/suggestions';
 import { ComboBox, Options } from '@/libraries/ui/primitives';
 
-const INPUT_MIN_LENGTH = 2;
+const INPUT_MIN_LENGTH = 3;
 
 type Searchable = { code: string; nom: string };
 
