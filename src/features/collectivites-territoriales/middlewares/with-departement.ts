@@ -5,7 +5,10 @@ import { departementHorsDeLaRegion } from '../domain/departement-hors-de-la-regi
 
 export const withDepartement =
   (slugKey = 'departement', regionSlugKey = 'region') =>
-  async <TContext extends object>(_ctx: TContext, props: PageProps): Promise<{ ctx: { departement: Departement } }> => {
+  async <TContext extends object>(
+    _ctx: TContext,
+    props: Pick<PageProps, 'params'>
+  ): Promise<{ ctx: { departement: Departement } }> => {
     const params = await props.params;
     const slug = params[slugKey];
 

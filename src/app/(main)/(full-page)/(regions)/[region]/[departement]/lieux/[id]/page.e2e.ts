@@ -198,3 +198,21 @@ test("la page 404 reste accessible, jusqu'à 320 px de large", async ({ page }) 
 
   expect(await defautsDAccessibilite(page)).toEqual([]);
 });
+
+test.describe('Lieu detail HTTP status', () => {
+  test('should answer 200 for a known lieu', async ({ page, request }) => {
+    await page.goto('/ile-de-france/seine-et-marne/lieux');
+    const href = await page.locator('main a:has([data-testid="lieu-card"])').first().getAttribute('href');
+
+    const response = await request.get(href ?? '');
+
+    expect(response.status()).toBe(200);
+  });
+
+  test('should answer 404 with the not found page for an unknown lieu', async ({ request }) => {
+    const response = await request.get('/ile-de-france/paris/lieux/lieu-inexistant');
+
+    expect(response.status()).toBe(404);
+    expect(await response.text()).toContain('Page non trouvée');
+  });
+});

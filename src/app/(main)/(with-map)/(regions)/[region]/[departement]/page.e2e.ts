@@ -210,3 +210,25 @@ test('entoure chaque lieu et chaque groupe de lieux atteint au clavier', async (
     expect(noms).toContainEqual(expect.not.stringMatching(/^Zoomer sur ce groupe/));
   }).toPass({ timeout: 45_000 });
 });
+
+test.describe('Department page HTTP status', () => {
+  test('should answer 200 for a department of its region', async ({ request }) => {
+    const response = await request.get('/ile-de-france/paris');
+
+    expect(response.status()).toBe(200);
+  });
+
+  test('should answer 404 with the not found page for an unknown department', async ({ request }) => {
+    const response = await request.get('/ile-de-france/departement-inexistant');
+
+    expect(response.status()).toBe(404);
+    expect(await response.text()).toContain('Page non trouvée');
+  });
+
+  test('should answer 404 with the not found page for a department outside its region', async ({ request }) => {
+    const response = await request.get('/bretagne/paris');
+
+    expect(response.status()).toBe(404);
+    expect(await response.text()).toContain('Page non trouvée');
+  });
+});
