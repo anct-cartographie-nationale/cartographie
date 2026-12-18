@@ -1,3 +1,15 @@
+## [6.42.1](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.0...v6.42.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **infra:** rediriger le site de HTTP vers HTTPS ([#392](https://github.com/anct-cartographie-nationale/cartographie/issues/392)) ([79332f2](https://github.com/anct-cartographie-nationale/cartographie/commit/79332f23b1a26b2a3c7cae5629a97d14836b0b3c))
+
+
+### Performance Improvements
+
+* **carte:** rendre le contenu des pages côté serveur, sans attendre la carte ([#395](https://github.com/anct-cartographie-nationale/cartographie/issues/395)) ([8092b52](https://github.com/anct-cartographie-nationale/cartographie/commit/8092b524bc6bbf7f4f1ea092f4142c36117a3063))
+
 # [6.42.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.41.5...v6.42.0) (2026-12-18)
 
 
