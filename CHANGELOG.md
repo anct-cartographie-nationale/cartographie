@@ -1,3 +1,10 @@
+## [6.42.5](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.4...v6.42.5) (2026-12-18)
+
+
+### Bug Fixes
+
+* **integration:** garder la recherche et les filtres dans l'iframe ([#401](https://github.com/anct-cartographie-nationale/cartographie/issues/401)) ([fd8a2ac](https://github.com/anct-cartographie-nationale/cartographie/commit/fd8a2ac1ab0612bd953d59dc48f8433b041cdc88))
+
 ## [6.42.4](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.3...v6.42.4) (2026-12-18)
 
 
