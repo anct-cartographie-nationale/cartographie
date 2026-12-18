@@ -1,3 +1,10 @@
+## [6.42.7](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.6...v6.42.7) (2026-12-18)
+
+
+### Bug Fixes
+
+* **legal:** décrire une mesure d'audience sans cookie ([#404](https://github.com/anct-cartographie-nationale/cartographie/issues/404)) ([344c5be](https://github.com/anct-cartographie-nationale/cartographie/commit/344c5be489726e72ea52f95fe35e5a7ad3dfc7fe))
+
 ## [6.42.6](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.5...v6.42.6) (2026-12-18)
 
 
