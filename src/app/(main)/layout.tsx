@@ -1,4 +1,3 @@
-import { ThemeChanger } from '@arckit/daisyui/blocks-client';
 import { layoutBuilder, withSearchParamsFromHeaders } from '@arckit/nextjs/layout';
 import type { Metadata } from 'next';
 import { Navbar } from '@/features/brand/abilities/presenter-l-en-tete/ui/slots/Navbar.slot';
@@ -16,6 +15,7 @@ import {
   Footer,
   FooterLegal,
   footerId,
+  ParametresDAffichage,
   SkipLinksProvider,
   skipLinksId,
   skipLinksWithoutFooter
@@ -77,7 +77,7 @@ export default layoutBuilder()
               </div>
             </Footer>
             <FooterLegal accessibility='Non' className='border-t border-solid border-base-400'>
-              <ThemeChanger />
+              <ParametresDAffichage />
             </FooterLegal>
           </div>
         )}

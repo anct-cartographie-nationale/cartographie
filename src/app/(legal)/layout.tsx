@@ -1,7 +1,14 @@
-import { ThemeChanger } from '@arckit/daisyui/blocks-client';
 import type { ReactNode } from 'react';
 import { Navbar } from '@/features/brand/abilities/presenter-l-en-tete/ui/slots/Navbar.slot';
-import { contentId, Footer, FooterLegal, footerId, SkipLinksPortal, skipLinksId } from '@/libraries/ui/blocks';
+import {
+  contentId,
+  Footer,
+  FooterLegal,
+  footerId,
+  ParametresDAffichage,
+  SkipLinksPortal,
+  skipLinksId
+} from '@/libraries/ui/blocks';
 import { RepubliqueFrancaiseLogo } from '@/libraries/ui/logos';
 import { ExternalLink } from '@/libraries/ui/primitives';
 
@@ -31,7 +38,7 @@ const LegalLayout = ({ children }: { children: ReactNode }) => (
         </div>
       </Footer>
       <FooterLegal accessibility='Non' className='border-t border-solid border-base-400'>
-        <ThemeChanger />
+        <ParametresDAffichage />
       </FooterLegal>
     </div>
   </div>
