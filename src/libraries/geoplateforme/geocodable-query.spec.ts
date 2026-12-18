@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isGeocodableQuery } from './geocodage';
+import { isGeocodableQuery } from './geocodable-query';
 
 describe('isGeocodableQuery', () => {
   it.each([['Lyo'], ['69001'], ['Évry'], ['  Lyon  '], ['Saint-'], ['a'.repeat(200)]])('should accept %s', (input) => {

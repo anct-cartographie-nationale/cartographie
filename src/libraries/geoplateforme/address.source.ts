@@ -1,7 +1,8 @@
 import { type Effect, retry, succeed, tryPromise } from 'effect/Effect';
 import type { Feature, FeatureCollection, Point } from 'geojson';
 import type { Address } from './address';
-import { fetchGeocodage, isGeocodableQuery } from './geocodage';
+import { isGeocodableQuery } from './geocodable-query';
+import { fetchGeocodage } from './geocodage';
 
 type AddressProperties = {
   banId: string;

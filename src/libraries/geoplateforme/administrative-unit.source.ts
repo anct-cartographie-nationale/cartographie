@@ -13,7 +13,8 @@ import {
   municipalitySearchParams,
   municipalityToCommune
 } from './administrative-unit';
-import { fetchGeocodage, isGeocodableQuery } from './geocodage';
+import { isGeocodableQuery } from './geocodable-query';
+import { fetchGeocodage } from './geocodage';
 
 export const searchCommunes = (input: string): Effect<GeocodedCommune[], Error> =>
   isGeocodableQuery(input)
