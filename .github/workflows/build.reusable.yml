@@ -39,6 +39,7 @@ jobs:
 
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
 
       - name: Create env file
         env:

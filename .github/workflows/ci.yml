@@ -83,6 +83,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: Biome
         run: pnpm biome:ci --reporter=github
       - name: Dead code
@@ -106,6 +107,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: actionlint and zizmor
         env:
           GH_TOKEN: ${{ github.token }}
@@ -124,6 +126,7 @@ jobs:
           fetch-depth: 0
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: CommitLint
         run: pnpm lint:commit
       - name: Linear history
@@ -183,6 +186,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: Imports
         run: pnpm --silent lint:imports && pnpm --silent lint:imports:wc
       - name: Structure
@@ -199,6 +203,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: Test
         run: pnpm test:coverage --reporter=default --reporter=github-actions --reporter=junit --outputFile.junit=junit/unitaires.xml
       - name: Upload coverage
@@ -227,6 +232,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: Run cucumber with coverage
         run: pnpm test:cucumber:coverage --format progress --format junit:junit/cucumber.xml
       - name: Convert coverage
@@ -259,6 +265,7 @@ jobs:
           fetch-depth: 0
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: Mutate the tested pure code changed by the branch
         run: |
           MUTATION_FICHIERS=$(git diff --name-only origin/main...HEAD)
@@ -289,6 +296,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: "Create env file"
         env:
           HOSTNAME: ${{ vars.HOSTNAME }}
@@ -321,6 +329,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: "Create env file"
         env:
           NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
@@ -354,6 +363,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: Set up Java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -474,6 +484,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: Set up Java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -500,6 +511,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: Build Storybook
         run: pnpm --silent build-storybook
       - name: Upload Storybook
@@ -534,6 +546,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: Download Storybook
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -554,6 +567,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: "Create env file"
         env:
           HOSTNAME: ${{ vars.HOSTNAME }}
@@ -653,6 +667,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: "Create env file"
         env:
           NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
@@ -715,6 +730,7 @@ jobs:
           fetch-depth: 0
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: Detect changed E2E tests
         id: changes
         run: |
@@ -806,6 +822,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: Download coverages
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -842,6 +859,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: Install Graphviz
         run: sudo apt-get update && sudo apt-get install --yes graphviz
       - name: Install OpenTofu
