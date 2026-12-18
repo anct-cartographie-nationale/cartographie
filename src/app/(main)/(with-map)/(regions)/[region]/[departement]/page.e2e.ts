@@ -83,7 +83,10 @@ test.describe('Department page breadcrumbs', () => {
   });
 
   test('should navigate back to region via breadcrumb', async ({ page }) => {
-    await Promise.all([page.waitForURL(/\/ile-de-france(\?|$)/), page.getByRole('link', { name: 'Île-de-France' }).click()]);
+    await Promise.all([
+      page.waitForURL(/\/ile-de-france(\?|$)/),
+      page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Île-de-France' }).click()
+    ]);
   });
 
   test('should navigate back to France via breadcrumb', async ({ page }) => {
@@ -164,12 +167,17 @@ test.describe('Page traduite par le navigateur', () => {
     await expect(page.locator('next-route-announcer')).toBeAttached();
     await traduireCommeLeNavigateur(page);
 
-    await page.getByRole('main').getByRole('link', { name: 'Seine-et-Marne' }).click();
+    await Promise.all([
+      page.waitForURL(/\/ile-de-france\/seine-et-marne(\?|$)/),
+      page.getByRole('main').getByRole('link', { name: 'Seine-et-Marne' }).click()
+    ]);
     await expect(page.locator('h1')).toContainText(/\d+ lieux trouvés/);
     await expect(page.locator('next-route-announcer [role="alert"]')).not.toBeEmpty();
-    await page.locator('[data-testid="lieu-card"]').first().click();
+    await Promise.all([
+      page.waitForURL(/\/seine-et-marne\/lieux\/.+/),
+      page.locator('[data-testid="lieu-card"]').first().click()
+    ]);
 
-    await expect(page).toHaveURL(/\/seine-et-marne\/lieux\/.+/);
     await expect(page.getByRole('button', { name: 'Copier le lien de la page' })).toBeEnabled();
   });
 
