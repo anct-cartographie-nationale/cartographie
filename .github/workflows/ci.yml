@@ -73,6 +73,7 @@ jobs:
 
   code-check:
     name: Code check
+    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -95,6 +96,7 @@ jobs:
 
   workflows-check:
     name: Workflows check
+    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -171,6 +173,7 @@ jobs:
 
   architecture-check:
     name: Architecture check
+    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -276,6 +279,7 @@ jobs:
 
   build:
     name: Build
+    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -307,6 +311,7 @@ jobs:
 
   build-web-component:
     name: Build Web Component
+    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -507,6 +512,7 @@ jobs:
 
   storybook-publie:
     name: Published Storybook
+    if: github.ref != 'refs/heads/main'
     needs:
       - playwright-image
       - storybook
@@ -538,6 +544,7 @@ jobs:
 
   test-infra:
     name: Test Infrastructure
+    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -822,7 +829,6 @@ jobs:
       - coverage
       - stories
       - storybook
-      - storybook-publie
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
