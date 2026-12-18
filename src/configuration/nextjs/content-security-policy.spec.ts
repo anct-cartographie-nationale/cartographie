@@ -48,8 +48,12 @@ describe('content security policy', () => {
     );
   });
 
-  it('should leave other sites show the map in an iframe', () => {
-    expect(policy.join('; ')).not.toContain('frame-ancestors');
+  it('should refuse to be shown in an iframe by other sites', () => {
+    expect(policy).toContain("frame-ancestors 'self'");
+  });
+
+  it('should leave other sites show the map in an iframe when the page is made to be integrated', () => {
+    expect(contentSecurityPolicy({ integrable: true })).not.toContain('frame-ancestors');
   });
 
   it('should send the reports to the Sentry project', () => {
@@ -85,7 +89,8 @@ describe('content security policy', () => {
       "frame-src 'none'",
       "object-src 'none'",
       "base-uri 'self'",
-      "form-action 'self'"
+      "form-action 'self'",
+      "frame-ancestors 'self'"
     ]);
   });
 });

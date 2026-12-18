@@ -7,6 +7,10 @@ const couverture = Boolean(process.env['COUVERTURE_V8']);
 
 const sentryAuthToken = process.env['SENTRY_AUTH_TOKEN'];
 
+const PAGES = '/((?!api/|_next/).*)';
+
+const MODE_IFRAME = { type: 'query', key: 'integration', value: 'iframe' } as const;
+
 const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
@@ -17,24 +21,32 @@ const nextConfig: NextConfig = {
   assetPrefix: process.env.NEXT_ASSET_PREFIX,
   headers() {
     const assetPrefix = process.env.NEXT_ASSET_PREFIX;
+    const services = {
+      assetPrefix,
+      matomoUrl: process.env['NEXT_PUBLIC_MATOMO_URL'],
+      sentryDsn: process.env['NEXT_PUBLIC_SENTRY_DSN'],
+      sentryEnvironment: process.env['NEXT_PUBLIC_SENTRY_ENVIRONMENT']
+    };
     return Promise.resolve([
       ...(assetPrefix ? [{ source: '/:path*', headers: [{ key: 'Link', value: `<${assetPrefix}>; rel=preconnect` }] }] : []),
       ...(process.env['ROBOTS_NOINDEX'] === 'true'
         ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]
         : []),
+      { source: PAGES, missing: [MODE_IFRAME], headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }] },
       ...(process.env['NODE_ENV'] === 'production'
         ? [
             {
-              source: '/((?!api/|_next/).*)',
+              source: PAGES,
+              missing: [MODE_IFRAME],
+              headers: [{ key: 'Content-Security-Policy-Report-Only', value: contentSecurityPolicy(services) }]
+            },
+            {
+              source: PAGES,
+              has: [MODE_IFRAME],
               headers: [
                 {
                   key: 'Content-Security-Policy-Report-Only',
-                  value: contentSecurityPolicy({
-                    assetPrefix,
-                    matomoUrl: process.env['NEXT_PUBLIC_MATOMO_URL'],
-                    sentryDsn: process.env['NEXT_PUBLIC_SENTRY_DSN'],
-                    sentryEnvironment: process.env['NEXT_PUBLIC_SENTRY_ENVIRONMENT']
-                  })
+                  value: contentSecurityPolicy({ ...services, integrable: true })
                 }
               ]
             }
