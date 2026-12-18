@@ -1,123 +1,123 @@
 ---
 name: build-ability
 description: >-
-  Construire UNE ability (un comportement) d'une feature au standard du dépôt, en tranche verticale =
-  une PR. Orchestre la boucle : domaine conçu d'abord (domain-modeler), scénario Gherkin écrit avant
-  le code, implémentation (domaine, requête, presenter, interface, injection), branchement sur le site
-  ET le web component, stories, auto-revue (convention-reviewer) AVANT la relecture humaine, puis gate.
-  À lancer pour chaque nouveau comportement, une ability à la fois.
+  Build ONE ability (one behaviour) of a feature to the repository standard, as a vertical slice =
+  one PR. Orchestrates the loop: domain designed first (domain-modeler), Gherkin scenario written before
+  the code, implementation (domain, query, presenter, interface, injection), wiring into the site
+  AND the web component, stories, self-review (convention-reviewer) BEFORE the human review, then gate.
+  Run it for each new behaviour, one ability at a time.
 ---
 
-# /build-ability : tranche verticale d'une ability (= une PR)
+# /build-ability: vertical slice of an ability (= one PR)
 
-Tu construis **une seule ability**, de bout en bout, en devançant les retours. Deux comportements
-portent tout le gain : **(1) décider le domaine AVANT de coder**, **(2) te relire contre les
-conventions AVANT de montrer le travail.**
+You build **a single ability**, end to end, anticipating the review feedback. Two behaviours
+carry the whole gain: **(1) decide the domain BEFORE coding**, **(2) review yourself against the
+conventions BEFORE showing the work.**
 
-## Référentiel
+## Conventions reference
 
-- Les règles : **`.claude/conventions/feature-architecture.md`**, appliquées par ID. Ce skill est le
-  **process** ; le référentiel est la **règle**.
-- Le pourquoi : `docs/decisions/`, en particulier ADR-0002 (carte réactive), ADR-0003 (web component
-  et site depuis le même code), ADR-0004 (features et abilities), ADR-0005 (tests sans mock), ADR-0007
-  (lieux en mémoire), ADR-0014 (stories).
-- Agents : `domain-modeler` (conception), `convention-reviewer` (auto-revue). S'ils ne sont pas
-  enregistrés comme types de sous-agents, les émuler : un agent générique qui lit
-  `.claude/agents/<nom>.md` et le référentiel, puis l'exécute.
+- The rules: **`.claude/conventions/feature-architecture.md`**, applied by ID. This skill is the
+  **process**; the conventions reference is the **rule**.
+- The why: `docs/decisions/`, in particular ADR-0002 (reactive map), ADR-0003 (web component
+  and site from the same code), ADR-0004 (features and abilities), ADR-0005 (tests without mocks), ADR-0007
+  (lieux in memory), ADR-0014 (stories).
+- Agents: `domain-modeler` (design), `convention-reviewer` (self-review). If they are not
+  registered as subagent types, emulate them: a general-purpose agent that reads
+  `.claude/agents/<nom>.md` and the conventions reference, then carries it out.
 
-## Points d'arrêt humains (PR-2 : présenter, puis attendre)
+## Human checkpoints (PR-2: present, then wait)
 
-- **A. Après la proposition de `domain-modeler`**, si l'ability apporte une règle ou une saisie :
-  valider le modèle et trancher les questions ouvertes avant tout code.
-- **B. Avant le commit** : présenter le diff et le rapport de `convention-reviewer`, attendre le go.
+- **A. After the proposal from `domain-modeler`**, if the ability brings a rule or an input:
+  validate the model and settle the open questions before any code.
+- **B. Before the commit**: present the diff and the `convention-reviewer` report, wait for the go-ahead.
 
-Le reste, mécanique, avance.
+The rest, mechanical, moves on.
 
-## Étapes
+## Steps
 
-### 0. Cadrer
+### 0. Frame
 
-- Nommer l'ability par son intention, comme ses voisines (ST-10), et situer sa feature. Si aucune ne
-  l'accueille naturellement, le dire plutôt que de forcer.
-- Fixer son contrat : ce qu'elle lit (lieux du cache, API, flux de la carte), ce qu'elle affiche, ce
-  qu'elle envoie (server action).
-- Dire où elle apparaît : site seulement, ou site et web component.
-- Si elle remplace du code, en trouver **tous** les consommateurs (`src`, `.storybook`,
+- Name the ability after its intention, like its neighbours (ST-10), and locate its feature. If none
+  naturally hosts it, say so rather than forcing it.
+- Set its contract: what it reads (lieux from the cache, API, map streams), what it displays, what
+  it sends (server action).
+- State where it appears: site only, or site and web component.
+- If it replaces code, find **all** the consumers of that code (`src`, `.storybook`,
   `.storybook-wc`, `playwright.fixtures.ts`) (PR-3).
 
-### 1. Domaine d'abord (point d'arrêt A)
+### 1. Domain first (checkpoint A)
 
-- Règle ou saisie nouvelle : lancer **`domain-modeler`**, présenter son modèle et ses questions,
-  **attendre** (A).
-- Une fois validé : `domain/` (types, fonctions pures, ports) et `action/` (validation de la saisie) selon §3, chaque source avec son
-  `.spec.ts` écrit d'abord, qui échoue, puis le code minimal (TS-2, TS-4). Couverture 100 % (TS-5).
+- New rule or input: run **`domain-modeler`**, present its model and its questions,
+  **wait** (A).
+- Once validated: `domain/` (types, pure functions, ports) and `action/` (input validation) according to §3, each source with its
+  `.spec.ts` written first, failing, then the minimal code (TS-2, TS-4). 100% coverage (TS-5).
 
-### 2. Scénario d'abord
+### 2. Scenario first
 
-- Écrire `<ability>.ability.md` (Gherkin en français, dans du Markdown) et `<ability>.steps.ts`
-  **avant** l'implémentation (TS-1). Les steps appellent les fonctions de `domain/`, `action/`,
-  `implementations/` et `ui/presenters/` avec des données écrites dans le scénario : `inMemoryLieuxSource` de
-  `@/libraries/lieux-cache`, aides partagées dans `<feature>.cucumber.ts` (ex. `Étant donné les lieux :`,
-  `nous sommes le …`). Phrasés uniques entre fichiers.
+- Write `<ability>.ability.md` (Gherkin in French, inside Markdown) and `<ability>.steps.ts`
+  **before** the implementation (TS-1). The steps call the functions of `domain/`, `action/`,
+  `implementations/` and `ui/presenters/` with data written in the scenario: `inMemoryLieuxSource` from
+  `@/libraries/lieux-cache`, helpers shared in `<feature>.cucumber.ts` (e.g. `Étant donné les lieux :`,
+  `nous sommes le …`). Phrasings are unique across files.
 
-### 3. Implémenter (structure §1)
+### 3. Implement (structure §1)
 
 ```text
 abilities/<ability>/
 ├── <ability>.ability.md · <ability>.steps.ts
 ├── domain/                      # §3
-├── action/                      # clés .key.ts (AR-6), saisie .validation.ts (DM-4)
-├── implementations/<technique>/ # email/, rxjs/… : .query (source en paramètre, AR-9), .mutation, .stream, .email.tsx
-└── ui/                          # par rôle (UI-6) : pages/<Nom>Page.tsx + story, forms/, components/, presenters/…
+├── action/                      # keys .key.ts (AR-6), input .validation.ts (DM-4)
+├── implementations/<technique>/ # email/, rxjs/…: .query (source as a parameter, AR-9), .mutation, .stream, .email.tsx
+└── ui/                          # by role (UI-6): pages/<Nom>Page.tsx + story, forms/, components/, presenters/…
 ```
 
-- Imports : couches voisines et socle (AR-3). Un import en plus est une ligne de
-  `.dependency-cruiser/couches.json`, à justifier (PR-7).
-- Ni autre ability (AR-2), ni autre feature (AR-1) : la clé et les props attendues se déclarent
-  dans l'`action/` de l'ability qui lit la valeur, le point d'entrée la fournit.
-- Pas de `next/*` : façades de `@/libraries/nextjs/shim` (AR-7). Pas de code serveur atteignable par
-  un `'use client'` ni par le web component (AR-8).
-- Un état partagé avec la carte : un flux RxJS, consommé par `Subscribe`, `useSubscribe` ou `useTap`
+- Imports: neighbouring layers and base set (AR-3). An additional import is a line of
+  `.dependency-cruiser/couches.json`, to be justified (PR-7).
+- Neither another ability (AR-2), nor another feature (AR-1): the key and the expected props are declared
+  in the `action/` of the ability that reads the value, and the entry point provides it.
+- No `next/*`: facades of `@/libraries/nextjs/shim` (AR-7). No server code reachable from
+  a `'use client'` module or from the web component (AR-8).
+- State shared with the map: an RxJS stream, consumed through `Subscribe`, `useSubscribe` or `useTap`
   (AR-10).
 
-### 4. Brancher, sur les deux assemblages
+### 4. Wire, into both assemblies
 
-- **Page du site** : `src/app/.../page.tsx` avec `pageBuilder()`, middlewares, `withFetch` et
-  `withClientBinder` ; elle rend la page de la feature (AR-5). Son `page.spec.tsx` à côté (TS-8).
-- **Route d'API** si le web component a besoin des données : `src/app/api/.../route.ts` et son
+- **Site page**: `src/app/.../page.tsx` with `pageBuilder()`, middlewares, `withFetch` and
+  `withClientBinder`; it renders the feature's page (AR-5). Its `page.spec.tsx` next to it (TS-8).
+- **API route** if the web component needs the data: `src/app/api/.../route.ts` and its
   `route.spec.ts`.
-- **Server action** : `src/app/_actions/<feature>/<ability>.action.ts` avec `actionBuilder()`,
-  `withInput` sur le schéma, `withActionLogger`, `withErrorReporter`. Le composant la reçoit par
-  `inject(KEY)` ; formulaire : `/build-form`.
-- **Clés** : fournies dans `config.provider.tsx` ou par `withClientBinder`, **et** dans
-  `src/web-components/app.tsx`, **et** dans les stories (AR-6). Sans serveur dans le web component,
-  le composant qui déclenche une action a un jumeau `.wc.tsx` (ST-7, DV-8).
-- **Web component** : page dans `src/web-components/pages/` et route dans `router.tsx`, si l'ability
-  y apparaît.
-- Remplacement : coexistence le temps de la transition, suppression une fois le remplaçant branché
-  sur les deux assemblages (PR-3).
+- **Server action**: `src/app/_actions/<feature>/<ability>.action.ts` with `actionBuilder()`,
+  `withInput` on the schema, `withActionLogger`, `withErrorReporter`. The component receives it through
+  `inject(KEY)`; for a form: `/build-form`.
+- **Keys**: provided in `config.provider.tsx` or through `withClientBinder`, **and** in
+  `src/web-components/app.tsx`, **and** in the stories (AR-6). With no server in the web component,
+  the component that triggers an action has a `.wc.tsx` twin (ST-7, DV-8).
+- **Web component**: page in `src/web-components/pages/` and route in `router.tsx`, if the ability
+  appears there.
+- Replacement: coexistence during the transition, deletion once the replacement is wired
+  into both assemblies (PR-3).
 
-### 5. Stories et parcours
+### 5. Stories and journeys
 
-- Une story par page de feature, sans serveur : dépendances par `provide`, en mémoire (TS-7).
-- Un comportement = une story `tags: ['interaction']` avec `play` ; une action est un `actionTemoin`
-  et le test lit `Recus` à l'écran, jamais un espion.
-- Un parcours qui traverse plusieurs pages ou le web component : `page.e2e.ts` ou
+- One story per feature page, without a server: dependencies through `provide`, in memory (TS-7).
+- One behaviour = one story with `tags: ['interaction']` and a `play`; an action is an `actionTemoin`
+  and the test reads `Recus` on screen, never a spy.
+- A journey that crosses several pages or the web component: `page.e2e.ts` or
   `web-component.e2e.ts` (TS-8).
 
-### 6. Auto-revue, AVANT de montrer
+### 6. Self-review, BEFORE showing
 
-- Lancer **`convention-reviewer`** (ou le workflow `review-increment`) sur le diff.
-- **Corriger toi-même les BLOCKER** et les WARN, sauf justification explicite, avant le point B.
+- Run **`convention-reviewer`** (or the `review-increment` workflow) on the diff.
+- **Fix the BLOCKERs yourself**, and the WARNs unless explicitly justified, before checkpoint B.
 
-### 7. Gate et commit (point d'arrêt B)
+### 7. Gate and commit (checkpoint B)
 
 - `/gate`.
-- Présenter : résumé du diff et rapport de `convention-reviewer`, puis **attendre le go (B)**.
+- Present: summary of the diff and the `convention-reviewer` report, then **wait for the go-ahead (B)**.
 
-## Définition de « terminé »
+## Definition of "done"
 
-Structure §1 conforme · domaine §3 · spécification (TS-1) · stories et interactions (TS-7) · clés
-fournies des deux côtés (AR-6) · `convention-reviewer` : 0 BLOCKER · gate vert · code remplacé
-supprimé seulement si le remplaçant est branché (PR-3) · une PR focalisée (PR-1). Un **nouveau**
-retour récurrent s'ajoute au référentiel (section « Maintenance »).
+Structure §1 compliant · domain §3 · specification (TS-1) · stories and interactions (TS-7) · keys
+provided on both sides (AR-6) · `convention-reviewer`: 0 BLOCKER · gate green · replaced code
+deleted only if the replacement is wired (PR-3) · one focused PR (PR-1). A **new** piece of
+recurring feedback is added to the conventions reference (section "Maintaining this file").

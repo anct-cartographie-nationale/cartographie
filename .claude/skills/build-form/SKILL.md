@@ -1,69 +1,69 @@
 ---
 name: build-form
 description: >-
-  Écrire un formulaire avec @arckit/form (useAppForm, TanStack Form) : schéma Zod partagé, champs,
-  soumission par server action injectée, jumeau du web component, stories d'interaction, et pièges
-  connus. Modèles : le formulaire de contact et le signalement d'erreur sur un lieu.
+  Write a form with @arckit/form (useAppForm, TanStack Form): shared Zod schema, fields,
+  submission through an injected server action, web component twin, interaction stories, and known
+  pitfalls. Models: the contact form and the error report on a lieu.
 ---
 
-# /build-form : formulaire avec @arckit/form (UI-3)
+# /build-form: a form with @arckit/form (UI-3)
 
-Argument : le **formulaire** à écrire ou à réécrire. Modèles dans le dépôt :
-`src/features/contact/abilities/envoyer-un-message/ui/forms/ContactForm.tsx` (contact) et
-`src/features/contact/abilities/signaler-une-erreur/ui/forms/LieuErrorReportForm.tsx` (signalement).
-Pour un formulaire de filtres, qui écrit dans l'adresse de la page et non dans une action :
+Argument: the **form** to write or rewrite. Models in the repository:
+`src/features/contact/abilities/envoyer-un-message/ui/forms/ContactForm.tsx` (contact) and
+`src/features/contact/abilities/signaler-une-erreur/ui/forms/LieuErrorReportForm.tsx` (error report).
+For a filter form, which writes into the page address and not into an action:
 `src/features/lieux-inclusion-numerique/abilities/filtrer-les-lieux/ui/slots/`.
 
-## Construire
+## Build
 
-- **Schéma** : un schéma Zod dans `action/<ability>.validation.ts`, avec ses messages en français ; les listes
-  de choix et le type de la saisie dans `domain/`, et son `.spec.ts` (DM-4, TS-4). Le même schéma sert au formulaire, à l'action et au
-  scénario.
-- **Formulaire** : `useAppForm({ defaultValues, validators: { onSubmit: schema }, onSubmit: handleAction(action) })`
-  et `<form onSubmit={handleSubmit(form)} noValidate>`, tous de `@arckit/form`. Valider à la soumission,
-  pas à chaque frappe. Un message qui refuse un format donne un exemple de saisie (UI-9).
-- **Champs** : `<form.AppField name='…'>{(field) => …}</form.AppField>` avec `field.Label` (prop
-  `required` pour un champ obligatoire), `field.Input`, `field.Textarea`, `field.Select`,
-  `field.Checkbox`, `field.CheckboxGroup`, `field.Combobox`, `field.Error`, et `isPending` pendant
-  l'envoi.
-- **Action** : `const [envoyer, isPending] = useServerAction(inject(KEY), { onSuccess, onError })`,
-  avec `useServerAction` de `@/configuration/nextjs/client` et `inject` de `@/libraries/injection`.
-  Succès par `toast.success` de `react-hot-toast`, échec par `toastError((code) => ECHECS[code])` de `@arckit/nextjs/client`, avec les
-  phrases dans `ui/labels/<ability>-echecs.labels.ts` (UI-7).
-- **Clé** : `action/<ability>.key.ts`, `keyFor<(input?: unknown) => Promise<ServerActionResult<…, Echec>>>(…)`
-  de `piqure`, où `Echec` est la liste fermée des codes d'échec (ST-3, UI-7).
-- **Server action** : `src/app/_actions/<feature>/<ability>.action.ts`, `'use server'`, `actionBuilder()`
-  avec `withInput((raw) => validation.parse(raw))`, `withActionLogger('action:<feature>:<nom>')` et
-  `withErrorReporter('<nomDeLAction>')` (AR-5), et `execute<void, Echec>`. L'envoi lui-même est un
-  `.mutation.ts` dans `implementations/email/` (avec son
-  courriel `.email.tsx` et sa story).
-- **Fournir la clé** : dans `config.provider.tsx`, ou par `withClientBinder(KEY, action)` dans la page
-  qui l'utilise (AR-6), et dans la story.
-- **Web component** : il n'a pas de serveur. Le composant qui ouvre le formulaire a un jumeau
-  `.wc.tsx` à côté de lui, qui propose une autre voie (lien `mailto:` dans les modèles) (ST-7, DV-8).
-- **Mise en forme** des valeurs initiales ou des options : un presenter pur si elle porte une logique
+- **Schema**: a Zod schema in `action/<ability>.validation.ts`, with its messages in French; the lists
+  of choices and the type of the input in `domain/`, with its `.spec.ts` (DM-4, TS-4). The same schema serves the form, the action and the
+  scenario.
+- **Form**: `useAppForm({ defaultValues, validators: { onSubmit: schema }, onSubmit: handleAction(action) })`
+  and `<form onSubmit={handleSubmit(form)} noValidate>`, all from `@arckit/form`. Validate on submit,
+  not on every keystroke. A message that rejects a format gives an input example (UI-9).
+- **Fields**: `<form.AppField name='…'>{(field) => …}</form.AppField>` with `field.Label` (prop
+  `required` for a required field), `field.Input`, `field.Textarea`, `field.Select`,
+  `field.Checkbox`, `field.CheckboxGroup`, `field.Combobox`, `field.Error`, and `isPending` while
+  sending.
+- **Action**: `const [envoyer, isPending] = useServerAction(inject(KEY), { onSuccess, onError })`,
+  with `useServerAction` from `@/configuration/nextjs/client` and `inject` from `@/libraries/injection`.
+  Success through `toast.success` from `react-hot-toast`, failure through `toastError((code) => ECHECS[code])` from `@arckit/nextjs/client`, with the
+  sentences in `ui/labels/<ability>-echecs.labels.ts` (UI-7).
+- **Key**: `action/<ability>.key.ts`, `keyFor<(input?: unknown) => Promise<ServerActionResult<…, Echec>>>(…)`
+  from `piqure`, where `Echec` is the closed list of failure codes (ST-3, UI-7).
+- **Server action**: `src/app/_actions/<feature>/<ability>.action.ts`, `'use server'`, `actionBuilder()`
+  with `withInput((raw) => validation.parse(raw))`, `withActionLogger('action:<feature>:<nom>')` and
+  `withErrorReporter('<nomDeLAction>')` (AR-5), and `execute<void, Echec>`. The sending itself is a
+  `.mutation.ts` in `implementations/email/` (with its
+  `.email.tsx` email and its story).
+- **Provide the key**: in `config.provider.tsx`, or through `withClientBinder(KEY, action)` in the page
+  that uses it (AR-6), and in the story.
+- **Web component**: it has no server. The component that opens the form has a `.wc.tsx` twin next to
+  it, which offers another route (a `mailto:` link in the models) (ST-7, DV-8).
+- **Formatting** of the initial values or of the options: a pure presenter if it carries logic
   (UI-1).
 
-## Tester
+## Test
 
-- **Scénario** : dans le `.ability.md` de l'ability, les règles du schéma (champ obligatoire, format
-  refusé, champ facultatif), jouées par les steps avec `schema.safeParse` (TS-1).
-- **Stories d'interaction** (TS-7) : l'action est un `actionTemoin` de `@/libraries/temoin`, fourni
-  par `provide(KEY, temoin.action)` ; `Recus` affiche ce qu'elle a reçu. Une story par comportement :
-  envoi complet (données reçues et confirmation), saisie incomplète (messages, rien d'envoyé), échec
-  de l'envoi (message affiché), annulation (rien d'envoyé).
+- **Scenario**: in the ability's `.ability.md`, the schema's rules (required field, rejected format,
+  optional field), played by the steps with `schema.safeParse` (TS-1).
+- **Interaction stories** (TS-7): the action is an `actionTemoin` from `@/libraries/temoin`, provided
+  through `provide(KEY, temoin.action)`; `Recus` displays what it received. One story per behaviour:
+  complete submission (data received and confirmation), incomplete input (messages, nothing sent),
+  sending failure (message displayed), cancellation (nothing sent).
 
-## Pièges connus
+## Known pitfalls
 
-- Un formulaire dans une modale s'affiche hors du canvas de la story : le chercher avec `screen`, pas
-  avec `canvas`.
-- Un champ dont `@arckit/form` n'a pas de composant : **point d'arrêt humain**, avant d'écrire un
-  adaptateur.
+- A form in a modal is rendered outside the story's canvas: look for it with `screen`, not
+  with `canvas`.
+- A field for which `@arckit/form` has no component: **human checkpoint**, before writing an
+  adapter.
 
-## Étapes
+## Steps
 
-1. **Inventaire des champs** : chacun a-t-il son composant `field.*` ? Sinon, arrêt humain.
-2. **Schéma** et son test, puis **scénario**.
-3. **Formulaire**, clé, action, fournisseurs, jumeau du web component.
-4. **Stories d'interaction.**
-5. **Auto-revue** (`convention-reviewer`), puis `/gate`.
+1. **Inventory of the fields**: does each one have its `field.*` component? If not, human checkpoint.
+2. **Schema** and its test, then **scenario**.
+3. **Form**, key, action, providers, web component twin.
+4. **Interaction stories.**
+5. **Self-review** (`convention-reviewer`), then `/gate`.
