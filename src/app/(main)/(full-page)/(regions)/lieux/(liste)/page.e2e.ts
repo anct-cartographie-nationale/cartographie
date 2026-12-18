@@ -99,6 +99,24 @@ test.describe('Lieux list page font', () => {
     await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(0);
     expect(await etatsDesPolicesMarianne(page)).not.toContain('loaded');
     expect(fichiersDePolice).toEqual([]);
-    await expect(page.getByRole('link', { name: 'Mentions légales' })).toHaveAttribute('target', '_blank');
+  });
+
+  test('displays the filter panels, mounted outside the page, in the Marianne font', async ({ page }) => {
+    await page.goto('/lieux');
+
+    await page.click('button:has-text("Besoins")');
+    const panneau = page.locator('[data-radix-popper-content-wrapper]').first();
+    await expect(panneau).toBeVisible();
+
+    expect(await panneau.evaluate((element) => element.parentElement === document.body)).toBe(true);
+    expect(await panneau.evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(POLICE_MARIANNE);
+  });
+
+  test('opens the legal pages in a new tab from iframe mode, out of the third-party frame', async ({ page }) => {
+    await page.goto('/lieux?integration=iframe');
+
+    for (const nom of ['Plan du site', 'Mentions légales', 'Données personnelles', 'Gestion des cookies']) {
+      await expect(page.getByRole('link', { name: nom })).toHaveAttribute('target', '_blank');
+    }
   });
 });
