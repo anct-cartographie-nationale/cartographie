@@ -1,3 +1,10 @@
+## [6.42.2](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.1...v6.42.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** passer à Node.js 26.15.1 (CVE-2026-143945) ([#397](https://github.com/anct-cartographie-nationale/cartographie/issues/397)) ([f259fce](https://github.com/anct-cartographie-nationale/cartographie/commit/f259fce953c3b67b9c77c44d8c562027b002ad1c))
+
 ## [6.42.1](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.0...v6.42.1) (2026-12-18)
 
 
