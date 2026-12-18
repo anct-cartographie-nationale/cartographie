@@ -83,7 +83,10 @@ test.describe('Department page breadcrumbs', () => {
   });
 
   test('should navigate back to region via breadcrumb', async ({ page }) => {
-    await Promise.all([page.waitForURL(/\/ile-de-france(\?|$)/), page.getByRole('link', { name: 'Île-de-France' }).click()]);
+    await Promise.all([
+      page.waitForURL(/\/ile-de-france(\?|$)/),
+      page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Île-de-France' }).click()
+    ]);
   });
 
   test('should navigate back to France via breadcrumb', async ({ page }) => {
