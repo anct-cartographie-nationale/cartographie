@@ -1,6 +1,7 @@
-import { type Effect, retry, tryPromise } from 'effect/Effect';
+import { type Effect, retry, succeed, tryPromise } from 'effect/Effect';
 import type { Feature, FeatureCollection, Point } from 'geojson';
 import type { Address } from './address';
+import { isGeocodableQuery } from './geocodable-query';
 import { fetchGeocodage } from './geocodage';
 
 type AddressProperties = {
@@ -41,10 +42,12 @@ const onlyWithDefinedCoordinates = (address: Address) =>
   address.x != null && address.x !== 0 && address.y != null && address.y !== 0;
 
 export const fetchAddressSuggestions = (input: string): Effect<Address[], Error> =>
-  tryPromise({
-    try: async () => {
-      const collection = await fetchGeocodage<AddressFeatureCollection>({ q: input });
-      return collection.features.map(featureToAddress).filter(onlyWithDefinedCoordinates);
-    },
-    catch: (err) => new Error(`Géoplateforme address fetch failed: ${err}`)
-  }).pipe(retry({ times: 1 }));
+  isGeocodableQuery(input)
+    ? tryPromise({
+        try: async () => {
+          const collection = await fetchGeocodage<AddressFeatureCollection>({ q: input });
+          return collection.features.map(featureToAddress).filter(onlyWithDefinedCoordinates);
+        },
+        catch: (err) => new Error(`Géoplateforme address fetch failed: ${err}`)
+      }).pipe(retry({ times: 1 }))
+    : succeed([]);
