@@ -17,3 +17,8 @@ export const PartiellementConforme: Story = {
   name: 'Accessibilité partiellement conforme',
   args: { accessibility: 'Partiellement' }
 };
+
+export const DansUneCarteIntegree: Story = {
+  name: 'Dans une carte intégrée en iframe, liens dans un nouvel onglet',
+  args: { nouvelOnglet: true }
+};

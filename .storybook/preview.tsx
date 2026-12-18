@@ -8,6 +8,7 @@ import { NuqsTestingAdapter } from 'nuqs/adapters/testing';
 import { type ReactNode, useMemo } from 'react';
 import { toast } from 'react-hot-toast';
 import { configure } from 'storybook/test';
+import { marianne } from '@/configuration/nextjs/police-du-site';
 import { ERROR_REPORTER } from '@/configuration/telemetry/error-reporter/error-reporter.key';
 import { TERRITOIRE_FILTER } from '@/libraries/filtre-de-territoire';
 import { provide } from '@/libraries/injection';
@@ -35,13 +36,14 @@ const AdressesTemoin = ({ recherche, children }: { recherche: string; children: 
 const preview: Preview = {
   beforeEach: () => {
     toast.remove();
+    document.documentElement.classList.add(marianne.variable);
   },
   decorators: [
     (Story, { parameters }) => {
       const page = (
         <ThemeProvider attribute='data-theme' defaultTheme='system' enableSystem disableTransitionOnChange>
           <Toaster directionY='toast-top' directionX='toast-center' />
-          <div className='min-h-dvh bg-base-100 text-base-content'>
+          <div className='min-h-dvh bg-base-100 text-base-content' data-police-du-site>
             <Story />
           </div>
         </ThemeProvider>

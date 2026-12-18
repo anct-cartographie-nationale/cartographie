@@ -25,7 +25,7 @@ export default layoutBuilder()
     const sources = await getSources();
 
     return (
-      <>
+      <div className='contents' data-police-du-site={searchParams.iframe ? undefined : ''}>
         <div className='h-dvh flex flex-col'>
           <div id={skipLinksId} />
           {!searchParams.iframe && (
@@ -66,10 +66,10 @@ export default layoutBuilder()
               </p>
             </div>
           </Footer>
-          <FooterLegal accessibility='Non' className='border-t border-solid border-base-400'>
+          <FooterLegal accessibility='Non' nouvelOnglet={searchParams.iframe} className='border-t border-solid border-base-400'>
             <ThemeChanger />
           </FooterLegal>
         </div>
-      </>
+      </div>
     );
   });

@@ -6,7 +6,7 @@ import { RepubliqueFrancaiseLogo } from '@/libraries/ui/logos';
 import { ExternalLink } from '@/libraries/ui/primitives';
 
 const IntegrationLayout = ({ children }: { children: ReactNode }) => (
-  <>
+  <div className='contents' data-police-du-site>
     <div id={skipLinksId} />
     <SkipLinksPortal />
     <Navbar />
@@ -34,7 +34,7 @@ const IntegrationLayout = ({ children }: { children: ReactNode }) => (
         <ThemeChanger />
       </FooterLegal>
     </div>
-  </>
+  </div>
 );
 
 export default IntegrationLayout;

@@ -41,7 +41,7 @@ export const InformationsGenerales = ({
         <p>{origineDesInformations(fraicheur.date, source)}</p>
       </div>
       <div className='flex sm:flex-row flex-col justify-between items-center gap-6'>
-        <h1 className='text-4xl text-base-title font-bold'>{nom}</h1>
+        <h1 className='text-4xl text-base-title font-bold wrap-anywhere'>{nom}</h1>
         <div className='flex gap-2'>
           {isFranceServices && <FranceServicesLogo width={96} height={96} className='border-1 border-base-200 rounded-lg' />}
           {isConum && <ConumLogo width={96} height={96} className='border-1 border-base-200 rounded-lg' />}

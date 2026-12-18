@@ -1,6 +1,6 @@
 {
   "configuration/app": ["site-url.ts", "version.ts"],
-  "configuration/nextjs": ["content-security-policy.ts"],
+  "configuration/nextjs": ["content-security-policy.ts", "police-du-site.ts"],
   "configuration/telemetry": [
     "error-reporter/error-reporter.key.ts",
     "error-reporter/espacer-les-signalements.ts",

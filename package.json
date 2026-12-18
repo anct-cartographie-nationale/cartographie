@@ -77,6 +77,7 @@
     "lint:structure": "alint check --no-spawn",
     "lint:imports": "depcruise src mdx-components.tsx next.config.ts playwright.config.ts postcss.config.mjs release.config.cjs tailwind.config.ts vite.config.wc.ts vite-plugin-file-replacement.ts vitest.config.mjs vitest.domaine.config.mjs vitest.config.infra.mjs vitest.setup.mjs",
     "lint:taille": "size-limit",
+    "lint:sans-marianne": "test -d dist-wc && { grep -rliE 'marianne|\\.(woff2?|ttf|otf)\\b' dist-wc; test $? -eq 1; } && ! find dist-wc -iname '*marianne*' -o -iname '*.woff' -o -iname '*.woff2' -o -iname '*.ttf' -o -iname '*.otf' | grep .",
     "lint:imports:wc": "depcruise src/web-components/index.ts --config .dependency-cruiser.wc.cjs",
     "lint:imports:tables": "node scripts/regenerer-imports-admis.mjs",
     "doc:architecture": "depcruise src --include-only \"^src\" --output-type dot | dot -T svg > docs/architecture.svg",

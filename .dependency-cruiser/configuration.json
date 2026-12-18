@@ -8,6 +8,7 @@
   "libraries/inclusion-numerique-api": ["telemetry"],
   "libraries/injection": ["nextjs", "telemetry"],
   "libraries/nextjs": ["telemetry"],
+  "next": ["nextjs"],
   "package.json": ["app"],
   "piqure": ["telemetry"],
   "react": ["nextjs", "telemetry"],

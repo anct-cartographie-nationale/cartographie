@@ -32,6 +32,7 @@
     "^vitest[.]setup[.]mjs$",
     "^src/app/",
     "^src/proxy[.]ts$",
+    "^src/configuration/nextjs/police-du-site[.]ts$",
     "^src/libraries/nextjs/",
     "/middlewares/"
   ],

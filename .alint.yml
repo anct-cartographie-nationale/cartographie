@@ -492,6 +492,7 @@ rules:
     paths:
       - "src/**"
       - "!src/app/**/{favicon.ico,favicon.svg}"
+      - "!src/configuration/nextjs/polices/*.woff2"
     pattern: '^(_?[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)*\.[a-z]+|[A-Z][A-Za-z0-9]*(\.[a-z0-9]+(-[a-z0-9]+)*)*\.tsx)$'
 
   - id: fichiers-d-une-route
@@ -578,7 +579,15 @@ rules:
     level: error
     message: "configuration/ ne contient que du TypeScript"
     select: "src/configuration/**"
-    allow: [ "*.ts", "*.tsx" ]
+    allow: [ "*.ts", "*.tsx", "*.woff2" ]
+
+  - id: police-du-site
+    kind: file_absent
+    level: error
+    message: "Seule la police Marianne du site, dans configuration/nextjs/polices, est en woff2 (docs/decisions/0015-police-marianne-sur-le-site-seulement.md)"
+    paths:
+      - "src/**/*.woff2"
+      - "!src/configuration/nextjs/polices/marianne-*.woff2"
 
   - id: entree-d-un-module-de-configuration
     kind: for_each_dir
