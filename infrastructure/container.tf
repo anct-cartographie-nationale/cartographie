@@ -33,17 +33,18 @@ resource "scaleway_container_namespace" "web" {
 }
 
 resource "scaleway_container" "web" {
-  name               = local.container_name
-  description        = "Cartographie serverless container instance"
-  tags               = local.tags
-  namespace_id       = scaleway_container_namespace.web.id
-  image              = var.WEB_CONTAINER_IMAGE
-  cpu_limit          = 2240
-  memory_limit_bytes = 4096000000
-  min_scale          = local.is_main ? 1 : 0
-  max_scale          = local.is_main ? 5 : 1
-  port               = 8000
-  protocol           = "http1"
+  name                   = local.container_name
+  description            = "Cartographie serverless container instance"
+  tags                   = local.tags
+  namespace_id           = scaleway_container_namespace.web.id
+  image                  = var.WEB_CONTAINER_IMAGE
+  cpu_limit              = 2240
+  memory_limit_bytes     = 4096000000
+  min_scale              = local.is_main ? 1 : 0
+  max_scale              = local.is_main ? 5 : 1
+  port                   = 8000
+  protocol               = "http1"
+  https_connections_only = true
 
   environment_variables        = local.environnement_web
   secret_environment_variables = local.secrets_web
