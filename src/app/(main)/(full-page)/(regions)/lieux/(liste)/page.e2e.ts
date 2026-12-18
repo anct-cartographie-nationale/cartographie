@@ -112,6 +112,14 @@ test.describe('Lieux list page font', () => {
     expect(await panneau.evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(POLICE_MARIANNE);
   });
 
+  test('lets other sites show the list in an iframe only in iframe mode', async ({ request }) => {
+    const surLeSite = await request.get('/lieux');
+    const enModeIframe = await request.get('/lieux?integration=iframe');
+
+    expect(surLeSite.headers()['x-frame-options']).toBe('SAMEORIGIN');
+    expect(enModeIframe.headers()['x-frame-options']).toBeUndefined();
+  });
+
   test('opens the legal pages in a new tab from iframe mode, out of the third-party frame', async ({ page }) => {
     await page.goto('/lieux?integration=iframe');
 

@@ -3,6 +3,7 @@ type Services = {
   matomoUrl?: string | undefined;
   sentryDsn?: string | undefined;
   sentryEnvironment?: string | undefined;
+  integrable?: boolean | undefined;
 };
 
 const ADRESSES_ET_TUILES = [
@@ -45,6 +46,7 @@ export const contentSecurityPolicy = (services: Services): string => {
     'object-src': ["'none'"],
     'base-uri': ["'self'"],
     'form-action': ["'self'"],
+    'frame-ancestors': services.integrable ? [] : ["'self'"],
     'report-uri': adresseDesRapports(services)
   };
 
