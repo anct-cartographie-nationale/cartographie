@@ -7,6 +7,7 @@ Ce guide vous explique comment afficher la Cartographie Nationale des lieux d'in
 - [Quand utiliser cette méthode ?](#quand-utiliser-cette-méthode-)
 - [Avant de commencer](#avant-de-commencer)
 - [Intégration en 3 étapes](#intégration-en-3-étapes)
+- [Héberger vous-même les fichiers](#héberger-vous-même-les-fichiers)
 - [Personnalisation](#personnalisation)
   - [Ajouter votre nom et votre logo](#ajouter-votre-nom-et-votre-logo)
   - [Ajouter un lien d'aide](#ajouter-un-lien-daide)
@@ -146,6 +147,29 @@ Ajoutez la balise `<cartographie-inclusion-numerique>` dans le `<body>`, juste a
 ```
 
 Cliquez sur **Run** : la cartographie s'affiche !
+
+---
+
+## Héberger vous-même les fichiers
+
+Les adresses de ce guide chargent le style et le script depuis [jsDelivr](https://www.jsdelivr.com/), un réseau de diffusion de contenu (CDN). À chaque affichage de votre page, le navigateur de vos visiteurs les demande à `cdn.jsdelivr.net`, et lui transmet donc son adresse IP, son navigateur et l'adresse de votre site. jsDelivr est exploité par Volentio JSD Limited, une société de droit anglais, et ses fichiers sont servis par Cloudflare et Fastly, deux sociétés américaines.
+
+Pour éviter ce transfert, hébergez les deux fichiers sur votre propre serveur. Ils sont dans le paquet npm de la cartographie, qui se télécharge avec [npm](https://docs.npmjs.com/cli/commands/npm-pack) :
+
+```bash
+npm pack @gouvfr-anct/cartographie-nationale@6.42.6
+tar -xzf gouvfr-anct-cartographie-nationale-*.tgz
+```
+
+Copiez ensuite `package/dist-wc/cartographie-nationale.css` et `package/dist-wc/cartographie.umd.js` sur votre site, puis remplacez les adresses de jsDelivr par les leurs :
+
+```html
+<link href="/cartographie/cartographie-nationale.css" rel="stylesheet" />
+
+<script src="/cartographie/cartographie.umd.js"></script>
+```
+
+Ces deux fichiers suffisent : le script ne charge aucun autre fichier du paquet. La carte interroge toujours l'API de la cartographie, indiquée dans `api-url`, et les fonds de carte. Pour passer à une nouvelle version, refaites ces étapes avec son numéro.
 
 ---
 
