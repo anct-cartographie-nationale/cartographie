@@ -1,3 +1,10 @@
+## [6.42.9](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.8...v6.42.9) (2026-12-18)
+
+
+### Bug Fixes
+
+* **legal:** fonder les traitements sur la mission d'intérêt public ([#408](https://github.com/anct-cartographie-nationale/cartographie/issues/408)) ([ef5b8c2](https://github.com/anct-cartographie-nationale/cartographie/commit/ef5b8c25579cde250c93ee92ba282132ff64342c))
+
 ## [6.42.8](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.7...v6.42.8) (2026-12-18)
 
 
