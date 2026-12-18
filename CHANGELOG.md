@@ -1,3 +1,10 @@
+## [6.42.6](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.5...v6.42.6) (2026-12-18)
+
+
+### Bug Fixes
+
+* **conformite:** rediriger /security.txt et lister les sous-traitants ([#391](https://github.com/anct-cartographie-nationale/cartographie/issues/391)) ([01dff4b](https://github.com/anct-cartographie-nationale/cartographie/commit/01dff4b4e12a73dea20914027620e1c1045e3546))
+
 ## [6.42.5](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.4...v6.42.5) (2026-12-18)
 
 
