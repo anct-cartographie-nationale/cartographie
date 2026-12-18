@@ -28,11 +28,15 @@
     "dist-wc"
   ],
   "browserslist": [
-    "> 1%",
-    "maintained node versions",
-    "not IE 11",
-    "not op_mini all",
-    "not dead"
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 111",
+    "safari >= 16.4",
+    "ios_saf >= 16.4",
+    "and_chr >= 111",
+    "and_ff >= 111",
+    "samsung >= 22",
+    "opera >= 97"
   ],
   "scripts": {
     "predev": "pnpm --silent generate:plan-du-site",
