@@ -6,7 +6,7 @@
     "type": "git",
     "url": "https://github.com/anct-cartographie-nationale/cartographie.git"
   },
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.27.0",
   "devEngines": {
     "runtime": {
       "name": "node",
@@ -152,7 +152,7 @@
     "@astrojs/starlight": "0.43.2",
     "@axe-core/playwright": "4.14.1",
     "@bcoe/v8-coverage": "1.0.2",
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@cucumber/cucumber": "13.3.0",
@@ -194,7 +194,7 @@
     "dependency-cruiser": "18.9.0",
     "husky": "9.1.7",
     "jsdom": "31.0.1",
-    "knip": "6.50.0",
+    "knip": "6.51.1",
     "lint-staged": "17.6.3",
     "markdownlint-cli2": "0.24.2",
     "nginx-linter": "0.7.0",
