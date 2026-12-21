@@ -6,6 +6,7 @@ import {
   fail,
   flatMap,
   map,
+  promise,
   runPromise,
   sleep,
   succeed,
@@ -13,6 +14,7 @@ import {
   tapError
 } from 'effect/Effect';
 import { get, makeUnsafe, set } from 'effect/Ref';
+import type { Suggestions } from './suggestions';
 
 export type Found<TItem> = { items: TItem[]; unavailable: string[] };
 
@@ -55,7 +57,13 @@ export const searchAcross =
       )
     );
 
-export type Suggestions<TItem> = { items: TItem[]; isLoading: boolean; error?: string; unavailable?: string[] };
+export const searchAcrossLoaded =
+  <TItem>(sources: () => Promise<SuggestionSource<TItem>[]>, signaler: SignalerUneSourceIndisponible) =>
+  (input: string): Effect<Found<TItem>, Error> =>
+    pipe(
+      promise(sources),
+      flatMap((loaded) => searchAcross(loaded, signaler)(input))
+    );
 
 export type DebounceOptions = {
   minLength?: number;
@@ -67,8 +75,6 @@ const DEFAULT_DELAY = 300;
 
 const settledSuggestions = <TItem>({ items, unavailable }: Found<TItem>): Suggestions<TItem> =>
   unavailable.length > 0 ? { items, isLoading: false, unavailable } : { items, isLoading: false };
-
-export const loadingSuggestions = <TItem>(): Partial<Suggestions<TItem>> => ({ isLoading: true });
 
 type SearchOutcome<TItem> = Found<TItem> | { error: string };
 

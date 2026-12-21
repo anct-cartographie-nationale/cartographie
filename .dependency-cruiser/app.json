@@ -135,7 +135,8 @@
       "app/(main)/(full-page)/(regions)/lieux/(liste)/loading.tsx"
     ],
     "react-map-gl": ["app/(main)/(with-map)/client.layout.tsx"],
-    "styles/globals.css": ["app/layout.tsx"]
+    "styles/globals.css": ["app/layout.tsx"],
+    "zod": ["instrumentation-client.ts"]
   },
   "server-actions": {}
 }

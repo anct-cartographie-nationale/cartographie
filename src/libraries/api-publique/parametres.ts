@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { autourSchema } from '@/libraries/inclusion-numerique-api/filters/autour';
+import { autourSchema } from '@/libraries/inclusion-numerique-api/filters/autour.schema';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api/filters/filters.schema';
 import { paginationSchema } from '@/libraries/inclusion-numerique-api/pagination';
 import { LONGUEUR_MAXIMALE_DE_LA_RECHERCHE } from '@/libraries/inclusion-numerique-api/search';

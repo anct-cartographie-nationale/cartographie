@@ -1,0 +1,16 @@
+import { describe, expect, it } from 'vitest';
+import { nomDeLAdresse } from './nom-de-l-adresse.presenter';
+
+describe('nomDeLAdresse', () => {
+  it('should prefer the name of the address', () => {
+    expect(nomDeLAdresse({ name: 'Mairie', label: '1 place de la Mairie' })).toBe('Mairie');
+  });
+
+  it('should fall back on the label of an address without a name', () => {
+    expect(nomDeLAdresse({ label: '1 place de la Mairie' })).toBe('1 place de la Mairie');
+  });
+
+  it('should be empty without an address', () => {
+    expect(nomDeLAdresse(null)).toBe('');
+  });
+});

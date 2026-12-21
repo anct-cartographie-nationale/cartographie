@@ -1,7 +1,8 @@
 export {
   debouncedSuggestions,
-  loadingSuggestions,
   type SignalerUneSourceIndisponible,
   type SuggestionSource,
-  searchAcross
+  searchAcross,
+  searchAcrossLoaded
 } from './debounced-suggestions';
+export { loadingSuggestions, type Suggestions } from './suggestions';

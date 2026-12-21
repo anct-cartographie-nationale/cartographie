@@ -3,8 +3,9 @@ import { Before, type DataTable, Given, Then, When } from '@cucumber/cucumber';
 import { fail, succeed } from 'effect/Effect';
 import { inject, provide } from '@/libraries/injection';
 import { SEARCH_SOURCES } from './action/search-sources.key';
+import { nomDeLAdresse } from './ui/presenters/nom-de-l-adresse.presenter';
 import { destinationDeLAdresse, hrefApresEffacement } from './ui/presenters/search-address.presenter';
-import { nomDeLAdresse, suggestionsDAdresses } from './ui/presenters/suggestions-d-adresses.presenter';
+import { suggestionsDAdresses } from './ui/presenters/suggestions-d-adresses.presenter';
 
 type Proposition = Parameters<typeof destinationDeLAdresse>[0];
 
@@ -22,7 +23,7 @@ const etat: {
 } = { signalements: [], recherches: [], proposition: { label: '', citycode: '' }, filtres: '' };
 
 const chercher = suggestionsDAdresses(
-  () => inject(SEARCH_SOURCES),
+  () => inject(SEARCH_SOURCES)(),
   (source) => etat.signalements.push(source)
 );
 
@@ -42,16 +43,14 @@ Before(() => {
 });
 
 Given('les sources de propositions :', (sources: DataTable) => {
-  provide(
-    SEARCH_SOURCES,
-    sources.hashes().map(({ source = '', propositions = '' }) => ({
-      name: source,
-      search: (saisie: string) => {
-        etat.recherches.push(saisie);
-        return propositions === EN_PANNE ? fail(new Error(EN_PANNE)) : succeed([adresseNommee(propositions)]);
-      }
-    }))
-  );
+  const sourcesDePropositions = sources.hashes().map(({ source = '', propositions = '' }) => ({
+    name: source,
+    search: (saisie: string) => {
+      etat.recherches.push(saisie);
+      return propositions === EN_PANNE ? fail(new Error(EN_PANNE)) : succeed([adresseNommee(propositions)]);
+    }
+  }));
+  provide(SEARCH_SOURCES, () => Promise.resolve(sourcesDePropositions));
 });
 
 When('je saisis {string}', async (saisie: string) => {

@@ -1,4 +1,4 @@
-import { captureRouterTransitionStart, init } from '@sentry/nextjs';
+import { init } from '@sentry/nextjs';
 import { clientEnv } from '@/env.client';
 import { baseSentryOptions } from './sentry-options';
 
@@ -17,5 +17,3 @@ export const register = (): void => {
     denyUrls: EXTENSION_URLS
   });
 };
-
-export const onRouterTransitionStart = captureRouterTransitionStart;

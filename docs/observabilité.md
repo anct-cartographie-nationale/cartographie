@@ -34,7 +34,7 @@ Le reporting passe par `@sentry/nextjs`, abstrait derrière `@arckit/telemetry` 
 L'enregistrement se fait via les points d'entrée Next.js :
 
 - `src/instrumentation.ts` → `register()` serveur + export `onRequestError`
-- `src/instrumentation-client.ts` → `register()` navigateur + `onRouterTransitionStart`
+- `src/instrumentation-client.ts` → `register()` navigateur
 
 ## Couverture
 
@@ -45,7 +45,6 @@ L'enregistrement se fait via les points d'entrée Next.js :
 | Action serveur contact (avalée par `actionBuilder`)           | `withErrorReporter`                                                   |
 | Rendu client (React)                                          | `error.tsx` + `global-error.tsx`                                      |
 | Client non rattrapé (`onerror` / `unhandledrejection`)        | handlers globaux Sentry (auto)                                        |
-| Transitions de navigation                                     | `onRouterTransitionStart`                                             |
 | Zones de la carte (refus, réseau, délai, réponse illisible)   | `signalerZonesIndisponibles`, un événement par vue                    |
 | Source de recherche indisponible (sans le texte cherché)      | `signalerUneRechercheIndisponible`, un par source toutes les 10 min   |
 | Formulaire dont l'envoi n'atteint pas le serveur              | `useServerAction` → `actionSansRejet`                                 |
@@ -172,6 +171,6 @@ sum by (status) (count_over_time({<selecteur>} | json [5m]))
 Arbitrages conscients, à lever si le besoin apparaît :
 
 - **Pas de tunnel Sentry** (`tunnelRoute`) → les events sont envoyés **directement** au host du DSN. Le tunnel (proxy via `/monitoring` pour contourner les bloqueurs) est **incompatible avec notre déploiement `output: 'standalone'`** : la route auto-générée n'est pas tracée dans le bundle standalone, donc `/monitoring` renvoyait le HTML de l'app et les events étaient perdus. Comme l'instance est sur un domaine gouv custom (absent des listes Pi-hole/uBlock, qui ciblent `sentry.io`), l'envoi direct est fiable. Ne pas réintroduire `tunnelRoute` sans vérifier que la route est servie en prod.
-- **Pas de tracing distribué** (`tracesSampleRate: 0`) → les erreurs n'ont pas de trace liée. Le reporter supporte déjà `getTrace` ; il suffirait d'un petit taux + câbler le getter pour la corrélation erreur↔trace à travers l'API ANCT.
+- **Pas de tracing distribué** (`tracesSampleRate: 0`) → les erreurs n'ont pas de trace liée. Le code de tracing de Sentry est même retiré des bundles (`bundleSizeOptimizations.excludeTracing` dans `next.config.ts`). Le reporter supporte déjà `getTrace` ; il suffirait de remettre ce code, d'un petit taux et de câbler le getter pour la corrélation erreur↔trace à travers l'API ANCT.
 - **Web-component sans reporting** — le build embarquable utilise `createNoopReporter()` pour garder Sentry hors du bundle. Les erreurs dans `<cartographie-inclusion-numerique>` sont invisibles. Option si besoin : beacon léger vers un endpoint de report.
 - **Pas de Session Replay** — choix de simplicité / vie privée pour une carte publique.

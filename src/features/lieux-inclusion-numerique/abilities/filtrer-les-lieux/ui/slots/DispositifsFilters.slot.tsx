@@ -2,11 +2,12 @@
 
 import { IndicatorBadge } from '@arckit/daisyui/primitives';
 import { Trigger } from '@arckit/daisyui/primitives-client';
-import { useAppForm } from '@arckit/form';
+import { lazy } from 'react';
 import { endLoad, startLoad } from '@/libraries/map';
 import { useQueryState, useRouter } from '@/libraries/nextjs/shim';
 import { Popover } from '@/libraries/ui/primitives';
 import { useTransitionWithCallback } from '@/libraries/utils/use-transition-with-callback';
+import { useSoumissionALaFermeture } from '../hooks/use-soumission-a-la-fermeture';
 import {
   filtresInchanges,
   listeDuParametre,
@@ -14,14 +15,14 @@ import {
   parametreDeLaListe
 } from '../presenters/filtres.presenter';
 
-const dispositifsOptions = [
-  { label: 'Conseillers numériques', value: 'Conseillers numériques', id: 'conseillers-numeriques' },
-  { label: 'France Services', value: 'France Services', id: 'france-services' }
-];
+const DispositifsFiltersFields = lazy(() =>
+  import('../forms/DispositifsFiltersFields').then(({ DispositifsFiltersFields }) => ({ default: DispositifsFiltersFields }))
+);
 
 export const DispositifsFilters = () => {
   const router = useRouter();
   const [, startTransition] = useTransitionWithCallback(endLoad);
+  const { soumission, soumettre } = useSoumissionALaFermeture();
 
   const [dispositifProgrammesNationaux, setDispositifProgrammesNationaux] = useQueryState('dispositif_programmes_nationaux', {
     defaultValue: ''
@@ -33,20 +34,17 @@ export const DispositifsFilters = () => {
 
   const selectedFiltersCount = nombreDeFiltresChoisis(defaultValues);
 
-  const form = useAppForm({
-    defaultValues,
-    onSubmit: ({ value }) => {
-      if (filtresInchanges(defaultValues, value)) {
-        return;
-      }
-
-      startTransition(async () => {
-        await setDispositifProgrammesNationaux(parametreDeLaListe(value.dispositifProgrammesNationaux));
-        startLoad();
-        router.refresh();
-      });
+  const appliquer = (value: typeof defaultValues) => {
+    if (filtresInchanges(defaultValues, value)) {
+      return;
     }
-  });
+
+    startTransition(async () => {
+      await setDispositifProgrammesNationaux(parametreDeLaListe(value.dispositifProgrammesNationaux));
+      startLoad();
+      router.refresh();
+    });
+  };
 
   return (
     <IndicatorBadge
@@ -63,13 +61,9 @@ export const DispositifsFilters = () => {
         contentClassName='w-110 ring ring-base-100 mt-2'
         color='btn-primary'
         kind='btn-outline'
-        onClose={form.handleSubmit}
+        onClose={soumettre}
       >
-        <div className='p-8 flex flex-col gap-2'>
-          <form.AppField name='dispositifProgrammesNationaux'>
-            {(field) => <field.CheckboxGroup options={dispositifsOptions} isPending={false} />}
-          </form.AppField>
-        </div>
+        <DispositifsFiltersFields defaultValues={defaultValues} onSubmit={appliquer} soumission={soumission} />
       </Popover>
     </IndicatorBadge>
   );

@@ -8,7 +8,6 @@ import { ERROR_REPORTER } from '@/configuration/telemetry/error-reporter/error-r
 import { CONTACT_ACTION } from '@/features/brand/abilities/presenter-l-en-tete/action/contact-action.key';
 import { NAVBAR_CONFIG } from '@/features/brand/abilities/presenter-l-en-tete/action/navbar-config.key';
 import { SEARCH_SOURCES } from '@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/action/search-sources.key';
-import { searchSources } from '@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/implementations/http/search-sources.query';
 import { GEOLOCALISATION } from '@/features/cartographie/abilities/se-geolocaliser/action/geolocalisation.key';
 import { geolocalisationDuNavigateur } from '@/features/cartographie/abilities/se-geolocaliser/implementations/navigateur/geolocalisation.query';
 import { ENVOYER_UN_MESSAGE_ACTION } from '@/features/contact/abilities/envoyer-un-message/action/envoyer-un-message.key';
@@ -21,6 +20,11 @@ import { API_BASE_URL } from '@/libraries/inclusion-numerique-api/api-base-url.k
 import { provide } from '@/libraries/injection';
 import { getThemeColors, THEME_COLORS } from '@/libraries/map';
 
+const chargerLesSourcesDeRecherche = () =>
+  import('@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/implementations/http/search-sources.query').then(
+    ({ searchSources }) => searchSources
+  );
+
 export const ConfigProvider: FC<PropsWithChildren> = ({ children }) => {
   provide(API_BASE_URL, '/api');
   provide(ERROR_REPORTER, errorReporter);
@@ -31,7 +35,7 @@ export const ConfigProvider: FC<PropsWithChildren> = ({ children }) => {
     integrationUrl: '/integrer'
   });
   provide(TERRITOIRE_FILTER, {});
-  provide(SEARCH_SOURCES, searchSources);
+  provide(SEARCH_SOURCES, chargerLesSourcesDeRecherche);
   provide(GEOLOCALISATION, geolocalisationDuNavigateur);
   provide(THEME_COLORS, getThemeColors);
   provide(ENVOYER_UN_MESSAGE_ACTION, envoyerUnMessageAction);

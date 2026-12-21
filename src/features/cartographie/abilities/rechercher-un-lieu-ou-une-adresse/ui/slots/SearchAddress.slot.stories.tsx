@@ -47,7 +47,7 @@ const indisponible = (name: string): SuggestionSource<Address> => ({
 const avecLesSources =
   (sources: SuggestionSource<Address>[]): Decorator =>
   (Story) => {
-    provide(SEARCH_SOURCES, sources);
+    provide(SEARCH_SOURCES, () => Promise.resolve(sources));
     provide(ERROR_REPORTER, errorReporter);
     return (
       <div className='h-96 p-4'>

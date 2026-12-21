@@ -9,7 +9,8 @@ import { LieuxPage } from '@/features/lieux-inclusion-numerique/abilities/lister
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
 import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
-import { appPageTitle, pageSchema } from '@/libraries/utils';
+import { appPageTitle } from '@/libraries/utils';
+import { pageSchema } from '@/libraries/utils/page';
 
 export const generateMetadata = async (): Promise<Metadata> => ({
   title: appPageTitle(clientEnv.NEXT_PUBLIC_APP_NAME)('Liste des lieux', 'France'),

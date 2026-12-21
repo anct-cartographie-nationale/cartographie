@@ -77,7 +77,7 @@ export default sentryAuthToken
       authToken: sentryAuthToken,
       silent: !process.env['CI'],
       widenClientFileUpload: true,
-      webpack: { treeshake: { removeDebugLogging: true } },
+      bundleSizeOptimizations: { excludeDebugStatements: true, excludeTracing: true },
       reactComponentAnnotation: { enabled: true },
       sourcemaps: { deleteSourcemapsAfterUpload: true },
       ...(sentryOrg ? { org: sentryOrg } : {}),

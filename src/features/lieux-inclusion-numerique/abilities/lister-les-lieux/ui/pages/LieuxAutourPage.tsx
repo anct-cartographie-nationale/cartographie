@@ -2,7 +2,8 @@
 
 import type { Paginated } from '@arckit/resultset';
 import type { ReactNode } from 'react';
-import { type Autour, autourKey, withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
+import { autourKey, withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
+import type { Autour } from '@/libraries/inclusion-numerique-api/filters/autour.schema';
 import type { LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 import { useSearchParams } from '@/libraries/nextjs/shim';

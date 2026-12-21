@@ -2,11 +2,22 @@ import type { ReactNode } from 'react';
 import { signalerUneRechercheIndisponible } from '@/configuration/telemetry/error-reporter/signaler-une-recherche-indisponible';
 import type { Address } from '@/libraries/geoplateforme';
 import { inject } from '@/libraries/injection';
-import { loadingSuggestions } from '@/libraries/suggestions';
+import { loadingSuggestions, type Suggestions } from '@/libraries/suggestions';
 import { SEARCH_SOURCES } from '../../action/search-sources.key';
-import { nomDeLAdresse, suggestionsDAdresses } from '../presenters/suggestions-d-adresses.presenter';
+import { nomDeLAdresse } from '../presenters/nom-de-l-adresse.presenter';
 
-const loadSuggestions = suggestionsDAdresses(() => inject(SEARCH_SOURCES), signalerUneRechercheIndisponible);
+type ChargerDesSuggestions = (saisie: string) => Promise<Suggestions<Address>>;
+
+const moteurDeSuggestions: { charge?: Promise<ChargerDesSuggestions> } = {};
+
+const chargerLeMoteur = (): Promise<ChargerDesSuggestions> => {
+  moteurDeSuggestions.charge ??= import('../presenters/suggestions-d-adresses.presenter').then(({ suggestionsDAdresses }) =>
+    suggestionsDAdresses(() => inject(SEARCH_SOURCES)(), signalerUneRechercheIndisponible)
+  );
+  return moteurDeSuggestions.charge;
+};
+
+const loadSuggestions: ChargerDesSuggestions = async (saisie) => (await chargerLeMoteur())(saisie);
 
 const itemToKey = (item: Address): string => item.id;
 

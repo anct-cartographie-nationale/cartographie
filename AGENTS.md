@@ -88,7 +88,7 @@ pnpm docs:collect         # seulement son contenu
 - `src/libraries/` : bibliothèques techniques, sans feature ; ce qui sert à plusieurs features vit dans celle de son sujet (`map`, `filtre-de-territoire`…)
 - `src/configuration/` : branchement de Next.js et de la télémétrie
 - `src/generated/` : code généré, hors de git
-- `src/env.client.ts`, `src/env.server.ts` : variables d'environnement, validées par Zod
+- `src/env.client.ts`, `src/env.server.ts` : variables d'environnement, validées à leur lecture ; celles du serveur par Zod, celles du client par des fonctions pures, pour que le navigateur ne charge pas Zod
 - `accessibilite/` : contrôles d'accessibilité communs aux stories et aux tests de bout en bout
 - `infrastructure/` : ressources Scaleway (OpenTofu) et configuration de nginx
 - `docs/` : documentation ; `docs/site` est généré et ignoré par git

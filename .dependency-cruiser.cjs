@@ -121,7 +121,7 @@ const GLOBAL = [
     severity: 'error',
     comment:
       'Un module de src/ est importé ou importe : sinon il ne sert plus. Next.js charge les route.ts de src/app par convention',
-    from: { orphan: true, path: '^src/', pathNot: ['[.]d[.]ts$', '^src/app/.+/route[.]ts$'] },
+    from: { orphan: true, path: '^src/', pathNot: ['[.]d[.]ts$', '^src/app/.+/route[.]ts$', '^src/env[.]client[.]wc[.]ts$'] },
     to: {}
   },
   {
@@ -628,7 +628,7 @@ const ENV_REGLES = [
     name: 'environnement-sans-rien',
     severity: 'error',
     comment: "Les fichiers d'environnement n'importent que zod",
-    from: { path: '^src/env[.]' },
+    from: { path: '^src/env[.]', pathNot: FICHIER_DE_TEST },
     to: { pathNot: cible('zod') }
   },
   {
