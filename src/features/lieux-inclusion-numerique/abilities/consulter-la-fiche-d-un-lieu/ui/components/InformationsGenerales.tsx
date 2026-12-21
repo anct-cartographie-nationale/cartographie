@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@arckit/daisyui/primitives';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri';
 import { ConumLogo, FranceServicesLogo } from '@/libraries/ui/logos';

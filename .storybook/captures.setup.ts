@@ -1,4 +1,4 @@
-import { MotionGlobalConfig } from 'framer-motion';
+import { MotionGlobalConfig } from 'motion/react';
 import { afterEach, expect } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { signaler } from './captures-signalees';

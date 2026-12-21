@@ -75,7 +75,7 @@
     "^src/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/presenters/open-badge[.]presenter[.]ts$"
   ],
   "qrcode": ["^src/features/integration/abilities/integrer-la-cartographie/ui/hooks/use-qr-code[.]ts$"],
-  "framer-motion": [
+  "motion": [
     "^src/features/lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/components/InformationsGenerales[.]tsx$"
   ],
   "downshift": ["^src/libraries/ui/primitives/"],
