@@ -1,3 +1,10 @@
+## [6.42.12](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.11...v6.42.12) (2026-12-21)
+
+
+### Performance Improvements
+
+* **carte:** ne charger MapLibre que quand la carte apparaît à l'écran ([#411](https://github.com/anct-cartographie-nationale/cartographie/issues/411)) ([ef43202](https://github.com/anct-cartographie-nationale/cartographie/commit/ef432029b1ac34fe4d73e58f95460854cc259656))
+
 ## [6.42.11](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.10...v6.42.11) (2026-12-18)
 
 
