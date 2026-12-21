@@ -64,9 +64,9 @@ test.describe('Region page breadcrumbs', () => {
   test('should navigate back to France via breadcrumb', async ({ page }) => {
     await page.goto('/ile-de-france');
 
-    await expect(page.getByRole('link', { name: 'France' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'France', exact: true })).toBeVisible();
 
-    await Promise.all([page.waitForURL('/'), page.getByRole('link', { name: 'France' }).click()]);
+    await Promise.all([page.waitForURL('/'), page.getByRole('link', { name: 'France', exact: true }).click()]);
   });
 
   test('should zoom out the map without reloading the page', async ({ page }) => {
@@ -76,7 +76,7 @@ test.describe('Region page breadcrumbs', () => {
     await expect.poll(() => storedZoom(page), { timeout: 30_000 }).toBeGreaterThan(7);
     await markPageAsLoaded(page);
 
-    await Promise.all([page.waitForURL('/'), page.getByRole('link', { name: 'France' }).click()]);
+    await Promise.all([page.waitForURL('/'), page.getByRole('link', { name: 'France', exact: true }).click()]);
 
     await expect.poll(() => storedZoom(page), { timeout: 30_000 }).toBeLessThan(7);
     await expectNoPageReload(page);
