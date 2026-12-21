@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { signalerUnChargementImpossible } from '@/configuration/telemetry/error-reporter/signaler-un-chargement-impossible';
 import { signalerUneRechercheIndisponible } from '@/configuration/telemetry/error-reporter/signaler-une-recherche-indisponible';
 import type { Address } from '@/libraries/geoplateforme';
 import { inject } from '@/libraries/injection';
@@ -12,21 +13,31 @@ const moteurDeSuggestions: { charge?: Promise<ChargerDesSuggestions> | undefined
 
 const MOTEUR = 'moteur de suggestions';
 
+const enErreur = (erreur: unknown): Error => (erreur instanceof Error ? erreur : new Error(String(erreur)));
+
+const signalerPuisRejeter = (erreur: unknown): never => {
+  signalerUnChargementImpossible(enErreur(erreur));
+  throw erreur;
+};
+
+const chargerLesSources = () => inject(SEARCH_SOURCES)().catch(signalerPuisRejeter);
+
 const chargerLeMoteur = (): Promise<ChargerDesSuggestions> => {
   moteurDeSuggestions.charge ??= import('../presenters/suggestions-d-adresses.presenter').then(
-    ({ suggestionsDAdresses }) => suggestionsDAdresses(() => inject(SEARCH_SOURCES)(), signalerUneRechercheIndisponible),
+    ({ suggestionsDAdresses }) => suggestionsDAdresses(chargerLesSources, signalerUneRechercheIndisponible),
     (erreur: unknown) => {
       moteurDeSuggestions.charge = undefined;
-      throw erreur;
+      return signalerPuisRejeter(erreur);
     }
   );
   return moteurDeSuggestions.charge;
 };
 
-const moteurIndisponible = (): Suggestions<Address> => {
-  signalerUneRechercheIndisponible(MOTEUR);
-  return { items: [], isLoading: false, error: `Recherche indisponible : ${MOTEUR}` };
-};
+const moteurIndisponible = (): Suggestions<Address> => ({
+  items: [],
+  isLoading: false,
+  error: `Recherche indisponible : ${MOTEUR}`
+});
 
 const loadSuggestions: ChargerDesSuggestions = (saisie) =>
   chargerLeMoteur().then((chercher) => chercher(saisie), moteurIndisponible);
