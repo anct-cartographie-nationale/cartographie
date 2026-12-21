@@ -28,7 +28,7 @@ test.describe('Department page', () => {
   });
 
   test('should display the department page with lieux list', async ({ page }) => {
-    await expect(page.locator('h1')).toContainText(/\d+ lieux trouvés/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/\d+ lieux trouvés/);
     await expect(page.locator('[data-testid="lieu-card"]').first()).toBeVisible();
   });
 
@@ -39,7 +39,7 @@ test.describe('Department page', () => {
   test('should navigate to lieu detail', async ({ page }) => {
     await Promise.all([page.waitForURL(/\/lieux\/.+/), page.locator('[data-testid="lieu-card"]').first().click()]);
 
-    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
   test('should paginate lieux list', async ({ page }) => {
@@ -52,7 +52,7 @@ test.describe('Department page', () => {
 test.describe('Department page filters', () => {
   test('should update the list without scrolling anything', async ({ page }) => {
     await page.goto('/ile-de-france/seine-et-marne');
-    const title = page.locator('h1');
+    const title = page.getByRole('heading', { level: 1 });
     await expect(title).toContainText(/\d+ lieux/);
     const titleBefore = await title.textContent();
     await expect
@@ -171,7 +171,7 @@ test.describe('Page traduite par le navigateur', () => {
       page.waitForURL(/\/ile-de-france\/seine-et-marne(\?|$)/),
       page.getByRole('main').getByRole('link', { name: 'Seine-et-Marne' }).click()
     ]);
-    await expect(page.locator('h1')).toContainText(/\d+ lieux trouvés/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/\d+ lieux trouvés/);
     await expect(page.locator('next-route-announcer [role="alert"]')).not.toBeEmpty();
     await Promise.all([
       page.waitForURL(/\/seine-et-marne\/lieux\/.+/),

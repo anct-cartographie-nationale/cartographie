@@ -4,7 +4,7 @@ test.describe('Gestion des cookies page', () => {
   test('should display the page with content', async ({ page }) => {
     await page.goto('/gestion-des-cookies');
 
-    await expect(page.locator('h1')).toContainText(/cookies/i);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/cookies/i);
     await expect(page.locator('main')).toBeVisible();
   });
 

@@ -1,5 +1,8 @@
 import { defautsDAccessibilite, expect, marqueursAtteintsAuClavier, type Page, test } from '@e2e';
 
+const lienFrance = (page: Page) =>
+  page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'France', exact: true });
+
 const markPageAsLoaded = async (page: Page) => {
   await page.waitForFunction(() => {
     const link = document.querySelector('main a');
@@ -64,9 +67,9 @@ test.describe('Region page breadcrumbs', () => {
   test('should navigate back to France via breadcrumb', async ({ page }) => {
     await page.goto('/ile-de-france');
 
-    await expect(page.getByRole('link', { name: 'France', exact: true })).toBeVisible();
+    await expect(lienFrance(page)).toBeVisible();
 
-    await Promise.all([page.waitForURL('/'), page.getByRole('link', { name: 'France', exact: true }).click()]);
+    await Promise.all([page.waitForURL('/'), lienFrance(page).click()]);
   });
 
   test('should zoom out the map without reloading the page', async ({ page }) => {
@@ -76,7 +79,7 @@ test.describe('Region page breadcrumbs', () => {
     await expect.poll(() => storedZoom(page), { timeout: 30_000 }).toBeGreaterThan(7);
     await markPageAsLoaded(page);
 
-    await Promise.all([page.waitForURL('/'), page.getByRole('link', { name: 'France', exact: true }).click()]);
+    await Promise.all([page.waitForURL('/'), lienFrance(page).click()]);
 
     await expect.poll(() => storedZoom(page), { timeout: 30_000 }).toBeLessThan(7);
     await expectNoPageReload(page);

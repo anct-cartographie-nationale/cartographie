@@ -6,7 +6,7 @@ test.describe('Homepage', () => {
   });
 
   test('should display the homepage with regions', async ({ page }) => {
-    await expect(page.locator('h1')).toContainText(/lieux.*inclusion numérique/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/lieux.*inclusion numérique/);
     await expect(page.getByText('Filtrer par région')).toBeVisible();
     await expect(page.locator('main').getByRole('link', { name: 'Île-de-France', exact: true })).toBeVisible();
   });
@@ -30,7 +30,7 @@ test('affiche la carte quand le navigateur interdit le stockage', async ({ page 
   await page.addInitScript(INTERDIRE_LE_STOCKAGE);
   await page.goto('/');
 
-  await expect(page.locator('h1')).toContainText(/lieux.*inclusion numérique/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/lieux.*inclusion numérique/);
   await expect(page.locator('canvas')).toBeVisible();
 
   await page.getByRole('main').getByRole('link', { name: 'Bretagne', exact: true }).click();
@@ -107,7 +107,7 @@ test.describe('Geographic Navigation', () => {
     await Promise.all([page.waitForURL(/\/ile-de-france$/), page.click('text=Île-de-France')]);
 
     await page.waitForSelector('h1');
-    await expect(page.locator('h1')).toContainText('Île-de-France');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Île-de-France');
 
     await Promise.all([page.waitForURL(/\/ile-de-france\/seine-et-marne(\?|$)/), page.click('text=Seine-et-Marne')]);
 
@@ -121,7 +121,7 @@ test.describe('Geographic Navigation', () => {
 
     await Promise.all([page.waitForURL(/\/lieux\/.+$/), page.locator('[data-testid="lieu-card"]').first().click()]);
 
-    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
     await Promise.all([page.waitForURL(/\/ile-de-france\/seine-et-marne(\?|$)/), page.click('text=Seine-et-Marne')]);
   });

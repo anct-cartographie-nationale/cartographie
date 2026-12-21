@@ -18,7 +18,7 @@ test.describe('Region lieux list page', () => {
   });
 
   test('should display the lieux list', async ({ page }) => {
-    await expect(page.locator('h1')).toContainText(/\d+ lieux trouvés/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/\d+ lieux trouvés/);
     await expect(page.locator('[data-testid="lieu-card"]').first()).toBeVisible();
   });
 
@@ -33,7 +33,7 @@ test.describe('Region lieux list page', () => {
   test('should navigate to lieu detail', async ({ page }) => {
     await Promise.all([page.waitForURL(/\/lieux\/.+/), page.locator('[data-testid="lieu-card"]').first().click()]);
 
-    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
   test('should paginate lieux list', async ({ page }) => {

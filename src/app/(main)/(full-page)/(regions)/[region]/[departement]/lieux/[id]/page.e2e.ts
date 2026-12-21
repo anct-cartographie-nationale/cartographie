@@ -29,7 +29,7 @@ test.describe('Lieu detail page', () => {
   });
 
   test('should display the lieu name', async ({ page }) => {
-    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
   test('should display back to list button', async ({ page }) => {
@@ -179,7 +179,7 @@ test.describe('Lieu detail page freshness on a touch screen', () => {
     await page.getByRole('button', { name: /^(À jour|À surveiller|À vérifier|À actualiser)$/ }).tap();
     await expect(explanation).toContainText(/Informations/);
 
-    await page.locator('h1').tap();
+    await page.getByRole('heading', { level: 1 }).tap();
     await expect(explanation).toHaveCount(0);
   });
 });

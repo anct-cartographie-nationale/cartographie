@@ -11,7 +11,7 @@ test.describe('Intégrer la cartographie page', () => {
   test('should require an email before showing the integration', async ({ page }) => {
     await page.goto('/integrer');
 
-    await expect(page.locator('h1')).toContainText(/intégrer la cartographie/i);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/intégrer la cartographie/i);
 
     await page.getByRole('combobox', { name: 'Département' }).selectOption('29');
 
