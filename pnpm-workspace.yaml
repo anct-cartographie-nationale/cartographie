@@ -3,14 +3,12 @@ packages:
 
 minimumReleaseAge: 21600
 minimumReleaseAgeExclude:
-  - "@arckit/cucumber"
-  - "@arckit/daisyui"
-  - "@arckit/form"
-  - "@arckit/nextjs"
-  - "@arckit/pipeline"
-  - "@arckit/resultset"
-  - "@arckit/telemetry"
-  - "@gouvfr-anct/lieux-de-mediation-numerique"
+  - "@arckit/daisyui@1.2.3"
+  - "@arckit/form@2.0.2"
+  - "@arckit/telemetry@1.5.1"
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - rollup@2.80.0
 
 allowBuilds:
   "@scarf/scarf": false

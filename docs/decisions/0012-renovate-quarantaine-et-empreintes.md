@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-12-10
+date: 2026-12-19
 decision-makers:
   - Marc Gavanier
 ---
@@ -33,9 +33,19 @@ numérique, adaptée.
 ### Une quarantaine de 15 jours
 
 Une version publiée depuis moins de 15 jours est refusée, par Renovate comme par
-pnpm. Ce délai ne s'abaisse pas. Quelques bibliothèques, publiées depuis leur CI
-avec une attestation de provenance, y échappent. Un correctif
-de sécurité plus récent s'ajoute aux exceptions, pour sa seule version.
+pnpm. Ce délai ne s'abaisse pas, et aucun paquet n'y échappe par son seul nom :
+une exception par nom laisserait passer la prochaine version piégée de ce
+paquet. Une version qui doit arriver plus tôt, comme un correctif de sécurité ou
+une correction attendue, s'ajoute aux exceptions par sa version exacte, avec sa
+raison dans le message du commit, et en sort dès qu'elle n'en a plus.
+
+### Pas de version publiée avec moins de garanties que les précédentes
+
+pnpm refuse aussi une version publiée avec des garanties de confiance plus
+faibles que les versions précédentes du même paquet, par exemple sans
+attestation de provenance quand les précédentes en avaient une : c'est le signe
+d'un compte de publication repris. Une version légitime ainsi refusée s'ajoute
+aux exceptions par sa version exacte, avec sa raison, comme pour la quarantaine.
 
 ### Node.js monte sans attendre, et un contrôle quotidien le vérifie
 
@@ -69,8 +79,12 @@ connue.
 - Good, because une version piégée a le temps d'être retirée avant d'arriver.
 - Bad, because une application tierce a le droit d'écrire sur les branches du
   dépôt.
+- Good, because une exception ne vaut que pour une version déjà examinée, et
+  la version suivante du même paquet repasse la quarantaine.
 - Bad, because un correctif de sécurité attend la fin de la quarantaine, sauf
   exception ajoutée à la main.
+- Bad, because les exceptions se tiennent à la main, et une exception oubliée
+  reste en place jusqu'à ce qu'on la retire.
 
 ## Pros and Cons of the Options
 
@@ -90,9 +104,13 @@ Il est intégré à GitHub, mais ses PR ne passaient pas la CI.
 
 - [Renovate](https://docs.renovatebot.com/)
 - [Quarantaine de pnpm](https://pnpm.io/settings#minimumreleaseage)
+- [Politique de confiance de pnpm](https://pnpm.io/settings#trustpolicy)
 
 ### Historique
 
 - 2026-12-10, Marc Gavanier : rédaction initiale de l'ADR.
 - 2026-12-16, Marc Gavanier : Node.js sort de la quarantaine, avec un contrôle
   quotidien de sa version, et se sépare de la version d'Alpine.
+- 2026-12-19, Marc Gavanier : les exceptions à la quarantaine se font par
+  version exacte, et pnpm refuse une version publiée avec moins de garanties
+  que les précédentes.
