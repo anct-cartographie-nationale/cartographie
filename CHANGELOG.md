@@ -1,3 +1,10 @@
+## [6.42.14](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.13...v6.42.14) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** n'exempter de la quarantaine que des versions exactes ([#417](https://github.com/anct-cartographie-nationale/cartographie/issues/417)) ([442b827](https://github.com/anct-cartographie-nationale/cartographie/commit/442b82741c05bc862a9d08937ff48827801edaac)), closes [#362](https://github.com/anct-cartographie-nationale/cartographie/issues/362) [#375](https://github.com/anct-cartographie-nationale/cartographie/issues/375)
+
 ## [6.42.13](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.12...v6.42.13) (2026-12-21)
 
 
