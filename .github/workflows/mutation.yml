@@ -21,6 +21,7 @@ jobs:
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup
+        timeout-minutes: 8
       - name: Mutate all the tested pure code
         run: set -o pipefail; pnpm --silent test:mutation | tee "$RUNNER_TEMP/mutation.txt"
       - name: Report surviving mutants
