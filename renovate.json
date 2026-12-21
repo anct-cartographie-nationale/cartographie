@@ -153,22 +153,20 @@
       "extractVersionTemplate": "^v(?<version>.+)$"
     },
     {
-      "description": "Version de CrowdSec installée dans l'image.",
+      "description": "Version de CrowdSec installée dans l'image, et l'empreinte SHA-256 de son archive : Renovate télécharge l'archive de la nouvelle version et en calcule l'empreinte.",
       "customType": "regex",
       "managerFilePatterns": ["/^Dockerfile$/"],
-      "matchStrings": ["ARG CROWDSEC_VERSION=(?<currentValue>\\S+)"],
+      "matchStrings": ["ARG CROWDSEC_VERSION=(?<currentValue>\\S+)\\nARG CROWDSEC_EMPREINTE=(?<currentDigest>[a-f0-9]{64})"],
       "depNameTemplate": "crowdsecurity/crowdsec",
-      "datasourceTemplate": "github-releases",
-      "extractVersionTemplate": "^v(?<version>.+)$"
+      "datasourceTemplate": "github-release-attachments"
     },
     {
-      "description": "Version du bouncer CrowdSec installée dans l'image.",
+      "description": "Version du bouncer CrowdSec installée dans l'image, et l'empreinte SHA-256 de son archive : Renovate télécharge l'archive de la nouvelle version et en calcule l'empreinte.",
       "customType": "regex",
       "managerFilePatterns": ["/^Dockerfile$/"],
-      "matchStrings": ["ARG BOUNCER_VERSION=(?<currentValue>\\S+)"],
+      "matchStrings": ["ARG BOUNCER_VERSION=(?<currentValue>\\S+)\\nARG BOUNCER_EMPREINTE=(?<currentDigest>[a-f0-9]{64})"],
       "depNameTemplate": "crowdsecurity/cs-openresty-bouncer",
-      "datasourceTemplate": "github-releases",
-      "extractVersionTemplate": "^v(?<version>.+)$"
+      "datasourceTemplate": "github-release-attachments"
     },
     {
       "description": "Images Docker de actionlint et zizmor, que pnpm lint:workflows lance en local comme en CI : leur version et leur empreinte montent ensemble.",
