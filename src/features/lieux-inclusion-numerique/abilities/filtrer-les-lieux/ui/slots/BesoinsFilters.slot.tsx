@@ -3,10 +3,13 @@
 import { IndicatorBadge } from '@arckit/daisyui/primitives';
 import { Trigger } from '@arckit/daisyui/primitives-client';
 import { lazy } from 'react';
+import { signalerUnChargementImpossible } from '@/configuration/telemetry/error-reporter/signaler-un-chargement-impossible';
 import { endLoad, startLoad } from '@/libraries/map';
 import { useQueryState, useRouter } from '@/libraries/nextjs/shim';
 import { Popover } from '@/libraries/ui/primitives';
+import { chargementAvecRepli } from '@/libraries/utils';
 import { useTransitionWithCallback } from '@/libraries/utils/use-transition-with-callback';
+import { ChampsIndisponibles } from '../components/ChampsIndisponibles';
 import { useSoumissionALaFermeture } from '../hooks/use-soumission-a-la-fermeture';
 import {
   filtresInchanges,
@@ -15,8 +18,12 @@ import {
   parametreDeLaListe
 } from '../presenters/filtres.presenter';
 
-const BesoinsFiltersFields = lazy(() =>
-  import('../forms/BesoinsFiltersFields').then(({ BesoinsFiltersFields }) => ({ default: BesoinsFiltersFields }))
+const BesoinsFiltersFields = lazy(
+  chargementAvecRepli(
+    () => import('../forms/BesoinsFiltersFields').then(({ BesoinsFiltersFields }) => BesoinsFiltersFields),
+    ChampsIndisponibles,
+    signalerUnChargementImpossible
+  )
 );
 
 export const BesoinsFilters = () => {

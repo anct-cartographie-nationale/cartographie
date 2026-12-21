@@ -6,12 +6,12 @@ import {
   fail,
   flatMap,
   map,
-  promise,
   runPromise,
   sleep,
   succeed,
   sync,
-  tapError
+  tapError,
+  tryPromise
 } from 'effect/Effect';
 import { get, makeUnsafe, set } from 'effect/Ref';
 import type { Suggestions } from './suggestions';
@@ -61,7 +61,7 @@ export const searchAcrossLoaded =
   <TItem>(sources: () => Promise<SuggestionSource<TItem>[]>, signaler: SignalerUneSourceIndisponible) =>
   (input: string): Effect<Found<TItem>, Error> =>
     pipe(
-      promise(sources),
+      tryPromise({ try: sources, catch: (erreur) => (erreur instanceof Error ? erreur : new Error(String(erreur))) }),
       flatMap((loaded) => searchAcross(loaded, signaler)(input))
     );
 

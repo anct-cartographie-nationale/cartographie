@@ -127,4 +127,10 @@ describe('searchAcrossLoaded', () => {
 
     expect(await runPromise(search('bre'))).toStrictEqual({ items: ['Médiathèque'], unavailable: ['adresses'] });
   });
+
+  it('should fail when the sources cannot be loaded', async () => {
+    const search = searchAcrossLoaded<string>(() => Promise.reject(new Error('chargement impossible')), ignorer);
+
+    await expect(runPromise(search('bre'))).rejects.toThrow('chargement impossible');
+  });
 });

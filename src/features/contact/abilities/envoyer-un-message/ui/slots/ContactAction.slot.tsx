@@ -2,9 +2,16 @@
 
 import { Button, type ButtonClass } from '@arckit/daisyui/primitives';
 import { lazy, type ReactNode, Suspense, useState } from 'react';
+import { signalerUnChargementImpossible } from '@/configuration/telemetry/error-reporter/signaler-un-chargement-impossible';
+import { chargementAvecRepli } from '@/libraries/utils';
+import { ContactIndisponible } from '../components/ContactIndisponible';
 
-const ContactFormModal = lazy(() =>
-  import('../components/ContactFormModal').then(({ ContactFormModal }) => ({ default: ContactFormModal }))
+const ContactFormModal = lazy(
+  chargementAvecRepli(
+    () => import('../components/ContactFormModal').then(({ ContactFormModal }) => ContactFormModal),
+    ContactIndisponible,
+    signalerUnChargementImpossible
+  )
 );
 
 export type ContactActionProps = ButtonClass & {

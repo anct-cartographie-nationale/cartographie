@@ -58,4 +58,19 @@ describe('lireClientEnv', () => {
       'NEXT_PUBLIC_SENTRY_DSN must be a URL or empty'
     );
   });
+
+  it('removes the spaces around the addresses', () => {
+    expect(
+      lireClientEnv({
+        ...avecLeNom,
+        NEXT_PUBLIC_SITE_URL: ' https://cartographie.example ',
+        NEXT_PUBLIC_MATOMO_URL: 'https://matomo.example ',
+        NEXT_PUBLIC_SENTRY_DSN: ' https://cle@sentry.example/1'
+      })
+    ).toMatchObject({
+      NEXT_PUBLIC_SITE_URL: 'https://cartographie.example',
+      NEXT_PUBLIC_MATOMO_URL: 'https://matomo.example',
+      NEXT_PUBLIC_SENTRY_DSN: 'https://cle@sentry.example/1'
+    });
+  });
 });

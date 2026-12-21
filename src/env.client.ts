@@ -13,7 +13,23 @@ type VariablesDuClient = { [Nom in keyof ClientEnv]-?: string | undefined };
 
 const ADRESSES: readonly (keyof ClientEnv)[] = ['NEXT_PUBLIC_SITE_URL', 'NEXT_PUBLIC_MATOMO_URL'];
 
-const adresseInvalide = (valeur: string | undefined): boolean => valeur !== undefined && !URL.canParse(valeur);
+const estUneAdresse = (valeur: string): boolean => {
+  try {
+    new URL(valeur);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+const adresseInvalide = (valeur: string | undefined): boolean => valeur !== undefined && !estUneAdresse(valeur);
+
+const sansEspaces = (variables: VariablesDuClient): VariablesDuClient => ({
+  ...variables,
+  NEXT_PUBLIC_SITE_URL: variables.NEXT_PUBLIC_SITE_URL?.trim(),
+  NEXT_PUBLIC_MATOMO_URL: variables.NEXT_PUBLIC_MATOMO_URL?.trim(),
+  NEXT_PUBLIC_SENTRY_DSN: variables.NEXT_PUBLIC_SENTRY_DSN?.trim()
+});
 
 const erreurs = (variables: VariablesDuClient): string[] => [
   ...(variables.NEXT_PUBLIC_APP_NAME ? [] : ['NEXT_PUBLIC_APP_NAME must not be empty']),
@@ -26,7 +42,8 @@ const erreurs = (variables: VariablesDuClient): string[] => [
 const renseignees = (variables: VariablesDuClient): Partial<VariablesDuClient> =>
   Object.fromEntries(Object.entries(variables).filter(([, valeur]) => valeur !== undefined));
 
-export const lireClientEnv = (variables: VariablesDuClient): ClientEnv => {
+export const lireClientEnv = (variablesLues: VariablesDuClient): ClientEnv => {
+  const variables = sansEspaces(variablesLues);
   const invalides = erreurs(variables);
   if (invalides.length > 0) {
     throw new Error(`Variables d'environnement du client invalides : ${invalides.join(', ')}`);

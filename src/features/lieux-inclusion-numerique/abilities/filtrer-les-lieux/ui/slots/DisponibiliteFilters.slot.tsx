@@ -3,10 +3,13 @@
 import { IndicatorBadge } from '@arckit/daisyui/primitives';
 import { Trigger } from '@arckit/daisyui/primitives-client';
 import { lazy } from 'react';
+import { signalerUnChargementImpossible } from '@/configuration/telemetry/error-reporter/signaler-un-chargement-impossible';
 import { endLoad, startLoad } from '@/libraries/map';
 import { useQueryState, useRouter } from '@/libraries/nextjs/shim';
 import { Popover } from '@/libraries/ui/primitives';
+import { chargementAvecRepli } from '@/libraries/utils';
 import { useTransitionWithCallback } from '@/libraries/utils/use-transition-with-callback';
+import { ChampsIndisponibles } from '../components/ChampsIndisponibles';
 import { useSoumissionALaFermeture } from '../hooks/use-soumission-a-la-fermeture';
 import {
   disponibiliteDuParametre,
@@ -17,10 +20,12 @@ import {
   sourcesProposees
 } from '../presenters/filtres.presenter';
 
-const DisponibiliteFiltersFields = lazy(() =>
-  import('../forms/DisponibiliteFiltersFields').then(({ DisponibiliteFiltersFields }) => ({
-    default: DisponibiliteFiltersFields
-  }))
+const DisponibiliteFiltersFields = lazy(
+  chargementAvecRepli(
+    () => import('../forms/DisponibiliteFiltersFields').then(({ DisponibiliteFiltersFields }) => DisponibiliteFiltersFields),
+    ChampsIndisponibles,
+    signalerUnChargementImpossible
+  )
 );
 
 const useFiltresDansLAdresse = () => {

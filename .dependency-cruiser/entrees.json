@@ -4,6 +4,7 @@
   "configuration/telemetry": [
     "error-reporter/error-reporter.key.ts",
     "error-reporter/espacer-les-signalements.ts",
+    "error-reporter/signaler-un-chargement-impossible.ts",
     "error-reporter/signaler-une-recherche-indisponible.ts",
     "event-tracker/register.ts"
   ],

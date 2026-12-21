@@ -8,16 +8,28 @@ import { nomDeLAdresse } from '../presenters/nom-de-l-adresse.presenter';
 
 type ChargerDesSuggestions = (saisie: string) => Promise<Suggestions<Address>>;
 
-const moteurDeSuggestions: { charge?: Promise<ChargerDesSuggestions> } = {};
+const moteurDeSuggestions: { charge?: Promise<ChargerDesSuggestions> | undefined } = {};
+
+const MOTEUR = 'moteur de suggestions';
 
 const chargerLeMoteur = (): Promise<ChargerDesSuggestions> => {
-  moteurDeSuggestions.charge ??= import('../presenters/suggestions-d-adresses.presenter').then(({ suggestionsDAdresses }) =>
-    suggestionsDAdresses(() => inject(SEARCH_SOURCES)(), signalerUneRechercheIndisponible)
+  moteurDeSuggestions.charge ??= import('../presenters/suggestions-d-adresses.presenter').then(
+    ({ suggestionsDAdresses }) => suggestionsDAdresses(() => inject(SEARCH_SOURCES)(), signalerUneRechercheIndisponible),
+    (erreur: unknown) => {
+      moteurDeSuggestions.charge = undefined;
+      throw erreur;
+    }
   );
   return moteurDeSuggestions.charge;
 };
 
-const loadSuggestions: ChargerDesSuggestions = async (saisie) => (await chargerLeMoteur())(saisie);
+const moteurIndisponible = (): Suggestions<Address> => {
+  signalerUneRechercheIndisponible(MOTEUR);
+  return { items: [], isLoading: false, error: `Recherche indisponible : ${MOTEUR}` };
+};
+
+const loadSuggestions: ChargerDesSuggestions = (saisie) =>
+  chargerLeMoteur().then((chercher) => chercher(saisie), moteurIndisponible);
 
 const itemToKey = (item: Address): string => item.id;
 
