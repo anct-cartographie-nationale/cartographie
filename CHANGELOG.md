@@ -1,3 +1,10 @@
+## [6.43.2](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.43.1...v6.43.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* **telemetrie:** regrouper les recherches indisponibles par source dans Sentry ([#425](https://github.com/anct-cartographie-nationale/cartographie/issues/425)) ([a861b76](https://github.com/anct-cartographie-nationale/cartographie/commit/a861b76bb0a65a8d735954481e44c77baca78da9))
+
 ## [6.43.1](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.43.0...v6.43.1) (2026-12-21)
 
 
