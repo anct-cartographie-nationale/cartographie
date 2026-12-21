@@ -39,7 +39,7 @@ const CONTENU_ATTENDU: Readonly<Record<string, string>> = {
 for (const { chemin, titre } of PAGES_DU_SITE) {
   test(`${titre} (${chemin}) reste accessible, jusqu'à 320 px de large`, async ({ page }) => {
     await page.goto(chemin);
-    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator(CONTENU_ATTENDU[chemin] ?? 'main').first()).toBeVisible({ timeout: 30_000 });
 
     expect(await defautsDAccessibilite(page)).toEqual([]);

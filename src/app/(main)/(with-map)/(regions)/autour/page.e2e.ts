@@ -8,7 +8,9 @@ test.describe('Lieux autour d’une adresse', () => {
   });
 
   test('should list the nearest lieux first with their distance', async ({ page }) => {
-    await expect(page.locator('h1')).toHaveText(/lieux les plus proches de 59 rue de Brest 29800 Landerneau/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      /lieux les plus proches de 59 rue de Brest 29800 Landerneau/
+    );
 
     const firstCard = page.locator('[data-testid="lieu-card"]').first();
     await expect(firstCard).toContainText('Landerneau');
@@ -33,14 +35,14 @@ test.describe('Lieux autour d’une adresse', () => {
       page.getByRole('link', { name: 'Voir tous les lieux du département : Finistère' }).click()
     ]);
 
-    await expect(page.locator('h1')).toContainText(/\d+ lieux trouvés/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/\d+ lieux trouvés/);
   });
 
   test('should keep the address when changing page', async ({ page }) => {
     await page.getByRole('link', { name: 'Page suivante' }).click();
 
     await expect(page).toHaveURL(/lat=48\.450798.*page=2/);
-    await expect(page.locator('h1')).toHaveText(/lieux les plus proches de 59 rue de Brest/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/lieux les plus proches de 59 rue de Brest/);
   });
 
   test('should not carry the address to the fiche of a lieu', async ({ page }) => {
@@ -55,7 +57,7 @@ test.describe('Lieux autour d’une adresse avec une URL invalide', () => {
   test('should display the not found page without coordinates', async ({ page }) => {
     await page.goto('/autour?adresse=Landerneau');
 
-    await expect(page.locator('h1')).not.toHaveText(/lieux les plus proches/);
+    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(/lieux les plus proches/);
   });
 });
 
@@ -148,7 +150,7 @@ test.describe('Liste qui suit la carte', () => {
     await waitForMapToSettle(page);
 
     await expectOnSlowRunner(page).toHaveURL('/bretagne/finistere');
-    await expectOnSlowRunner(page.locator('h1')).toContainText(/\d+ lieux trouvés/);
+    await expectOnSlowRunner(page.getByRole('heading', { level: 1 })).toContainText(/\d+ lieux trouvés/);
   });
 
   test('should sort the list around the centre of the map after a drag', async ({ page }) => {
@@ -158,7 +160,9 @@ test.describe('Liste qui suit la carte', () => {
     await dragMap(page, { x: -150, y: 0 });
 
     await expectOnSlowRunner(page).toHaveURL(/\/autour\?lat=[\d.-]+&lng=[\d.-]+$/);
-    await expectOnSlowRunner(page.locator('h1')).toHaveText(/lieux les plus proches du centre de la carte/);
+    await expectOnSlowRunner(page.getByRole('heading', { level: 1 })).toHaveText(
+      /lieux les plus proches du centre de la carte/
+    );
     await expectOnSlowRunner(page.getByRole('status').filter({ hasText: 'Lieu le plus proche' })).toBeAttached();
     await expectOnSlowRunner(page.locator('[data-testid="lieu-card"]').first()).not.toContainText(/à (moins de )?\d/);
     await expectOnSlowRunner(page.getByRole('link', { name: /Voir tous les lieux du département/ })).toBeVisible();
@@ -173,7 +177,7 @@ test.describe('Liste qui suit la carte', () => {
     const zoom = await storedZoom(page);
 
     await dragMap(page, { x: -100, y: 40 });
-    await expectOnSlowRunner(page.locator('h1')).toHaveText(/centre de la carte/);
+    await expectOnSlowRunner(page.getByRole('heading', { level: 1 })).toHaveText(/centre de la carte/);
     await waitForMapToSettle(page);
 
     expectOnSlowRunner(zoom).toBeLessThan(13);
@@ -203,12 +207,12 @@ test.describe('Liste qui suit la carte', () => {
     await waitForMapToSettle(page);
 
     await dragMap(page, { x: -150, y: 0 });
-    await expectOnSlowRunner(page.locator('h1')).toHaveText(/centre de la carte/);
+    await expectOnSlowRunner(page.getByRole('heading', { level: 1 })).toHaveText(/centre de la carte/);
     await waitForMapToSettle(page);
 
     await page.goBack();
 
-    await expectOnSlowRunner(page.locator('h1')).toHaveText(/59 rue de Brest/);
+    await expectOnSlowRunner(page.getByRole('heading', { level: 1 })).toHaveText(/59 rue de Brest/);
     await waitForMapToSettle(page);
     const location = await page.evaluate(() => JSON.parse(sessionStorage.getItem('mapLocation') ?? '{}'));
     expectOnSlowRunner(location.lat).toBeCloseTo(48.4508, 2);
@@ -220,7 +224,7 @@ test.describe('Liste qui suit la carte', () => {
     await waitForMapToSettle(page);
 
     await dragMap(page, { x: -150, y: 0 });
-    await expectOnSlowRunner(page.locator('h1')).toHaveText(/centre de la carte/);
+    await expectOnSlowRunner(page.getByRole('heading', { level: 1 })).toHaveText(/centre de la carte/);
     await waitForMapToSettle(page);
     const before = await page.evaluate(() => JSON.parse(sessionStorage.getItem('mapLocation') ?? '{}'));
     const markers = await page.locator('.maplibregl-marker').count();
@@ -260,7 +264,7 @@ test.describe('Liste qui suit la carte', () => {
       const departementZoom = await storedZoom(page);
 
       await dragMap(page, { x: -150, y: 0 });
-      await expectOnSlowRunner(page.locator('h1')).toHaveText(/centre de la carte/);
+      await expectOnSlowRunner(page.getByRole('heading', { level: 1 })).toHaveText(/centre de la carte/);
       await waitForMapToSettle(page);
       await mapCanvas(page).focus();
       await page.keyboard.press('Equal');
@@ -282,7 +286,7 @@ test.describe('Liste qui suit la carte', () => {
       await waitForMapToSettle(page);
 
       await dragMap(page, { x: -150, y: 0 });
-      await expectOnSlowRunner(page.locator('h1')).toHaveText(/centre de la carte/);
+      await expectOnSlowRunner(page.getByRole('heading', { level: 1 })).toHaveText(/centre de la carte/);
       await waitForMapToSettle(page);
       const longitude = Number(new URL(page.url()).searchParams.get('lng'));
 
@@ -309,7 +313,7 @@ test.describe('Liste qui suit la carte', () => {
     await mapCanvas(page).focus();
     await page.keyboard.press('ArrowRight');
 
-    await expectOnSlowRunner(page.locator('h1')).toHaveText(/centre de la carte/);
+    await expectOnSlowRunner(page.getByRole('heading', { level: 1 })).toHaveText(/centre de la carte/);
     await expectOnSlowRunner(mapCanvas(page)).toBeFocused();
   });
 
@@ -320,7 +324,7 @@ test.describe('Liste qui suit la carte', () => {
     const scrollBefore = await page.evaluate(() => window.scrollY);
 
     await dragMap(page, { x: -150, y: 0 });
-    await expectOnSlowRunner(page.locator('h1')).toHaveText(/centre de la carte/);
+    await expectOnSlowRunner(page.getByRole('heading', { level: 1 })).toHaveText(/centre de la carte/);
     await waitForMapToSettle(page);
 
     expectOnSlowRunner(scrollBefore).toBeGreaterThan(0);
@@ -386,8 +390,8 @@ test.describe('Lieux autour de la position de l’utilisateur', () => {
     await page.getByRole('button', { name: 'Se géolocaliser' }).click();
 
     await expectOnSlowRunner(page).toHaveURL(/\/autour\?lat=48\.450798&lng=-4\.257626&geolocalise=1/);
-    await expectOnSlowRunner(page.locator('h1')).toHaveText(/lieux les plus proches de votre position/);
-    await expectOnSlowRunner(page.locator('h1')).toBeFocused();
+    await expectOnSlowRunner(page.getByRole('heading', { level: 1 })).toHaveText(/lieux les plus proches de votre position/);
+    await expectOnSlowRunner(page.getByRole('heading', { level: 1 })).toBeFocused();
     await expectOnSlowRunner(page.locator('[data-testid="lieu-card"]').first()).toContainText(/à (moins de )?\d/);
     await expectOnSlowRunner(page.getByRole('link', { name: 'Voir tous les lieux du département : Finistère' })).toBeVisible();
   });
@@ -409,7 +413,7 @@ test.describe('Survol synchronisé entre la liste et la carte', () => {
     await firstCard(page).hover();
     await expectOnSlowRunner(highlightedMarkers(page)).toHaveCount(1);
 
-    await page.locator('h1').hover();
+    await page.getByRole('heading', { level: 1 }).hover();
     await expectOnSlowRunner(highlightedMarkers(page)).toHaveCount(0);
   });
 

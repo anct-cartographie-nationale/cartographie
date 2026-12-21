@@ -26,7 +26,7 @@ const applyFilter = async (page: Page) => {
 };
 
 const lieuxCount = async (page: Page): Promise<string | undefined> =>
-  (await page.locator('h1').first().textContent())?.match(/(\d+)\s*lieux/)?.[1];
+  (await page.getByRole('heading', { level: 1 }).first().textContent())?.match(/(\d+)\s*lieux/)?.[1];
 
 const settledFilteredCount = async (page: Page, unfiltered: string | undefined): Promise<string | undefined> => {
   await expect.poll(() => lieuxCount(page), { timeout: 30_000 }).not.toBe(unfiltered);
@@ -70,7 +70,7 @@ test.describe('Web component', () => {
 
   test('should apply a filter without scrolling the host page', async ({ page }) => {
     await openAt(page, DEPARTEMENT);
-    await expect(page.locator('h1')).toContainText(/[1-9]\d* lieux/, { timeout: 30_000 });
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/[1-9]\d* lieux/, { timeout: 30_000 });
     const unfiltered = await lieuxCount(page);
     await page.evaluate((top) => window.scrollTo(0, top), HOST_SCROLL);
 
@@ -112,7 +112,7 @@ test.describe('Web component', () => {
 
   test('should keep the filter when coming back from a fiche', async ({ page }) => {
     await openAt(page, DEPARTEMENT);
-    await expect(page.locator('h1')).toContainText(/[1-9]\d* lieux/, { timeout: 30_000 });
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/[1-9]\d* lieux/, { timeout: 30_000 });
     const unfiltered = await lieuxCount(page);
     await applyFilter(page);
     const filtered = await settledFilteredCount(page, unfiltered);
@@ -125,7 +125,7 @@ test.describe('Web component', () => {
 
   test('should apply to the list a filter chosen on a fiche opened directly', async ({ page }) => {
     await openAt(page, DEPARTEMENT);
-    await expect(page.locator('h1')).toContainText(/[1-9]\d* lieux/, { timeout: 30_000 });
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/[1-9]\d* lieux/, { timeout: 30_000 });
     const unfiltered = await lieuxCount(page);
     await applyFilter(page);
     const filtered = await settledFilteredCount(page, unfiltered);
@@ -146,7 +146,7 @@ test.describe('Web component', () => {
     const canvas = page.locator('canvas.maplibregl-canvas');
     await canvas.focus();
     await page.keyboard.press('ArrowRight');
-    await expect(page.locator('h1')).toHaveText(/centre de la carte/, { timeout: 30_000 });
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/centre de la carte/, { timeout: 30_000 });
     await waitForMapToSettle(page);
     await page.waitForTimeout(1500);
     await expect.poll(() => visiblePin(page), { timeout: 30_000 }).not.toBeNull();
@@ -157,7 +157,7 @@ test.describe('Web component', () => {
     await page.mouse.click(pin?.x ?? 0, pin?.y ?? 0);
     await backToList(page).click();
 
-    await expect(page.locator('h1')).toHaveText(/centre de la carte/, { timeout: 30_000 });
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/centre de la carte/, { timeout: 30_000 });
     await expect(mapMarkers(page)).toHaveCount(markers, { timeout: 30_000 });
     await canvas.focus();
     await page.keyboard.press('ArrowRight');
@@ -175,7 +175,7 @@ test('compte chaque page du composant, sans les déplacements de la carte', asyn
   await waitForMapToSettle(page);
   await page.locator('canvas.maplibregl-canvas').focus();
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('h1').first()).toContainText('centre de la carte', { timeout: 30_000 });
+  await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('centre de la carte', { timeout: 30_000 });
 
   await page.locator('[data-testid="lieu-card"]').first().click();
   await expect(backToList(page)).toBeVisible();
@@ -188,7 +188,7 @@ test('compte chaque page du composant, sans les déplacements de la carte', asyn
 test("reste accessible, jusqu'à 320 px de large", async ({ page }) => {
   test.setTimeout(90_000);
   await openAt(page, DEPARTEMENT);
-  await expect(page.locator('h1')).toContainText(/[1-9]\d* lieux/, { timeout: 30_000 });
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/[1-9]\d* lieux/, { timeout: 30_000 });
   await expect(mapMarkers(page).first()).toBeVisible({ timeout: 30_000 });
 
   expect(await defautsDAccessibilite(page, { enTetesAttendus: 0 })).toEqual([]);
