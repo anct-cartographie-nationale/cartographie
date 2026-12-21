@@ -12,9 +12,9 @@ RUN apk add --no-cache \
     bash gettext dumb-init && \
     mkdir -p /var/cache/nginx /var/log/nginx /etc/systemd/system
 
-ARG CROWDSEC_VERSION=1.8.1
+ARG CROWDSEC_VERSION=1.8.2
 ARG CROWDSEC_EMPREINTE=ae64cdab8ee49534d6c36eab4ce40b5478842a4b4abfe83f7796aace569821eb
-ARG BOUNCER_VERSION=1.2.3
+ARG BOUNCER_VERSION=1.2.5
 ARG BOUNCER_EMPREINTE=2a3dceeb166b3fabb450c1c9a5ccd960d1493f5aa52677a9be2be36d6014a0bf
 RUN wget -qO /tmp/crowdsec.tgz \
       "https://github.com/crowdsecurity/crowdsec/releases/download/v${CROWDSEC_VERSION}/crowdsec-release.tgz" && \
