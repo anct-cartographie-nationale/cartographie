@@ -17,6 +17,7 @@ rules:
       - "src/*"
       - "!src/{proxy,instrumentation,instrumentation-client}.ts"
       - "!src/env.{client,server}.ts"
+      - "!src/env.client.spec.ts"
       - "!src/env.client.wc.ts"
 
   - id: dossiers-d-une-feature

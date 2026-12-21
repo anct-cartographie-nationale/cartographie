@@ -69,6 +69,15 @@ describe('parseMapLocation', () => {
   it('should read nothing from an empty value', () => {
     expect(parseMapLocation('')).toBeNull();
   });
+
+  it('should read nothing from a stored value that is not an object', () => {
+    expect(parseMapLocation('null')).toBeNull();
+    expect(parseMapLocation('12')).toBeNull();
+  });
+
+  it('should keep only the location from a stored value with more fields', () => {
+    expect(parseMapLocation('{"zoom":12,"lng":-4.49,"lat":48.39,"autre":true}')).toStrictEqual(stored);
+  });
 });
 
 describe('toMapViewState', () => {

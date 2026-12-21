@@ -8,9 +8,11 @@ import { appendCollectivites } from '@/features/collectivites-territoriales/abil
 import { fetchLieuxAutour } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/implementations/lieux-cache/fetch-lieux.query';
 import { LieuxAutourPage } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/pages/LieuxAutourPage';
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
-import { autourLocalisation, autourSchema } from '@/libraries/inclusion-numerique-api/filters/autour';
+import { autourLocalisation } from '@/libraries/inclusion-numerique-api/filters/autour';
+import { autourSchema } from '@/libraries/inclusion-numerique-api/filters/autour.schema';
 import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer';
-import { appPageTitle, pageSchema } from '@/libraries/utils';
+import { appPageTitle } from '@/libraries/utils';
+import { pageSchema } from '@/libraries/utils/page';
 
 const PAGE_SIZE = 10;
 

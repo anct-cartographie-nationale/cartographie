@@ -2,8 +2,10 @@
 
 import type { ButtonClass } from '@arckit/daisyui/primitives';
 import { Content, Portal, Root, Trigger } from '@radix-ui/react-popover';
-import type { ReactNode } from 'react';
+import { type ReactNode, type RefObject, Suspense, useEffect, useRef } from 'react';
 import { cn } from '@/libraries/utils';
+
+const CHAMP = 'input, select, textarea, button, [href], [tabindex]:not([tabindex="-1"])';
 
 type PopoverProps = ButtonClass & {
   label: string;
@@ -12,6 +14,16 @@ type PopoverProps = ButtonClass & {
   trigger: ReactNode;
   children: ReactNode;
   onClose?: () => void;
+};
+
+const PremierChampAuFocus = ({ contenu }: { contenu: RefObject<HTMLDivElement | null> }) => {
+  useEffect(() => {
+    if (contenu.current != null && document.activeElement === contenu.current) {
+      contenu.current.querySelector<HTMLElement>(CHAMP)?.focus();
+    }
+  }, [contenu]);
+
+  return null;
 };
 
 export const Popover = ({
@@ -26,13 +38,24 @@ export const Popover = ({
   trigger,
   children,
   onClose
-}: PopoverProps) => (
-  <Root onOpenChange={(open) => open || onClose?.()}>
-    <Trigger className={cn('btn m-1', color, kind, behavior, scale, modifier, className)}>{trigger}</Trigger>
-    <Portal>
-      <Content aria-label={label} className={cn('dropdown-content bg-base-100 rounded-box z-1 shadow-xl', contentClassName)}>
-        {children}
-      </Content>
-    </Portal>
-  </Root>
-);
+}: PopoverProps) => {
+  const contenu = useRef<HTMLDivElement>(null);
+
+  return (
+    <Root onOpenChange={(open) => open || onClose?.()}>
+      <Trigger className={cn('btn m-1', color, kind, behavior, scale, modifier, className)}>{trigger}</Trigger>
+      <Portal>
+        <Content
+          ref={contenu}
+          aria-label={label}
+          className={cn('dropdown-content bg-base-100 rounded-box z-1 shadow-xl', contentClassName)}
+        >
+          <Suspense>
+            {children}
+            <PremierChampAuFocus contenu={contenu} />
+          </Suspense>
+        </Content>
+      </Portal>
+    </Root>
+  );
+};

@@ -1,7 +1,7 @@
 import assert from 'node:assert';
 import { assertMatchesDataTable } from '@arckit/cucumber';
 import { type DataTable, Then, When } from '@cucumber/cucumber';
-import { autourSchema } from '@/libraries/inclusion-numerique-api/filters/autour';
+import { autourSchema } from '@/libraries/inclusion-numerique-api/filters/autour.schema';
 import { filtresDuTableau, lieuxReferences, liste, maintenant } from '../../lieux-inclusion-numerique.cucumber';
 import { fetchLieuxAutourFrom, fetchLieuxFrom, type PageDeLieux } from './implementations/lieux-cache/fetch-lieux.query';
 import { autourBreadcrumbs, autourStatus, autourTitle } from './ui/presenters/autour.presenter';

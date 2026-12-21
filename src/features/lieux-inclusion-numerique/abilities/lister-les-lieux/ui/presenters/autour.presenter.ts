@@ -1,5 +1,6 @@
 import { collectivitesFromInsee, type Departement, type Region } from '@/libraries/collectivites';
-import { type Autour, isMapCentreAutour } from '@/libraries/inclusion-numerique-api/filters/autour';
+import { isMapCentreAutour } from '@/libraries/inclusion-numerique-api/filters/autour';
+import type { Autour } from '@/libraries/inclusion-numerique-api/filters/autour.schema';
 import type { LieuListItem } from '@/libraries/inclusion-numerique-api/types';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
 

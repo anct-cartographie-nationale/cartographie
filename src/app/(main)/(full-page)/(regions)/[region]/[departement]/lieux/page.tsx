@@ -20,7 +20,8 @@ import {
 import { filtersSchema } from '@/libraries/inclusion-numerique-api';
 import { toLieuListItem } from '@/libraries/inclusion-numerique-api/transfer';
 import { hrefWithSearchParams } from '@/libraries/nextjs';
-import { appPageTitle, pageSchema } from '@/libraries/utils';
+import { appPageTitle } from '@/libraries/utils';
+import { pageSchema } from '@/libraries/utils/page';
 
 type PageProps = {
   params: Promise<{ region: string; departement: string }>;

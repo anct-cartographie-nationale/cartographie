@@ -8,7 +8,8 @@ import {
   withNearestCommune
 } from '@/features/lieux-inclusion-numerique/abilities/lister-les-lieux/ui/presenters/autour.presenter';
 import { useFilteredSearchParams } from '@/libraries/filtre-de-territoire';
-import { autourSchema, withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
+import { withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
+import { autourSchema } from '@/libraries/inclusion-numerique-api/filters/autour.schema';
 import { inject } from '@/libraries/injection';
 import { useSearchParams } from '@/libraries/nextjs/shim';
 import { useBreadcrumbItems } from '../breadcrumb/use-breadcrumb-items';

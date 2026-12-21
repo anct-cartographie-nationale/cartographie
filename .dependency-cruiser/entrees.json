@@ -4,18 +4,20 @@
   "configuration/telemetry": [
     "error-reporter/error-reporter.key.ts",
     "error-reporter/espacer-les-signalements.ts",
+    "error-reporter/signaler-un-chargement-impossible.ts",
     "error-reporter/signaler-une-recherche-indisponible.ts",
     "event-tracker/register.ts"
   ],
   "libraries/inclusion-numerique-api": [
     "api-base-url.key.ts",
+    "filters/autour.schema.ts",
     "filters/autour.ts",
     "filters/filters.schema.ts",
     "pagination.ts",
     "routes/mediateurs.ts",
     "transfer/to-lieu-details.ts"
   ],
-  "libraries/map": ["map-position.schema.ts", "maplibre-worker.ts", "streams/hovered-lieu.stream.ts"],
+  "libraries/map": ["map-position.ts", "maplibre-worker.ts", "streams/hovered-lieu.stream.ts"],
   "libraries/nextjs": ["shared-across-bundles.ts"],
   "libraries/ui": ["map/CarteSansTuiles.tsx", "map/style-sans-tuiles.ts"],
   "libraries/utils": ["fetch-api.ts", "use-transition-with-callback.ts"]

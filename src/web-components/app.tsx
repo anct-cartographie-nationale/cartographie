@@ -9,7 +9,6 @@ import { NAVBAR_CONFIG } from '@/features/brand/abilities/presenter-l-en-tete/ac
 import { MAP_STYLE } from '@/features/cartographie/abilities/explorer-la-carte/action/map-style.key';
 import { carteFacileMapStyle } from '@/features/cartographie/abilities/explorer-la-carte/implementations/carte-facile/map-style.adapter';
 import { SEARCH_SOURCES } from '@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/action/search-sources.key';
-import { searchSources } from '@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/implementations/http/search-sources.query';
 import { GEOLOCALISATION } from '@/features/cartographie/abilities/se-geolocaliser/action/geolocalisation.key';
 import { geolocalisationDuNavigateur } from '@/features/cartographie/abilities/se-geolocaliser/implementations/navigateur/geolocalisation.query';
 import { ContactAction } from '@/features/contact/abilities/envoyer-un-message/ui/slots/ContactAction.slot';
@@ -30,6 +29,11 @@ import { type Attributs, configurationDepuisAttributs } from './configuration';
 import { SITE_URL } from './injection';
 import { createAppRouter } from './router';
 
+const chargerLesSourcesDeRecherche = () =>
+  import('@/features/cartographie/abilities/rechercher-un-lieu-ou-une-adresse/implementations/http/search-sources.query').then(
+    ({ searchSources }) => searchSources
+  );
+
 const lieuxSurLaCarte = {
   creerSupercluster,
   lieuxWithHighlight$: lieuxWithHighlight(fetchLieuxForChunk, signalerZonesIndisponibles)
@@ -49,7 +53,7 @@ export const App: FC<Attributs> = (attributs) => {
   provide(THEME_COLORS, getThemeColors);
   provide(MAP_STYLE, carteFacileMapStyle);
   provide(LIEUX_SUR_LA_CARTE, lieuxSurLaCarte);
-  provide(SEARCH_SOURCES, searchSources);
+  provide(SEARCH_SOURCES, chargerLesSourcesDeRecherche);
   provide(GEOLOCALISATION, geolocalisationDuNavigateur);
   provide(CONTACT_ACTION, ContactAction);
   provide(EDIT_LIEU_ACTION, EditLieuAction);

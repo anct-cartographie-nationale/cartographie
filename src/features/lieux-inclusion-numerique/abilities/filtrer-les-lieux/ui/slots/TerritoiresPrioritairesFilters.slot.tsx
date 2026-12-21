@@ -2,11 +2,15 @@
 
 import { IndicatorBadge } from '@arckit/daisyui/primitives';
 import { Trigger } from '@arckit/daisyui/primitives-client';
-import { useAppForm } from '@arckit/form';
+import { lazy } from 'react';
+import { signalerUnChargementImpossible } from '@/configuration/telemetry/error-reporter/signaler-un-chargement-impossible';
 import { endLoad, startLoad } from '@/libraries/map';
 import { useQueryState, useRouter } from '@/libraries/nextjs/shim';
 import { Popover } from '@/libraries/ui/primitives';
+import { chargementAvecRepli } from '@/libraries/utils';
 import { useTransitionWithCallback } from '@/libraries/utils/use-transition-with-callback';
+import { ChampsIndisponibles } from '../components/ChampsIndisponibles';
+import { useSoumissionALaFermeture } from '../hooks/use-soumission-a-la-fermeture';
 import {
   filtresInchanges,
   listeDuParametre,
@@ -14,14 +18,21 @@ import {
   parametreDeLaListe
 } from '../presenters/filtres.presenter';
 
-const territoiresOptions = [
-  { label: 'QPV', value: 'QPV', hint: 'Quartier prioritaire de la ville', id: 'qpv' },
-  { label: 'FRR', value: 'ZRR', hint: 'France Ruralité Revitalisation', id: 'frr' }
-];
+const TerritoiresPrioritairesFiltersFields = lazy(
+  chargementAvecRepli(
+    () =>
+      import('../forms/TerritoiresPrioritairesFiltersFields').then(
+        ({ TerritoiresPrioritairesFiltersFields }) => TerritoiresPrioritairesFiltersFields
+      ),
+    ChampsIndisponibles,
+    signalerUnChargementImpossible
+  )
+);
 
 export const TerritoiresPrioritairesFilters = () => {
   const router = useRouter();
   const [, startTransition] = useTransitionWithCallback(endLoad);
+  const { soumission, soumettre } = useSoumissionALaFermeture();
 
   const [autresFormationsLabels, setAutresFormationsLabels] = useQueryState('autres_formations_labels', { defaultValue: '' });
 
@@ -31,20 +42,17 @@ export const TerritoiresPrioritairesFilters = () => {
 
   const selectedFiltersCount = nombreDeFiltresChoisis(defaultValues);
 
-  const form = useAppForm({
-    defaultValues,
-    onSubmit: ({ value }) => {
-      if (filtresInchanges(defaultValues, value)) {
-        return;
-      }
-
-      startTransition(async () => {
-        await setAutresFormationsLabels(parametreDeLaListe(value.autresFormationsLabels));
-        startLoad();
-        router.refresh();
-      });
+  const appliquer = (value: typeof defaultValues) => {
+    if (filtresInchanges(defaultValues, value)) {
+      return;
     }
-  });
+
+    startTransition(async () => {
+      await setAutresFormationsLabels(parametreDeLaListe(value.autresFormationsLabels));
+      startLoad();
+      router.refresh();
+    });
+  };
 
   return (
     <IndicatorBadge
@@ -61,26 +69,9 @@ export const TerritoiresPrioritairesFilters = () => {
         contentClassName='w-110 ring ring-base-100 mt-2'
         color='btn-primary'
         kind='btn-outline'
-        onClose={form.handleSubmit}
+        onClose={soumettre}
       >
-        <div className='p-8 flex flex-col gap-2'>
-          <form.AppField name='autresFormationsLabels'>
-            {(field) => (
-              <field.CheckboxGroup
-                options={territoiresOptions.map(({ label, hint, ...rest }) => ({
-                  label: (
-                    <span className='flex flex-col leading-tight'>
-                      <span>{label}</span>
-                      {hint && <span className='text-xs text-base-500'>{hint}</span>}
-                    </span>
-                  ),
-                  ...rest
-                }))}
-                isPending={false}
-              />
-            )}
-          </form.AppField>
-        </div>
+        <TerritoiresPrioritairesFiltersFields defaultValues={defaultValues} onSubmit={appliquer} soumission={soumission} />
       </Popover>
     </IndicatorBadge>
   );
