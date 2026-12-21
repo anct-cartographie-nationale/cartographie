@@ -1,3 +1,10 @@
+## [6.42.13](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.12...v6.42.13) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** replace dependency framer-motion with motion ^14.14.0 ([#415](https://github.com/anct-cartographie-nationale/cartographie/issues/415)) ([fa7f5fa](https://github.com/anct-cartographie-nationale/cartographie/commit/fa7f5fabef416309c16bd80c83e4441c6a9d57e3))
+
 ## [6.42.12](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.11...v6.42.12) (2026-12-21)
 
 
