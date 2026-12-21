@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-12-19
+date: 2026-12-21
 decision-makers:
   - Marc Gavanier
 ---
@@ -63,6 +63,11 @@ suivantes ne permettent plus d'installer nginx avec ses modules Lua.
 Chaque action GitHub et chaque image Docker est désignée par l'empreinte exacte
 de son contenu. Une étiquette déplacée n'a plus d'effet.
 
+Une archive que l'image télécharge depuis les releases d'un projet est vérifiée
+par son empreinte SHA-256. Renovate monte sa version et son empreinte ensemble :
+il télécharge l'archive de la nouvelle version et en calcule l'empreinte. Une
+montée de version ne casse plus la construction de l'image.
+
 ### Une PR par semaine, relue comme les autres
 
 Les montées mineures arrivent ensemble, le samedi ; chaque montée majeure a sa
@@ -114,3 +119,5 @@ Il est intégré à GitHub, mais ses PR ne passaient pas la CI.
 - 2026-12-19, Marc Gavanier : les exceptions à la quarantaine se font par
   version exacte, et pnpm refuse une version publiée avec moins de garanties
   que les précédentes.
+- 2026-12-21, Marc Gavanier : Renovate monte l'empreinte des archives que
+  l'image télécharge en même temps que leur version.

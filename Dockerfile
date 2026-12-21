@@ -12,18 +12,18 @@ RUN apk add --no-cache \
     bash gettext dumb-init && \
     mkdir -p /var/cache/nginx /var/log/nginx /etc/systemd/system
 
-ARG CROWDSEC_VERSION=1.8.2
+ARG CROWDSEC_VERSION=v1.8.2
 ARG CROWDSEC_EMPREINTE=6e0b2add0ff3231dca3db7146834d7fea028215b915e2da39ebe30fc9f11436f
-ARG BOUNCER_VERSION=1.2.5
+ARG BOUNCER_VERSION=v1.2.5
 ARG BOUNCER_EMPREINTE=fbfb22a631cfe869f88b9891f61c0e8fe4153ff64ba552508518fb63d3a7206e
 RUN wget -qO /tmp/crowdsec.tgz \
-      "https://github.com/crowdsecurity/crowdsec/releases/download/v${CROWDSEC_VERSION}/crowdsec-release.tgz" && \
+      "https://github.com/crowdsecurity/crowdsec/releases/download/${CROWDSEC_VERSION}/crowdsec-release.tgz" && \
     echo "${CROWDSEC_EMPREINTE}  /tmp/crowdsec.tgz" | sha256sum -c - && \
     tar xzf /tmp/crowdsec.tgz -C /tmp && \
-    cd /tmp/crowdsec-v${CROWDSEC_VERSION} && \
+    cd /tmp/crowdsec-${CROWDSEC_VERSION} && \
     bash ./wizard.sh --bininstall && \
     wget -qO /tmp/bouncer.tgz \
-      "https://github.com/crowdsecurity/cs-openresty-bouncer/releases/download/v${BOUNCER_VERSION}/crowdsec-openresty-bouncer.tgz" && \
+      "https://github.com/crowdsecurity/cs-openresty-bouncer/releases/download/${BOUNCER_VERSION}/crowdsec-openresty-bouncer.tgz" && \
     echo "${BOUNCER_EMPREINTE}  /tmp/bouncer.tgz" | sha256sum -c - && \
     tar xzf /tmp/bouncer.tgz -C /tmp && \
     mkdir -p /usr/lib/nginx/lualib/plugins/crowdsec /var/lib/crowdsec/lua/templates /etc/crowdsec/bouncers && \
