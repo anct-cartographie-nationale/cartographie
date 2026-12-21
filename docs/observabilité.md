@@ -102,12 +102,13 @@ Voir `.env.example`. Côté Sentry :
 
 ## Rapports de la Content-Security-Policy
 
-Les pages portent une politique de sécurité en **mode rapport** (`Content-Security-Policy-Report-Only`) : elle ne bloque rien, et le navigateur signale à Sentry ce qu'elle aurait refusé. Elle est construite dans `src/configuration/nextjs/content-security-policy.ts`, à partir des variables `NEXT_ASSET_PREFIX`, `NEXT_PUBLIC_MATOMO_URL` et `NEXT_PUBLIC_SENTRY_DSN`. Sans DSN, aucun rapport ne part.
+Les pages portent une politique de sécurité **bloquante** (`Content-Security-Policy`) : le navigateur refuse toute source qu'elle n'autorise pas, et signale le refus à Sentry. Elle est construite dans `src/configuration/nextjs/content-security-policy.ts`, à partir des variables `NEXT_ASSET_PREFIX`, `NEXT_PUBLIC_MATOMO_URL` et `NEXT_PUBLIC_SENTRY_DSN`. Sans DSN, aucun rapport ne part.
 
 - Un service ajouté au site (tuiles, mesure d'audience, recherche) s'ajoute à cette politique.
 - Les tests de bout en bout échouent si une page enfreint la politique. Elle n'est posée qu'en production : en local, où ils lancent le serveur de développement, ce contrôle ne voit rien ; la CI le fait.
-- Une extension du navigateur peut provoquer un rapport : regarder l'origine bloquée avant de l'autoriser.
-- Un worker ne signale pas ses violations à la page : avant de passer en mode bloquant, vérifier que la carte s'affiche.
+- Une extension du navigateur peut provoquer un rapport : regarder l'origine bloquée avant de l'autoriser. Les extensions ne sont pas le site : leurs rapports s'archivent.
+- Un worker ne signale pas ses violations à la page : après un changement de la politique, vérifier que la carte s'affiche.
+- La traduction intégrée de Chrome perd le logo et les styles de son bandeau, qui viennent de Google : la traduction elle-même fonctionne, et ces sources restent refusées.
 
 ## Mesure d'audience (Matomo)
 

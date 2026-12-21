@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-12-16
+date: 2026-12-21
 decision-makers:
   - Marc Gavanier
 ---
@@ -60,9 +60,8 @@ permise au site, qui s'en sert. Aucun en-tête n'interdit l'affichage dans une
 iframe : d'autres sites intègrent la carte de cette façon.
 
 Une politique limite aussi les sources des pages à celles que le site emploie.
-Elle est en mode rapport : elle signale sans bloquer, le temps de vérifier
-qu'elle n'oublie rien. La rendre bloquante : cible à atteindre, ticket à ouvrir.
-Elle admet les scripts écrits dans la page, parce que les
+Le navigateur refuse toute autre source, et signale chaque refus. Elle admet
+les scripts écrits dans la page, parce que les
 pages gardées en cache ne peuvent pas porter un jeton propre à chaque requête.
 L'application la pose, car ses sources dépendent de sa configuration.
 
@@ -108,3 +107,4 @@ un conteneur serverless. Les ressources déclarées ont été retirées.
   l'historique git.
 - 2026-12-16, Marc Gavanier : révision, en-têtes de sécurité et politique
   des sources en mode rapport.
+- 2026-12-21, Marc Gavanier : révision, politique des sources bloquante.
