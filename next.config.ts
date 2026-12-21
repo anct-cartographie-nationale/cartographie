@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
               source: '/((?!api/|_next/).*)',
               headers: [
                 {
-                  key: 'Content-Security-Policy-Report-Only',
+                  key: 'Content-Security-Policy',
                   value: contentSecurityPolicy({
                     assetPrefix,
                     matomoUrl: process.env['NEXT_PUBLIC_MATOMO_URL'],
