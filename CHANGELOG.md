@@ -1,3 +1,10 @@
+## [6.43.1](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.43.0...v6.43.1) (2026-12-21)
+
+
+### Performance Improvements
+
+* **accueil:** ne charger au démarrage que le JavaScript de l'affichage ([#423](https://github.com/anct-cartographie-nationale/cartographie/issues/423)) ([277f727](https://github.com/anct-cartographie-nationale/cartographie/commit/277f7273242c27d3bd77f86260264918ab59d2cd))
+
 # [6.43.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.14...v6.43.0) (2026-12-21)
 
 
