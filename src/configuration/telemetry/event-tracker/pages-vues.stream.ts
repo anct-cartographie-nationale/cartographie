@@ -1,4 +1,4 @@
-import { filter, map, type Observable, pairwise, startWith, switchMap, take } from 'rxjs';
+import { filter, map, type Observable, pairwise, startWith, switchScan, take } from 'rxjs';
 import { AUTOUR_PATH, isMapCentreAutour, withoutAutourParams } from '@/libraries/inclusion-numerique-api/filters/autour';
 
 const ORIGINE = 'https://site.invalid';
@@ -28,17 +28,20 @@ export const estUnDeplacementDeLaCarte = (precedente: string, suivante: string):
 };
 
 export const pagesVues =
-  (titreAffiche: () => Observable<string>) =>
+  <Titre>(titreAffiche: (titreDeLaPagePrecedente: Titre | undefined) => Observable<Titre>) =>
   (adresses$: Observable<string>): Observable<string> =>
     adresses$.pipe(
       startWith(undefined),
       pairwise(),
       filter(([precedente, suivante]) => precedente === undefined || !estUnDeplacementDeLaCarte(precedente, suivante ?? '')),
       map(([, suivante]) => suivante ?? ''),
-      switchMap((adresse) =>
-        titreAffiche().pipe(
-          take(1),
-          map(() => adresse)
-        )
-      )
+      switchScan(
+        (pagePrecedente: { adresse: string; titre?: Titre }, adresse) =>
+          titreAffiche(pagePrecedente.titre).pipe(
+            take(1),
+            map((titre) => ({ adresse, titre }))
+          ),
+        { adresse: '' }
+      ),
+      map(({ adresse }) => adresse)
     );
