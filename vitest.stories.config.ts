@@ -33,7 +33,7 @@ const PRE_OPTIMISATION = {
     'downshift',
     'effect',
     'effect/Effect',
-    'framer-motion',
+    'motion/react',
     'html-react-parser',
     'maplibre-gl',
     'mutable-supercluster',

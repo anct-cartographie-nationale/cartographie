@@ -20,7 +20,7 @@
     "cartographie/abilities/rechercher-un-lieu-ou-une-adresse/ui/slots",
     "integration/abilities/integrer-la-cartographie/ui/components"
   ],
-  "framer-motion": ["lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/components"],
+  "motion": ["lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/components"],
   "html-react-parser": ["lieux-inclusion-numerique/abilities/consulter-la-fiche-d-un-lieu/ui/components"],
   "libraries/collections": ["lieux-inclusion-numerique/abilities/lister-les-lieux/implementations/lieux-cache"],
   "libraries/collectivites": [
