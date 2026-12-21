@@ -1,3 +1,10 @@
+# [6.43.0](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.14...v6.43.0) (2026-12-21)
+
+
+### Features
+
+* **securite:** rendre la Content-Security-Policy bloquante ([#424](https://github.com/anct-cartographie-nationale/cartographie/issues/424)) ([0e54f20](https://github.com/anct-cartographie-nationale/cartographie/commit/0e54f20e17ffbda9d9020140f3ec056f97d54633))
+
 ## [6.42.14](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.42.13...v6.42.14) (2026-12-21)
 
 
