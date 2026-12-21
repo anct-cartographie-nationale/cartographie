@@ -21,8 +21,8 @@ test.describe('Region page', () => {
   });
 
   test('should display the region page with departments', async ({ page }) => {
-    await expect(page.locator('h1')).toContainText('Île-de-France');
-    await expect(page.locator('h1')).toContainText(/\d+ lieux/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Île-de-France');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/\d+ lieux/);
     await expect(page.getByText('Filtrer par département')).toBeVisible();
     await expect(page.locator('main').getByRole('link', { name: /\(75\) Paris/ })).toBeVisible();
   });
