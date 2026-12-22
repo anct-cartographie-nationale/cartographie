@@ -1,3 +1,10 @@
+## [6.43.3](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.43.2...v6.43.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **securite:** publier le contact de sécurité commun de l'incubateur ([#426](https://github.com/anct-cartographie-nationale/cartographie/issues/426)) ([b83be13](https://github.com/anct-cartographie-nationale/cartographie/commit/b83be137db43805b6ad7b1b0f41cecbb0e81fba0))
+
 ## [6.43.2](https://github.com/anct-cartographie-nationale/cartographie/compare/v6.43.1...v6.43.2) (2026-12-21)
 
 
