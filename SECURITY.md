@@ -10,4 +10,4 @@ Signalez-la de façon confidentielle depuis l’onglet [Security](https://github
 - les étapes pour reproduire le problème ;
 - son impact possible.
 
-Sans compte GitHub, écrivez à [carto@inclusion-numerique.anct.gouv.fr](mailto:carto@inclusion-numerique.anct.gouv.fr).
+Sans compte GitHub, écrivez à [security@incubateur.anct.gouv.fr](mailto:security@incubateur.anct.gouv.fr).
