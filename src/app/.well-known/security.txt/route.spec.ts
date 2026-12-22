@@ -3,7 +3,7 @@ import { GET } from './route';
 
 describe('GET /.well-known/security.txt', () => {
   it('should tell where to report a vulnerability', async () => {
-    expect(await GET().text()).toContain('Contact: mailto:carto@inclusion-numerique.anct.gouv.fr');
+    expect(await GET().text()).toContain('Contact: mailto:security@incubateur.anct.gouv.fr');
   });
 
   it('should tell when the policy expires', async () => {
