@@ -200,7 +200,7 @@
     "nginx-linter": "0.7.0",
     "playwright": "1.65.2",
     "postcss": "8.5.34",
-    "semantic-release": "25.0.9",
+    "semantic-release": "26.0.2",
     "size-limit": "14.3.0",
     "starlight-links-validator": "0.27.1",
     "starlight-openapi": "0.27.2",
