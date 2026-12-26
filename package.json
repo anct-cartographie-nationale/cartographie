@@ -158,7 +158,7 @@
     "@cucumber/cucumber": "13.3.0",
     "@jridgewell/trace-mapping": "0.3.31",
     "@playwright/test": "1.65.2",
-    "@react-email/ui": "6.11.18",
+    "@react-email/ui": "6.11.20",
     "@semantic-release/changelog": "7.0.0",
     "@semantic-release/exec": "7.1.0",
     "@semantic-release/github": "12.0.11",
