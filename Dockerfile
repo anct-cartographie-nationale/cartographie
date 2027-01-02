@@ -12,8 +12,8 @@ RUN apk add --no-cache \
     bash gettext dumb-init && \
     mkdir -p /var/cache/nginx /var/log/nginx /etc/systemd/system
 
-ARG CROWDSEC_VERSION=v1.8.2
-ARG CROWDSEC_EMPREINTE=6e0b2add0ff3231dca3db7146834d7fea028215b915e2da39ebe30fc9f11436f
+ARG CROWDSEC_VERSION=v1.8.3
+ARG CROWDSEC_EMPREINTE=276c7f6eebdc228f2ec5843daabfd0af6183dd7c4603a3033998c17fbb480aa3
 ARG BOUNCER_VERSION=v1.2.5
 ARG BOUNCER_EMPREINTE=fbfb22a631cfe869f88b9891f61c0e8fe4153ff64ba552508518fb63d3a7206e
 RUN wget -qO /tmp/crowdsec.tgz \
